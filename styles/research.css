@@ -66,3 +66,52 @@
   line-height: var(--npq-type-body-medium-line-height);
   letter-spacing: var(--npq-type-body-medium-letter-spacing);
 }
+
+.research-checklist > p {
+  margin-block: 0 1rem;
+  color: var(--muted);
+}
+
+.research-checklist-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: var(--npq-type-body-small-font-size);
+  line-height: var(--npq-type-body-small-line-height);
+  letter-spacing: var(--npq-type-body-small-letter-spacing);
+}
+
+.research-checklist-table :is(th, td) {
+  padding: .75rem .5rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.research-checklist-table thead th {
+  background: var(--surface-soft);
+  font-weight: var(--npq-type-title-small-font-weight);
+}
+
+.research-checklist-table thead th:first-child {
+  width: 45%;
+}
+
+.research-checklist-table thead th:nth-child(2) {
+  width: 23%;
+}
+
+.research-checklist-table tbody th {
+  font-weight: var(--npq-type-body-small-font-weight);
+}
+
+.research-status {
+  color: var(--muted);
+}
+
+.research-status-available {
+  color: var(--text);
+  font-weight: var(--npq-type-title-small-font-weight);
+}
