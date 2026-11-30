@@ -11,7 +11,7 @@
   letter-spacing: var(--npq-type-headline-large-letter-spacing);
 }
 
-.research-intro p, .research-next p {
+.research-intro p {
   max-width: 65ch;
 }
 
@@ -65,9 +65,4 @@
   font-size: var(--npq-type-body-medium-font-size);
   line-height: var(--npq-type-body-medium-line-height);
   letter-spacing: var(--npq-type-body-medium-letter-spacing);
-}
-
-.research-next {
-  border-block-start: 1px solid var(--line);
-  padding-block-start: 1.5rem;
 }
