@@ -115,3 +115,11 @@
   color: var(--text);
   font-weight: var(--npq-type-title-small-font-weight);
 }
+
+.research-checklist-topic {
+  margin-block: 2rem .75rem;
+  font-size: var(--npq-type-title-medium-font-size);
+  font-weight: var(--npq-type-title-medium-font-weight);
+  line-height: var(--npq-type-title-medium-line-height);
+  letter-spacing: var(--npq-type-title-medium-letter-spacing);
+}

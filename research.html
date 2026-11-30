@@ -389,8 +389,9 @@
     </section>
     <section class="research-section research-checklist" aria-labelledby="research-checklist-title">
       <h2 id="research-checklist-title">내팝퀴즈 앱에는 이렇게 구현되어 있어요</h2>
-      <p id="research-checklist-description">논문 주제와 연결되는 앱 기능을 확인할 수 있습니다. 구현 표시는 해당 주제에 대응하는 기능을 뜻합니다.</p>
-      <table class="research-checklist-table" aria-labelledby="research-checklist-title" aria-describedby="research-checklist-description">
+      <p id="research-checklist-description">논문 목록과 같은 순서로, 각 연구 주제가 앱의 어떤 훈련이나 복습 기능과 연결되는지 정리했습니다.</p>
+      <h3 class="research-checklist-topic" id="implementation-speech">쉐도잉·듣기·말하기</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-speech">
         <thead>
           <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
         </thead>
@@ -415,6 +416,14 @@
             <td><span class="research-status research-status-related">관련 기능</span></td>
             <td>의미 단위 쉐도잉</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-language-learning">어휘·문법·표현 습득</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-language-learning">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">Processing Instruction in English as a Foreign Language Context</th>
             <td><span class="research-status research-status-related">관련 기능</span></td>
@@ -437,8 +446,8 @@
           </tr>
           <tr>
             <th scope="row" lang="en">Revisiting the Effects of Phonological Short-Term Memory on Second Language Vocabulary Acquisition</th>
-            <td><span class="research-status research-status-unconfirmed">직접 대응 기능 미확인</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>어휘 음성을 반복해서 들으며 소리와 단어를 익힙니다. 단기기억 검사 없이 같은 훈련을 이용합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Incidental Vocabulary Acquisition Through Captioned Viewing</th>
@@ -455,6 +464,14 @@
             <td><span class="research-status research-status-available"><span aria-hidden="true">✓</span> 구현</span></td>
             <td>학습 기록 기반 복습 일정 · 복습 퀴즈</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-memory">뇌신경과학과 기억</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-memory">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">The what, how and where of statistical learning</th>
             <td><span class="research-status research-status-related">관련 기능</span></td>
@@ -462,28 +479,28 @@
           </tr>
           <tr>
             <th scope="row" lang="en">The Intersection of Synaptic Plasticity and Engram</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>훈련을 반복하면서 발화 시도와 결과를 기록합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Sleep and Memory: Consolidation, Updating, and State-Dependent Control</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>복습 일정을 확인하고 알림을 설정해 시간을 두고 표현을 다시 훈련할 수 있습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Hippocampal–Cortical Circuits and Memory</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>이전에 연습한 표현을 다시 열어 듣고 말하면서 복습할 수 있습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Engram Synapses and Synapse Dynamics in Memory Processing</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>같은 표현을 다시 말하거나 퀴즈로 풀고 새로 얻은 결과를 훈련 기록에 남깁니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Astroengrams: Rethinking the Cellular Substrate for Memory</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>사용자의 훈련과 복습 기록을 바탕으로 다음 복습 시점을 정합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">The Cognitive Neuroscience of Memory Representations</th>
@@ -492,14 +509,22 @@
           </tr>
           <tr>
             <th scope="row" lang="en">Long-Term Memory Engrams From Development to Adulthood</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>과거 훈련 이력을 바탕으로 다시 볼 표현과 복습 시점을 안내합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Engram and Behavior: How Memory Is Stored in the Brain</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>표현을 떠올려 말하거나 퀴즈에서 답하는 행동을 훈련 기록으로 남깁니다.</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-recall">기억과 학습 효율</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-recall">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice</th>
             <td><span class="research-status research-status-related">관련 기능</span></td>
@@ -507,8 +532,8 @@
           </tr>
           <tr>
             <th scope="row" lang="en">The Asymmetry of Working Memory Training Transfer</th>
-            <td><span class="research-status research-status-unconfirmed">직접 대응 기능 미확인</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-not-offered">전용 기능 없음</span></td>
+            <td>콘텐츠 퀴즈에서 배운 표현을 다시 떠올립니다. 별도 작업기억 훈련 과제는 제공하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Neural Correlates of Retrieval Practice with Feedback in Foreign Vocabulary Learning</th>
@@ -517,13 +542,13 @@
           </tr>
           <tr>
             <th scope="row" lang="en">Meta-analysis of Computerised Working Memory Training</th>
-            <td><span class="research-status research-status-unconfirmed">직접 대응 기능 미확인</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-not-offered">전용 기능 없음</span></td>
+            <td>언어 퀴즈를 풀고 결과를 확인합니다. 뇌 영상에 기반한 훈련은 제공하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">The Method of Loci in the Context of Psychological Research</th>
-            <td><span class="research-status research-status-unconfirmed">직접 대응 기능 미확인</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-not-offered">전용 기능 없음</span></td>
+            <td>장소나 이동 경로에 단어를 배치하는 공간 연상 훈련은 제공하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Testing (Quizzing) Boosts Classroom Learning</th>
@@ -545,45 +570,61 @@
             <td><span class="research-status research-status-available"><span aria-hidden="true">✓</span> 구현</span></td>
             <td>콘텐츠 퀴즈와 정답 확인 · 학습 기록 기반 복습 일정</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-physiology">수면·스트레스·운동과 기억</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-physiology">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">Baseline Cortisol Level Moderated the Effect of Stress on Associative Memory</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>복습 추천에는 실제 훈련 결과를 사용합니다. 스트레스나 호르몬 수치는 사용하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">The Role of Sleep in Strengthening Face Learning and Memory Consolidation</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>학습 내용은 다음 복습 일정에서 다시 열 수 있습니다. 일정은 수면 기록을 사용하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Effectiveness of Exercise for Improving Cognition, Memory and Executive Function</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-not-offered">전용 기능 없음</span></td>
+            <td>운동과 연결된 인지 훈련 기능은 제공하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">The Effects of Acute Stress on Episodic Memory</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>훈련 결과를 기록해 다음 복습에 사용합니다. 스트레스 상태를 평가하지 않습니다.</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-language-brain">언어 습득과 뇌</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-language-brain">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">A Language Network in the Individualized Functional Connectomes of 1199 Human Brains</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>개인화에는 각자의 훈련 기록을 활용해 다음 복습을 추천합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Neuroplasticity in Adult Second Language Learning</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>성인 학습자도 음성을 듣고 같은 문장을 여러 번 따라 말할 수 있습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Bilingual Education and Cognitive Control</th>
-            <td><span class="research-status research-status-unconfirmed">직접 대응 기능 미확인</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-not-offered">전용 기능 없음</span></td>
+            <td>원문과 번역을 함께 듣고 언어별 콘텐츠로 훈련합니다. 인지제어 능력은 평가하지 않습니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Brain Structural Networks Underlying Language</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>대사를 들은 뒤 같은 표현을 소리 내어 말하는 훈련을 제공합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">The Role of Memory and Instruction in the Acquisition of Vocabulary and Grammar</th>
@@ -592,8 +633,8 @@
           </tr>
           <tr>
             <th scope="row" lang="en">The Language Network as a Natural Kind Within the Broader Landscape of the Human Brain</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>듣기와 말하기를 한 쉐도잉 흐름에서 연습합니다.</td>
           </tr>
           <tr>
             <th scope="row" lang="en">Language Is Primarily a Tool for Communication Rather Than Thought</th>
@@ -607,9 +648,17 @@
           </tr>
           <tr>
             <th scope="row" lang="en">A Critical Period for Second Language Acquisition</th>
-            <td><span class="research-status research-status-background">연구 배경</span></td>
-            <td>—</td>
+            <td><span class="research-status research-status-related">관련 기능</span></td>
+            <td>복습 시점은 학습자의 훈련 결과에 따라 달라집니다. 연령에 따라 문법 훈련을 배정하지 않습니다.</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-ai">AI와 언어 학습</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-ai">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">Human Tutoring, Generative AI Tutoring and Independent Internet Search</th>
             <td><span class="research-status research-status-related">관련 기능</span></td>
@@ -655,6 +704,14 @@
             <td><span class="research-status research-status-related">관련 기능</span></td>
             <td>학습 에이전트</td>
           </tr>
+        </tbody>
+      </table>
+      <h3 class="research-checklist-topic" id="implementation-scheduling">기억 예측과 복습 일정</h3>
+      <table class="research-checklist-table" aria-labelledby="implementation-scheduling">
+        <thead>
+          <tr><th scope="col">논문</th><th scope="col">구현 상태</th><th scope="col">앱에서 할 수 있는 것</th></tr>
+        </thead>
+        <tbody>
           <tr>
             <th scope="row" lang="en">Adaptive Spaced-repetition Training, Working Memory, and Long-term Recall</th>
             <td><span class="research-status research-status-available"><span aria-hidden="true">✓</span> 구현</span></td>
