@@ -146,6 +146,37 @@
       "primaryProblemIds": [
         "creator-supply"
       ]
+    },
+    {
+      "id": "chief-marketing-officer",
+      "title": "Chief Marketing Officer (CMO)",
+      "team": "Growth & Partnerships",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Lead marketing with the founder and help turn English learning materials from creators and teachers into first speaking practice, repeat learning, and paid subscriptions.",
+      "responsibilities": [
+        "Interview learners, creators, and teachers and use their feedback to shape landing pages, content, and campaigns.",
+        "Help creators and teachers publish materials for an upcoming video or class and see how learners use them.",
+        "Test content, search, partnerships, and referrals, and work with the product team to improve first practice, repeat use, and paid conversion.",
+        "Compare channel costs and outcomes to decide what to scale, adapt, or stop."
+      ],
+      "requirements": [
+        "Experience turning customer interviews into campaigns you personally ran.",
+        "Experience testing acquisition channels on a small budget and adapting based on results.",
+        "Experience designing and running partnerships with creators, teachers, or community organizers.",
+        "Ability to measure first use, repeat visits, and paid conversion.",
+        "When applications open, share one project you led and explain your decisions, actions, and results. Ranges or ratios are welcome for confidential figures."
+      ],
+      "preferred": [
+        "Growth or partnership experience at a subscription app, education service, or creator platform."
+      ],
+      "kpi": [
+        "First 30 days: Interview users and partners, choose the priority audience, and identify where to improve.",
+        "By day 60: Run a partner pilot from material preparation through publication and first practice.",
+        "By day 90: Compare first practice, repeat learning, conversion, and cost. Propose which channels to repeat and a budget for the next quarter."
+      ]
     }
   ]
 }

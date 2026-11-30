@@ -533,6 +533,7 @@ function renderCareerDetail(job) {
     `      ${renderCareerSection("What you will do", job.responsibilities)}`,
     `      ${renderCareerSection("What we are looking for", job.requirements)}`,
     `      ${renderCareerSection("Preferred experience", job.preferred)}`,
+    ...(job.kpi?.length ? [renderCareerSection("Your first 90 days", job.kpi)] : []),
     '    </article><aside class="detail-side"><h3>Position status</h3><ul><li>This review position is not currently accepting applications.</li><li>Questions: netmelon@netmelonai.com</li></ul></aside></div>',
     '  </div>',
     '</section>',
@@ -561,6 +562,7 @@ function normalizeEnglishCareers(payload) {
       if (!Array.isArray(job[key]) || !job[key].length) throw new Error(`English career ${normalized.id} is missing ${key}.`);
       normalized[key] = job[key].map((item, index) => assertEnglishText(`careers.${normalized.id}.${key}.${index}`, item));
     }
+    if (job.kpi) normalized.kpi = job.kpi.map((item, index) => assertEnglishText(`careers.${normalized.id}.kpi.${index}`, item));
     return normalized;
   });
 }

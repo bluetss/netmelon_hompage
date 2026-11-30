@@ -1001,8 +1001,8 @@ async function checkOpenProblemsAndCareers() {
     "careers runtime must bound Firestore loading and fall back to the staged JSON snapshot.",
   );
   const reviewJobs = careerJobs.filter((job) => job.status === "closed");
-  const approvedReviewIds = ["founding-growth-creator-partnerships", "founding-conversation-learning-scientist", "english-speaking-content-contributor", "conversation-content-producer-pd"];
-  assert(JSON.stringify(reviewJobs.map((job) => job.id).sort()) === JSON.stringify(approvedReviewIds.slice().sort()), "Careers preview must preserve the four user-approved closed review roles.");
+  const approvedReviewIds = ["founding-growth-creator-partnerships", "founding-conversation-learning-scientist", "english-speaking-content-contributor", "conversation-content-producer-pd", "chief-marketing-officer"];
+  assert(JSON.stringify(reviewJobs.map((job) => job.id).sort()) === JSON.stringify(approvedReviewIds.slice().sort()), "Careers preview must preserve the user-approved closed review roles.");
   assert(actualCareerLinkCount === expectedCareerLinkCount, "problems.html must render careers actions only for directly owned Primary problems.");
   assert(payload.headline === "네트멜론이 내팝퀴즈를 통해 풀고 있는 문제들입니다.", "Open Problems preview headline regressed.");
   assert(payload.previewReviewRevision === "company-problems-review-2026-09-16", "Open Problems preview review revision is missing.");
@@ -1213,9 +1213,9 @@ async function checkLocaleRouteAndUiParity() {
   const englishIr = await read("en/ir.html");
   const englishProblems = await read("en/problems.html");
   assert(englishCareers.includes('id="list-view"') && englishCareers.includes('class="filters"'), "en/careers.html must preserve the careers list UI structure.");
-  const englishCareerIds = ["founding-growth-creator-partnerships", "founding-conversation-learning-scientist", "english-speaking-content-contributor", "conversation-content-producer-pd"];
+  const englishCareerIds = ["founding-growth-creator-partnerships", "founding-conversation-learning-scientist", "english-speaking-content-contributor", "conversation-content-producer-pd", "chief-marketing-officer"];
   const englishCareerData = parseJson(await read("data/careers.en.json"), "data/careers.en.json");
-  assert(JSON.stringify(englishCareerData.jobs.map((job) => job.id).sort()) === JSON.stringify(englishCareerIds.slice().sort()), "English careers must preserve exactly the four approved review roles.");
+  assert(JSON.stringify(englishCareerData.jobs.map((job) => job.id).sort()) === JSON.stringify(englishCareerIds.slice().sort()), "English careers must preserve exactly the approved review roles.");
   assert(englishCareerData.jobs.every((job) => job.status === "closed"), "English review roles must remain closed.");
   const koreanCareerData = parseJson(await read("data/careers.ko.json"), "data/careers.ko.json");
   for (const job of englishCareerData.jobs) {
