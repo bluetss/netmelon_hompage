@@ -118,3 +118,7 @@
 .research-implementation-state {
   font-weight: var(--npq-type-title-small-font-weight);
 }
+
+.research-checklist .research-checklist-legend {
+  margin-block: 1rem 0;
+}
