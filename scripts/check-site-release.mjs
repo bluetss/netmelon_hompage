@@ -585,6 +585,7 @@ async function checkSitemap() {
     "https://netmelonai.com/announcement.html",
     "https://netmelonai.com/ir.html",
     "https://netmelonai.com/problems.html",
+    "https://netmelonai.com/research",
     ...problemUrls,
   ];
 
@@ -811,8 +812,8 @@ async function checkSharedSiteShell() {
   const headerNavLabels = Array.from(headerNav.matchAll(/<a(?:\b|__)[^>]*>([\s\S]*?)<\/a>/gi))
     .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
   assert(
-    headerNavLabels.join("|") === "회사소개|제품소개|풀고 있는 문제|채용|IR|회사 공고|ENGLISH",
-    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 풀고 있는 문제, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
+    headerNavLabels.join("|") === "회사소개|제품소개|리서치|풀고 있는 문제|채용|IR|회사 공고|ENGLISH",
+    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 리서치, 풀고 있는 문제, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
   );
 
   for (const route of forbiddenHeaderRoutes) {

@@ -1,0 +1,75 @@
+.research-main {
+  max-width: 72rem;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.research-intro {
+  max-width: 46rem;
+}
+
+.research-intro h1 {
+  margin-block: 0 1rem;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.research-intro p, .research-next p {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.research-meta, .research-note {
+  color: var(--muted);
+}
+
+.research-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  list-style: none;
+  margin-block: 2rem 0;
+  padding: 0;
+}
+
+.research-main a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.research-section {
+  margin-top: clamp(2.75rem, 6vw, 5rem);
+  scroll-margin-top: 6rem;
+}
+
+.research-papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+
+.research-paper {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  line-height: 1.6;
+}
+
+.research-paper :first-child {
+  margin-top: 0;
+}
+
+.research-paper h3 {
+  line-height: 1.35;
+}
+
+.research-meta {
+  font-size: .875rem;
+}
+
+.research-next {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
