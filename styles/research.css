@@ -99,21 +99,8 @@
   width: 45%;
 }
 
-.research-checklist-table thead th:nth-child(2) {
-  width: 23%;
-}
-
 .research-checklist-table tbody th {
   font-weight: var(--npq-type-body-small-font-weight);
-}
-
-.research-status {
-  color: var(--muted);
-}
-
-.research-status-available {
-  color: var(--text);
-  font-weight: var(--npq-type-title-small-font-weight);
 }
 
 .research-checklist-topic {
