@@ -1,0 +1,129 @@
+# 말하기 훈련 연구와 내팝퀴즈 구현 체크리스트
+
+회사 홈페이지의 [한국어 리서치 목록](../research.html) 59편을 같은 주제와 순서로 대조했습니다. 판정은 저장소의 코드 경로를 기준으로 합니다. 실제 기기 검증, 논문 절차의 재현, 내팝퀴즈 학습 효과의 입증은 이 점검에 포함되지 않습니다.
+
+- App 기준 SHA `6d90478bbdba0ca29db88a4994fa91f279692099`
+- Server 기준 SHA `685ae29795a239ee76b4cb2692629ca1e7ae685c`
+- 페이지 기준 SHA `864dd53`
+
+| 판정 | 의미 | 편수 |
+| --- | --- | ---: |
+| 구현 | 주제에 직접 대응하는 사용자 기능이 코드에 있음 | 10 |
+| 부분 | 관련 기능이 있으나 논문의 핵심 절차나 평가는 일부만 대응 | 28 |
+| 미확인 | 직접 대응하는 사용자 기능이 점검 범위에서 확인되지 않음 | 5 |
+| 배경 | 연구 주제가 생리·신경 또는 발달의 배경이며 앱이 이를 직접 측정하지 않음 | 16 |
+
+체크 표시(☑)는 직접 대응 기능의 코드 확인을 나타냅니다.
+
+## 쉐도잉·듣기·말하기
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 부분 | 1. [Effects of Oral Corrective Feedback on Grammatical Accuracy in L2 Speaking](https://doi.org/10.1177/13621688261499464) | 발화 피드백과 정답 설명 경로가 있다. 발화의 문법 오류를 교정하는 전용 흐름은 확인되지 않았다. | [Q](#근거-q), [C](#근거-c) |
+| ☑ 구현 | 2. [Task Repetition and L2 Oral Performance](https://doi.org/10.1016/j.system.2025.103868) | 훈련에서 같은 문장·구간을 다시 재생하고 반복 발화할 수 있다. 새 과제 전이 측정은 별도다. | [S](#근거-s), [P](#근거-p) |
+| ☑ 구현 | 3. [A Systematic Review of Research on the Use of Shadowing for Second Language Pronunciation Teaching](https://doi.org/10.1080/29984475.2025.2546827) | 음원을 듣고 같은 문장을 따라 말하는 쉐도잉과 의미 덩어리별 쉐도잉 경로가 있다. 강세·리듬·억양별 학습 전후 효과는 검증 범위 밖이다. | [S](#근거-s), [H](#근거-h) |
+| ☐ 부분 | 4. [Developing a New Shadowing Procedure for Listening Vocabulary: Selective Shadowing](https://eric.ed.gov/?id=EJ1499392) | 의미 덩어리 단위 쉐도잉이 있다. 듣는 도중 특정 어휘만 골라 따라 말하는 논문 절차는 확인되지 않았다. | [H](#근거-h) |
+
+## 어휘·문법·표현 습득
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 부분 | 5. [Processing Instruction in English as a Foreign Language Context](https://doi.org/10.1007/s43545-026-01787-w) | 문장 훈련과 콘텐츠 퀴즈에서 문맥과 정답 설명을 볼 수 있다. 문법 단서에 초점을 둔 별도의 입력 처리 훈련은 확인되지 않았다. | [S](#근거-s), [Q](#근거-q) |
+| ☐ 부분 | 6. [Effects of Spacing on the Acquisition of Explicit and Implicit Vocabulary Knowledge](https://doi.org/10.14746/ssllt.49487) | 학습 신호에 따른 복습 시점이 있다. 명시적 어휘 회상과 암묵적 의미 처리를 구분해 측정하지는 않는다. | [M](#근거-m), [R](#근거-r) |
+| ☐ 부분 | 7. [Optimizing the Effectiveness of Captioned Viewing for Incidental Second Language Vocabulary Learning](https://doi.org/10.1002/tesq.70081) | 원문과 번역을 음성과 함께 제시할 수 있다. 영상 자막의 표시 조건과 반복 횟수를 조절하는 실험 방식은 확인되지 않았다. | [P](#근거-p), [B](#근거-b) |
+| ☑ 구현 | 8. [The Effects of Audiovisual Input on Second Language Learning](https://doi.org/10.1017/S0272263126101612) | 문장 텍스트와 음성을 같은 학습 단위에서 재생한다. 이 점검은 영상 전체에 대한 학습 효과 평가를 포함하지 않는다. | [P](#근거-p), [B](#근거-b) |
+| ☐ 미확인 | 9. [Revisiting the Effects of Phonological Short-Term Memory on Second Language Vocabulary Acquisition](https://doi.org/10.1075/itl.25009.kur) | 외국어 음성을 반복해 들을 수 있지만, 음운 단기기억 용량을 평가하거나 그 점수에 따라 어휘 훈련을 조정하는 경로는 확인되지 않았다. | [P](#근거-p) |
+| ☐ 부분 | 10. [Incidental Vocabulary Acquisition Through Captioned Viewing](https://eric.ed.gov/?id=EJ1489062) | 음성과 텍스트를 함께 사용하지만 자막을 보며 의도하지 않은 어휘 습득을 확인하는 별도 모드는 확인되지 않았다. | [P](#근거-p), [B](#근거-b) |
+| ☐ 부분 | 11. [Cumulative Testing for L2 Vocabulary Learning](https://doi.org/10.1002/tesq.3391) | 재검토할 항목을 퀴즈로 다시 풀 수 있다. 신규 어휘에 과거 어휘를 누적 혼합하는 시험 규칙은 확인되지 않았다. | [Q](#근거-q), [R](#근거-r) |
+| ☑ 구현 | 12. [The Effects of Spaced Practice on Second Language Learning](https://doi.org/10.1111/lang.12479) | 학습 신호를 저장하고 다음 복습 시점이 된 항목을 다시 열 수 있다. 해당 메타분석과 동일한 스케줄은 아니다. | [M](#근거-m), [R](#근거-r) |
+
+## 뇌신경과학과 기억
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 부분 | 13. [The what, how and where of statistical learning](https://doi.org/10.1038/s41583-026-01100-x) | 의미 덩어리 단위 반복 발화가 있다. 다음 요소를 예측하게 하고 예측 정확도를 측정하는 흐름은 확인되지 않았다. | [H](#근거-h) |
+| ☐ 배경 | 14. [The Intersection of Synaptic Plasticity and Engram](https://doi.org/10.5607/en26001) | 시냅스 가소성은 연구 배경이다. 앱은 시도 결과를 기록하며 기억 회로의 변화를 측정하지 않는다. | [A](#근거-a) |
+| ☐ 배경 | 15. [Sleep and Memory: Consolidation, Updating, and State-Dependent Control](https://doi.org/10.1007/s11910-026-01534-x) | 복습 알림과 일정이 있다. 수면 정보를 읽거나 수면에 맞춰 기억 공고화를 측정하는 경로는 확인되지 않았다. | [N](#근거-n), [M](#근거-m) |
+| ☐ 배경 | 16. [Hippocampal–Cortical Circuits and Memory](https://doi.org/10.1177/10738584261469147) | 발화 시도와 복습 기록은 행동 데이터다. 해마와 피질의 상호작용을 수집하거나 분석하는 기능은 확인되지 않았다. | [A](#근거-a) |
+| ☐ 배경 | 17. [Engram Synapses and Synapse Dynamics in Memory Processing](https://doi.org/10.1111/jnc.70404) | 정답·발화 결과는 저장된다. 시냅스 변화에 대한 생리학적 측정은 확인되지 않았다. | [A](#근거-a) |
+| ☐ 배경 | 18. [Astroengrams: Rethinking the Cellular Substrate for Memory](https://doi.org/10.1038/s41583-025-01012-2) | 기억 예측은 이용 기록 기반이다. 별아교세포 활동이나 세포 수준의 기억 상태는 모델링하지 않는다. | [M](#근거-m) |
+| ☐ 부분 | 19. [The Cognitive Neuroscience of Memory Representations](https://doi.org/10.1016/j.neubiorev.2025.106417) | 표현을 다시 말하거나 퀴즈로 인출하는 동작은 제공된다. 신경 수준의 기억 재구성은 평가하지 않는다. | [S](#근거-s), [Q](#근거-q) |
+| ☐ 배경 | 20. [Long-Term Memory Engrams From Development to Adulthood](https://doi.org/10.1002/hipo.70032) | 장기 학습 기록과 복습 우선순위가 있다. 발달 단계별 신경회로나 장기기억의 성장 변화를 추정하지 않는다. | [M](#근거-m) |
+| ☐ 배경 | 21. [Engram and Behavior: How Memory Is Stored in the Brain](https://doi.org/10.1016/j.nlm.2025.108047) | 발화 행동을 시도 기록으로 저장한다. 특정 기억 흔적을 활성화하거나 그 활성과 행동을 비교하지 않는다. | [A](#근거-a) |
+
+## 기억과 학습 효율
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 부분 | 22. [A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice](https://doi.org/10.1007/s10648-026-10225-5) | 회상 퀴즈와 간격 복습을 확인했다. 독립 학습 유형을 설계에 따라 교차 배치하는 근거는 확인되지 않았다. | [Q](#근거-q), [M](#근거-m) |
+| ☐ 미확인 | 23. [The Asymmetry of Working Memory Training Transfer](https://doi.org/10.3758/s13423-026-02994-5) | 일반 작업기억 과제나 훈련 효과가 다른 과제로 전이되는지를 측정하는 경로는 확인되지 않았다. | [Q](#근거-q), [A](#근거-a) |
+| ☑ 구현 | 24. [Neural Correlates of Retrieval Practice with Feedback in Foreign Vocabulary Learning](https://doi.org/10.1016/j.bandl.2026.105765) | 콘텐츠 퀴즈로 정답을 떠올리고 피드백을 확인할 수 있다. 뇌 활성은 수집하지 않는다. | [Q](#근거-q) |
+| ☐ 미확인 | 25. [Meta-analysis of Computerised Working Memory Training](https://doi.org/10.1038/s41746-026-02478-9) | 앱에서 다루는 것은 언어 훈련이다. 전용 작업기억 훈련이나 전후 신경영상 측정은 확인되지 않았다. | [Q](#근거-q), [A](#근거-a) |
+| ☐ 미확인 | 26. [The Method of Loci in the Context of Psychological Research](https://doi.org/10.1111/bjop.12799) | 장소와 이동 경로에 기억할 항목을 배치하는 공간 연상 기능은 확인되지 않았다. | [Q](#근거-q) |
+| ☑ 구현 | 27. [Testing (Quizzing) Boosts Classroom Learning](https://doi.org/10.1037/bul0000309) | 콘텐츠 단위로 퀴즈를 풀고 정답 및 결과를 확인하는 경로가 있다. | [Q](#근거-q) |
+| ☑ 구현 | 28. [Retrieval Practice Consistently Benefits Student Learning](https://doi.org/10.1007/s10648-021-09595-9) | 훈련 콘텐츠와 별도로 복습 퀴즈를 열어 표현을 다시 인출한다. 교실 수업 적용 효과를 검증한 것은 아니다. | [Q](#근거-q), [R](#근거-r) |
+| ☐ 부분 | 29. [A Meta-Analysis of Ten Learning Techniques](https://doi.org/10.3389/feduc.2021.581216) | 대표 전략 중 퀴즈와 간격 복습을 구현한다. 논문의 10개 학습법 전체를 제공하거나 비교하는 기능은 확인되지 않았다. | [Q](#근거-q), [M](#근거-m) |
+| ☑ 구현 | 30. [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266) | 연습 시험에 해당하는 콘텐츠 퀴즈와 다음 복습 시점 계산이 있다. | [Q](#근거-q), [M](#근거-m) |
+
+## 수면·스트레스·운동과 기억
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 배경 | 31. [Baseline Cortisol Level Moderated the Effect of Stress on Associative Memory](https://doi.org/10.1016/j.nlm.2026.108219) | 학습 수행 기록은 이용하지만 코르티솔이나 급성 스트레스 측정은 확인되지 않았다. | [A](#근거-a) |
+| ☐ 배경 | 32. [The Role of Sleep in Strengthening Face Learning and Memory Consolidation](https://pubmed.ncbi.nlm.nih.gov/42380545/) | 수면 전후 얼굴 기억을 측정하거나 그 결과로 훈련을 조정하지 않는다. | [N](#근거-n), [M](#근거-m) |
+| ☐ 배경 | 33. [Effectiveness of Exercise for Improving Cognition, Memory and Executive Function](https://doi.org/10.1136/bjsports-2024-108589) | 운동과 별개로 언어 훈련을 제공한다. 운동량과 인지 수행을 연동하는 경로는 확인되지 않았다. | [A](#근거-a) |
+| ☐ 배경 | 34. [The Effects of Acute Stress on Episodic Memory](https://doi.org/10.1037/bul0000100) | 학습 시도는 기록한다. 스트레스 발생 시점 또는 스트레스와 기억의 상관을 수집하는 경로는 확인되지 않았다. | [A](#근거-a) |
+
+## 언어 습득과 뇌
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 배경 | 35. [A Language Network in the Individualized Functional Connectomes of 1199 Human Brains](https://doi.org/10.1038/s41467-026-75745-8) | 학습 기록으로 개인화할 수 있지만 개인별 뇌 기능 연결망은 입력으로 쓰지 않는다. | [M](#근거-m) |
+| ☐ 배경 | 36. [Neuroplasticity in Adult Second Language Learning](https://doi.org/10.3389/fnhum.2026.1824559) | 성인이 제2언어 훈련을 이용할 수 있다. 학습에 따른 뇌 구조와 기능의 변화를 측정하지 않는다. | [S](#근거-s) |
+| ☐ 미확인 | 37. [Bilingual Education and Cognitive Control](https://doi.org/10.1016/j.tine.2026.100297) | 복수 언어 관련 훈련을 제공하지만 이중언어 교육과 인지 제어를 연결해 측정하는 경로는 확인되지 않았다. | [P](#근거-p), [Q](#근거-q) |
+| ☐ 배경 | 38. [Brain Structural Networks Underlying Language](https://doi.org/10.1152/physrev.00004.2025) | 음성·문장 훈련을 제공한다. 뇌 백질 연결이나 구조 변화는 수집하지 않는다. | [P](#근거-p) |
+| ☐ 부분 | 39. [The Role of Memory and Instruction in the Acquisition of Vocabulary and Grammar](https://doi.org/10.1016/j.jml.2025.104660) | 어휘와 대화 문장으로 훈련하고 퀴즈를 풀 수 있다. 서술기억·절차기억을 따로 추정해 문법 지도를 바꾸는 경로는 확인되지 않았다. | [P](#근거-p), [Q](#근거-q) |
+| ☐ 배경 | 40. [The Language Network as a Natural Kind Within the Broader Landscape of the Human Brain](https://doi.org/10.1038/s41583-024-00802-4) | 듣기·따라 말하기를 제공하지만 개인의 언어 네트워크를 물리적으로 식별하거나 분석하지 않는다. | [S](#근거-s) |
+| ☑ 구현 | 41. [Language Is Primarily a Tool for Communication Rather Than Thought](https://doi.org/10.1038/s41586-024-07522-w) | 대화 대사를 듣고 말하는 리허설 콘텐츠가 있다. 연구의 언어 기능 가설을 측정하는 기능은 아니다. | [P](#근거-p), [S](#근거-s) |
+| ☐ 부분 | 42. [Language in Brains, Minds, and Machines](https://doi.org/10.1146/annurev-neuro-120623-101142) | 학습 에이전트가 언어 모델을 활용하는 코드 경로가 있다. 모델과 사람의 언어 처리 결과를 비교하는 연구 기능은 확인되지 않았다. | [C](#근거-c), [L](#근거-l) |
+| ☐ 배경 | 43. [A Critical Period for Second Language Acquisition](https://doi.org/10.1016/j.cognition.2018.04.007) | 연령에 따른 문법 습득 능력을 추정하거나 결정적 시기에 맞춰 훈련을 달리 제공하는 경로는 확인되지 않았다. | [M](#근거-m), [Q](#근거-q) |
+
+## AI와 언어 학습
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☐ 부분 | 44. [Human Tutoring, Generative AI Tutoring and Independent Internet Search](https://doi.org/10.1111/bjet.70100) | AI 에이전트의 안내 경로가 있다. 인간 튜터와 독립 검색을 함께 배정하는 비교 실험은 확인되지 않았다. | [C](#근거-c), [L](#근거-l) |
+| ☐ 부분 | 45. [When Does GenAI Work for L2 Learning?](https://doi.org/10.1002/rev3.70252) | AI 도움과 훈련·복습을 제공한다. AI 사용 전후의 인과효과를 분리하는 대조 실험은 확인되지 않았다. | [C](#근거-c), [R](#근거-r) |
+| ☐ 부분 | 46. [Effects of Speech-enabled LLM-based Chatbots on L2 Learning Outcomes](https://doi.org/10.1515/iral-2026-0172) | 학습 에이전트 대화와 쉐도잉 음성 입력 경로는 확인했다. 실시간 양방향 음성 LLM 챗봇은 이 코드에서 확인되지 않았다. | [C](#근거-c), [S](#근거-s) |
+| ☐ 부분 | 47. [The Impact of Digital and Artificial Intelligence Technologies on the Improvement of Foreign Language Skills](https://doi.org/10.1002/jcal.70325) | 음성 듣기·따라 말하기와 텍스트·퀴즈를 제공한다. 네 언어 영역의 AI 효과를 각각 채점하는 흐름은 확인되지 않았다. | [P](#근거-p), [Q](#근거-q), [C](#근거-c) |
+| ☐ 부분 | 48. [A Systematic Review of Emerging Technology Applications for Teaching English as a Foreign Language](https://doi.org/10.1016/j.edurev.2026.100795) | 모바일 훈련, 에이전트와 퀴즈가 있다. VR·AR 활용이나 기술별 비교 평가가 확인되지는 않았다. | [S](#근거-s), [Q](#근거-q), [C](#근거-c) |
+| ☐ 부분 | 49. [A Meta-analysis of Generative AI Effects on Language Proficiency](https://doi.org/10.1007/s10791-026-10015-1) | AI 에이전트와 언어 학습 콘텐츠가 있다. 논문이 비교한 쓰기·말하기·어휘 성취도 전반의 측정은 확인되지 않았다. | [C](#근거-c), [Q](#근거-q), [R](#근거-r) |
+| ☐ 부분 | 50. [Working Memory in Technology-enhanced Language Learning](https://doi.org/10.3389/fpsyg.2026.1758104) | 문장을 의미 단위로 잘라 훈련할 수 있다. 작업기억의 용량을 측정해 개인별 인지부하를 조정하지는 않는다. | [H](#근거-h) |
+| ☐ 부분 | 51. [Unveiling the Effects of GenAI on Motivation of Learning English](https://doi.org/10.1016/j.edurev.2025.100744) | 학습 에이전트와 복습 알림이 있다. 동기와 자기효능감의 변화는 측정하지 않는다. | [C](#근거-c), [N](#근거-n) |
+| ☐ 부분 | 52. [AI Tutoring Outperforms In-class Active Learning](https://doi.org/10.1038/s41598-025-97652-6) | 개인 학습 도움을 제공하는 에이전트가 있다. 물리 교육 및 교실 활동과 비교하는 실험은 앱 범위 밖이다. | [C](#근거-c), [L](#근거-l) |
+
+## 기억 예측과 복습 일정
+
+| 체크 | 논문 | 구현 상태와 차이 | 코드 근거 |
+| --- | --- | --- | --- |
+| ☑ 구현 | 53. [Adaptive Spaced-repetition Training, Working Memory, and Long-term Recall](https://doi.org/10.1016/j.lmot.2026.102310) | 실패·회상·안정성·난이도에 따라 다음 복습 시점을 계산하고 앱에 노출한다. 연구와 같은 실험 및 모델 보정은 확인되지 않았다. | [M](#근거-m), [R](#근거-r) |
+| ☐ 부분 | 54. [Adaptive Large Language Model Scaffolding Supports Online Programming Education](https://doi.org/10.1007/s44217-026-02172-8) | 학습 에이전트가 학습 맥락을 사용한다. 프로그래밍 학습 지원과 학습 로그를 결합하는 논문의 적응 방식은 확인되지 않았다. | [C](#근거-c), [L](#근거-l) |
+| ☐ 부분 | 55. [Adaptive Learning Path Generation Using Knowledge Tracing and Reinforcement Learning](https://doi.org/10.1177/10554181261461016) | 기존 시도 기록에 따라 복습 우선순위를 정한다. 강화학습을 사용해 학습 순서를 최적화하는 경로는 확인되지 않았다. | [M](#근거-m), [R](#근거-r) |
+| ☐ 부분 | 56. [Adaptive Knowledge Tracing with Dynamic Memory and Reinforcement Learning](https://doi.org/10.3390/s26061878) | 시간과 학습 결과에 따라 기억 상태를 갱신하는 휴리스틱이 있다. 강화학습 기반으로 망각 모형을 훈련하지 않는다. | [M](#근거-m) |
+| ☐ 부분 | 57. [Interpretable Knowledge Tracing via Fine-grained Multi-feature Attribution](https://doi.org/10.1016/j.physa.2025.131068) | 점수와 학습 기록이 복습 상태에 반영된다. 학습자에게 특성별 모델 기여도를 설명하는 UI는 확인되지 않았다. | [M](#근거-m), [R](#근거-r) |
+| ☐ 부분 | 58. [Optimizing Spaced Repetition Schedule by Capturing the Dynamics of Memory](https://ieeexplore.ieee.org/abstract/document/10059206/) | 다음 복습 시점을 산출한다. 논문의 마르코프 기억 모형과 목적함수는 확인되지 않았다. | [M](#근거-m) |
+| ☐ 부분 | 59. [Enhancing Human Learning via Spaced Repetition Optimization](https://doi.org/10.1073/pnas.1815156116) | 학습 이력 기반 복습 시점이 있다. 확률적 최적제어 기반 복습 일정 계산은 확인되지 않았다. | [M](#근거-m) |
+
+## 코드 근거
+
+- <a id="근거-s"></a> **S · App** `application/lib/screens/training_shadowing_screen.dart` · 쉐도잉 진입, 음성 입력, 훈련 화면 조립
+- <a id="근거-p"></a> **P · App** `application/lib/features/shadowing/application/study_rehearsal_playback.dart` · 리허설 대사와 재생 단위
+- <a id="근거-b"></a> **B · App** `application/lib/features/shadowing/domain/bilingual_listening_pair.dart` · 원문·번역 듣기 단위
+- <a id="근거-h"></a> **H · App** `application/lib/features/shadowing/domain/server_meaning_chunk_shadow_plan.dart` · 의미 덩어리별 쉐도잉 계획
+- <a id="근거-q"></a> **Q · App** `application/lib/screens/content_quiz_training_screen.dart` · 퀴즈, 답안 제출과 정답·결과 표시
+- <a id="근거-a"></a> **A · Server** `functions/utils/learning_attempt_store.py` · 학습 시도와 신호 기록
+- <a id="근거-m"></a> **M · Server** `functions/utils/learning_attempt_store.py` · reduce_learning_state의 heuristic_memory_v1 및 dueAt 계산
+- <a id="근거-r"></a> **R · App** `application/lib/features/learning_coach/learning_agent_controller.dart` · 복습 대상 진입, 퀴즈 전환 및 진행 처리
+- <a id="근거-n"></a> **N · App** `application/lib/screens/review_reminder_management_screen.dart` · 복습 알림 관리
+- <a id="근거-c"></a> **C · App** `application/lib/features/learning_coach/learning_agent_api.dart` · 학습 에이전트 API 연결
+- <a id="근거-l"></a> **L · Server** `functions/utils/learning_agent_provider.py` · 학습 에이전트의 언어 모델 연동
