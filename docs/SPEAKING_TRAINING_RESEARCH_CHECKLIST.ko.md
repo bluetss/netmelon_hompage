@@ -127,3 +127,15 @@
 - <a id="근거-n"></a> **N · App** `application/lib/screens/review_reminder_management_screen.dart` · 복습 알림 관리
 - <a id="근거-c"></a> **C · App** `application/lib/features/learning_coach/learning_agent_api.dart` · 학습 에이전트 API 연결
 - <a id="근거-l"></a> **L · Server** `functions/utils/learning_agent_provider.py` · 학습 에이전트의 언어 모델 연동
+
+## 앱 기능 연결 제안
+
+아래 제안은 기존 기능을 출발점으로 합니다. 공개 표의 부분 구현은 이미 제공하는 기능을 가리킵니다. 제안한 훈련과 평가 방식은 개발 후보입니다.
+
+| 연구 주제 | 출발점 | 제안 |
+| --- | --- | --- |
+| Revisiting the Effects of Phonological Short-Term Memory on Second Language Vocabulary Acquisition | 단어 음성을 듣고 반복 재생하며 낯선 소리를 단어와 연결해 익힙니다. | 단어를 듣고 텍스트를 가린 채 즉시 말한 뒤, 복습 때 같은 단어를 다시 떠올리는 흐름을 어휘 재생과 말하기 퀴즈로 연결합니다. |
+| The Asymmetry of Working Memory Training Transfer | 콘텐츠 퀴즈에서 배운 표현을 다시 떠올립니다. | 같은 표현을 새 대화 상황에서 말하는 문항을 추가하고, 연습 문장 재현과 새 상황에서의 사용을 별도 결과로 보여줍니다. |
+| Meta-analysis of Computerised Working Memory Training | 말하기 퀴즈에서 음성 안내를 듣고 응답한 뒤 결과를 확인합니다. | 말하기 퀴즈에 짧은 음성 순서를 듣고 재현하는 문항을 연결해 길이에 따른 수행을 비교합니다. 일반 작업기억 향상으로 표시하지 않습니다. |
+| The Method of Loci in the Context of Psychological Research | 훈련 목록으로 여러 콘텐츠를 묶어 순서대로 복습할 수 있습니다. 공간 단서는 이 목록에 연결할 수 있는 확장 방향입니다. | 기존 훈련 목록의 순서에 카페 입구·카운터 같은 장소 단서를 달고, 그 단서만 보고 각 표현을 떠올리는 복습을 연결합니다. |
+| Bilingual Education and Cognitive Control | 원문과 번역을 듣고 학습 언어별 콘텐츠로 말하기를 훈련합니다. | 원문과 번역을 들은 뒤 어떤 언어로 답할지 바뀌는 퀴즈를 연결하고, 언어 전환 과제 안에서의 정확도만 기록합니다. |

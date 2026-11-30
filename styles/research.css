@@ -110,3 +110,11 @@
   line-height: var(--npq-type-title-medium-line-height);
   letter-spacing: var(--npq-type-title-medium-letter-spacing);
 }
+
+.research-checklist-table thead th:nth-child(2) {
+  width: 22%;
+}
+
+.research-implementation-state {
+  font-weight: var(--npq-type-title-small-font-weight);
+}
