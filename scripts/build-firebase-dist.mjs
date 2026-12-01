@@ -59,6 +59,7 @@ const topLevelFiles = [
   "install.html",
   "ir.html",
   "naver06243b8eb7a75493dc79247ee6d73c01.html",
+  "privacy-contact.html",
   "privacy.html",
   "privacy.json",
   "problems.html",

@@ -72,6 +72,10 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
 }
 
 const manifest = JSON.parse(await readFile(path.join(DIST, "release-manifest.json"), "utf8"));
+const companyPrivacy = await readFile(path.join(DIST, "company-privacy.html"), "utf8");
+const privacyContact = await readFile(path.join(DIST, "privacy-contact.html"), "utf8");
+assert(companyPrivacy.includes('href="privacy-contact.html"'), "Company privacy policy must link to its contact page.");
+assert(privacyContact.includes('href="/company-privacy"'), "Privacy contact page must link back to the company privacy policy.");
 assert(manifest.schemaId === "npq.company_site_release.v1", "release manifest schema is invalid.");
 assert(manifest.environment === "staging", "release manifest must target staging.");
 assert(manifest.hostingSite === "npq-company-dev", "release manifest has the wrong hosting site.");
