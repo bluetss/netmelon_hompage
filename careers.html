@@ -38,6 +38,8 @@
       box-shadow: 0 16px 40px color-mix(in srgb, var(--npq-color-on-surface) 5%, transparent);
     }
 
+    #apply-button-desktop[hidden],
+    #mobile-apply-wrap[hidden],
     .technology-section[hidden] {
       display: none;
     }
@@ -1093,7 +1095,9 @@
         hideLoading();
         listView.hidden = true;
         detailView.hidden = false;
-        applyDesktop.hidden = false;
+        applyDesktop.hidden = true;
+        applyDesktop.removeAttribute("href");
+        applyMobile.removeAttribute("href");
 
         if (!job) {
           detailNotFound.hidden = false;
@@ -1106,7 +1110,9 @@
 
         detailNotFound.hidden = true;
         detailLayout.hidden = false;
-        mobileApplyWrap.hidden = false;
+        const acceptingApplications = String(job.status || "open").toLowerCase() !== "closed";
+        applyDesktop.hidden = !acceptingApplications;
+        mobileApplyWrap.hidden = !acceptingApplications;
 
         document.title = job.title;
 
@@ -1133,7 +1139,7 @@
 
         detailSideInfo.innerHTML = "";
         [
-          `job_id: ${job.id}`,
+          ...(!acceptingApplications ? ["현재 지원을 받지 않습니다."] : []),
           `직군: ${job.team}`,
           `고용형태: ${job.employmentType}`,
           `근무지: ${job.location || "-"}`,
@@ -1154,9 +1160,11 @@
           detailSideInfo.appendChild(li);
         });
 
-        const targetUrl = fallbackApplyUrl(job);
-        applyDesktop.href = targetUrl;
-        applyMobile.href = targetUrl;
+        if (acceptingApplications) {
+          const targetUrl = fallbackApplyUrl(job);
+          applyDesktop.href = targetUrl;
+          applyMobile.href = targetUrl;
+        }
       };
 
       const renderList = (data) => {
