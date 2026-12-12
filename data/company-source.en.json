@@ -41,15 +41,15 @@
         }
       ]
     },
-    "freedomStatement": "As AI lowers language barriers, Netmelon helps people build the ability to think and speak for themselves.",
-    "mission": "We use AI to create speaking content around individual needs and connect it with repeated listening and speaking training. We help people learn a new language through their own stories.",
+    "freedomStatement": "Netmelon helps people think and speak in new languages and connect with a wider world.",
+    "mission": "We turn stories that matter to each person into speaking content and connect them with repeated listening and speaking training. We help people learn a new language through their own stories.",
     "vision": "We are building a language training environment that connects content creation, training, and feedback. We want people to express themselves in new languages and expand their opportunities to learn, work, and connect.",
-    "companyIntroTitle": "Create with AI. Learn through your own voice.",
-    "companyIntroBody": "Netmelon connects AI content creation with speaking training. Listen and speak along with stories that matter to you as you learn a new language.",
+    "companyIntroTitle": "Learn a new language through your own voice.",
+    "companyIntroBody": "Netmelon helps people learn new languages by listening and speaking along with stories that matter to them. We connect content creation with repeated training to make speaking part of everyday life.",
     "appIntroTitle": "Naepopquiz, a speaking training app",
     "appIntroBody": "Listen and speak along with stories you want to tell and content shared by creators. Repeated training builds your ability to think and express yourself in a new language.",
     "studioIntroTitle": "Studio for training with your own stories",
-    "studioIntroBody": "Studio is the content creation feature in Naepopquiz. Work with AI to turn stories you want to tell into training content, edit and share it, then listen and speak along in the app.",
+    "studioIntroBody": "Studio is the content creation feature in Naepopquiz. Turn stories you want to tell into training content, edit and share it, then listen and speak along in the app.",
     "recruitingOneLiner": "We are looking for teammates who want to build technology that helps people, not technology for its own sake.",
     "irOneLiner": "IR materials are shared only after we review the request and confirm the right context.",
     "announcementEmptyTitle": "Updates are on the way.",
@@ -59,7 +59,7 @@
     {
       "key": "human_expression",
       "title": "Human expression",
-      "body": "We design AI-created content to lead to speaking and self-expression.",
+      "body": "We design content to lead to speaking and self-expression.",
       "order": 1
     },
     {
@@ -81,9 +81,9 @@
       "order": 4
     },
     {
-      "key": "responsible_ai",
-      "title": "Responsible AI",
-      "body": "We let people review and edit AI-created content and handle data and permissions explicitly.",
+      "key": "user_control",
+      "title": "User choice and trust",
+      "body": "We let people review and edit content and handle data and permissions explicitly.",
       "order": 5
     }
   ]
