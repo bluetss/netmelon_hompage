@@ -126,3 +126,7 @@ clean, publicIntakeConfigured=false, company/app-dev/통합 Studio origin을 가
 - npm run build 및 build:english는 update-company-navigation.mjs로 최종 탐색·공식 문서·통합 연구 화면을 생성한다. 기존 논문 내용과 공고 목록→상세→제품 안내 연결을 검증한다.
 - 모든 변경은 등록 session/npq-homepage에 일반 push하고 integration/company-homepage-preview 경로로 통합한다. 운영 main 반영은 별도 사용자 승인 대상이다.
 - telemetry 영향은 정적 문구와 기존 페이지 탐색 연결이다. 새 수집기·이벤트·백그라운드 요청은 추가하지 않는다.
+
+### 2026-12-13 사용자 후속 정정
+
+리서치와 풀고 있는 문제는 기존 두 메뉴·페이지로 복구한다. 공식 문서는 /documents와 /en/documents의 독립 페이지에서 앱 기능·도움말·정책·Studio 안내를 제공한다. 홈의 sticky 영역에 넣었던 공식 문서 섹션은 Studio 패널의 z-index에 가려질 수 있어 제거한다. 각 페이지의 본문이 실제 viewport 안에 표시되는지 Chrome으로 검증한다.

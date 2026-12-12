@@ -812,8 +812,8 @@ async function checkSharedSiteShell() {
   const headerNavLabels = Array.from(headerNav.matchAll(/<a(?:\b|__)[^>]*>([\s\S]*?)<\/a>/gi))
     .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
   assert(
-    headerNavLabels.join("|") === "회사소개|제품소개|연구와 과제|공식 문서|채용|IR|회사 공고|ENGLISH",
-    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 연구와 과제, 공식 문서, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
+    headerNavLabels.join("|") === "회사소개|제품소개|리서치|풀고 있는 문제|공식 문서|채용|IR|회사 공고|ENGLISH",
+    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 리서치, 풀고 있는 문제, 공식 문서, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
   );
 
   for (const route of forbiddenHeaderRoutes) {
@@ -1196,7 +1196,7 @@ async function checkProductionUrls() {
 
 async function checkLocaleRouteAndUiParity() {
   const englishPages = ["en/index.html", "en/company.html", "en/careers.html", "en/problems.html", "en/ir.html", "en/announcement.html"];
-  const expectedEnglishRoutes = ["/en/company", "/en#naepopquiz-app", "/en/research", "/en#official-documents", "/en/careers", "/en/ir", "/en/announcement"];
+  const expectedEnglishRoutes = ["/en/company", "/en#naepopquiz-app", "/en/research", "/en/problems", "/en/documents", "/en/careers", "/en/ir", "/en/announcement"];
   for (const file of englishPages) {
     const source = await read(file);
     for (const route of expectedEnglishRoutes) assert(source.includes(`href="${route}"`), `${file} is missing locale-safe route ${route}.`);

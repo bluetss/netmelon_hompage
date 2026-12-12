@@ -46,6 +46,7 @@ if (apiBase && !/^https:\/\/[^/]+(?:\/[^?#]*)?$/.test(apiBase)) {
 const topLevelFiles = [
   "announcement.html",
   "research.html",
+  "documents.html",
   "app-ads.txt",
   "careers.html",
   "company-privacy.html",
