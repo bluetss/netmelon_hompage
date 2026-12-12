@@ -46,6 +46,7 @@ if (apiBase && !/^https:\/\/[^/]+(?:\/[^?#]*)?$/.test(apiBase)) {
 const topLevelFiles = [
   "announcement.html",
   "research.html",
+  "documents.html",
   "app-ads.txt",
   "careers.html",
   "company-privacy.html",
@@ -151,7 +152,7 @@ async function injectPublicLinks(relativePath) {
     `$1${resolvedWebOrigins.appLanding}/$2`,
   );
   html = html.replace(
-    /(<a\b[^>]*\bdata-app-info-path="((?:\/en)?\/(?:help|policies))"[^>]*\bhref=")[^"]*(")/g,
+    /(<a\b[^>]*\bdata-app-info-path="((?:\/en)?\/(?:about|help|policies))"[^>]*\bhref=")[^"]*(")/g,
     (_match, start, route, end) => `${start}${resolvedWebOrigins.appLanding}${route}${end}`,
   );
   html = html.replace(

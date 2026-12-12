@@ -16,8 +16,9 @@
           "order": 1,
           "segments": [
             {
-              "text": "Netmelon helps people",
-              "order": 1
+              "order": 1,
+              "text": "From thoughts to words.",
+              "emphasis": false
             }
           ]
         },
@@ -25,72 +26,75 @@
           "order": 2,
           "segments": [
             {
-              "text": "think, speak, and connect",
-              "order": 1
-            }
-          ]
-        },
-        {
-          "order": 3,
-          "segments": [
-            {
-              "text": "more freely through language.",
-              "order": 1
+              "order": 1,
+              "text": "From potential to ability.",
+              "emphasis": true
             }
           ]
         }
-      ]
+      ],
+      "plainText": "From thoughts to words. From potential to ability.",
+      "key": "thoughts_to_words"
     },
-    "freedomStatement": "Language is more than something to translate. It is a way of thinking. People learn a new language not just to swap words from one language to another, but to form thoughts, express themselves, and see more choices in front of them. Netmelon builds speaking-training technology that helps people move past language barriers so they can learn, work, and build relationships with more freedom.",
-    "mission": "Netmelon turns language learning into practical speaking training, so people can stop leaving a language on the page and start thinking, speaking, and connecting with the world in it.",
-    "vision": "We want to build a world where language never decides who gets to learn, work, belong, or take the next opportunity.",
-    "companyIntroTitle": "About Netmelon",
-    "companyIntroBody": "Netmelon builds language-learning technology that helps people move from studying a language to actually speaking it.",
+    "freedomStatement": "Netmelon builds technology that helps people express their thoughts freely.",
+    "mission": "We develop technology and services that help people speak freely and express their ideas.",
+    "vision": "A world where everyone can express their thoughts freely in the language they choose.",
+    "companyIntroTitle": "From thoughts to words. From potential to ability.",
+    "companyIntroBody": "We study how thoughts take shape in speech. We build products that help people develop the skills to say what they mean with less time and effort.",
     "appIntroTitle": "Naepopquiz, a speaking training app",
-    "appIntroBody": "Turn the stories you want to tell into training content, or start with content shared by creators. Listen to conversations and speak along to build a repertoire of expressions you can draw on when you need them.",
-    "studioIntroTitle": "Build speaking-practice content faster, and run it with less friction.",
-    "studioIntroBody": "Naepopquiz Studio gives teams a faster way to create, edit, and publish language-training content that can be used directly in the app.",
-    "recruitingOneLiner": "We are looking for teammates who want to build technology that helps people, not technology for its own sake.",
-    "irOneLiner": "IR materials are shared only after we review the request and confirm the right context.",
+    "appIntroBody": "Create material about what you want to say. Listen, speak along and repeat until you can use the expressions in conversation.",
+    "studioIntroTitle": "Studio for training with your own stories",
+    "studioIntroBody": "Studio is the content creation feature in Naepopquiz. Turn stories you want to tell into training content, edit and share it, then listen and speak along in the app.",
+    "recruitingOneLiner": "Join us in building technology that helps people express their ideas freely.",
+    "irOneLiner": "Netmelon builds technology that helps people express their thoughts freely.",
     "announcementEmptyTitle": "Updates are on the way.",
-    "announcementEmptyBody": "When company announcements are published, they will appear here."
+    "announcementEmptyBody": "When company announcements are published, they will appear here.",
+    "homepageHeroLines": [
+      {
+        "order": 0,
+        "text": "From thoughts to words.",
+        "emphasis": false
+      },
+      {
+        "order": 1,
+        "text": "From potential to ability.",
+        "emphasis": true
+      }
+    ],
+    "homepageHeroLine1": "From thoughts to words.",
+    "homepageHeroLine2": "From potential to ability.",
+    "tagline": "From thoughts to words. From potential to ability."
   },
   "coreValues": [
     {
-      "key": "make_people_speak",
-      "title": "Make People Speak",
-      "body": "We measure our work by whether users actually open their mouths and speak.",
+      "key": "human_potential",
+      "title": "Human Potential",
+      "body": "We start with the skills people want to build and the goals they want to reach.",
       "order": 1
     },
     {
-      "key": "think_beyond_translation",
-      "title": "Think Beyond Translation",
-      "body": "We see language not as word-for-word conversion, but as a wider way to think and express yourself.",
+      "key": "efficiency",
+      "title": "Efficiency",
+      "body": "We work to reduce the time, cost and effort it takes to reach those goals.",
       "order": 2
     },
     {
-      "key": "freedom_through_language",
-      "title": "Freedom Through Language",
-      "body": "We help people gain more choices, opportunities, and confidence by thinking and speaking in a new language.",
+      "key": "personalization",
+      "title": "Personalization",
+      "body": "We adapt our products to individual goals, interests, experience and circumstances.",
       "order": 3
     },
     {
-      "key": "technology_for_training",
-      "title": "Technology for Training",
-      "body": "We build technology that supports repetition, practice, and real speaking, not just more explanations.",
+      "key": "innovation",
+      "title": "Innovation",
+      "body": "We identify what makes training difficult and build technology to address it.",
       "order": 4
     },
     {
-      "key": "build_from_truth",
-      "title": "Build from Truth",
-      "body": "We build on verified content, accurate data, and consistent messages.",
+      "key": "evidence",
+      "title": "Evidence",
+      "body": "We use research and real experiences to evaluate what works and improve our products.",
       "order": 5
-    },
-    {
-      "key": "from_speaking_to_action",
-      "title": "From Speaking to Action",
-      "body": "We want speaking practice to lead to real learning, work, relationships, and opportunity.",
-      "order": 6
     }
   ]
 }

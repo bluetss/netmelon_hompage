@@ -2,22 +2,25 @@
   "site": "company",
   "locale": "en",
   "entryType": "company_announcement",
-  "generatedAt": "2026-07-09T16:35:42.810000+00:00",
+  "generatedAt": "2026-12-12T17:24:44.497Z",
   "announcements": [
     {
+      "entryId": "company-product-documentation-20261213",
       "announcementType": "administrative_notice",
+      "title": "Naepopquiz product and documentation guide",
+      "slug": "naepopquiz-product-documentation",
+      "summary": "Explore the speaking training app, Studio, product help, and research.",
+      "body": "Naepopquiz is a speaking training app built around listening and speaking along. Naepopquiz Studio lets you create and edit content for training in the app.\nVisit Products to explore the app and Studio. Documentation links to app features, help and support, and terms and policies.\nResearch and Open problems cover speaking training research and the problems Netmelon is working on.",
+      "publishedAt": "2026-12-13",
+      "effectiveDate": "2026-12-13",
       "attachments": [],
-      "body": "Test",
-      "effectiveDate": "2026-07-10",
-      "entryId": "ann_20260709163531507093_company_announcement_20260710",
-      "publishedAt": "2026-07-10",
       "relatedRoutes": [
-        "/announcement.html"
+        "/en#naepopquiz-app",
+        "/en/documents",
+        "/en/research"
       ],
-      "slug": "company-announcement-20260710",
-      "sourceVersionId": null,
-      "summary": "Test",
-      "title": "Test"
+      "sourceVersionId": null
     }
-  ]
+  ],
+  "source": "company-website-editorial-preview"
 }

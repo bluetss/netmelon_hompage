@@ -1,62 +1,52 @@
 {
   "coreValues": [
     {
-      "body": "우리는 사용자가 실제로 말하게 만드는 결과에 집중합니다.",
-      "key": "make_people_speak",
-      "order": 0,
-      "title": "Make People Speak"
+      "key": "human_potential",
+      "title": "인간의 가능성",
+      "body": "사람들이 갖추고 싶은 능력과 이루고 싶은 목표에서 출발합니다.",
+      "order": 1
     },
     {
-      "body": "우리는 외국어를 지식이 아니라 반복 훈련으로 익히게 합니다.",
-      "key": "training_over_studying",
-      "order": 1,
-      "title": "Training Over Studying"
+      "key": "efficiency",
+      "title": "효율성",
+      "body": "목표에 도달하는 데 드는 시간과 비용, 노력을 줄입니다.",
+      "order": 2
     },
     {
-      "body": "우리는 언어를 통해 더 많은 사람이 표현하고, 이동하고, 선택할 자유를 얻도록 돕습니다.",
-      "key": "freedom_through_language",
-      "order": 2,
-      "title": "Freedom Through Language"
+      "key": "personalization",
+      "title": "개인화",
+      "body": "각자의 목적과 관심사, 경험과 환경을 제품에 반영합니다.",
+      "order": 3
     },
     {
-      "body": "우리는 검증된 콘텐츠, 정확한 데이터, 일관된 메시지 위에서 제품을 만듭니다.",
-      "key": "build_from_truth",
-      "order": 3,
-      "title": "Build from Truth"
+      "key": "innovation",
+      "title": "기술 혁신",
+      "body": "훈련을 어렵게 만드는 원인을 찾아 기술로 해결합니다.",
+      "order": 4
     },
     {
-      "body": "우리는 빠르게 만들고, 실제 반응으로 더 빠르게 배웁니다.",
-      "key": "move_fast_learn_faster",
-      "order": 4,
-      "title": "Move Fast, Learn Faster"
+      "key": "evidence",
+      "title": "검증",
+      "body": "연구 결과와 실제 사용 경험을 바탕으로 효과를 확인하고 제품을 개선합니다.",
+      "order": 5
     }
   ],
   "id": "current",
   "identity": {
     "announcementEmptyBody": "공고가 등록되면 이 페이지에서 확인할 수 있습니다.",
     "announcementEmptyTitle": "새로운 소식을 준비중입니다.",
-    "appIntroBody": "내가 말하고 싶은 이야기를 훈련 콘텐츠로 만들거나, 크리에이터가 공유한 콘텐츠로 시작할 수 있습니다. 대화를 듣고 따라 말하며, 필요한 순간에 꺼내 쓸 표현을 익힙니다.",
+    "appIntroBody": "말하고 싶은 내용을 직접 만들고, 듣고 따라 말하며, 반복 훈련을 통해 원하는 외국어를 자신의 능력으로 만들어 갑니다.",
     "appIntroTitle": "내팝퀴즈, 말하기 훈련 앱",
     "brandSignatureMessage": {
-      "key": "freedom_through_language",
+      "key": "thoughts_to_words",
       "lines": [
-        {
-          "order": 0,
-          "segments": [
-            {
-              "emphasis": false,
-              "order": 0,
-              "text": "네트멜론은"
-            }
-          ]
-        },
         {
           "order": 1,
           "segments": [
             {
-              "emphasis": false,
-              "order": 0,
-              "text": "언어를 통해"
+              "order": 1,
+              "text": "생각을 말로,",
+              "emphasis": false
             }
           ]
         },
@@ -64,54 +54,43 @@
           "order": 2,
           "segments": [
             {
-              "emphasis": true,
-              "order": 0,
-              "text": "생각과 기회의 자유"
-            },
-            {
-              "emphasis": false,
               "order": 1,
-              "text": "를 넓힙니다."
+              "text": "가능성을 능력으로.",
+              "emphasis": true
             }
           ]
         }
       ],
-      "plainText": "네트멜론은 언어를 통해 생각과 기회의 자유를 넓힙니다.",
+      "plainText": "생각을 말로, 가능성을 능력으로.",
       "title": "회사 대표 문구"
     },
     "campaignMessage": "공부하지 마세요. 그냥 따라 말하세요.",
-    "companyIntroBody": "네트멜론은 누구나 새로운 언어로 생각하고 표현하며 더 넓은 세상과 자유롭게 연결되도록 돕습니다.",
-    "companyIntroTitle": "외국어 공부를 넘어, 말할 수 있는 훈련으로.",
+    "companyIntroBody": "우리는 생각이 말로 이어지는 과정을 연구합니다. 사람들이 원하는 표현을 익히는 데 드는 시간과 노력을 줄이는 제품을 만듭니다.",
+    "companyIntroTitle": "생각을 말로, 가능성을 능력으로.",
     "companyName": "Netmelon",
-    "freedomStatement": "언어는 단순히 번역의 대상이 아니라 사고의 도구입니다. 인간이 외국어를 배우는 이유는 뜻을 옮기기 위해서만이 아니라, 새로운 언어로 생각하고 표현하며 더 자유로운 사고를 하기 위해서입니다. 네트멜론은 외국어 공부를 실제 말하기 훈련으로 바꾸어 사람들이 언어의 한계에서 벗어나 더 자유롭게 배우고, 일하고, 관계 맺을 수 있도록 돕습니다.",
-    "homepageHeroLine1": "네트멜론은",
-    "homepageHeroLine2": "언어를 통해",
-    "homepageHeroLine3": "생각과 기회의 자유를 넓힙니다.",
+    "freedomStatement": "네트멜론은 사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술 기업입니다.",
+    "homepageHeroLine1": "생각을 말로,",
+    "homepageHeroLine2": "가능성을 능력으로.",
     "homepageHeroLines": [
       {
-        "emphasis": false,
         "order": 0,
-        "text": "네트멜론은"
+        "text": "생각을 말로,",
+        "emphasis": false
       },
       {
-        "emphasis": false,
         "order": 1,
-        "text": "언어를 통해"
-      },
-      {
-        "emphasis": true,
-        "order": 2,
-        "text": "생각과 기회의 자유를 넓힙니다."
+        "text": "가능성을 능력으로.",
+        "emphasis": true
       }
     ],
-    "irOneLiner": "네트멜론은 외국어 학습을 실제 말하기 훈련으로 전환하는 언어 학습 기술 기업입니다.",
+    "irOneLiner": "네트멜론은 사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술 기업입니다.",
     "koreanName": "네트멜론",
-    "mission": "네트멜론은 외국어 학습을 공부에 머물지 않게 하고, 실제로 말할 수 있는 훈련으로 바꾸어 누구나 새로운 언어로 생각하고 표현하며 더 넓은 세상과 자유롭게 연결되게 합니다.",
-    "recruitingOneLiner": "우리는 언어를 통해 생각과 기회의 자유를 넓히는 기술을 함께 만들 사람을 찾습니다.",
-    "studioIntroBody": "내팝퀴즈 스튜디오는 어학 콘텐츠를 생성하고 수정해 앱에서 바로 사용할 수 있게 하는 콘텐츠 운영 도구입니다.",
-    "studioIntroTitle": "말하기 훈련 콘텐츠를 더 빠르게 만들고, 더 쉽게 운영합니다.",
-    "tagline": "외국어를 공부에서 말하기 훈련으로.",
-    "vision": "우리는 번역을 넘어, 사람들이 새로운 언어로 자유롭게 사고하고 말하며 배우고 일할 수 있는 언어 훈련 기술의 새로운 기준을 만듭니다."
+    "mission": "사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술과 서비스를 만듭니다.",
+    "recruitingOneLiner": "사람들이 자신의 생각을 자유롭게 표현하도록 돕는 기술을 함께 만들 동료를 찾습니다.",
+    "studioIntroBody": "스튜디오는 내팝퀴즈의 콘텐츠 제작 기능입니다. 말하고 싶은 이야기를 훈련 콘텐츠로 만들고, 직접 수정하고 공유하며, 앱에서 바로 듣고 따라 말할 수 있습니다.",
+    "studioIntroTitle": "내 이야기로 훈련하는 스튜디오",
+    "tagline": "생각을 말로, 가능성을 능력으로.",
+    "vision": "누구나 원하는 언어로 자신의 생각을 자유롭게 표현할 수 있는 세상."
   },
   "isDefault": false,
   "publishedAt": "2026-05-31T14:33:49.295000+00:00",

@@ -2212,3 +2212,23 @@ body.ir-request-page {
     grid-template-columns: 1fr;
   }
 }
+
+/* Product content stays in normal flow so its feature and documentation remain reachable. */
+.product-overview { position: relative; overflow: visible; padding-bottom: 48px; }
+.product-feature { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--npq-color-outline-variant); scroll-margin-top: calc(var(--header-offset) + 16px); }
+.product-feature h3 { margin: 0 0 16px; font-size: var(--npq-type-headline-medium-font-size); line-height: var(--npq-type-headline-medium-line-height); }
+.product-feature-content { display: flex; flex-direction: column; gap: 18px; }
+.product-feature ul { margin: 0; padding-left: 24px; }
+.product-feature li + li { margin-top: 12px; }
+
+.hero-motto-copy .overview-copy {
+  max-width: 42rem;
+  margin: 24px auto 0;
+  font-size: var(--npq-type-reading-compact-font-size);
+  line-height: var(--npq-type-reading-compact-line-height);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.overview-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.overview-links a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; text-underline-offset: 4px; }

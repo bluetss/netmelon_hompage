@@ -66,7 +66,7 @@
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 920) closeAllMenus();
+    if (window.innerWidth > 1200) closeAllMenus();
   });
 
   document.addEventListener("keydown", (event) => {
