@@ -5,19 +5,22 @@
   "generatedAt": "2026-07-09T16:35:42.810000+00:00",
   "announcements": [
     {
+      "entryId": "company-product-documentation-20261213",
       "announcementType": "administrative_notice",
+      "title": "내팝퀴즈 제품·공식 문서 안내",
+      "slug": "naepopquiz-product-documentation",
+      "summary": "말하기 훈련 앱과 스튜디오, 사용 안내와 연구 자료를 확인하세요.",
+      "body": "내팝퀴즈는 듣고 따라 말하는 말하기 훈련 앱입니다. 내팝퀴즈 스튜디오에서는 훈련 콘텐츠를 만들고 수정해 앱에서 사용할 수 있습니다.\n회사 홈페이지의 제품소개에서 앱과 스튜디오를 살펴보고, 공식 문서에서 앱 기능 안내·사용 안내 및 지원·약관 및 정책을 확인할 수 있습니다.\n연구와 과제에서는 말하기 훈련 연구와 네트멜론이 풀고 있는 문제를 함께 살펴볼 수 있습니다.",
+      "publishedAt": "2026-12-13",
+      "effectiveDate": "2026-12-13",
       "attachments": [],
-      "body": "test",
-      "effectiveDate": "2026-07-10",
-      "entryId": "ann_20260709163531507093_company_announcement_20260710",
-      "publishedAt": "2026-07-10",
       "relatedRoutes": [
-        "/announcement.html"
+        "/#naepopquiz-app",
+        "/#official-documents",
+        "/research"
       ],
-      "slug": "company-announcement-20260710",
-      "sourceVersionId": null,
-      "summary": "test",
-      "title": "test"
+      "sourceVersionId": null
     }
-  ]
+  ],
+  "source": "company-website-editorial-preview"
 }

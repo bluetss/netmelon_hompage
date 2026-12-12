@@ -238,8 +238,8 @@ function renderHeader(active, { hrefPrefix = "", assetPrefix = "../" } = {}) {
   const nav = [
     ["company", "/en/company", "About"],
     ["product", "/en#naepopquiz-app", "Products"],
-    ["research", "/en/research", "Research"],
-    ["problems", "/en/problems", "Open problems"],
+    ["research", "/en/research", "Research and challenges"],
+    ["documents", "/en#official-documents", "Documentation"],
     ["careers", "/en/careers", "Careers"],
     ["ir", "/en/ir", "IR"],
     ["announcement", "/en/announcement", "Company announcements"],

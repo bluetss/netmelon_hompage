@@ -116,3 +116,13 @@ images/styles/scripts는 dist에 게시하지 않는다.
 원격 baseline의 공개 manifest는 source `07f4415bd6ddd10e96714a3fbd167bfed4ae913c`,
 clean, publicIntakeConfigured=false, company/app-dev/통합 Studio origin을 가리켰다.
 이후 배포도 그 공개 인입 활성 상태와 origin을 보존해야 한다.
+
+## 2026-12-13 회사 콘텐츠·탐색 개편
+
+- 사용자 요청으로 회사 소개를 짧게 정리하고 앱과 Studio를 말하기 훈련·훈련 콘텐츠 제작으로 연결한다. 한영 문구는 각 company-source 파일과 생성 페이지를 함께 검증한다.
+- 주 메뉴는 연구와 과제 한 항목을 사용한다. /research와 /en/research에 기존 논문 목록·구현 체크리스트와 현재 9개 문제 전체를 함께 표시한다. 과거 문제 목록·상세 URL은 보존한다.
+- 공식 문서는 홈의 공식 문서 영역에서 앱 기능 안내, 사용 안내 및 지원, 약관 및 정책, 크리에이터 안내로 연결한다. 기존 App 공개 경로를 소비하며 서비스 정책 본문을 복제하지 않는다.
+- 공개 staging CMS 공고를 언어별 단발 조회했을 때 한국어는 test 1건, 영어는 0건이었다. 홈페이지 Preview에는 사용자가 요청한 제품·공식 문서 안내 공고를 한영 편집본으로 작성했다. snapshot의 source=company-website-editorial-preview는 홈페이지 편집 후보이며 원격 CMS 게시 증거가 아니다. CMS로 새로 받기 전에 편집 후보를 대조·게시해야 한다.
+- npm run build 및 build:english는 update-company-navigation.mjs로 최종 탐색·공식 문서·통합 연구 화면을 생성한다. 기존 논문 내용과 공고 목록→상세→제품 안내 연결을 검증한다.
+- 모든 변경은 등록 session/npq-homepage에 일반 push하고 integration/company-homepage-preview 경로로 통합한다. 운영 main 반영은 별도 사용자 승인 대상이다.
+- telemetry 영향은 정적 문구와 기존 페이지 탐색 연결이다. 새 수집기·이벤트·백그라운드 요청은 추가하지 않는다.
