@@ -130,3 +130,7 @@ clean, publicIntakeConfigured=false, company/app-dev/통합 Studio origin을 가
 ### 2026-12-13 사용자 후속 정정
 
 리서치와 풀고 있는 문제는 기존 두 메뉴·페이지로 복구한다. 공식 문서는 /documents와 /en/documents의 독립 페이지에서 앱 기능·도움말·정책·Studio 안내를 제공한다. 홈의 sticky 영역에 넣었던 공식 문서 섹션은 Studio 패널의 z-index에 가려질 수 있어 제거한다. 각 페이지의 본문이 실제 viewport 안에 표시되는지 Chrome으로 검증한다.
+
+### 제품 안의 Studio·공식 문서와 AI 시대 회사소개
+
+사용자 후속 요청에 따라 제품소개는 내팝퀴즈 한 제품으로 설명한다. Studio는 제품 article 안의 주요 기능 section으로, 공식 문서는 같은 제품 article 안의 section으로 배치한다. 주 메뉴는 회사소개·제품소개·리서치·풀고 있는 문제·채용·IR·회사 공고이며 과거 /documents 진입 주소는 보존한다. 제품 article은 일반 문서 흐름을 사용해 하위 기능과 문서가 sticky 패널에 가리지 않게 한다. 회사소개는 개인의 맥락에 맞춘 AI 콘텐츠 제작, 직접 발화하는 반복 훈련, 연구·실사용 근거, 사람의 확인과 수정이라는 원칙으로 한영 미션·비전·핵심 가치를 정리한다. 성능·훈련 효과의 신규 수치나 확정적 성과를 주장하지 않는다.

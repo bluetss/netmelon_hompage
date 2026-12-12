@@ -240,7 +240,6 @@ function renderHeader(active, { hrefPrefix = "", assetPrefix = "../" } = {}) {
     ["product", "/en#naepopquiz-app", "Products"],
     ["research", "/en/research", "Research"],
     ["problems", "/en/problems", "Open problems"],
-    ["documents", "/en/documents", "Documentation"],
     ["careers", "/en/careers", "Careers"],
     ["ir", "/en/ir", "IR"],
     ["announcement", "/en/announcement", "Company announcements"],

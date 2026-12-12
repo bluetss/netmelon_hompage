@@ -41,15 +41,15 @@
         }
       ]
     },
-    "freedomStatement": "Netmelon builds speaking-training technology that helps people think and express themselves in new languages and connect with a wider world.",
-    "mission": "Netmelon turns language learning into practical speaking training, so people can stop leaving a language on the page and start thinking, speaking, and connecting with the world in it.",
-    "vision": "We want to build a world where language never decides who gets to learn, work, belong, or take the next opportunity.",
-    "companyIntroTitle": "About Netmelon",
-    "companyIntroBody": "Netmelon builds language-learning technology that helps people move from studying a language to actually speaking it.",
+    "freedomStatement": "As AI lowers language barriers, Netmelon helps people build the ability to think and speak for themselves.",
+    "mission": "We use AI to create speaking content around individual needs and connect it with repeated listening and speaking training. We help people learn a new language through their own stories.",
+    "vision": "We are building a language training environment that connects content creation, training, and feedback. We want people to express themselves in new languages and expand their opportunities to learn, work, and connect.",
+    "companyIntroTitle": "Create with AI. Learn through your own voice.",
+    "companyIntroBody": "Netmelon connects AI content creation with speaking training. Listen and speak along with stories that matter to you as you learn a new language.",
     "appIntroTitle": "Naepopquiz, a speaking training app",
     "appIntroBody": "Listen and speak along with stories you want to tell and content shared by creators. Repeated training builds your ability to think and express yourself in a new language.",
-    "studioIntroTitle": "Naepopquiz Studio, a tool for creating speaking training content",
-    "studioIntroBody": "Turn the stories you want to tell into speaking training content, then edit and share it. Train with your Studio content directly in the Naepopquiz app.",
+    "studioIntroTitle": "Studio for training with your own stories",
+    "studioIntroBody": "Studio is the content creation feature in Naepopquiz. Work with AI to turn stories you want to tell into training content, edit and share it, then listen and speak along in the app.",
     "recruitingOneLiner": "We are looking for teammates who want to build technology that helps people, not technology for its own sake.",
     "irOneLiner": "IR materials are shared only after we review the request and confirm the right context.",
     "announcementEmptyTitle": "Updates are on the way.",
@@ -57,40 +57,34 @@
   },
   "coreValues": [
     {
-      "key": "make_people_speak",
-      "title": "Make People Speak",
-      "body": "We measure our work by whether users actually open their mouths and speak.",
+      "key": "human_expression",
+      "title": "Human expression",
+      "body": "We design AI-created content to lead to speaking and self-expression.",
       "order": 1
     },
     {
-      "key": "think_beyond_translation",
-      "title": "Think Beyond Translation",
-      "body": "We see language not as word-for-word conversion, but as a wider way to think and express yourself.",
+      "key": "personal_context",
+      "title": "Personal context",
+      "body": "We start with the topics and situations people want to speak about.",
       "order": 2
     },
     {
-      "key": "freedom_through_language",
-      "title": "Freedom Through Language",
-      "body": "We help people gain more choices, opportunities, and confidence by thinking and speaking in a new language.",
+      "key": "connected_training",
+      "title": "Creation to training",
+      "body": "We connect creating, editing, and sharing content with listening and speaking training.",
       "order": 3
     },
     {
-      "key": "technology_for_training",
-      "title": "Technology for Training",
-      "body": "We build technology that supports repetition, practice, and real speaking, not just more explanations.",
+      "key": "evidence_led",
+      "title": "Evidence-led improvement",
+      "body": "We use research and real user experience to evaluate improvements to training.",
       "order": 4
     },
     {
-      "key": "build_from_truth",
-      "title": "Build from Truth",
-      "body": "We build on verified content, accurate data, and consistent messages.",
+      "key": "responsible_ai",
+      "title": "Responsible AI",
+      "body": "We let people review and edit AI-created content and handle data and permissions explicitly.",
       "order": 5
-    },
-    {
-      "key": "from_speaking_to_action",
-      "title": "From Speaking to Action",
-      "body": "We want speaking practice to lead to real learning, work, relationships, and opportunity.",
-      "order": 6
     }
   ]
 }

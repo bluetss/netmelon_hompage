@@ -812,8 +812,8 @@ async function checkSharedSiteShell() {
   const headerNavLabels = Array.from(headerNav.matchAll(/<a(?:\b|__)[^>]*>([\s\S]*?)<\/a>/gi))
     .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
   assert(
-    headerNavLabels.join("|") === "회사소개|제품소개|리서치|풀고 있는 문제|공식 문서|채용|IR|회사 공고|ENGLISH",
-    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 리서치, 풀고 있는 문제, 공식 문서, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
+    headerNavLabels.join("|") === "회사소개|제품소개|리서치|풀고 있는 문제|채용|IR|회사 공고|ENGLISH",
+    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 리서치, 풀고 있는 문제, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
   );
 
   for (const route of forbiddenHeaderRoutes) {
@@ -1196,7 +1196,7 @@ async function checkProductionUrls() {
 
 async function checkLocaleRouteAndUiParity() {
   const englishPages = ["en/index.html", "en/company.html", "en/careers.html", "en/problems.html", "en/ir.html", "en/announcement.html"];
-  const expectedEnglishRoutes = ["/en/company", "/en#naepopquiz-app", "/en/research", "/en/problems", "/en/documents", "/en/careers", "/en/ir", "/en/announcement"];
+  const expectedEnglishRoutes = ["/en/company", "/en#naepopquiz-app", "/en/research", "/en/problems", "/en/careers", "/en/ir", "/en/announcement"];
   for (const file of englishPages) {
     const source = await read(file);
     for (const route of expectedEnglishRoutes) assert(source.includes(`href="${route}"`), `${file} is missing locale-safe route ${route}.`);
@@ -1252,9 +1252,14 @@ async function checkCreatorHierarchy() {
       assert(!nav.includes('href="' + href + '"'), prefix + name + " must keep creator guidance below company navigation.");
     }
     for (const id of ["naepopquiz-app", "naepopquiz-studio"]) {
-      const article = home.match(new RegExp('<article[^>]*id="' + id + '"[^>]*>[\\s\\S]*?<\\/article>'))?.[0] || "";
+      const tag = id === 'naepopquiz-studio' ? 'section' : 'article';
+      const article = home.match(new RegExp('<' + tag + '[^>]*id="' + id + '"[^>]*>[\\s\\S]*?<\\/' + tag + '>'))?.[0] || "";
       assert(article.includes('href="' + href + '"'), prefix + id + " must link to creator guidance.");
     }
+    const product = home.match(/<article[^>]*id="naepopquiz-app"[\s\S]*?<\/article>/)?.[0] || '';
+    assert(product.includes('id="naepopquiz-studio"'), prefix + 'Studio must be a feature inside the app product.');
+    assert(product.includes('id="official-documents"'), prefix + 'Documentation must be inside the app product.');
+    assert(!/<article[^>]*id="naepopquiz-studio"/.test(home), prefix + 'Studio must not be a separate product article.');
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     assert(breadcrumb.includes('href="' + productHref + '"') && breadcrumb.includes('aria-current="page"'), prefix + "guide must expose product context and a working return route.");
     assert(guide.includes('class="is-current" href="' + productHref + '"'), prefix + "guide must mark Products current using the home section URL.");

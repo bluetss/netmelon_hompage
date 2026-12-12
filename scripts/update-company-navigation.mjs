@@ -16,17 +16,30 @@ async function update(directory = '') {
     if (!entry.name.endsWith('.html')) continue;
     const en = file.startsWith('en/');
     let html = await read(file);
-    const navigation = en
-      ? '<a href="/en/research">Research</a>\n<a href="/en/problems">Open problems</a>\n<a href="/en/documents">Documentation</a>'
-      : '<a href="/research">리서치</a>\n<a href="/problems">풀고 있는 문제</a>\n<a href="/documents">공식 문서</a>';
-    if (/>(연구와 과제|Research and challenges)<\/a>/.test(html)) {
-      html = html.replace(/<a\b[^>]*href="\/(?:en\/)?research"[^>]*>[^<]*<\/a>\s*<a\b[^>]*href="[^"]*(?:official-documents|documents)"[^>]*>[^<]*<\/a>/g, navigation);
-    } else if (!/<nav class="site-nav"[\s\S]*?href="\/(?:en\/)?documents"/.test(html)) {
-      html = html.replace(/(<a\b[^>]*href="\/(?:en\/)?problems"[^>]*>[^<]*<\/a>)/,
-        '$1\n        <a href="/' + (en ? 'en/' : '') + 'documents">' + (en ? 'Documentation' : '공식 문서') + '</a>');
+    html = html.replace(/\s*<a\b[^>]*href="\/(?:en\/)?documents"[^>]*>(?:공식 문서|Documentation)<\/a>/g, '');
+    html = html.replace(/href="\/(?:en\/)?documents"/g,
+      'href="/' + (en ? 'en' : '') + '#official-documents"');
+    if (['index.html', 'index.template.html', 'en/index.html'].includes(file) &&
+        !html.includes('class="product-feature"')) {
+      const product = html.match(/<article\b[^>]*id="naepopquiz-app"[\s\S]*?<\/article>/)?.[0];
+      const studio = html.match(/<article\b[^>]*id="naepopquiz-studio"[\s\S]*?<\/article>/)?.[0];
+      if (!product || !studio) throw Error('Product or Studio section missing');
+      const feature = studio
+        .replace(/<article[^>]*>/, '<section class="product-feature" id="naepopquiz-studio" aria-labelledby="home-studio-title">')
+        .replace('</article>', '</section>')
+        .replace('class="story-content"', 'class="product-feature-content"')
+        .replace('<h2 id="home-studio-title">', '<h3 id="home-studio-title">')
+        .replace(/(<h3 id="home-studio-title">[\s\S]*?)<\/h2>/, '$1</h3>');
+      const entries = en
+        ? [['about', 'App features'], ['help', 'Help and support'], ['policies', 'Terms and policies']]
+        : [['about', '앱 기능 안내'], ['help', '사용 안내 및 지원'], ['policies', '약관 및 정책']];
+      const prefix = en ? 'en/' : '';
+      const links = entries.map(([slug, label]) => '<li><a class="story-link" data-app-info-path="/' + prefix + slug + '" href="https://naepopquiz.com/' + prefix + slug + '">' + label + '</a></li>').join('');
+      const docs = '<section class="product-feature" id="official-documents" aria-labelledby="product-documents-title"><h3 id="product-documents-title">' + (en ? 'Official documentation' : '공식 문서') + '</h3><ul>' + links + '<li><a class="story-link" href="/' + prefix + 'creators">' + (en ? 'Studio and creator guide' : '스튜디오·크리에이터 안내') + '</a></li></ul></section>';
+      const composed = product.replace('story-section magnetic-section app-panel', 'story-section app-panel product-overview')
+        .replace(/\s*<\/div>\s*<\/article>$/, feature + docs + '</div></article>');
+      html = html.replace(product, composed).replace(studio, '');
     }
-    html = html.replace(/href="\/(en)?#official-documents"/g, (_, locale) => 'href="/' + (locale ? 'en/' : '') + 'documents"');
-    html = html.replace(/<!-- COMPANY_DOCUMENTATION --><section\b[\s\S]*?<\/section>/g, '');
     if (file.endsWith('announcements/naepopquiz-product-documentation.html') &&
         !html.includes('data-announcement-resources')) {
       const links = en
