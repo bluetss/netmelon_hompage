@@ -393,6 +393,8 @@ function renderHomePage(source) {
     `          <p id="home-app-copy">${textWithBreaks(identity.appIntroBody)}</p>`,
     '          <a class="story-link" data-app-homepage-link href="https://naepopquiz.com/" target="_blank" rel="noopener noreferrer">Open app homepage</a>',
     '          <a class="story-link creator-guide-link" href="/en/creators">For Naepopquiz creators</a>',
+    '          <a class="story-link" data-app-info-path="/en/help" href="https://naepopquiz.com/en/help">User guide</a>',
+    '          <a class="story-link" data-app-info-path="/en/policies" href="https://naepopquiz.com/en/policies">Terms and policies</a>',
     '          <div class="app-shotcase" aria-label="Naepopquiz app screens">',
     '            <div class="app-shot-track">',
     '              <!-- __COMPANY_ASSET_PRODUCT_SHOTS_START__ -->',

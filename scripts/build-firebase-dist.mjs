@@ -151,6 +151,10 @@ async function injectPublicLinks(relativePath) {
     `$1${resolvedWebOrigins.appLanding}/$2`,
   );
   html = html.replace(
+    /(<a\b[^>]*\bdata-app-info-path="((?:\/en)?\/(?:help|policies))"[^>]*\bhref=")[^"]*(")/g,
+    (_match, start, route, end) => `${start}${resolvedWebOrigins.appLanding}${route}${end}`,
+  );
+  html = html.replace(
     /(<a\b[^>]*\bhref=")(?:https:\/\/studio\.naepopquiz\.com\/?|https:\/\/naepopquiz\.com\/studio\/?)"/g,
     `$1${resolvedWebOrigins.studio}/studio"`,
   );
