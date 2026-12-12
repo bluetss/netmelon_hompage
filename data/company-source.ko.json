@@ -1,33 +1,33 @@
 {
   "coreValues": [
     {
-      "key": "human_expression",
-      "title": "스스로 표현하는 힘",
-      "body": "콘텐츠가 사용자의 직접적인 발화와 표현으로 이어지도록 설계합니다.",
+      "key": "human_potential",
+      "title": "인간의 가능성",
+      "body": "사람들이 갖추고 싶은 능력과 이루고 싶은 목표에서 출발합니다.",
       "order": 1
     },
     {
-      "key": "personal_context",
-      "title": "내게 필요한 이야기",
-      "body": "사용자가 말하고 싶은 주제와 상황을 콘텐츠와 훈련의 출발점으로 삼습니다.",
+      "key": "efficiency",
+      "title": "효율성",
+      "body": "목표에 도달하는 데 드는 시간과 비용, 노력을 줄입니다.",
       "order": 2
     },
     {
-      "key": "connected_training",
-      "title": "제작에서 훈련까지",
-      "body": "직접 만든 콘텐츠를 수정하고 공유하며, 듣고 따라 말하는 훈련으로 연결합니다.",
+      "key": "personalization",
+      "title": "개인화",
+      "body": "각자의 목적과 관심사, 경험과 환경을 제품에 반영합니다.",
       "order": 3
     },
     {
-      "key": "evidence_led",
-      "title": "근거로 확인하는 개선",
-      "body": "연구와 실제 사용 경험을 살펴보고 훈련에 도움이 되는 변화를 확인합니다.",
+      "key": "innovation",
+      "title": "기술 혁신",
+      "body": "훈련을 어렵게 만드는 원인을 찾아 기술로 해결합니다.",
       "order": 4
     },
     {
-      "key": "user_control",
-      "title": "사용자의 선택과 신뢰",
-      "body": "사용자가 콘텐츠를 확인하고 수정할 수 있게 하고, 필요한 데이터와 권한을 명확히 다룹니다.",
+      "key": "evidence",
+      "title": "검증",
+      "body": "연구 결과와 실제 사용 경험을 바탕으로 효과를 확인하고 제품을 개선합니다.",
       "order": 5
     }
   ],
@@ -35,28 +35,18 @@
   "identity": {
     "announcementEmptyBody": "공고가 등록되면 이 페이지에서 확인할 수 있습니다.",
     "announcementEmptyTitle": "새로운 소식을 준비중입니다.",
-    "appIntroBody": "내가 말하고 싶은 이야기와 크리에이터의 콘텐츠로 듣고 따라 말하는 훈련을 합니다. 반복 훈련으로 새로운 언어로 생각하고 표현하는 힘을 기릅니다.",
+    "appIntroBody": "말하고 싶은 내용을 직접 만들고, 듣고 따라 말하며, 반복 훈련을 통해 원하는 외국어를 자신의 능력으로 만들어 갑니다.",
     "appIntroTitle": "내팝퀴즈, 말하기 훈련 앱",
     "brandSignatureMessage": {
-      "key": "freedom_through_language",
+      "key": "thoughts_to_words",
       "lines": [
-        {
-          "order": 0,
-          "segments": [
-            {
-              "emphasis": false,
-              "order": 0,
-              "text": "네트멜론은"
-            }
-          ]
-        },
         {
           "order": 1,
           "segments": [
             {
-              "emphasis": false,
-              "order": 0,
-              "text": "언어를 통해"
+              "order": 1,
+              "text": "생각을 말로,",
+              "emphasis": false
             }
           ]
         },
@@ -64,54 +54,43 @@
           "order": 2,
           "segments": [
             {
-              "emphasis": true,
-              "order": 0,
-              "text": "생각과 기회의 자유"
-            },
-            {
-              "emphasis": false,
               "order": 1,
-              "text": "를 넓힙니다."
+              "text": "가능성을 능력으로.",
+              "emphasis": true
             }
           ]
         }
       ],
-      "plainText": "네트멜론은 언어를 통해 생각과 기회의 자유를 넓힙니다.",
+      "plainText": "생각을 말로, 가능성을 능력으로.",
       "title": "회사 대표 문구"
     },
     "campaignMessage": "공부하지 마세요. 그냥 따라 말하세요.",
-    "companyIntroBody": "네트멜론은 각자에게 필요한 이야기로 듣고 따라 말하며 새로운 언어를 익히도록 돕습니다. 콘텐츠 제작과 반복 훈련을 연결해 말하기를 일상으로 만듭니다.",
-    "companyIntroTitle": "내 목소리로 익히는 새로운 언어.",
+    "companyIntroBody": "우리는 생각이 말로 이어지는 과정을 연구합니다. 사람들이 원하는 표현을 익히는 데 드는 시간과 노력을 줄이는 제품을 만듭니다.",
+    "companyIntroTitle": "생각을 말로, 가능성을 능력으로.",
     "companyName": "Netmelon",
-    "freedomStatement": "네트멜론은 누구나 새로운 언어로 생각하고 말하며, 더 넓은 세상과 연결되도록 돕습니다.",
-    "homepageHeroLine1": "네트멜론은",
-    "homepageHeroLine2": "언어를 통해",
-    "homepageHeroLine3": "생각과 기회의 자유를 넓힙니다.",
+    "freedomStatement": "네트멜론은 사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술 기업입니다.",
+    "homepageHeroLine1": "생각을 말로,",
+    "homepageHeroLine2": "가능성을 능력으로.",
     "homepageHeroLines": [
       {
-        "emphasis": false,
         "order": 0,
-        "text": "네트멜론은"
+        "text": "생각을 말로,",
+        "emphasis": false
       },
       {
-        "emphasis": false,
         "order": 1,
-        "text": "언어를 통해"
-      },
-      {
-        "emphasis": true,
-        "order": 2,
-        "text": "생각과 기회의 자유를 넓힙니다."
+        "text": "가능성을 능력으로.",
+        "emphasis": true
       }
     ],
-    "irOneLiner": "네트멜론은 외국어 학습을 실제 말하기 훈련으로 전환하는 언어 학습 기술 기업입니다.",
+    "irOneLiner": "네트멜론은 사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술 기업입니다.",
     "koreanName": "네트멜론",
-    "mission": "각자에게 필요한 이야기를 말하기 콘텐츠로 만들고, 듣고 따라 말하는 반복 훈련으로 연결합니다. 누구나 자신의 이야기로 새로운 언어를 익히도록 돕습니다.",
-    "recruitingOneLiner": "우리는 언어를 통해 생각과 기회의 자유를 넓히는 기술을 함께 만들 사람을 찾습니다.",
+    "mission": "사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술과 서비스를 만듭니다.",
+    "recruitingOneLiner": "사람들이 자신의 생각을 자유롭게 표현하도록 돕는 기술을 함께 만들 동료를 찾습니다.",
     "studioIntroBody": "스튜디오는 내팝퀴즈의 콘텐츠 제작 기능입니다. 말하고 싶은 이야기를 훈련 콘텐츠로 만들고, 직접 수정하고 공유하며, 앱에서 바로 듣고 따라 말할 수 있습니다.",
     "studioIntroTitle": "내 이야기로 훈련하는 스튜디오",
-    "tagline": "외국어를 공부에서 말하기 훈련으로.",
-    "vision": "콘텐츠 제작부터 훈련과 피드백까지 이어지는 언어 훈련 환경을 만듭니다. 사람들이 새로운 언어로 스스로 표현하며 배움과 일, 관계의 기회를 넓히는 세상을 지향합니다."
+    "tagline": "생각을 말로, 가능성을 능력으로.",
+    "vision": "누구나 원하는 언어로 자신의 생각을 자유롭게 표현할 수 있는 세상."
   },
   "isDefault": false,
   "publishedAt": "2026-05-31T14:33:49.295000+00:00",

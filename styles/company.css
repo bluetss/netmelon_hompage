@@ -2220,3 +2220,15 @@ body.ir-request-page {
 .product-feature-content { display: flex; flex-direction: column; gap: 18px; }
 .product-feature ul { margin: 0; padding-left: 24px; }
 .product-feature li + li { margin-top: 12px; }
+
+.hero-motto-copy .overview-copy {
+  max-width: 42rem;
+  margin: 24px auto 0;
+  font-size: var(--npq-type-reading-compact-font-size);
+  line-height: var(--npq-type-reading-compact-line-height);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.overview-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.overview-links a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; text-underline-offset: 4px; }

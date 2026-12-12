@@ -791,7 +791,7 @@ async function checkSharedSiteShell() {
   assert(shellCss.includes(".publisher-business .business-verify"), "styles/site-shell.css must own the business verification link style.");
   assert(footerPartial.includes(PUBLISHER_PROFILE_MARKER), "partials/site-footer.html must expose the Publisher Profile build marker.");
   assert(/\.site-header\s*{[\s\S]*?position:\s*sticky;[\s\S]*?top:\s*0;[\s\S]*?}/.test(shellCss), "styles/site-shell.css must keep the shared site header sticky.");
-  assert(/@media\s*\(max-width:\s*920px\)\s*{[\s\S]*?\.site-header\s+\.shell\s*{[\s\S]*?gap:\s*10px;[\s\S]*?}/.test(shellCss), "styles/site-shell.css must constrain mobile header spacing.");
+  assert(/@media\s*\(max-width:\s*1200px\)\s*{[\s\S]*?\.site-header\s+\.shell\s*{[\s\S]*?gap:\s*10px;[\s\S]*?}/.test(shellCss), "styles/site-shell.css must constrain mobile header spacing.");
   assert(/\.mobile-actions\s*{[\s\S]*?flex:\s*0\s+0\s+auto;[\s\S]*?}/.test(shellCss), "styles/site-shell.css must prevent mobile header actions from shrinking away.");
   assert(/\.menu-toggle\s*{[\s\S]*?flex:\s*0\s+0\s+48px;[\s\S]*?}/.test(shellCss), "styles/site-shell.css must keep the 48px mobile menu button visible.");
   assert(shellScript.includes('document.querySelector(".site-header")'), "scripts/site-shell.js must own the shared site header behavior.");
@@ -812,8 +812,8 @@ async function checkSharedSiteShell() {
   const headerNavLabels = Array.from(headerNav.matchAll(/<a(?:\b|__)[^>]*>([\s\S]*?)<\/a>/gi))
     .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
   assert(
-    headerNavLabels.join("|") === "회사소개|제품소개|리서치|풀고 있는 문제|채용|IR|회사 공고|ENGLISH",
-    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 리서치, 풀고 있는 문제, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
+    headerNavLabels.join("|") === "회사소개|풀고 있는 문제|제품소개|리서치|크리에이터|채용|IR|회사 공고|ENGLISH",
+    `partials/site-header.html global nav must be exactly 회사소개, 풀고 있는 문제, 제품소개, 리서치, 크리에이터, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
   );
 
   for (const route of forbiddenHeaderRoutes) {
@@ -1247,9 +1247,16 @@ async function checkCreatorHierarchy() {
     const productHref = prefix ? "/en#naepopquiz-app" : "/#naepopquiz-app";
     const home = await read(prefix + "index.html");
     const guide = await read(prefix + "creators.html");
+    const problems = await read(prefix + "problems.html");
+    const company = await read(prefix + "company.html");
+    const ir = await read(prefix + "ir.html");
+    assert((home.match(/id="training-features"/g) || []).length === 1 && home.includes(prefix ? "Training agent" : "훈련 에이전트"), prefix + "training features missing");
+    assert((company.match(/class="company-core-value-card"/g) || []).length === 5, prefix + "five core values required");
+    assert((problems.match(/<dt>/g) || []).length >= 6 && problems.indexOf('id="customer-problems"') >= 0 && problems.indexOf('id="customer-problems"') < problems.indexOf('class="problem-card-list"'), prefix + "customer problems must precede collaboration");
+    assert(ir.includes("data-business") && ir.includes('id="ir-request-form"'), prefix + "business and IR contact required");
     for (const [name, source] of [["home", home], ["guide", guide]]) {
       const nav = source.match(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
-      assert(!nav.includes('href="' + href + '"'), prefix + name + " must keep creator guidance below company navigation.");
+      assert(nav.includes('href="' + href + '"'), prefix + name + " must link to creators in company navigation.");
     }
     for (const id of ["naepopquiz-app", "naepopquiz-studio"]) {
       const tag = id === 'naepopquiz-studio' ? 'section' : 'article';

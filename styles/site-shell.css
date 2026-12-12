@@ -249,7 +249,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--site-muted); outline-offset: 3px;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1200px) {
   .site-header .shell {
     position: relative;
     flex-direction: row;
@@ -379,6 +379,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     top: calc(100% + 10px);
     right: 0;
     width: min(280px, calc(100vw - 40px));
+    max-height: calc(100dvh - var(--header-offset) - 24px);
+    overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -463,3 +465,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 768px) {
   .brand .company-brand-logo { height: 32px; }
 }
+
+.company-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 24px 32px;
+  margin: 24px 0 40px;
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.company-topics dt { font-size: var(--npq-type-title-small-font-size); line-height: var(--npq-type-title-small-line-height); font-weight: var(--npq-weight-extra-bold); }
+.company-topics dd { margin: 8px 0 0; font-size: var(--npq-type-reading-compact-font-size); line-height: var(--npq-type-reading-compact-line-height); }

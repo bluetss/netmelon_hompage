@@ -1,3 +1,4 @@
+import {overview} from './company-overview.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -5,6 +6,10 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFile(path.join(root, file), 'utf8');
 const write = (file, html) => writeFile(path.join(root, file), html);
+const identities = {};
+for (const locale of ['ko', 'en']) {
+  identities[locale] = JSON.parse(await read('data/company-source.' + locale + '.json')).identity;
+}
 async function update(directory = '') {
   for (const entry of await readdir(path.join(root, directory), {withFileTypes:true})) {
     if (['dist', '.git', 'node_modules'].includes(entry.name)) continue;
@@ -49,6 +54,7 @@ async function update(directory = '') {
     }
     html = html.replace(/class="story-link" href="https:\/\/naepopquiz.com\/((?:en\/)?(?:about|help|policies))"/g,
       'class="story-link" data-app-info-path="/$1" href="https://naepopquiz.com/$1"');
+    html = overview(file, html, identities[en ? "en" : "ko"]);
     await write(file, html.replace(/^[ \t]+$/gm, ''));
   }
 }
