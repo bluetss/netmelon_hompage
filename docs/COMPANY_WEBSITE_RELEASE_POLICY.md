@@ -189,3 +189,10 @@ clean, publicIntakeConfigured=false, company/app-dev/통합 Studio origin을 가
 세부 규칙·페이지 유형·검증 방법은 `COMPANY_LAYOUT_CONSISTENCY.md`를 따른다.
 현재 진행 중인 플랫폼 통합과 분리해 등록 브랜치에서 구현·검증·일반 push한다.
 이 변경의 재통합과 공용 staging 게시 및 그 이후의 실제 확인은 후속 통합 단계로 남긴다.
+
+2026-12-14 후속 확인: 선행 통합 완료 통보 뒤 회사 변경을 PR #51로 통합하고
+`f1cb294fa455a9dbf034c92b7ad4f1c9bc88b090`를 기존 staging Hosting에 게시했다.
+실제 staging 51개 화면 × 6개 크기, 사용자 흐름 40개, 한영 메뉴 탐색 16개와 색 대비를
+확인했다. 자세한 실행·로그·실측 근거는 `COMPANY_LAYOUT_CONSISTENCY.md`의 후속 절을 따른다.
+기존 공개 접수 비활성 설정을 보존했으므로 실제 접수 저장·관리자 read-back은 미검증이다.
+운영 main·운영 사이트·IAM·새 리소스·반복 워커 활성화는 변경하지 않았다.

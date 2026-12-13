@@ -172,6 +172,45 @@ fresh ownership 확인 전 CDP에 우회 연결하지 않는다.
 복구 전 상태를 설명하는 과거 증거다.
 후속 통합과 staging 검증도 별도 남은 단계다.
 
+### 2026-12-14 후속 통합·staging 검증
+
+사용자가 선행 통합 완료를 통보한 후 이번 exact 입력 `08d156621ab5718bcdc6e8c3a964436d0cce6a00`을
+`NPQ-HOMEPAGE-COMPANY-LAYOUT-20261214`로 통합했다. 실행
+`cadd4fc5-ecff-49f6-b83a-90bd418d5cd2`는 종료 상태 COMPLETED이며 PR #51의 merge SHA는
+`f1cb294fa455a9dbf034c92b7ad4f1c9bc88b090`이다. 등록 회사 사본 12개를 같은 SHA로
+fast-forward·일반 push한 영수증을 확인했다. 운영 main은 변경하지 않았다.
+
+통합 pipeline에는 회사 Hosting 게시 단계가 없어 기존
+`tools/deploy_company_staging.py`를 `npq owner-operation run` staging 경로로 실행했다.
+빌드·구성/대비 테스트 12개와 92개 공개 파일 검사를 통과하고 기존 `npq-company-dev`에
+게시됐다. 실제 `company-dev.netmelonai.com/release-manifest.json` 응답에서 위 merge SHA,
+clean source, noindex와 `publicIntakeConfigured=false` 보존을 확인했다.
+Cloud Build 제출·새 리소스·운영 게시·주기 작업 활성화는 수행하지 않았다.
+
+실제 Windows Chrome의 staging 화면 51개 × 6개 크기 306/306과 사용자 흐름 40/40이
+통과했다. 설치 창 닫기·포커스·스크롤·메뉴·크리에이터·채용·입력 보존·언어별 404·설치,
+확대 상당 폭·동작 감소 설정을 포함한다. 로그는 `/tmp/company-staging-layout-matrix.log`,
+`/tmp/company-staging-managed-input-flows-final.log`다.
+
+최초 입력 검증은 hidden Chrome 입력 시간 초과로 실패했다. 회사의 비로그인 renderer
+focus에도 Google 계정 origin 검사가 적용된 관리 결함을 수정했다. 회사 exact HTTPS
+origin·기본 port·빈 역할에만 focus를 허용하고 Google 로그인/계정 origin은 그대로
+거부한다. 관리 회귀 19개와 위 실제 사용자 흐름을 통과했으며 창·로그인 프로필을 보존했다.
+최초 실패는 `/tmp/company-staging-flows.log`, 관리 거부는
+`/tmp/company-staging-managed-input-flows.log`에 별도 보존했다.
+
+기존 staging 접수 API 비활성 상태는 유지했다. 따라서 실제 IR·제안 제출의 서버 저장과
+관리자 read-back은 미검증이다. 입력 보존 검사를 접수 성공으로 보고하지 않는다.
+
+한영 주 메뉴 16/16도 실제 클릭·새로고침·언어 전환·뒤로가기를 통과했다.
+첫 실행의 뒤로가기 5건 실패는 고정 200ms 대기만으로 실제 탐색 완료를 판정한
+검증 준비 결함이었다. `Page.loadEventFired` 또는 주 프레임의
+`BackForwardCacheRestore` 이벤트를 기다린 후 실제 렌더와 동일 URL·카드 준비 assertion을
+확인하도록 보완했다. 제품 navigation은 변경하지 않았다. 최초/최종 로그는
+`/tmp/company-staging-menu-navigation.log`, `/tmp/company-staging-menu-navigation-final.log`다.
+실제 staging 대비는 밝은 버튼 7.599:1, 어두운 버튼 7.884:1, 링크 hover 8.632:1이며
+원래 테마 선택도 복구했다. 영수증은 `/tmp/company-staging-contrast.json`이다.
+
 ### 로컬 사용자 화면 검증 결과
 
 추가 감리에서 새 관리 창이 최소화된 상태에서는 Chrome이 resize 전달을 실제 렌더까지

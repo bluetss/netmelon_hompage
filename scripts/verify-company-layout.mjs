@@ -59,6 +59,24 @@ async function clickNavigation(selector) {
   await run('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
   await loaded;await settle();await waitForCareerContent();
 }
+async function historyBack() {
+  let timer;
+  const returned=new Promise((resolve,reject)=>{
+    timer=setTimeout(()=>reject(Error('History return timeout')),15000);
+    events.set('Page.loadEventFired',resolve);
+    events.set('Page.frameNavigated',message=>{
+      if(!message.params.frame.parentId&&message.params.type==='BackForwardCacheRestore')resolve();
+    });
+  });
+  try {
+    await evaluate('history.back()');
+    await returned;
+    await run('Page.captureScreenshot',{format:'jpeg',quality:1});
+    await settle();await waitForCareerContent();
+  } finally {
+    clearTimeout(timer);events.delete('Page.loadEventFired');events.delete('Page.frameNavigated');
+  }
+}
 try {
   await run('Page.enable');
   const manifest=JSON.parse(await readFile('dist/layout-manifest.json','utf8'));
@@ -123,7 +141,7 @@ try {
       await clickNavigation('.lang-link');
       const other=(locale?'':'en/')+route;
       const switched=await evaluate(`location.pathname===${JSON.stringify('/'+other)}&&document.documentElement.lang===${JSON.stringify(locale?'ko':'en')}`);
-      await evaluate('history.back()');await settle();
+      await historyBack();
       const returned=await evaluate(`location.pathname===${JSON.stringify(expected)}&&!!document.querySelector('.company-stack-ready')`);
       const result={route:expected,ok:entered.ok&&reloaded&&switched&&returned,entered:entered.ok,reloaded,switched,returned};
       results.push(result);if(!result.ok)failures.push(result);console.log(JSON.stringify(result));
