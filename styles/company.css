@@ -2256,6 +2256,7 @@ body.ir-request-page {
 .narrative-card-stack .stack-card {
   position: sticky;
   top: var(--stack-top, var(--header-offset));
+  margin-bottom: var(--stack-hold, 0px);
   min-height: calc(100svh - var(--header-offset));
   overflow: visible;
   isolation: isolate;

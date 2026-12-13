@@ -7,6 +7,7 @@
     const top=header?.getBoundingClientRect().height || 76;
     cards.forEach((card,index)=>{
       card.style.setProperty('--stack-top', Math.min(top, innerHeight-card.offsetHeight)+'px');
+      card.style.setProperty('--stack-hold', index < cards.length-1 ? Math.max(0,innerHeight-top)+'px' : '0px');
       card.style.zIndex=String(index+1);
     });
   }
