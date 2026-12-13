@@ -12,7 +12,21 @@
         const copy=card.querySelector('.product-card-copy');
         return innerHeight-top-42-(compact?copy.offsetHeight+24:0);
       })));
-      products.forEach(card=>card.style.setProperty('--product-media-height',height+'px'));
+      products.forEach(card=>{
+        card.style.setProperty('--product-media-height',height+'px');
+        const media=card.querySelector('.product-card-media');
+        const frame=media?.querySelector('.app-shot');
+        const image=frame?.querySelector('img');
+        if(!frame || !image)return;
+        const ratio=(image.naturalWidth || Number(image.getAttribute('width')))/(image.naturalHeight || Number(image.getAttribute('height')));
+        if(!Number.isFinite(ratio) || ratio<=0)return;
+        const style=getComputedStyle(frame);
+        const horizontal=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)+parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth);
+        const vertical=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
+        const width=Math.max(0,Math.min(media.clientWidth-horizontal,(height-vertical)*ratio));
+        frame.style.setProperty('--product-image-width',width+'px');
+        frame.style.setProperty('--product-frame-width',(width+horizontal)+'px');
+      });
     }
     cards.forEach((card,index)=>{
       const content=card.querySelector('.story-content');
@@ -35,5 +49,6 @@
     if(header)observer.observe(header);
   }
   window.addEventListener('resize',update);
+  stack.querySelectorAll('.product-card-media img').forEach(image=>image.addEventListener('load',update));
   update();
 })();
