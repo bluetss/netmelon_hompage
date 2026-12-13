@@ -6,6 +6,15 @@
   function update() {
     const top=header?.getBoundingClientRect().height || 76;
     cards.forEach((card,index)=>{
+      const content=card.querySelector('.story-content');
+      const artwork=content?.querySelector('.app-shotcase, .studio-shotcase');
+      const image=artwork?.querySelector('.app-shot img');
+      if(content && artwork && image) {
+        const textHeight=content.getBoundingClientRect().height-artwork.getBoundingClientRect().height;
+        const frameHeight=artwork.getBoundingClientRect().height-image.getBoundingClientRect().height;
+        const bottom=parseFloat(getComputedStyle(card).paddingBottom) || 0;
+        card.style.setProperty('--stack-artwork-height', Math.max(48,innerHeight-top-textHeight-frameHeight-bottom-2)+'px');
+      }
       card.style.setProperty('--stack-top', Math.min(top, innerHeight-card.offsetHeight)+'px');
       card.style.setProperty('--stack-hold', index < cards.length-1 ? Math.max(0,innerHeight-top)+'px' : '0px');
       card.style.zIndex=String(index+1);

@@ -2263,6 +2263,14 @@ body.ir-request-page {
 }
 .narrative-card-stack .home-product-intro { z-index: 2; }
 .narrative-card-stack .studio-panel.stack-card { margin-top: 0; padding-top: 0; padding-bottom: 48px; }
+.narrative-card-stack .product-overview .app-shot img {
+  max-height: var(--stack-artwork-height, 40svh);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.narrative-card-stack .product-overview .app-shot { width: fit-content; max-width: 100%; }
 /* Extend the containing block so the final card has its own sticky interval. */
 .narrative-card-stack::after {
   content: "";
