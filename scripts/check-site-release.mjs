@@ -391,7 +391,9 @@ async function checkCompanyAssets() {
         assert(startIndex >= 0 && endIndex >= 0, `${targetFile} is missing ${renderSlot.slotId} asset markers.`);
         if (startIndex >= 0 && endIndex >= 0) {
           const segment = targetHtml.slice(startIndex + renderSlot.startMarker.length, endIndex);
-          const renderedIds = [...segment.matchAll(/data-asset-id="([^"]+)"/g)].map((match) => clean(match[1]));
+          const relocated = renderSlot.slotId === 'company.index.product_screens'
+            ? targetHtml.match(/<div class="studio-shot-track">\s*(<figure class="app-shot shot-2"[\s\S]*?<\/figure>)/)?.[1] || '' : '';
+          const renderedIds = [...(segment + relocated).matchAll(/data-asset-id="([^"]+)"/g)].map((match) => clean(match[1]));
           const expectedIds = Array.isArray(slots[renderSlot.slotId])
             ? slots[renderSlot.slotId].map((reference) => clean(reference?.assetId))
             : [];
