@@ -2278,3 +2278,23 @@ body.ir-request-page {
   height: calc(100svh - var(--header-offset));
   pointer-events: none;
 }
+
+/* The two product cards share one heading scale and a compact header gap. */
+.narrative-card-stack .stack-card .story-content { padding-top: 16px; }
+.narrative-card-stack .stack-card .hero-motto-copy { padding-top: 16px; }
+.narrative-card-stack .hero-motto-copy h1 { margin-top: 0; }
+.narrative-card-stack .product-overview :is(#home-app-title, #home-studio-title) {
+  margin: 0;
+  max-width: 12ch;
+  font-size: var(--npq-type-display-large-font-size);
+  line-height: var(--npq-type-display-large-line-height);
+  letter-spacing: var(--npq-type-display-large-letter-spacing);
+  font-weight: var(--npq-weight-bold);
+}
+@media(max-width:920px) {
+  .narrative-card-stack .product-overview :is(#home-app-title, #home-studio-title) {
+    font-size: var(--npq-type-headline-small-font-size);
+    line-height: var(--npq-type-headline-small-line-height);
+    letter-spacing: var(--npq-type-headline-small-letter-spacing);
+  }
+}
