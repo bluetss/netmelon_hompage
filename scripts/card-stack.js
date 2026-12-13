@@ -3,6 +3,9 @@
   if(!stack)return;
   const cards=[...stack.querySelectorAll('[data-company-card]')];
   const header=document.querySelector('.site-header');
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Tab')document.body.classList.add('company-keyboard-navigation');
+  },true);
   function update() {
     const top=header?.getBoundingClientRect().height || 76;
     // Keep measurement separate from the token used to size the header itself.

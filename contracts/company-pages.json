@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.0.0",
+  "tokenSource": "../naepopquiz_app/application/lib/utils/design_system.dart",
+  "components": [
+    "section-title",
+    "item-title",
+    "body",
+    "meta",
+    "action-group",
+    "content-item",
+    "item-list",
+    "data-table"
+  ],
+  "pages": [
+    {
+      "route": "404.html",
+      "locale": "ko",
+      "pageType": "not-found",
+      "outerLayout": "document-card",
+      "contentSource": "index.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "announcement.html",
+      "locale": "ko",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "announcement.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "announcements/naepopquiz-product-documentation.html",
+      "locale": "ko",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "announcements/naepopquiz-product-documentation.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "careers.html",
+      "locale": "ko",
+      "pageType": "careers",
+      "outerLayout": "section-stack",
+      "contentSource": "careers.html",
+      "loading": "bounded-data-request",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "company-privacy.html",
+      "locale": "ko",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "company-privacy.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "company.html",
+      "locale": "ko",
+      "pageType": "company",
+      "outerLayout": "section-stack",
+      "contentSource": "company.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "creators.html",
+      "locale": "ko",
+      "pageType": "creator-guide",
+      "outerLayout": "document-card",
+      "contentSource": "creators.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "data-deletion.html",
+      "locale": "ko",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "data-deletion.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "documents.html",
+      "locale": "ko",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "documents.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/404.html",
+      "locale": "en",
+      "pageType": "not-found",
+      "outerLayout": "document-card",
+      "contentSource": "en/index.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/announcement.html",
+      "locale": "en",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "en/announcement.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/announcements/naepopquiz-product-documentation.html",
+      "locale": "en",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "en/announcements/naepopquiz-product-documentation.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/careers.html",
+      "locale": "en",
+      "pageType": "careers",
+      "outerLayout": "section-stack",
+      "contentSource": "en/careers.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/company-privacy.html",
+      "locale": "en",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "en/company-privacy.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/company.html",
+      "locale": "en",
+      "pageType": "company",
+      "outerLayout": "section-stack",
+      "contentSource": "en/company.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/creators.html",
+      "locale": "en",
+      "pageType": "creator-guide",
+      "outerLayout": "document-card",
+      "contentSource": "en/creators.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/data-deletion.html",
+      "locale": "en",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "data-deletion.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/documents.html",
+      "locale": "en",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "en/documents.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/index.html",
+      "locale": "en",
+      "pageType": "home",
+      "outerLayout": "section-stack",
+      "contentSource": "en/index.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/install.html",
+      "locale": "en",
+      "pageType": "install",
+      "outerLayout": "document-card",
+      "contentSource": "install.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/ir.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/ir.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/adaptive-shadowing-stream.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/adaptive-shadowing-stream.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/ai-business-model.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/ai-business-model.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/content-rights.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/content-rights.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/creator-supply.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/creator-supply.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/first-speech-product-research.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/first-speech-product-research.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/learning-content-lead.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/learning-content-lead.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/llm-content-engineering.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/llm-content-engineering.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/multilingual-pronunciation.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/multilingual-pronunciation.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems/paid-learner-growth.html",
+      "locale": "en",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems/paid-learner-growth.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/problems.html",
+      "locale": "en",
+      "pageType": "problem-list",
+      "outerLayout": "section-stack",
+      "contentSource": "en/problems.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/products/naepopquiz.html",
+      "locale": "en",
+      "pageType": "product",
+      "outerLayout": "section-stack",
+      "contentSource": "en/index.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/research.html",
+      "locale": "en",
+      "pageType": "editorial-list",
+      "outerLayout": "section-stack",
+      "contentSource": "en/research.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "index.html",
+      "locale": "ko",
+      "pageType": "home",
+      "outerLayout": "section-stack",
+      "contentSource": "index.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "install.html",
+      "locale": "ko",
+      "pageType": "install",
+      "outerLayout": "document-card",
+      "contentSource": "install.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "ir.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "ir.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "privacy-contact.html",
+      "locale": "ko",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "privacy-contact.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "privacy.html",
+      "locale": "ko",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "privacy.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/adaptive-shadowing-stream.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/adaptive-shadowing-stream.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/ai-business-model.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/ai-business-model.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/content-rights.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/content-rights.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/creator-supply.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/creator-supply.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/first-speech-product-research.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/first-speech-product-research.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/learning-content-lead.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/learning-content-lead.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/llm-content-engineering.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/llm-content-engineering.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/multilingual-pronunciation.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/multilingual-pronunciation.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems/paid-learner-growth.html",
+      "locale": "ko",
+      "pageType": "form",
+      "outerLayout": "section-stack",
+      "contentSource": "problems/paid-learner-growth.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "problems.html",
+      "locale": "ko",
+      "pageType": "problem-list",
+      "outerLayout": "section-stack",
+      "contentSource": "problems.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "products/naepopquiz.html",
+      "locale": "ko",
+      "pageType": "product",
+      "outerLayout": "section-stack",
+      "contentSource": "index.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "research.html",
+      "locale": "ko",
+      "pageType": "editorial-list",
+      "outerLayout": "section-stack",
+      "contentSource": "research.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "terms.html",
+      "locale": "ko",
+      "pageType": "legal",
+      "outerLayout": "document-card",
+      "contentSource": "terms.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    }
+  ]
+}

@@ -21,8 +21,10 @@ async function update(directory = '') {
     if (!entry.name.endsWith('.html')) continue;
     const en = file.startsWith('en/');
     let html = await read(file);
-    html = html.replace(/\s*<a\b[^>]*href="\/(?:en\/)?documents"[^>]*>(?:공식 문서|Documentation)<\/a>/g, '');
-    html = html.replace(/href="\/(?:en\/)?documents"/g,
+    if (!file.includes('announcements/')) html = html.replace(/\s*<a\b[^>]*href="\/(?:en\/)?documents"[^>]*>(?:공식 문서|Documentation)<\/a>/g, '');
+    if (file.includes('announcements/')) {
+      html=html.replace(/href="\/(?:en)?\/?#official-documents"/g, 'href="/' + (en ? 'en/' : '') + 'documents"');
+    } else html = html.replace(/href="\/(?:en\/)?documents"/g,
       'href="/' + (en ? 'en' : '') + '#official-documents"');
     if (['index.html', 'index.template.html', 'en/index.html'].includes(file) &&
         !html.includes('class="product-feature"')) {

@@ -92,6 +92,13 @@ export async function optimizeSiteAssets(dist, htmlFiles) {
       summary.deferredImages++;
       return tag.replace(src[0], `data-site-src="${src[1]}"`) + `<noscript>${tag}</noscript>`;
     });
+    if(/<img\b[^>]*\bdata-site-src=/.test(html)||html.includes('data-company-page')) {
+      // Add after stylesheet collection: this rule must stay inside noscript,
+      // never enter the normal bundle and hide the JS-enabled image as well.
+      const fallback='<noscript><style>img[data-site-src]{display:none!important}'+
+        (html.includes('data-company-page')?await css('styles/company-noscript.css'):'')+'</style></noscript>';
+      html=html.includes('</head>')?html.replace('</head>',fallback+'</head>'):fallback+html;
+    }
     for (const match of [...html.matchAll(/<img\b[^>]*>/g)]) {
       const src = match[0].match(/\b(?:src|data-site-src)="([^"]+)"/);
       if (!src || external(src[1])) continue;

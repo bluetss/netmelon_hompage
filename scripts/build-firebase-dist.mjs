@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
-import { composeCompanyPage, composeUtilityShell, composeNotFound } from './company-layout.mjs';
+import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements } from './company-layout.mjs';
+import {loadCompanyContracts} from './company-contracts.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -71,7 +72,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["card-stack.js", "careers-en.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -168,6 +169,12 @@ await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
 
 for (const relativePath of topLevelFiles) await copyFile(relativePath);
+for(const relativePath of ['privacy.json','terms_of_service.json','data-deletion.json']) {
+  const target=path.join(DIST,relativePath);
+  const document=JSON.parse(await readFile(target,'utf8'));
+  for(const entry of Object.values(document))if(typeof entry?.content==='string')entry.content=annotateDocumentContent(entry.content);
+  await writeFile(target,JSON.stringify(document,null,2)+'\n');
+}
 for (const directory of htmlDirectories) await copyHtmlDirectory(directory);
 await cp(path.join(ROOT, "images"), path.join(DIST, "images"), { recursive: true });
 await cp(path.join(ROOT, "styles"), path.join(DIST, "styles"), { recursive: true });
@@ -206,6 +213,7 @@ for (const utility of ['install.html', 'data-deletion.html']) {
 const htmlFiles = await listHtmlFiles();
 const publishedFiles = new Set(htmlFiles);
 const layoutPages = [];
+const contracts=await loadCompanyContracts();
 for (const relativePath of htmlFiles) {
   const html = await readFile(path.join(DIST, relativePath), "utf8");
   if (html.includes('id="ir-request-form"') || html.includes('class="problem-application-form"')) {
@@ -213,10 +221,22 @@ for (const relativePath of htmlFiles) {
   }
   await injectPublicLinks(relativePath);
   const target = path.join(DIST, relativePath);
-  const page = composeCompanyPage(await readFile(target, 'utf8'), relativePath, publishedFiles);
+  if(['data-deletion.html','en/data-deletion.html'].includes(relativePath)) {
+    let source=await readFile(target,'utf8');
+    const find=node=>node.attrs?.id==='policy-content'?node:node.children.map(find).find(Boolean);
+    const body=find(elements(source));
+    if(!body)throw Error('Data deletion document target missing');
+    const documents=JSON.parse(await readFile(path.join(DIST,'data-deletion.json'),'utf8'));
+    source=source.slice(0,body.openEnd)+documents[relativePath.startsWith('en/')?'en':'ko'].content+source.slice(body.endStart);
+    await writeFile(target,source);
+  }
+  const contract=contracts.pages.get(relativePath);
+  if(!contract&&!/^(google|naver)[\w-]+\.html$/.test(relativePath))throw Error(`Page contract missing: ${relativePath}`);
+  const page = composeCompanyPage(await readFile(target, 'utf8'), relativePath, publishedFiles, contract);
   await writeFile(target, page.html, 'utf8');
-  layoutPages.push({...page, html: undefined});
+  layoutPages.push({...page, html: undefined, contract});
 }
+for(const route of contracts.pages.keys())if(!publishedFiles.has(route))throw Error(`Contract has no published screen: ${route}`);
 await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPages, null, 2) + '\n');
 
 await writeFile(

@@ -1,0 +1,25 @@
+# 페이지 유형과 생성 책임
+
+정본: `contracts/company-pages.json` / `company-pages.schema.json`.
+빌드는 51개 사용자 화면의 계약 누락·잘못된 값·고아 계약을 거절한다. Google/Naver 검증 파일은 제품 화면이 아니다. 한국어만 존재하는 과거 법률/연락 문서를 영문 번역으로 위조하지 않는다.
+
+| 유형 | 패턴 | 책임 |
+| --- | --- | --- |
+| home / product / company | section-stack | 승인된 소개·제품 화면·가치 비교 |
+| editorial-list | section-stack | 소개와 첫 연구를 같은 카드, 논문 목록과 앱 기능 표 |
+| careers | section-stack | KO 단발 데이터 상태, EN 정적 콘텐츠와 상세 전환 |
+| creator-guide | document-card | 넓은 폭 왼쪽 목차/오른쪽 본문, 모바일 연속 문서 |
+| problem-list / form | section-stack | 문제/IR·제안 폼의 기존 링크·입력 보존 |
+| legal / install / not-found | document-card | 문서 전체를 읽는 한 카드 |
+| document | document-card | 공고·공식 문서 링크 등 전체 문서를 한 카드에서 읽음 |
+
+원본과 생성 책임:
+
+- 데이터/CMS snapshot과 승인된 한국어·영어 본문은 콘텐츠 정본이다. 공통 구성기는 본문을 다시 쓰지 않는다.
+- `inject-company-source.mjs`: template와 snapshot 결합. 채용 동작은 `careers-ko.js` 단일 파일.
+- `generate-creators.mjs`: 기존 공통 `overview`로 최종 크리에이터 본문·목차·내비게이션까지 출력한다. 후처리를 기다려 잘못된 헤더를 내보내지 않는다.
+- `update-company-navigation.mjs`: 기존 다른 생성물의 공통 연결을 조정하며 공고 안의 공식 문서 링크를 제거하지 않는다. 반복 실행은 멱등이어야 한다.
+- `company-layout.mjs`: 보존형 HTML 트리로 페이지 계약·역할·카드·액션을 조합한다. script/style 본문과 폼 binding은 수정하지 않는다.
+- 법률 JSON은 빌드 산출물에서 같은 역할을 부여한다. 원본 파일·법률 본문·locale·링크·항목 ID는 보존하며 runtime innerHTML 교체 뒤에도 제목 체계가 유지된다. 데이터 삭제 안내는 초기 HTML에도 제공한다.
+- `optimize-site-assets.mjs`: 이전 페이지 CSS를 site-base layer, 공통 컴포넌트 CSS를 unlayered로 조립한다. unlayered normal이 layered normal보다 우선한다. 새 !important 예외는 hidden/접근성 외 무분별하게 추가하지 않는다.
+- `build-firebase-dist.mjs`: staging 전용 origins·noindex·hashed assets·release manifest. 공용 접수 API 활성화와 production 전환은 별도 작업이다.

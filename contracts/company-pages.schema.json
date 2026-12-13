@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tokenSource",
+    "components",
+    "pages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "tokenSource": {
+      "const": "../naepopquiz_app/application/lib/utils/design_system.dart"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "section-title",
+          "item-title",
+          "body",
+          "meta",
+          "action-group",
+          "content-item",
+          "item-list",
+          "data-table"
+        ]
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "route",
+          "locale",
+          "pageType",
+          "outerLayout",
+          "contentSource",
+          "loading",
+          "motion",
+          "visualBaseline"
+        ],
+        "properties": {
+          "route": {
+            "type": "string",
+            "pattern": "^(?:en/)?[a-z0-9/_-]+\\.html$"
+          },
+          "locale": {
+            "enum": [
+              "ko",
+              "en"
+            ]
+          },
+          "pageType": {
+            "enum": [
+              "careers",
+              "company",
+              "creator-guide",
+              "document",
+              "editorial-list",
+              "form",
+              "home",
+              "install",
+              "legal",
+              "not-found",
+              "problem-list",
+              "product"
+            ]
+          },
+          "outerLayout": {
+            "enum": [
+              "document-card",
+              "section-stack"
+            ]
+          },
+          "contentSource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "loading": {
+            "enum": [
+              "bounded-data-request",
+              "build-time"
+            ]
+          },
+          "motion": {
+            "const": "restrained-with-static-fallback"
+          },
+          "visualBaseline": {
+            "const": "review-required"
+          }
+        }
+      }
+    }
+  }
+}
