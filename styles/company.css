@@ -2240,3 +2240,6 @@ main:has(.product-overview:target, .product-overview :target) > .hero-motto { di
 .product-overview .app-shotcase { margin-top: 16px; width: 100%; max-width: 760px; overflow: visible; align-self: center; }
 .product-overview .app-shot-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; min-height: 0; transform: none; transition: none; will-change: auto; }
 .product-overview .app-shot { position: relative; inset: auto; width: 100%; max-width: 300px; transform: none; box-sizing: border-box; }
+.product-overview .app-shot-track { grid-template-columns: minmax(0, 1fr); }
+.product-overview .studio-shot-track { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.product-overview .studio-shotcase:has(.app-shot) { display: block; margin-top: 24px; }

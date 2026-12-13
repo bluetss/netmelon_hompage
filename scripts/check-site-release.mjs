@@ -1269,8 +1269,8 @@ async function checkCreatorHierarchy() {
     assert(!product.includes('id="official-documents"'), prefix + 'Company product introduction must omit the documentation section.');
     assert(!/<article[^>]*id="naepopquiz-studio"/.test(home), prefix + 'Studio must not be a separate product article.');
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
-    assert(breadcrumb.includes('href="' + productHref + '"') && breadcrumb.includes('aria-current="page"'), prefix + "guide must expose product context and a working return route.");
-    assert(guide.includes('class="is-current" href="' + productHref + '"'), prefix + "guide must mark Products current using the home section URL.");
+    assert(!breadcrumb, prefix + "creator breadcrumb removed");
+    assert(guide.includes('class="is-current" href="' + href + '"'), prefix + "guide must mark Products current using the home section URL.");
   }
 }
 
