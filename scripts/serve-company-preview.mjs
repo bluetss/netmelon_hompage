@@ -7,6 +7,10 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/
 createServer(async (request,response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if(pathname.endsWith('.html')&&!/^\/(?:google|naver)[\w-]+\.html$/.test(pathname)) {
+      const clean=pathname.endsWith('/index.html')?pathname.slice(0,-10):pathname.slice(0,-5);
+      response.writeHead(301, {Location:clean+new URL(request.url,'http://localhost').search}).end();return;
+    }
     const relative = pathname.replace(/^\/+/, '');
     let file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) && file !== root) { response.writeHead(403).end(); return; }
@@ -17,7 +21,6 @@ createServer(async (request,response) => {
     const bytes = await readFile(file);
     response.writeHead(200, {'Content-Type':types[path.extname(file)] || 'application/octet-stream', 'Cache-Control':'no-store'}).end(bytes);
   } catch {
-    const english = request.url.startsWith('/en/');
-    response.writeHead(404, {'Content-Type':'text/html; charset=utf-8'}).end(await readFile(path.join(root, english ? 'en/404.html' : '404.html')));
+    response.writeHead(404, {'Content-Type':'text/html; charset=utf-8'}).end(await readFile(path.join(root, '404.html')));
   }
 }).listen(4174, '127.0.0.1', () => console.log('Company artifact preview ready: http://127.0.0.1:4174'));

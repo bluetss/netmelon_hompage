@@ -17,6 +17,7 @@ export async function splitProductPages(root) {
       .replace('app-panel product-overview','app-panel product-overview stack-card');
     detail=detail.replace('<main>', '<main class="narrative-card-stack">');
     detail=detail.replace('<body>', '<body class="product-detail-page">');
+    detail=detail.replace(/(<a class="lang-link" href=")[^"]+/, '$1'+(prefix?'/products/naepopquiz':'/en/products/naepopquiz'));
     detail=detail.replace(/<title>.*?<\/title>/, '<title>'+ (prefix?'Naepopquiz | Netmelon':'내팝퀴즈 | 네트멜론')+'</title>');
     detail=detail.replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://netmelonai.com'+route+'">');
     detail=detail.replace(/((?:href|src)=")(?!\/|https?:|data:|#|mailto:)([^"]+)"/g,'$1/'+prefix+'$2"');

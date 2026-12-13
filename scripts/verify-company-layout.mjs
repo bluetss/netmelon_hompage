@@ -29,16 +29,35 @@ const evaluate=async expression=>{
 };
 const failures=[], results=[];
 const release=JSON.parse(await readFile('dist/release-manifest.json','utf8'));
-const mode=process.env.COMPANY_VERIFY_MODE==='flows'?'flows':process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1'?'synthetic':'browser';
+const mode=['flows','navigation'].includes(process.env.COMPANY_VERIFY_MODE)?process.env.COMPANY_VERIFY_MODE:process.env.COMPANY_VERIFY_SWEEP==='1'?'resize':process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1'?'synthetic':'browser';
 const base=process.env.COMPANY_VERIFY_ORIGIN || 'http://127.0.0.1:4174';
 // Minimized/background Chrome may suspend requestAnimationFrame entirely.
 const settle=()=>new Promise(resolve=>setTimeout(resolve,200));
+async function waitForCareerContent() {
+  await evaluate(`new Promise((resolve,reject)=>{
+    const ready=()=>{const loading=document.querySelector('#careers-loading');return !loading||loading.hidden};
+    if(ready()){resolve();return;}
+    const observer=new MutationObserver(()=>{if(ready()){clearTimeout(timer);observer.disconnect();resolve();}});
+    const timer=setTimeout(()=>{observer.disconnect();reject(Error('Career content did not finish loading'));},10000);
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+  })`);
+}
 async function navigate(route){
   const loaded=new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(Error('Load timeout: '+route)),15000);
     events.set('Page.loadEventFired',()=>{clearTimeout(timer);events.delete('Page.loadEventFired');resolve();});
   });
-  await run('Page.navigate',{url:base+'/'+route}); await loaded; await settle();
+  await run('Page.navigate',{url:base+'/'+route}); await loaded; await settle();await waitForCareerContent();
+}
+async function clickNavigation(selector) {
+  const point=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  const loaded=new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('Navigation click timeout')),15000);
+    events.set('Page.loadEventFired',()=>{clearTimeout(timer);events.delete('Page.loadEventFired');resolve();});
+  });
+  await run('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
+  await run('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
+  await loaded;await settle();await waitForCareerContent();
 }
 try {
   await run('Page.enable');
@@ -46,9 +65,11 @@ try {
   const requested=process.env.COMPANY_VERIFY_ROUTES?.split(',');
   const pages=manifest.filter(p=>p.cards>0&&(!requested||requested.includes(p.route)));
   if(requested&&pages.length!==requested.length)throw Error('Unknown verification route');
-  for(const page of process.env.COMPANY_VERIFY_MODE === 'flows' ? [] : pages){
+  const sweep=[360,390,430,520,600,690,740,767,768,800,820,920,921,1024,1199,1200,1201,1280,1440,1600];
+  const viewports=mode==='resize'?[...sweep,...sweep.slice(0,-1).reverse()].map(width=>[width,800]):[[360,800],[740,390],[768,1024],[1024,768],[1440,900],[1920,540]];
+  for(const page of ['flows','navigation'].includes(mode) ? [] : pages){
     await navigate(page.route.replace(/index\.html$/,'').replace(/\.html$/,''));
-    for(const [width,height] of [[360,800],[740,390],[768,1024],[1024,768],[1440,900],[1920,540]]){
+    for(const [width,height] of viewports){
       await run('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
       await settle();
       if(process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1') await evaluate('window.dispatchEvent(new Event("resize"))');
@@ -62,33 +83,89 @@ try {
         const smallActions=actions.filter(a=>a.getBoundingClientRect().height<47).length;
         const narrowCards=cards.filter(c=>Math.abs(c.getBoundingClientRect().width-document.querySelector('[data-company-layout]').getBoundingClientRect().width)>2).length;
         const invalidImages=[...document.querySelectorAll('.product-card-media img[src]')].filter(i=>i.complete&&!i.naturalWidth).length;
+        const root=getComputedStyle(document.documentElement);
+        const token=name=>{const v=root.getPropertyValue('--npq-type-'+name+'-font-size').trim();if(!/^[0-9.]+(?:rem|px)$/.test(v))throw Error('Unresolved font token: '+name);return parseFloat(v)*(v.endsWith('rem')?parseFloat(root.fontSize):1)};
+        const buttonRadius=parseFloat(root.getPropertyValue('--npq-radius-button'));
+        if(!Number.isFinite(buttonRadius))throw Error('Unresolved button radius token');
+        const headings=[...document.querySelectorAll('[data-company-card] :is(h1,h2,h3)')];
+        const badTypography=headings.filter(n=>{
+          const nested=n.tagName==='H3'||n.matches('.job-title')||n.tagName==='H2'&&n.closest('.creator-section,.policy-content,.company-privacy-document,.job-row,.detail-section,.info-card,.structure-card,.contact-card,.ir-card,.ir-form-card');
+          const role=n.tagName==='H1'&&n.closest('.hero-motto-copy')?(innerWidth<768?'display-small':'display-large'):nested?'title-large':innerWidth<768?'headline-small':'headline-large';
+          return Math.abs(parseFloat(getComputedStyle(n).fontSize)-token(role))>.2||getComputedStyle(n).fontFamily!==getComputedStyle(document.body).fontFamily;
+        }).length;
+        const badPadding=cards.filter(c=>Math.abs(parseFloat(getComputedStyle(c).paddingTop)-24)>1).length;
+        const badControls=actions.filter(a=>Math.abs(parseFloat(getComputedStyle(a).fontSize)-token('title-small'))>.2||Math.abs(parseFloat(getComputedStyle(a).borderTopLeftRadius)-buttonRadius)>1).length;
         const stops=cards.map(c=>({actual:parseFloat(getComputedStyle(c).top),expected:Math.min(header.offsetHeight,innerHeight-c.offsetHeight),height:c.offsetHeight}));
-        const badStops=stops.filter(s=>Math.abs(s.actual-s.expected)>2);
-        return {overflow,cards:cards.length,badCards,narrowCards,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
+        const badStops=stops.filter(s=>!Number.isFinite(s.actual)||Math.abs(s.actual-s.expected)>2);
+        return {overflow,cards:cards.length,badCards,narrowCards,badTypography,badPadding,badControls,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
       })()`);
       results.push({route:page.route,width,height,...result});
-      if(result.overflow>1||result.badCards||result.narrowCards||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
+      if(result.overflow>1||result.badCards||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
     }
-    console.log(JSON.stringify({route:page.route,checked:6,failures:failures.filter(f=>f.route===page.route)}));
+    console.log(JSON.stringify({route:page.route,checked:viewports.length,failures:failures.filter(f=>f.route===page.route)}));
+  }
+  if(mode==='navigation') {
+    await run('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+    for(const locale of ['', 'en/']) for(const [index,route] of ['company','products/naepopquiz','problems','research','careers','creators','ir','announcement'].entries()) {
+      await navigate(locale);
+      await clickNavigation('.site-nav a:nth-child('+(index+1)+')');
+      const expected='/'+locale+route;
+      const entered=await evaluate(`({ok:location.pathname===${JSON.stringify(expected)}&&document.querySelectorAll('.site-nav [aria-current]').length===1})`);
+      const loaded=new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('Reload timeout')),15000);
+        events.set('Page.loadEventFired',()=>{clearTimeout(timer);events.delete('Page.loadEventFired');resolve();});
+      });
+      await run('Page.reload');await loaded;await settle();await waitForCareerContent();
+      const reloaded=await evaluate(`location.pathname===${JSON.stringify(expected)}&&!!document.querySelector('.company-stack-ready')`);
+      await clickNavigation('.lang-link');
+      const other=(locale?'':'en/')+route;
+      const switched=await evaluate(`location.pathname===${JSON.stringify('/'+other)}&&document.documentElement.lang===${JSON.stringify(locale?'ko':'en')}`);
+      await evaluate('history.back()');await settle();
+      const returned=await evaluate(`location.pathname===${JSON.stringify(expected)}&&!!document.querySelector('.company-stack-ready')`);
+      const result={route:expected,ok:entered.ok&&reloaded&&switched&&returned,entered:entered.ok,reloaded,switched,returned};
+      results.push(result);if(!result.ok)failures.push(result);console.log(JSON.stringify(result));
+    }
   }
   if(process.env.COMPANY_VERIFY_MODE === 'flows') {
     const check=(name,value)=>{results.push({name,...value});if(!value.ok)failures.push({name,...value});console.log(JSON.stringify(results.at(-1)));};
     for(const locale of ['', 'en/']) {
-      for(const [route,width,height] of process.env.COMPANY_VERIFY_CAPTURE ? [['',1440,900],['products/naepopquiz',1440,900],['company',1440,900],['research',1440,900],['creators',1024,768],['creators',390,844],['products/naepopquiz',390,844],['ir',390,844]] : []) {
+      for(const [route,width,height,card] of process.env.COMPANY_VERIFY_CAPTURE ? [['',1440,900],['products/naepopquiz',1440,900],['products/naepopquiz',1440,900,1],['company',1440,900],['research',1440,900],['creators',1024,768],['creators',390,844],['products/naepopquiz',390,844],['products/naepopquiz',390,844,1],['ir',390,844]] : []) {
         await run('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
         await navigate(locale+route);
+        if(card)await evaluate(`document.querySelectorAll('[data-company-card]')[${card}].scrollIntoView({block:'start',behavior:'instant'})`);
         await run('Page.captureScreenshot',{format:'png'}); // Allow lazy artwork to enter the rendered viewport.
         await settle();
-        await evaluate(`Promise.all([...document.querySelectorAll('.product-card-media img[src]')].filter(i=>{const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).map(i=>i.complete?Promise.resolve():new Promise((resolve,reject)=>{i.addEventListener('load',resolve,{once:true});i.addEventListener('error',()=>reject(Error('Product image failed')),{once:true});setTimeout(()=>reject(Error('Product image timeout')),5000)})))`);
+        await evaluate(`Promise.all([...document.querySelectorAll('.product-card-media img')].filter(i=>{const r=i.closest('.app-shot').getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).map(i=>new Promise((resolve,reject)=>{
+          let observer;const finish=error=>{clearTimeout(timer);observer?.disconnect();i.removeEventListener('load',loaded);i.removeEventListener('error',failed);error?reject(error):resolve();};
+          const loaded=()=>finish(i.naturalWidth?null:Error('Product image failed')),failed=()=>finish(Error('Product image failed'));
+          const timer=setTimeout(()=>finish(Error('Product image timeout')),8000);
+          i.addEventListener('load',loaded);i.addEventListener('error',failed);
+          observer=new MutationObserver(()=>{if(i.hasAttribute('src')&&i.complete)loaded()});observer.observe(i,{attributes:true,attributeFilter:['src']});
+          if(i.hasAttribute('src')&&i.complete)loaded();
+        })))`);
         const shot=await run('Page.captureScreenshot',{format:'png'});
-        await writeFile('/tmp/company-layout-'+(locale?'en-':'ko-')+(route.replaceAll('/','-')||'home')+'-'+width+'.png',Buffer.from(shot.data,'base64'));
+        await writeFile('/tmp/company-layout-'+(locale?'en-':'ko-')+(route.replaceAll('/','-')||'home')+'-'+width+(card?'-card'+card:'')+'.png',Buffer.from(shot.data,'base64'));
       }
       await navigate(locale+'products/naepopquiz');
       await run('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false}); await settle();
       check(locale+'install-open',await evaluate(`(()=>{const a=document.querySelector('.product-install-action');a.focus();a.click();const d=document.querySelector('#app-install-dialog');return {ok:d.open&&d.contains(document.activeElement),open:d.open}})()`));
+      for(let index=0;index<5;index++) {
+        await run('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+        await run('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      }
+      check(locale+'install-focus-trap',await evaluate(`({ok:document.querySelector('#app-install-dialog').contains(document.activeElement)})`));
+      if(process.env.COMPANY_VERIFY_CAPTURE)await writeFile('/tmp/company-layout-'+(locale?'en':'ko')+'-install-dialog.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
       await run('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await run('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27}); await settle();
       check(locale+'install-return',await evaluate(`({ok:!document.querySelector('#app-install-dialog').open&&document.activeElement.matches('.product-install-action')&&document.body.style.overflow!=='hidden'})`));
+      check(locale+'install-back-button',await evaluate(`(()=>{document.querySelector('.product-install-action').click();document.querySelector('.install-dialog-back').click();return {ok:!document.querySelector('#app-install-dialog').open&&document.activeElement.matches('.product-install-action')}})()`));
+      await evaluate('document.querySelector(".product-install-action").click()');
+      await run('Input.dispatchMouseEvent',{type:'mousePressed',x:4,y:4,button:'left',clickCount:1});
+      await run('Input.dispatchMouseEvent',{type:'mouseReleased',x:4,y:4,button:'left',clickCount:1});await settle();
+      check(locale+'install-backdrop',await evaluate(`({ok:!document.querySelector('#app-install-dialog').open&&document.body.style.overflow!=='hidden'})`));
+      await run('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await settle();
+      check(locale+'mobile-menu',await evaluate(`(()=>{const b=document.querySelector('.menu-toggle');b.click();const open=b.getAttribute('aria-expanded')==='true'&&getComputedStyle(document.querySelector('.site-nav')).display!=='none';b.click();return {ok:open&&b.getAttribute('aria-expanded')==='false'}})()`));
+      await run('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await settle();
       await navigate(locale+'research');
       await evaluate('window.scrollTo({top:0,behavior:"instant"})');
       try {
@@ -108,10 +185,26 @@ try {
         await run('Emulation.setDeviceMetricsOverride',{width:1280/factor,height:800/factor,deviceScaleFactor:factor,mobile:false});await settle();
         check(locale+'reflow-'+factor,await evaluate('({ok:document.documentElement.scrollWidth<=innerWidth+1})'));
       }
+      await run('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      check(locale+'reduced-motion',await evaluate('({ok:getComputedStyle(document.documentElement).scrollBehavior==="auto"})'));
+      await run('Emulation.setEmulatedMedia',{features:[]});
+      await navigate(locale+'layout-missing-page');
+      check(locale+'localized-404',await evaluate(`({ok:document.documentElement.lang==='${locale?'en':'ko'}'&&document.querySelectorAll('main').length===1&&document.querySelectorAll('[data-theme-open]').length===1&&!!document.querySelector('[data-company-layout]')})`));
+      await navigate(locale+'install');
+      check(locale+'localized-install',await evaluate(`({ok:document.documentElement.lang==='${locale?'en':'ko'}'&&document.querySelector('.lang-link').getAttribute('href')==='${locale?'/install':'/en/install'}'})`));
+      await navigate(locale+'problems');
+      check(locale+'proposal-preserved',await evaluate(`(()=>{const toggle=document.querySelector('[data-problem-application-toggle]');const details=toggle.closest('details');if(details&&!details.open)details.querySelector('summary').click();toggle.click();const panel=document.getElementById(toggle.getAttribute('aria-controls')),f=panel.querySelector('form'),name=f.querySelector('input[name=name]');name.value='Layout check';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));const error=!!f.querySelector('.problem-intake-status.error')?.textContent;toggle.click();toggle.click();return {ok:error&&name.value==='Layout check'&&!panel.hidden}})()`));
+      await navigate(locale+'careers');
+      await clickNavigation('.job-row');
+      check(locale+'career-detail',await evaluate(`({ok:!!new URLSearchParams(location.search).get('job_id')&&[...document.querySelectorAll('.detail-view')].some(v=>!v.hidden)&&!document.body.innerText.includes('job_id:')})`));
+      await run('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await settle();
+      check(locale+'career-detail-mobile',await evaluate('({ok:document.documentElement.scrollWidth<=innerWidth+1})'));
+      await clickNavigation('.detail-view:not([hidden]) .back-link');
+      check(locale+'career-return',await evaluate(`({ok:!document.querySelector('#list-view').hidden&&!new URLSearchParams(location.search).has('job_id')})`));
     }
   }
   if(failures.length)process.exitCode=1;
-  console.log(JSON.stringify({mode,pages:mode==='flows'?undefined:pages.length,checks:results.length,failures:failures.length}));
+  console.log(JSON.stringify({mode,pages:['flows','navigation'].includes(mode)?undefined:pages.length,checks:results.length,failures:failures.length}));
 } catch(error) {
   failures.push({operationError:error.message});process.exitCode=1;console.error(error.message);
 } finally {

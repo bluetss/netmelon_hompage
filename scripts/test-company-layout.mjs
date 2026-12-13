@@ -1,9 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {composeCompanyPage, elements} from './company-layout.mjs';
+import {composeCompanyPage, canonicalizeLocalLinks, elements} from './company-layout.mjs';
 
 const shell = body => '<html><head></head><body><header class="site-header"></header><main>' + body + '</main></body></html>';
+test('local clean URLs preserve queries, anchors, external destinations and auth compatibility',()=>{
+  const html='<a href="../careers.html?job_id=test#detail">Job</a><a href="/en/index.html">Home</a><a href="https://example.com/file.html">External</a><a href="/__/auth/callback.html">Auth</a><script>const raw=`<a href="x.html">X</a>`;</script>';
+  const output=canonicalizeLocalLinks(html);
+  assert.ok(output.includes('href="../careers?job_id=test#detail"'));
+  assert.ok(output.includes('href="/en/"'));
+  assert.ok(output.includes('href="https://example.com/file.html"'));
+  assert.ok(output.includes('href="/__/auth/callback.html"'));
+  assert.ok(output.includes('<script>const raw=`<a href="x.html">X</a>`;</script>'));
+  assert.ok(canonicalizeLocalLinks('<a href="../careers.html">Job</a>', 'problems/example.html', new Set(['careers.html'])).includes('href="/careers"'));
+  assert.equal(canonicalizeLocalLinks('<a href="missing.html">Missing</a>', 'index.html', new Set(['index.html'])), '<a href="missing.html">Missing</a>');
+});
 test('composition preserves text, source scripts, anchors and form bindings', () => {
   const input = shell('<section id="first"><h1>Existing heading</h1><a class="story-link" href="/install">Install</a></section><section><form id="intake"><input name="email"><button class="button primary" type="submit">Send</button></form><script>const x="<section>";</script></section>');
   const result = composeCompanyPage(input, 'fixture.html');
@@ -34,6 +45,12 @@ test('the old final spacer never becomes an empty content card', () => {
   assert.equal(result.cards, 1);
   assert.ok(result.html.includes('class="story-end-spacer" aria-hidden="true" hidden'));
 });
+test('document introduction and first chapter share one readable card', () => {
+  const result = composeCompanyPage(shell('<header><h1>Title</h1></header><section>First chapter</section><section>Next chapter</section>'), 'research.html');
+  assert.equal(result.cards, 2);
+  assert.ok(result.html.includes('<div class="company-card" data-company-card><header>'));
+  assert.ok(result.html.includes('First chapter</section></div><section data-company-card>'));
+});
 test('hidden career states remain hidden and creator sidebar remains with its document', () => {
   assert.match(composeCompanyPage(shell('<section class="view" hidden>Detail</section>'), 'careers.html').html, /hidden data-company-card/);
   const input = shell('<div class="creator-layout"><aside>Menu</aside><article>Content</article></div>').replace('<main>', '<main class="creator-page">');
@@ -48,7 +65,11 @@ test('all published HTML screens share the layout; verification files are exclud
     if (/^(google|naver)/.test(page.route)) { assert.equal(page.cards, 0); continue; }
     assert.ok(page.cards > 0, page.route);
     const html = await readFile('dist/' + page.route, 'utf8');
-    assert.equal((html.match(/data-company-layout/g) || []).length, 1, page.route);
+    const nodes=[];
+    const walk=node=>{nodes.push(node);node.children.forEach(walk);};
+    walk(elements(html));
+    assert.equal(nodes.filter(n=>n.attrs&&'data-company-layout' in n.attrs).length, 1, page.route);
+    assert.equal(nodes.filter(n=>n.attrs&&'data-theme-open' in n.attrs).length, 1, page.route);
     const cssPath = html.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1];
     assert.ok(cssPath, page.route);
     assert.ok((await readFile('dist' + cssPath, 'utf8')).includes('--company-content-width'), page.route);

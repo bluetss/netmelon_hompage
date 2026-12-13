@@ -1,12 +1,36 @@
 // Same published image bindings; defer offscreen screenshots without a new user action.
 (() => {
   const images = document.querySelectorAll('img[data-site-src]');
-  const load = image => { image.src = image.dataset.siteSrc; image.removeAttribute('data-site-src'); };
+  const load = image => { if(!image.dataset.siteSrc)return; image.src = image.dataset.siteSrc; image.removeAttribute('data-site-src'); };
   if (!('IntersectionObserver' in window)) { images.forEach(load); return; }
+  const pending = new Map();
+  const stopWhenDone = () => {
+    if(pending.size)return;
+    observer.disconnect();window.removeEventListener('scroll',checkVisible);window.removeEventListener('resize',checkVisible);
+  };
+  const checkVisible = () => {
+    for(const [target,group] of pending){
+      const r=target.getBoundingClientRect();
+      if(r.bottom>=-160&&r.top<=innerHeight+160){group.forEach(load);observer.unobserve(target);pending.delete(target);}
+    }
+    stopWhenDone();
+  };
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) { load(entry.target); observer.unobserve(entry.target); }
+    for (const entry of entries) if (entry.isIntersecting) {
+      for (const image of pending.get(entry.target) || []) load(image);
+      pending.delete(entry.target); observer.unobserve(entry.target);
+    }
+    stopWhenDone();
   }, {rootMargin:'160px'});
-  images.forEach(image => observer.observe(image));
+  images.forEach(image => {
+    // An image without src can have no box yet. Its device frame has the real viewport position.
+    const target = image.closest('.app-shot') || image;
+    const bounds = target.getBoundingClientRect();
+    if (bounds.bottom >= -160 && bounds.top <= innerHeight + 160) load(image);
+    else { pending.set(target, [...(pending.get(target) || []), image]); observer.observe(target); }
+  });
+  if(pending.size){window.addEventListener('scroll',checkVisible,{passive:true});window.addEventListener('resize',checkVisible);}
+  else observer.disconnect();
 })();
 
 (() => {

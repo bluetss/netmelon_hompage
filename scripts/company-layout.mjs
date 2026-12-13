@@ -32,10 +32,31 @@ export function elements(html) {
 const has = (node, name) => (node.attrs?.class || '').split(/\s+/).includes(name);
 const descendants = node => node.children.flatMap(child => [child, ...descendants(child)]);
 
-export function composeCompanyPage(html, route) {
+export function canonicalizeLocalLinks(html, route='index.html', publishedFiles) {
+  const edits=[];
+  for (const node of descendants(elements(html))) {
+    const href=node.attrs?.href;
+    if(node.tag!=='a'||!href||/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)||/(?:auth|oauth|callback|signin|login)(?:[./_-]|$)/i.test(href))continue;
+    const resolved = publishedFiles ? new URL(href,'https://company.invalid/'+route).pathname : null;
+    if(publishedFiles&&!publishedFiles.has(resolved.slice(1)))continue;
+    const [,pathname,suffix]=href.match(/^([^?#]*)([\s\S]*)$/);
+    if(!pathname.endsWith('.html'))continue;
+    const target=resolved||pathname;
+    const clean=(target==='index.html'||target.endsWith('/index.html')) ? (target.slice(0,-10)||'./') : target.replace(/\.html$/, '');
+    const token=html.slice(node.start,node.openEnd).match(/\bhref=(["'])(.*?)\1/s);
+    if(!token)continue;
+    const pos=node.start+token.index+6;
+    edits.push({pos,end:pos+token[2].length,value:clean+suffix});
+  }
+  for(const edit of edits.sort((a,b)=>b.pos-a.pos))html=html.slice(0,edit.pos)+edit.value+html.slice(edit.end);
+  return html;
+}
+
+export function composeCompanyPage(html, route, publishedFiles) {
   if (/^(google|naver)[\w-]+\.html$/.test(route)) return {html, route, cards: 0, excluded: 'verification-file'};
   if (!html.includes('class="site-header"')) throw Error(`Company shell missing: ${route}`);
   if (html.includes('data-company-layout')) throw Error(`Layout composed twice: ${route}`);
+  html = canonicalizeLocalLinks(html, route, publishedFiles);
   const tree = elements(html);
   const all = descendants(tree);
   const main = all.find(n => n.tag === 'main');
@@ -63,7 +84,13 @@ export function composeCompanyPage(html, route) {
     cards = [main];
   } else {
     cards = children;
-    for (const node of cards) attr(node, 'data-company-card');
+    // A document introduction belongs with its first chapter, not an otherwise empty viewport.
+    if (cards[0]?.tag === 'header' && cards[1]?.tag === 'section') {
+      add(cards[0].start, '<div class="company-card" data-company-card>');
+      add(cards[1].end, '</div>');
+      for (const node of cards.slice(2)) attr(node, 'data-company-card');
+      cards = [cards[0], ...cards.slice(2)];
+    } else for (const node of cards) attr(node, 'data-company-card');
   }
   if (!cards.length) throw Error(`No content cards: ${route}`);
   for (const node of all) {

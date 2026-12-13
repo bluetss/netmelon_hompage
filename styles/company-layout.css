@@ -25,6 +25,7 @@
   min-height: calc(100svh - var(--company-header-height, var(--header-offset)));
   margin: 0; padding: var(--company-space-md) max(var(--company-gutter), calc((100% - var(--company-content-width)) / 2)) var(--company-space-xl);
   overflow: visible; background: var(--npq-color-surface-bright);
+  border-radius: var(--npq-radius-card) var(--npq-radius-card) 0 0;
   border: 0; border-top: 1px solid var(--npq-color-outline-variant); box-shadow: none;
   scroll-margin-top: var(--company-header-height, var(--header-offset));
 }
@@ -53,11 +54,15 @@
   line-height: var(--npq-type-display-large-line-height);
   letter-spacing: var(--npq-type-display-large-letter-spacing);
 }
-[data-company-page] [data-company-card] :is(h3,.creator-section h2,.policy-content h2) {
+[data-company-page] [data-company-card] :is(h3,.creator-section h2,.policy-content h2,.company-privacy-document h2) {
   font-size: var(--npq-type-title-large-font-size);
   line-height: var(--npq-type-title-large-line-height);
   letter-spacing: var(--npq-type-title-large-letter-spacing);
   font-weight: var(--npq-type-title-large-font-weight);
+}
+[data-company-page] [data-company-card] :is(.job-title,.job-row h2,.detail-section h2,.info-card h2,.structure-card h2,.contact-card h2,.ir-card h2,.ir-form-card h2) {
+  font-size: var(--npq-type-title-large-font-size); line-height: var(--npq-type-title-large-line-height);
+  letter-spacing: var(--npq-type-title-large-letter-spacing); font-weight: var(--npq-type-title-large-font-weight);
 }
 [data-company-page] [data-company-card] :is(p,li) {
   font-size: var(--npq-type-body-large-font-size);
@@ -65,6 +70,7 @@
   letter-spacing: var(--npq-type-body-large-letter-spacing);
 }
 [data-company-page] [data-company-card] p { margin-block: 0 var(--company-space-sm); }
+[data-company-page] [data-company-card] :is(.story-content,.hero-motto-copy,.product-card-copy) > :is(h1,h2,p) { margin-block: 0; }
 [data-company-page] [data-company-card] :is(.story-kicker,.research-meta,.ir-kicker) {
   font-size: var(--npq-type-body-small-font-size); line-height: var(--npq-type-body-small-line-height);
 }
@@ -82,12 +88,13 @@
   background: var(--npq-color-primary); color: var(--npq-color-on-primary); border-color: var(--npq-color-primary);
 }
 [data-company-page] [data-company-action]::after { content: none; }
+[data-company-page] [data-company-action].download-toggle::after { content: "▾"; }
 [data-company-page] [data-company-action]:hover { filter: brightness(.96); }
 [data-company-page] [data-company-action]:disabled { opacity: .6; cursor: default; }
 [data-company-page] :is(a,button,input,textarea,select):focus-visible {
-  outline: 2px solid var(--npq-color-primary); outline-offset: 4px;
+  outline: 2px solid var(--npq-color-on-primary-container); outline-offset: 4px;
 }
-[data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.problem-card) {
+[data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card) {
   text-decoration: underline; text-underline-offset: .2em;
 }
 [data-company-page] :is(.product-entry-buttons,.problem-card-actions,.ir-form-actions,.detail-actions) {
@@ -100,6 +107,7 @@
 [data-company-page] [data-company-card] .creator-contents { top: calc(var(--company-header-height, var(--header-offset)) + var(--company-space-md)); }
 [data-company-page] [data-company-card] :is(.research-section,.research-actions,.creator-section) { scroll-margin-top: calc(var(--company-header-height, var(--header-offset)) + var(--company-space-md)); }
 [data-company-page] [data-company-card] .research-intro { margin-bottom: 0; }
+[data-company-page] .company-card > .research-section { margin-top: var(--company-space-lg); padding-top: var(--company-space-lg); }
 [data-company-page] .site-footer { position: relative; z-index: 2; padding-block: var(--company-space-xl); }
 [data-company-page] .install-page { text-align: center; }
 [data-company-page] .install-page .product-install-qr { display: grid; margin: var(--company-space-md) auto; }

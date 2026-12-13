@@ -54,7 +54,7 @@ export async function optimizeSiteAssets(dist, htmlFiles) {
     let html = await readFile(path.join(dist, relative), 'utf8');
     // One stylesheet per page, including any legacy duplicate links in cascade order.
     const sheets = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>|<style\b[^>]*>[\s\S]*?<\/style>/g)];
-    let combined = '';
+    let combined = '', composition = '';
     for (const match of sheets) {
       if (match[0].startsWith('<style')) {
         if (/^<style\b[^>]*\bmedia=/.test(match[0])) throw Error('Unsupported inline media in ' + relative);
@@ -63,7 +63,15 @@ export async function optimizeSiteAssets(dist, htmlFiles) {
       }
       const href = match[0].match(/\bhref=["']([^"']+)["']/)?.[1];
       if (!href || external(href) || /\bmedia=/.test(match[0])) throw Error('Unsupported stylesheet in ' + relative);
-      combined += await css(local(href, relative));
+      const resolved = local(href, relative);
+      const rules = await css(resolved);
+      if (html.includes('data-company-page') && resolved === 'styles/company-layout.css') composition += rules;
+      else combined += rules;
+    }
+    if (html.includes('data-company-page')) {
+      if (!composition) throw Error('Company composition stylesheet missing: ' + relative);
+      // Existing page specificity cannot override the shared component contract.
+      combined = '@layer site-base {\n' + combined + '\n}\n' + composition;
     }
     if (sheets.length) {
       const href = await emit(Buffer.from(combined), 'css');
