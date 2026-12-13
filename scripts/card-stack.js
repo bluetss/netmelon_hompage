@@ -5,6 +5,15 @@
   const header=document.querySelector('.site-header');
   function update() {
     const top=header?.getBoundingClientRect().height || 76;
+    const products=cards.filter(card=>card.querySelector('.product-card-content'));
+    if(products.length) {
+      const compact=innerWidth<768;
+      const height=Math.max(120,Math.min(...products.map(card=>{
+        const copy=card.querySelector('.product-card-copy');
+        return innerHeight-top-42-(compact?copy.offsetHeight+24:0);
+      })));
+      products.forEach(card=>card.style.setProperty('--product-media-height',height+'px'));
+    }
     cards.forEach((card,index)=>{
       const content=card.querySelector('.story-content');
       const artwork=content?.querySelector('.app-shotcase, .studio-shotcase');
