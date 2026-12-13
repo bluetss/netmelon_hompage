@@ -182,68 +182,6 @@
     }
 
 
-    .careers-loading {
-      min-height: calc(100svh - 120px);
-      display: grid;
-      align-items: center;
-      padding: clamp(56px, 10vh, 120px) 0;
-    }
-
-    .careers-loading[hidden] {
-      display: none;
-    }
-
-    .careers-loading-card {
-      width: min(720px, 100%);
-      margin: 0 auto;
-      padding: clamp(28px, 5vw, 48px);
-      border: 1px solid color-mix(in srgb, var(--npq-color-outline-variant) 8%, transparent);
-      border-radius: 28px;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--npq-color-surface-container-low) 72%, transparent), var(--npq-color-surface-bright) 64%);
-      box-shadow: 0 18px 46px color-mix(in srgb, var(--npq-color-on-surface) 8%, transparent);
-      text-align: center;
-    }
-
-    .careers-loading-spinner {
-      display: inline-block;
-      width: 34px;
-      height: 34px;
-      margin-bottom: 18px;
-      border: 3px solid color-mix(in srgb, var(--npq-color-outline-variant) 18%, transparent);
-      border-top-color: var(--npq-color-outline-variant);
-      border-radius: 999px;
-      animation: careersSpin 0.8s linear infinite;
-    }
-
-    .careers-loading-eyebrow {
-      margin: 0 0 10px;
-      color: var(--npq-color-on-primary-container);
-      font-size: var(--npq-type-label-medium-font-size);
-      font-weight: var(--npq-weight-extra-bold);
-      letter-spacing: var(--npq-type-label-medium-letter-spacing);
-      text-transform: uppercase;
-      line-height: var(--npq-type-label-medium-line-height);
-    }
-
-    .careers-loading-title {
-      margin: 0;
-      color: var(--npq-color-on-surface);
-      font-size: var(--npq-type-display-small-font-size);
-      line-height: var(--npq-type-display-small-line-height);
-      letter-spacing: var(--npq-type-display-small-letter-spacing);
-    }
-
-    @keyframes careersSpin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .careers-loading-spinner {
-        animation: none;
-      }
-    }
   </style>
   <title>네트멜론 채용</title>
   <link rel="stylesheet" href="/styles/site-shell.css">
@@ -283,17 +221,7 @@
   </header>
 
   <main class="careers-main">
-    <section class="careers-loading" id="careers-loading" aria-live="polite" aria-busy="true">
-      <div class="shell">
-        <div class="careers-loading-card">
-          <span class="careers-loading-spinner" aria-hidden="true"></span>
-          <p class="careers-loading-eyebrow">NETMELON CAREERS</p>
-          <h1 class="careers-loading-title">채용 정보를 불러오는 중입니다.</h1>
-        </div>
-      </div>
-    </section>
-
-    <section class="view list-view" id="list-view" aria-live="polite" hidden>
+    <section class="view list-view" id="list-view" aria-live="polite" aria-busy="true">
       <div class="shell">
         <div class="list-hero">
           <p class="hero-eyebrow" id="hero-tagline"></p>
@@ -301,7 +229,7 @@
           <p id="hero-intro"><!-- __COMPANY_SOURCE_CAREERS_INTRO__ --></p>
         </div>
 
-        <div class="filters" role="group" aria-label="채용 공고 필터">
+        <div class="filters" data-careers-ready hidden role="group" aria-label="채용 공고 필터">
           <label class="sr-only" for="search-input">포지션 검색</label>
           <input id="search-input" type="search" placeholder="포지션명 또는 키워드 검색">
 
@@ -312,11 +240,11 @@
           <select id="type-filter"></select>
         </div>
 
-        <p class="job-count"><strong id="job-count">0</strong>개 의 포지션이 열려있어요.</p>
+        <p class="job-count" data-careers-ready hidden><strong id="job-count">0</strong>개 의 포지션이 열려있어요.</p>
         <div class="job-list" id="job-list"></div>
         <div class="empty-state" id="empty-state" hidden>조건에 맞는 포지션이 없습니다.</div>
 
-        <section class="list-info" aria-label="채용 기준 정보">
+        <section class="list-info" data-careers-ready hidden aria-label="채용 기준 정보">
           <article class="info-card">
             <h2>우리가 찾는 사람</h2>
             <ul id="traits-list"></ul>
@@ -495,7 +423,7 @@
       };
 
       const CAREERS_COLLECTION = "careers_jobs";
-      const careersLoading = document.getElementById("careers-loading");
+      const careersReadyContent = document.querySelectorAll("[data-careers-ready]");
       const listView = document.getElementById("list-view");
       const detailView = document.getElementById("detail-view");
       const heroTagline = document.getElementById("hero-tagline");
@@ -543,11 +471,9 @@
       const problemId = params.get("problem_id");
       const previewAllowed = ["company-dev.netmelonai.com", "app-dev.naepopquiz.com", "npq-company-dev.web.app", "localhost", "127.0.0.1"].includes(window.location.hostname) || /^npq-company-dev--[a-z0-9-]+\.web\.app$/.test(window.location.hostname);
 
-      const hideLoading = () => {
-        if (careersLoading) {
-          careersLoading.hidden = true;
-          careersLoading.setAttribute("aria-busy", "false");
-        }
+      const completeDataLoad = (hasData = true) => {
+        listView.setAttribute("aria-busy", "false");
+        careersReadyContent.forEach((element) => { element.hidden = !hasData; });
       };
 
       const isValidLink = (value) => /^https?:\/\//i.test(value) || /^mailto:/i.test(value);
@@ -1093,7 +1019,7 @@
       };
 
       const renderDetail = (data, job) => {
-        hideLoading();
+        completeDataLoad();
         listView.hidden = true;
         detailView.hidden = false;
         applyDesktop.hidden = true;
@@ -1168,7 +1094,7 @@
       };
 
       const renderList = (data) => {
-        hideLoading();
+        completeDataLoad();
         listView.hidden = false;
         detailView.hidden = true;
         document.title = "네트멜론 채용";
@@ -1246,7 +1172,7 @@
       };
 
       const renderError = () => {
-        hideLoading();
+        completeDataLoad(false);
         listView.hidden = false;
         detailView.hidden = true;
         heroTagline.hidden = true;
@@ -1256,7 +1182,7 @@
         heroIntro.textContent = "잠시 후 다시 시도해 주세요.";
         jobList.innerHTML = "";
         emptyState.hidden = false;
-        emptyState.textContent = "데이터 로드 오류";
+        emptyState.textContent = "채용 공고를 불러오지 못했습니다.";
         if (technologySection) technologySection.hidden = true;
       };
 
