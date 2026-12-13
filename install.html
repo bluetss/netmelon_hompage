@@ -29,22 +29,41 @@
       letter-spacing: var(--npq-type-reading-compact-letter-spacing);
     }
   </style>
-  <link rel="stylesheet" href="/styles/site-shell.css">
+  <link rel="stylesheet" href="/styles/company.css">
+  <style>
+    .install-page { width: min(100% - 40px, 640px); text-align: center; padding-block: 32px; }
+    .install-page h1 { font-size: var(--npq-type-headline-large-font-size); line-height: var(--npq-type-headline-large-line-height); }
+    .install-page p { font-size: var(--npq-type-body-large-font-size); line-height: var(--npq-type-body-large-line-height); }
+    .install-page .product-install-qr { display: grid; margin: 24px auto; }
+    .install-page .product-entry-buttons { justify-content: center; }
+  </style>
 </head>
 <body>
-  <h1>내팝퀴즈 설치 페이지로 이동하는 중입니다.</h1>
+  <main class="install-page">
+    <h1 id="install-title">내팝퀴즈 설치</h1>
+    <p id="install-guide">휴대폰으로 QR 코드를 스캔하거나 앱스토어를 선택하세요.</p>
+    <figure class="product-install-qr"><img src="/images/qr_install.png" width="160" height="160" alt="Naepopquiz installation QR"><figcaption>Naepopquiz</figcaption></figure>
+    <div class="product-entry-buttons">
+      <a class="story-link" href="https://apple.co/4ez9nji">App Store</a>
+      <a class="story-link" href="https://play.google.com/store/apps/details?id=com.netmelon.naepopquiz">Google Play</a>
+      <a class="story-link" id="install-web" data-app-homepage-link href="https://naepopquiz.com/">웹 둘러보기</a>
+    </div>
+  </main>
   <script>
     const IOS_URL = "https://apple.co/4ez9nji";
     const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.netmelon.naepopquiz";
-    const WEB_FALLBACK = "https://naepopquiz.com/";
     const ua = navigator.userAgent.toLowerCase();
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en';
+      document.getElementById('install-title').textContent = 'Get Naepopquiz';
+      document.getElementById('install-guide').textContent = 'Scan the QR code with your phone or choose an app store.';
+      document.getElementById('install-web').textContent = 'Explore the web app';
+    }
 
     if (ua.includes("iphone") || ua.includes("ipad")) {
       location.replace(IOS_URL);
     } else if (ua.includes("android")) {
       location.replace(ANDROID_URL);
-    } else {
-      location.replace(WEB_FALLBACK);
     }
   </script>
 </body>

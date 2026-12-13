@@ -1,5 +1,6 @@
 import {readFile, writeFile, mkdir, readdir} from 'node:fs/promises';
 import path from 'node:path';
+import {productEntryActions} from './product-entry-actions.mjs';
 export async function splitProductPages(root) {
   for (const prefix of ['', 'en/']) {
     const file=path.join(root,prefix,'index.html');
@@ -33,6 +34,7 @@ export async function splitProductPages(root) {
       if(item.isDirectory())await links(f);
       else if(item.name.endsWith('.html')){
         let s=await readFile(f,'utf8');
+        s=productEntryActions(path.relative(root,f).split(path.sep).join('/'),s);
         const en=path.relative(root,f).startsWith('en/');
         s=s.replace(/href="(?:\/en)?\/?#naepopquiz-app"/g,'href="/'+(en?'en/':'')+'products/naepopquiz"');
         if(s.includes('class="narrative-card-stack"'))s=s.replace('</body>', '<script src="/scripts/card-stack.js" defer></script></body>');
