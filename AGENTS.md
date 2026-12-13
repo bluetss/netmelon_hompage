@@ -20,7 +20,15 @@ Changes to `.github/*`, `.gitleaks.toml`, `.gitleaksignore`,
 `.pre-commit-config.yaml`, `.gitignore`, `tools/verify_no_secrets.sh`, and
 `AGENTS.md` are allowed for development governance.
 
-## Validation
+## Company design maintenance map
+
+- Start with [design principles](docs/design/principles.md), [components](docs/design/components.md), [page types](docs/design/page-types.md), [motion](docs/design/motion.md) and [maintenance](docs/design/maintenance.md).
+- Page contracts: `contracts/company-pages.json` and its schema. Build and verification consume the same contract. Add a declared route/source before publishing a new screen.
+- App Dart is the token source; generated CSS is not a second editable registry. Keep Korean/English content and existing form/link identities.
+- Use `npm run catalog:company` after the staging build for local state examples; do not publish the development catalog or automatically approve visual baselines.
+- Full implementation scope and acceptance: `docs/design/IMPLEMENTATION_PLAN.ko.md`. Do not reinterpret surveyed libraries as required dependencies.
+
+## Required checks
 
 Run `bash tools/verify_no_secrets.sh`, `npm run check`, and
 `git diff --check`.

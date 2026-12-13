@@ -892,7 +892,7 @@ async function checkOpenProblemsAndCareers() {
     assert(Boolean(title), file + " is missing a browser title.");
     assert(!title.includes("|"), file + " browser title must not contain a pipe suffix: " + title);
   }
-  for (const file of ["careers.html", "careers.template.html"]) {
+  for (const file of ["careers.html", "careers.template.html", "scripts/careers-ko.js"]) {
     const source = await read(file);
     assert(!/document\.title\s*=\s*`[^`]*\|/.test(source), file + " must not add a pipe suffix at runtime.");
   }
@@ -945,12 +945,13 @@ async function checkOpenProblemsAndCareers() {
     "learning-content-lead": ["founding-conversation-learning-scientist"],
     "creator-supply": ["conversation-content-producer-pd", "english-speaking-content-contributor"],
   };
-  const careersTemplate = await read("careers.template.html");
+  const careersRuntime = await read("scripts/careers-ko.js");
+  const careersTemplate = (await read("careers.template.html")) + careersRuntime;
   assert(careersTemplate.includes('params.get("problem_id")'), "Careers must accept an exact problem_id filter.");
   assert(careersTemplate.includes("mappedPrimaryProblemIds(job).includes(problemId)"), "Careers problem filtering must use only Primary mappings.");
   assert(careersTemplate.includes('"app-dev.naepopquiz.com"'), "Careers staging preview must allow the app-dev custom domain.");
   assert(careersTemplate.includes('"company-dev.netmelonai.com"'), "Careers staging preview must allow the canonical company-dev custom domain.");
-  const careersPage = await read("careers.html");
+  const careersPage = (await read("careers.html")) + careersRuntime;
   assert(careersPage.includes('"app-dev.naepopquiz.com"'), "Generated careers staging preview must allow the app-dev custom domain.");
   assert(careersPage.includes('"company-dev.netmelonai.com"'), "Generated careers staging preview must allow the canonical company-dev custom domain.");
   const problemIntakeScript = await read("scripts/problem-intake.js");

@@ -1,5 +1,6 @@
 // Run only inside npq browser run, against the owned Windows Chrome target.
 import {readFile, writeFile} from 'node:fs/promises';
+import {installArtifactFixture} from './company-artifact-fixture.mjs';
 const endpoint = process.env.NPQ_BROWSER_CDP_ENDPOINT;
 if (!endpoint) throw Error('Managed Chrome required');
 const {webSocketDebuggerUrl} = await (await fetch(endpoint + '/json/version')).json();
@@ -28,11 +29,13 @@ const evaluate=async expression=>{
   return result.result.value;
 };
 const failures=[], results=[];
+let artifact;
 const release=JSON.parse(await readFile('dist/release-manifest.json','utf8'));
 const mode=['flows','navigation'].includes(process.env.COMPANY_VERIFY_MODE)?process.env.COMPANY_VERIFY_MODE:process.env.COMPANY_VERIFY_SWEEP==='1'?'resize':process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1'?'synthetic':'browser';
 const base=process.env.COMPANY_VERIFY_ORIGIN || 'http://127.0.0.1:4174';
 // Minimized/background Chrome may suspend requestAnimationFrame entirely.
 const settle=()=>new Promise(resolve=>setTimeout(resolve,200));
+const captureFrame=async()=>{if(process.env.COMPANY_VERIFY_CAPTURE!=='0')await run('Page.captureScreenshot',{format:'jpeg',quality:1});};
 async function waitForCareerContent() {
   await evaluate(`new Promise((resolve,reject)=>{
     const ready=()=>document.querySelector('#list-view')?.getAttribute('aria-busy')!=='true';
@@ -71,7 +74,7 @@ async function historyBack() {
   try {
     await evaluate('history.back()');
     await returned;
-    await run('Page.captureScreenshot',{format:'jpeg',quality:1});
+    await captureFrame();
     await settle();await waitForCareerContent();
   } finally {
     clearTimeout(timer);events.delete('Page.loadEventFired');events.delete('Page.frameNavigated');
@@ -79,6 +82,11 @@ async function historyBack() {
 }
 try {
   await run('Page.enable');
+  if(process.env.COMPANY_VERIFY_ARTIFACT==='1')artifact=await installArtifactFixture(run,events);
+  if(new URL(base).hostname==='127.0.0.1') {
+    await run('Network.enable');
+    await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
+  }
   const manifest=JSON.parse(await readFile('dist/layout-manifest.json','utf8'));
   const requested=process.env.COMPANY_VERIFY_ROUTES?.split(',');
   const pages=manifest.filter(p=>p.cards>0&&(!requested||requested.includes(p.route)));
@@ -91,7 +99,7 @@ try {
       await run('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
       // Background/minimized Chrome can defer resize delivery until rendering.
       // Request a real frame before measuring; do not synthesize product events.
-      await run('Page.captureScreenshot',{format:'jpeg',quality:1});
+      await captureFrame();
       await settle();
       if(process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1') await evaluate('window.dispatchEvent(new Event("resize"))');
       const result=await evaluate(`(()=>{
@@ -194,7 +202,12 @@ try {
       await navigate(locale+'research');
       await evaluate('window.scrollTo({top:0,behavior:"instant"})');
       try {
-        await run('Input.dispatchMouseEvent',{type:'mouseWheel',x:800,y:600,deltaX:0,deltaY:650}); await settle();
+        // Navigation/viewport changes need a rendered hit-test tree before a
+        // real wheel event. Never replace this gesture with scripted scrolling.
+        await captureFrame();
+        await run('Input.dispatchMouseEvent',{type:'mouseMoved',x:800,y:600});
+        await run('Input.dispatchMouseEvent',{type:'mouseWheel',x:800,y:600,deltaX:0,deltaY:650});
+        await captureFrame(); await settle();
         check(locale+'wheel-scroll',await evaluate('({ok:scrollY>0,scrollY})'));
       } catch(error) {check(locale+'wheel-scroll',{ok:false,blocked:error.message});}
       await evaluate('window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"})'); await settle();
@@ -220,7 +233,7 @@ try {
       await navigate(locale+'problems');
       check(locale+'proposal-preserved',await evaluate(`(()=>{const toggle=document.querySelector('[data-problem-application-toggle]');const details=toggle.closest('details');if(details&&!details.open)details.querySelector('summary').click();toggle.click();const panel=document.getElementById(toggle.getAttribute('aria-controls')),f=panel.querySelector('form'),name=f.querySelector('input[name=name]');name.value='Layout check';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));const error=!!f.querySelector('.problem-intake-status.error')?.textContent;toggle.click();toggle.click();return {ok:error&&name.value==='Layout check'&&!panel.hidden}})()`));
       await navigate(locale+'careers');
-      await clickNavigation('.job-row');
+      await clickNavigation('#job-list a.job-row[href]');
       check(locale+'career-detail',await evaluate(`({ok:!!new URLSearchParams(location.search).get('job_id')&&[...document.querySelectorAll('.detail-view')].some(v=>!v.hidden)&&!document.body.innerText.includes('job_id:')})`));
       await run('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await settle();
       check(locale+'career-detail-mobile',await evaluate('({ok:document.documentElement.scrollWidth<=innerWidth+1})'));
@@ -233,7 +246,9 @@ try {
 } catch(error) {
   failures.push({operationError:error.message});process.exitCode=1;console.error(error.message);
 } finally {
-  await writeFile('/tmp/company-layout-'+mode+'-results.json',JSON.stringify({base,syntheticResize:process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1',sourceCommit:release.sourceCommit,sourceDirty:release.sourceDirty,results,failures},null,2));
+  if(artifact){await artifact.complete();if(artifact.receipt.failures.length){process.exitCode=1;failures.push({artifactFailures:artifact.receipt.failures});}}
+  await writeFile('/tmp/company-layout-'+mode+'-results.json',JSON.stringify({base,captureEnabled:process.env.COMPANY_VERIFY_CAPTURE!=='0',artifact:artifact?.receipt,syntheticResize:process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1',sourceCommit:release.sourceCommit,sourceDirty:release.sourceDirty,results,failures},null,2));
   try {await run('Emulation.clearDeviceMetricsOverride');} catch(error) {console.error('Owned tab cleanup: '+error.message);process.exitCode=1;}
+  try {await run('Network.setBlockedURLs',{urls:[]});} catch {}
   ws.close();
 }

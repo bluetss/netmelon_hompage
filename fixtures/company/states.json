@@ -1,0 +1,8 @@
+{
+  "locales": {
+    "ko": {"title":"컴포넌트 검증", "item":"긴 제목과 여러 줄 본문이 있는 항목의 읽기 순서와 줄바꿈을 확인합니다", "body":"한 줄과 여러 줄의 길이가 달라도 같은 역할의 서체와 간격을 사용합니다.", "empty":"조건에 맞는 공고가 없습니다.", "error":"채용 공고를 불러오지 못했습니다."},
+    "en": {"title":"Component verification", "item":"A deliberately long item title for checking wrapping and reading order at narrow viewport widths", "body":"The same semantic typography and spacing apply to short and long content.", "empty":"No positions match these filters.", "error":"We could not load the open positions."}
+  },
+  "states":["loading","success","empty","error","cancelled"],
+  "longUrl":"https://example.invalid/a-very-long-reference-path-for-reflow-checking-without-a-network-request"
+}

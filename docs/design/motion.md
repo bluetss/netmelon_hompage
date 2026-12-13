@@ -1,0 +1,17 @@
+# 동작과 정적 대체
+
+기존 승인된 카드 겹침만 유지한다. 새로운 입장 애니메이션·3D·스크롤 가로채기·상시 timer는 추가하지 않는다.
+
+| 조건 | 동작 |
+| --- | --- |
+| 기본 | 실제 resize/이미지 load/font ready/문서 복귀/hidden 변경에서 카드 높이 측정, 긴 카드 끝까지 읽은 뒤 다음 카드와 footer |
+| 동작 감소 | 모든 카드 relative, hold 제거, 부드러운 스크롤·shimmer 없음 |
+| 키보드 Tab | 해당 문서에서 정적 흐름을 유지해 이전 카드 focus가 가려지지 않음; 포인터를 누르는 순간 레이아웃을 바꿔 클릭 대상이 이동하지 않음 |
+| JS 없음/로딩 실패 | 기본 relative 카드, footer 정상; 효과 적용 전 콘텐츠를 숨기지 않음 |
+| JS 없음의 메뉴·접수 | 기존 메뉴를 native 링크로 모두 제공하고 동작할 수 없는 메뉴/테마 버튼·API 양식을 숨김. 기존 footer 이메일 문의는 유지하며 개인 입력이 기본 GET query로 전송되지 않게 함 |
+| CSS sticky 미지원 | relative 대체, 동일 DOM·링크 |
+| 채용 loading | 실제 대기 동안 1.6s transform shimmer; success/error 후 제거; reduced motion은 정적 placeholder |
+
+효과를 위해 원본 크기·읽기 폭·사용자 입력을 변경하지 않는다. scroll/resize 소비는 화면 갱신용이며 서버·DB 조회를 실행하지 않는다. no progress 자기 재예약·주기 검사 없음.
+
+성능은 viewport matrix와 이미지 비율·overflow·layout shift 관찰로 검사한다. 실험실 측정은 실제 사용자 p75 Core Web Vitals 또는 보조기술 실기기 인증과 다르며 이를 완료로 주장하지 않는다.

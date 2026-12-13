@@ -1,3 +1,4 @@
+import {componentRole} from './company-contracts.mjs';
 /** Build-time composition. Keep source text, form bindings and raw scripts intact. */
 const VOID = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 
@@ -32,6 +33,20 @@ export function elements(html) {
 const has = (node, name) => (node.attrs?.class || '').split(/\s+/).includes(name);
 const descendants = node => node.children.flatMap(child => [child, ...descendants(child)]);
 
+/** The JSON-backed legal renderer consumes the same roles as static documents.
+ * Preserve the publisher's body, IDs, links and locale keys; only add view roles. */
+export function annotateDocumentContent(content) {
+  const open='<article class="policy-content">';
+  let wrapped=open+content+'</article>';
+  const edits=[];
+  for(const node of descendants(elements(wrapped))) {
+    const role=componentRole(node);
+    if(role&&!('data-company-component' in node.attrs))edits.push({pos:node.openEnd-1,value:` data-company-component="${role}"`});
+  }
+  for(const {pos,value} of edits.sort((a,b)=>b.pos-a.pos))wrapped=wrapped.slice(0,pos)+value+wrapped.slice(pos);
+  return wrapped.slice(open.length,-'</article>'.length);
+}
+
 export function canonicalizeLocalLinks(html, route='index.html', publishedFiles) {
   const edits=[];
   for (const node of descendants(elements(html))) {
@@ -52,7 +67,7 @@ export function canonicalizeLocalLinks(html, route='index.html', publishedFiles)
   return html;
 }
 
-export function composeCompanyPage(html, route, publishedFiles) {
+export function composeCompanyPage(html, route, publishedFiles, contract) {
   if (/^(google|naver)[\w-]+\.html$/.test(route)) return {html, route, cards: 0, excluded: 'verification-file'};
   if (!html.includes('class="site-header"')) throw Error(`Company shell missing: ${route}`);
   if (html.includes('data-company-layout')) throw Error(`Layout composed twice: ${route}`);
@@ -70,13 +85,13 @@ export function composeCompanyPage(html, route, publishedFiles) {
   // The shared final hold replaces the former Company-only empty spacer.
   for (const node of all.filter(n => has(n, 'story-end-spacer'))) attr(node, 'hidden');
   attr(body, 'data-company-page');
-  attr(main, 'data-company-layout');
+  attr(main, 'data-company-layout' + (contract ? ` data-company-type="${contract.pageType}" data-company-loading="${contract.loading}"` : ''));
   let cards = [];
   // Only transparent page containers are expanded; nested articles and forms stay intact.
   const select = parent => parent.children.flatMap(n =>
     has(n, 'story-scroll') || has(n, 'ir-flow') ? select(n) : [n]);
   const children = select(main).filter(n => !['script', 'style'].includes(n.tag) && !has(n, 'story-end-spacer'));
-  const whole = has(main, 'creator-page') || has(main, 'legal-page') || has(main, 'install-page') ||
+  const whole = contract ? contract.outerLayout === 'document-card' : has(main, 'creator-page') || has(main, 'legal-page') || has(main, 'install-page') ||
     children.some(n => !['section', 'article', 'header', 'div'].includes(n.tag));
   if (whole) {
     add(main.openEnd, '<div class="company-card" data-company-card>');
@@ -94,6 +109,8 @@ export function composeCompanyPage(html, route, publishedFiles) {
   }
   if (!cards.length) throw Error(`No content cards: ${route}`);
   for (const node of all) {
+    const role=componentRole(node);
+    if(role && !('data-company-component' in node.attrs)) attr(node, `data-company-component="${role}"`);
     if (node.tag !== 'a' && node.tag !== 'button') continue;
     const classes = (node.attrs.class || '').split(/\s+/);
     const action = classes.some(c => ['story-link', 'creator-button', 'apply-button', 'button',

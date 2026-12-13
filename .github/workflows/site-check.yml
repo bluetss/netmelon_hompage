@@ -23,3 +23,6 @@ jobs:
 
       - name: Run release checks
         run: npm run check
+
+      - name: Check staging composition and page contracts
+        run: npm run check:layout

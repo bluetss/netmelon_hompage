@@ -45,7 +45,7 @@
 }
 [data-company-page] [data-company-card] :is(.hero-motto-copy, .story-content) { gap: var(--company-space-sm); }
 [data-company-page] [data-company-card] > :first-child { margin-top: 0; }
-[data-company-page] [data-company-card] :is(h1,h2) {
+[data-company-page] [data-company-card] [data-company-component="section-title"] {
   font-family: var(--npq-font-family-base);
   font-size: var(--npq-type-headline-large-font-size);
   line-height: var(--npq-type-headline-large-line-height);
@@ -53,15 +53,11 @@
   font-weight: var(--npq-type-headline-large-font-weight);
   margin-block: 0 var(--company-space-sm); max-width: none; overflow-wrap: anywhere;
 }
-[data-company-page] [data-company-card] :is(h3,.policy-content h2,.company-privacy-document h2) {
+[data-company-page] [data-company-card] :is([data-company-component="item-title"],.job-title,.job-row h2) {
   font-size: var(--npq-type-title-large-font-size);
   line-height: var(--npq-type-title-large-line-height);
   letter-spacing: var(--npq-type-title-large-letter-spacing);
   font-weight: var(--npq-type-title-large-font-weight);
-}
-[data-company-page] [data-company-card] :is(.job-title,.job-row h2,.detail-section h2,.info-card h2,.structure-card h2,.contact-card h2,.ir-card h2,.ir-form-card h2) {
-  font-size: var(--npq-type-title-large-font-size); line-height: var(--npq-type-title-large-line-height);
-  letter-spacing: var(--npq-type-title-large-letter-spacing); font-weight: var(--npq-type-title-large-font-weight);
 }
 [data-company-page] [data-company-card] :is(p,li) {
   font-size: var(--npq-type-body-large-font-size);
@@ -99,7 +95,7 @@
 :root:not([data-theme="dark"]) [data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card):hover {
   color: var(--npq-color-on-primary-container);
 }
-[data-company-page] :is(.product-entry-buttons,.problem-card-actions,.ir-form-actions,.detail-actions) {
+[data-company-page] [data-company-component="action-group"] {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
 }
 [data-company-page] [data-company-card] .product-card-content { min-height: 0; }
@@ -154,7 +150,7 @@
   border: 0; border-top: 1px solid var(--npq-color-outline-variant);
   border-radius: 0; box-shadow: none; background: transparent;
 }
-[data-company-page] [data-company-layout] :is(.list-info,.technology-grid,.problem-detail-grid,.compact-grid,.message-grid,.principle-grid,.contact-grid) {
+[data-company-page] [data-company-layout] [data-company-component="item-list"] {
   display: grid; grid-template-columns: minmax(0,1fr); gap: 0;
 }
 [data-company-page] [data-company-layout] .company-core-value-grid {
@@ -226,7 +222,7 @@
   .product-card-content { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "media"; }
   .product-install-qr { display: none; }
   .product-detail-page .site-header .download-menu { display: none; }
-  [data-company-page] [data-company-card] :is(h1,h2) {
+  [data-company-page] [data-company-card] [data-company-component="section-title"] {
     font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height);
     letter-spacing: var(--npq-type-headline-small-letter-spacing);
   }
@@ -238,6 +234,17 @@
   [data-company-page] .skeleton-line::after { animation: none; }
   html { scroll-behavior: auto; }
   [data-company-page] *, [data-company-page] *::before, [data-company-page] *::after {
-    animation-duration: .01ms !important; transition-duration: .01ms !important;
+    animation: none !important; transition: none !important;
   }
+}
+
+/* A keyboard reader and reduced-motion reader use the same normal document flow.
+   No sticky layer may cover the focused link or field in an earlier card. */
+[data-company-page].company-keyboard-navigation .company-stack-ready [data-company-card] {
+  position: relative; top: auto; margin-bottom: 0;
+}
+[data-company-page].company-keyboard-navigation [data-company-layout]::after { height: 0; }
+@media(prefers-reduced-motion:reduce) {
+  [data-company-page] .company-stack-ready [data-company-card] { position: relative; top: auto; margin-bottom: 0; }
+  [data-company-page] [data-company-layout]::after { height: 0; }
 }

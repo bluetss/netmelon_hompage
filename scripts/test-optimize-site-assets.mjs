@@ -11,6 +11,7 @@ async function fixture(run) {
   try {
     for(const dir of ['images','styles','scripts']) await mkdir(path.join(root,dir));
     await put('styles/base.css', ':root{--npq-color-primary:#00BFA5}');
+    await put('styles/company-noscript.css', '.site-nav{display:flex}');
     await put('styles/page.css', '@import url("./base.css");.menu{mask:url(../images/menu.svg)}');
     await put('images/menu.svg', '<svg>same-icon</svg>');
     await put('images/logo.svg', '<svg>same-logo</svg>');
@@ -52,6 +53,9 @@ test('retains exact screenshot binding, dimensions, alt and no-JS fallback',asyn
   assert.equal(result.deferredImages,1);
   assert.match(html,/<img data-site-src="https:\/\/example.invalid\/screen.png" width="100" height="200" alt="screen" loading="lazy" decoding="async">/);
   assert.match(html,/<noscript><img src="https:\/\/example.invalid\/screen.png"/);
+  assert.match(html,/<noscript><style>img\[data-site-src\]\{display:none!important\}<\/style><\/noscript>/);
+  const css=html.match(/href="\/(assets\/[^"]+\.css)"/)[1];
+  assert.ok(!(await readFile(path.join(root,css),'utf8')).includes('img[data-site-src]'), 'No-JS fallback must not hide live JS images');
 }));
 
 test('shared token changes invalidate the content-addressed CSS URL',async()=>fixture(async(root,put)=>{
@@ -100,4 +104,6 @@ test('company composition sits outside the legacy page cascade layer',async()=>f
   assert.ok(css.startsWith('@layer site-base {'));
   assert.ok(css.includes('.page .nested .shared-action{color:red}'));
   assert.ok(css.endsWith('}\n.shared-action{color:green}'));
+  assert.ok(!css.includes('.site-nav{display:flex}'), 'No-JS navigation stays out of the live cascade');
+  assert.match(html,/<noscript><style>[\s\S]*\.site-nav\{display:flex\}[\s\S]*<\/style><\/noscript>/);
 }));

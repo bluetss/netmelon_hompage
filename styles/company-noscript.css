@@ -1,0 +1,10 @@
+/* Used only inside <noscript>, never in the normal cascade. Existing links
+   remain native links; unavailable JS controls must not look actionable. */
+[data-company-page] .site-header { position: relative; }
+[data-company-page] .site-header .shell { flex-wrap: wrap; }
+[data-company-page] .site-nav {
+  display: flex !important; position: static; flex-direction: row; flex-wrap: wrap;
+  width: 100%; max-height: none; gap: var(--company-space-xs); margin: 0; padding: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+[data-company-page] :is(.mobile-actions,.web-theme-trigger,form) { display: none !important; }

@@ -2,6 +2,7 @@
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {createHash} from 'node:crypto';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -139,8 +140,8 @@ function normalizeAnnouncementEmptyState(companySource) {
 }
 
 function buildMetaComment(announcements) {
-  const generatedAt = new Date().toISOString();
-  return `<!-- Company announcements generated at build time: count=${announcements.length}, generatedAt=${generatedAt} -->`;
+  const sourceHash = createHash('sha256').update(JSON.stringify(announcements)).digest('hex');
+  return `<!-- Company announcements generated at build time: count=${announcements.length}, sourceHash=${sourceHash} -->`;
 }
 
 function buildSchema(announcements) {

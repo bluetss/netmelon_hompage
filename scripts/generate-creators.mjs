@@ -1,3 +1,4 @@
+import {overview} from './company-overview.mjs';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -50,7 +51,9 @@ ${footer}
 <script src="${prefix}scripts/site-shell.js" defer></script>
 </body></html>
 `;
- await writeFile(path.join(root,locale==='en'?'en/creators.html':'creators.html'),html);
+ const target=locale==='en'?'en/creators.html':'creators.html';
+ const identity=JSON.parse(await readFile(path.join(root,'data/company-source.'+locale+'.json'),'utf8')).identity;
+ await writeFile(path.join(root,target),overview(target,html,identity));
 }
 // Keep this product-specific guide out of company-level navigation.
 // Existing English snapshots get the same links without republishing CMS text.
