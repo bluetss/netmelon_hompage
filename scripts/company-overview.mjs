@@ -33,6 +33,9 @@ export function overview(file, html, identity) {
       t('네트멜론은 외국어로 직접 말하고 싶은 사람들을 위해 음성 기술과 개인별 훈련 추천, 콘텐츠 제작 도구를 개발합니다. 내팝퀴즈 구독을 중심으로 크리에이터와 함께 다양한 언어권에 훈련 콘텐츠를 제공하는 사업을 키워갑니다.', 'Netmelon develops speech technology, personalized recommendations and creation tools for people who want to speak another language. Our growth strategy combines Naepopquiz subscriptions with creator partnerships to reach more language communities.') + '</p>');;
   }
   if (page === 'creators.html') {
+    html = html.replace(/<aside class="creator-contents">[\s\S]*?<\/aside>/, '');
+    html = html.replace(/<section class="creator-section" id="([^"]+)"><h2>(.*?)<\/h2>([\s\S]*?)<\/section>/g,
+      '<details class="creator-section creator-topic" id="$1" name="creator-guide"><summary>$2</summary><div class="creator-topic-body">$3</div></details>');
     html = html.replace(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/, '');
     html = html.replace(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/, nav => nav.replaceAll(' class="is-current"', '').replace(/(<a)( href="(?:\/en)?\/creators")/, '$1 class="is-current"$2'));
   }

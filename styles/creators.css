@@ -31,3 +31,8 @@ body {background:var(--surface);}
 .creator-page details p {margin:12px 0 0;}
 @media(max-width:900px){.creator-layout{grid-template-columns:minmax(0,1fr);gap:28px;}.creator-contents{position:static;border-bottom:1px solid var(--line);padding-bottom:24px;}.creator-page h1{font-size:var(--npq-type-headline-medium-font-size);line-height:var(--npq-type-headline-medium-line-height);}.creator-page{padding-top:24px;}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+.creator-layout:has(.creator-topic) { grid-template-columns: minmax(0, 1fr); }
+.creator-topic > summary { cursor: pointer; padding: 16px 0; font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); font-weight: var(--npq-weight-bold); }
+.creator-topic-body { padding-top: 16px; }
+.creator-topic > summary:focus-visible { outline: 2px solid var(--npq-color-primary); outline-offset: 4px; }
