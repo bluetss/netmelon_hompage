@@ -86,9 +86,8 @@ assert(manifest.origins?.studio === expectedAppLandingOrigin, "release manifest 
 
 for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.html"]) {
   const source = await readFile(path.join(DIST, relativePath), "utf8");
-  const links = [...source.matchAll(/<a\b[^>]*data-studio-entry[^>]*href="([^"]+)"/g)];
-  assert(links.length > 0 && links.every(match => match[1] === expectedAppLandingOrigin + "/studio"),
-    `${relativePath} Studio CTA must target the unified staging product.`);
+  const pageContent=source.match(/<main\b[\s\S]*?<\/main>/)?.[0] || '';
+  assert((pageContent.match(/class="story-link product-install-action"/g)||[]).length===1 && !pageContent.includes('data-studio-entry') && !pageContent.includes('product-install-qr'), `${relativePath} must have one installation action with choices in the dialog.`);
   assert(!source.includes('id="home-hero-lines"') && source.includes('id="naepopquiz-studio"'), `${relativePath} must contain product details without the company slogan.`);
 }
 for (const prefix of ['', 'en/']) {

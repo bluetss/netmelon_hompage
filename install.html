@@ -40,6 +40,7 @@
 </head>
 <body>
   <main class="install-page">
+    <p><a class="story-link" id="install-back" href="/products/naepopquiz">돌아가기</a></p>
     <h1 id="install-title">내팝퀴즈 설치</h1>
     <p id="install-guide">휴대폰으로 QR 코드를 스캔하거나 앱스토어를 선택하세요.</p>
     <figure class="product-install-qr"><img src="/images/qr_install.png" width="160" height="160" alt="Naepopquiz installation QR"><figcaption>Naepopquiz</figcaption></figure>
@@ -58,7 +59,15 @@
       document.getElementById('install-title').textContent = 'Get Naepopquiz';
       document.getElementById('install-guide').textContent = 'Scan the QR code with your phone or choose an app store.';
       document.getElementById('install-web').textContent = 'Experience on the web';
+      document.getElementById('install-back').textContent = 'Go back';
+      document.getElementById('install-back').href = '/en/products/naepopquiz';
     }
+    document.getElementById('install-back').addEventListener('click', event => {
+      if(event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+      if(document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+        event.preventDefault(); history.back();
+      }
+    });
 
     if (ua.includes("iphone") || ua.includes("ipad")) {
       location.replace(IOS_URL);
