@@ -11,7 +11,8 @@ export function productEntryActions(file, html) {
       const title=card.match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/)?.[1];
       const copy=card.match(/<p id="home-(?:app|studio)-copy">([\s\S]*?)<\/p>/)?.[1];
       const figure=card.match(/<figure[^>]*data-asset-id="[^"]+"[\s\S]*?<\/figure>/)?.[0] || '';
-      const buttons=studio?'':'<div class="product-entry-buttons">'+group.match(/<a class="story-link product-install-action"[\s\S]*?<\/a>/)[0]+'</div>';
+      const action=studio?'<a class="story-link product-studio-action" data-studio-entry href="https://naepopquiz.com/studio">'+(en?'Open Studio':'스튜디오 사용하기')+'</a>':group.match(/<a class="story-link product-install-action"[\s\S]*?<\/a>/)[0];
+      const buttons='<div class="product-entry-buttons">'+action+'</div>';
       const content='<div class="story-content product-card-content"><div class="product-card-copy"><h2 id="home-'+(studio?'studio':'app')+'-title">'+title+'</h2><p id="home-'+(studio?'studio':'app')+'-copy">'+copy+'</p>'+buttons+'</div><div class="product-card-media">'+figure+'</div></div>';
       html=html.replace(card,card.replace(/(<(?:article|section)[^>]*>)[\s\S]*$/, '$1'+content+'</'+tag+'>'));
     }

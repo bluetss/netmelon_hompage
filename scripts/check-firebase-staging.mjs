@@ -87,7 +87,9 @@ assert(manifest.origins?.studio === expectedAppLandingOrigin, "release manifest 
 for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.html"]) {
   const source = await readFile(path.join(DIST, relativePath), "utf8");
   const pageContent=source.match(/<main\b[\s\S]*?<\/main>/)?.[0] || '';
-  assert((pageContent.match(/class="story-link product-install-action"/g)||[]).length===1 && !pageContent.includes('data-studio-entry') && !pageContent.includes('product-install-qr'), `${relativePath} must have one installation action with choices in the dialog.`);
+  assert((pageContent.match(/class="story-link product-install-action"/g)||[]).length===1 && !pageContent.includes('product-install-qr'), `${relativePath} must have one installation action with choices in the dialog.`);
+  const studioLinks=[...pageContent.matchAll(/<a\b[^>]*data-studio-entry[^>]*href="([^"]+)"/g)];
+  assert(studioLinks.length===1 && studioLinks[0][1]===expectedAppLandingOrigin+'/studio', `${relativePath} must expose the unified Studio entry.`);
   assert(!source.includes('id="home-hero-lines"') && source.includes('id="naepopquiz-studio"'), `${relativePath} must contain product details without the company slogan.`);
 }
 for (const prefix of ['', 'en/']) {

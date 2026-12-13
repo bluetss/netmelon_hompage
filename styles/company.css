@@ -2374,3 +2374,12 @@ body.ir-request-page {
 .install-dialog-back { min-height: 48px; padding: 12px 18px; border: 1px solid var(--npq-color-outline-variant); border-radius: var(--npq-radius-button); background: var(--npq-color-surface-container-low); color: var(--npq-color-on-surface); font: inherit; font-size: var(--npq-type-title-small-font-size); cursor: pointer; white-space: nowrap; }
 .install-dialog-back:focus-visible { outline: 2px solid var(--npq-color-primary); outline-offset: 4px; }
 .install-dialog .product-install-qr { margin: 24px auto 0; }
+
+.product-entry-buttons .product-studio-action {
+  background: var(--npq-color-primary);
+  color: var(--npq-color-on-primary);
+  border-color: var(--npq-color-primary);
+}
+@media(max-width:767px) {
+  .product-detail-page .site-header .download-menu { display: none; }
+}
