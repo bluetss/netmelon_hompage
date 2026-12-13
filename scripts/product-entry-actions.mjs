@@ -15,7 +15,7 @@ export function productEntryActions(file, html) {
       const buttons=actions.match(/<div class="product-entry-buttons">[\s\S]*?<\/div>/)[0];
       const qr=actions.match(/<figure class="product-install-qr">[\s\S]*?<\/figure>/)[0];
       const guide=studio?'<a class="product-card-guide" href="/'+(en?'en/':'')+'creators">'+(en?'Creator guide':'크리에이터 활용 안내')+'</a>':'';
-      const content='<div class="story-content product-card-content"><div class="product-card-copy"><h2 id="home-'+(studio?'studio':'app')+'-title">'+title+'</h2><p id="home-'+(studio?'studio':'app')+'-copy">'+copy+'</p>'+buttons+guide+'</div><div class="product-card-media">'+figure+'</div><aside class="product-card-install">'+qr+'</aside></div>';
+      const content='<div class="story-content product-card-content"><div class="product-card-copy"><h2 id="home-'+(studio?'studio':'app')+'-title">'+title+'</h2><p id="home-'+(studio?'studio':'app')+'-copy">'+copy+'</p>'+buttons+'<aside class="product-card-install">'+qr+'</aside>'+guide+'</div><div class="product-card-media">'+figure+'</div></div>';
       html=html.replace(card,card.replace(/(<(?:article|section)[^>]*>)[\s\S]*$/, '$1'+content+'</'+tag+'>'));
     }
   }

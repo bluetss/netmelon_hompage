@@ -2319,8 +2319,8 @@ body.ir-request-page {
 .narrative-card-stack .product-overview { padding-bottom: 24px; }
 .narrative-card-stack .product-card-content {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(240px,320px) 180px;
-  grid-template-areas: "copy media install";
+  grid-template-columns: minmax(0,1fr) minmax(240px,320px);
+  grid-template-areas: "copy media";
   gap: 24px;
   align-items: start;
   min-height: calc(100svh - var(--header-offset) - 24px);
@@ -2333,7 +2333,7 @@ body.ir-request-page {
 .product-card-media { grid-area: media; height: var(--product-media-height, calc(100svh - var(--header-offset) - 42px)); display: flex; align-items: flex-start; justify-content: center; min-width: 0; }
 .narrative-card-stack .product-card-media .app-shot { position: relative; inset: auto; height: 100%; width: fit-content; max-width: 100%; box-sizing: border-box; transform: none; }
 .narrative-card-stack .product-card-media .app-shot img { height: 100%; max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.product-card-install { grid-area: install; justify-self: end; }
+.product-card-install { align-self: flex-start; }
 .product-entry-buttons .story-link {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 12px 18px; margin: 0;
@@ -2348,10 +2348,14 @@ body.ir-request-page {
 .product-entry-buttons .story-link:hover { filter: brightness(.96); }
 .product-entry-buttons .story-link:focus-visible { outline: 2px solid var(--npq-color-primary); outline-offset: 4px; }
 @media(min-width:768px) and (max-width:1099px) {
-  .narrative-card-stack .product-card-content { grid-template-columns: minmax(0,1fr) minmax(200px,280px); grid-template-areas: "copy media" "install media"; }
+  .narrative-card-stack .product-card-content { grid-template-columns: minmax(0,1fr) minmax(200px,280px); grid-template-areas: "copy media"; }
   .product-card-install { justify-self: start; }
 }
 @media(max-width:767px) {
   .narrative-card-stack .product-card-content { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "media"; }
   .product-card-install { display: none; }
+}
+
+@media(min-width:768px) {
+  .product-entry-actions { flex-direction: column; align-items: flex-start; }
 }

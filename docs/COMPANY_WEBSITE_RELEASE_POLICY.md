@@ -166,3 +166,5 @@ clean, publicIntakeConfigured=false, company/app-dev/통합 Studio origin을 가
 
 ### 제품 카드 공통 구성
 앱·스튜디오 카드는 product-entry-actions의 같은 렌더링 구조와 product-card-content 레이아웃을 사용한다. 제목·설명·버튼, 스크린샷, 설치 QR을 분리한다. 넓은 화면의 스크린샷 높이는 QR·설명 높이로 줄이지 않고 카드 가용 높이로 계산하며 두 카드에 동일하게 적용한다. 태블릿은 같은 구조를 두 열로, 모바일은 QR 없이 단일 열로 배치한다. 설치와 웹/스튜디오 버튼은 같은 product-entry-buttons 컴포넌트 및 정본 토큰을 사용한다.
+
+사용자 후속 지정에 따라 데스크톱 QR은 액션 버튼 바로 아래에 둔다. 제품 두 카드는 왼쪽 설명·버튼·QR, 오른쪽 스크린샷의 두 열을 공유한다. QR은 스크린샷의 세로 높이 계산에서 계속 분리한다.
