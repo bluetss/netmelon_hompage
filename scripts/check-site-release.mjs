@@ -1253,7 +1253,7 @@ async function checkCreatorHierarchy() {
     assert(!home.includes('id="training-features"') && !home.includes('class="story-end-spacer"'), prefix + "product must end without a feature list or spacer");
     assert((home.match(/id="home-hero-lines"/g) || []).length === 1, prefix + "single home introduction required");
     assert((company.match(/class="company-core-value-card"/g) || []).length === 5, prefix + "five core values required");
-    assert((problems.match(/<dt>/g) || []).length >= 6 && problems.indexOf('id="customer-problems"') >= 0 && problems.indexOf('id="customer-problems"') < problems.indexOf('class="problem-card-list"'), prefix + "customer problems must precede collaboration");
+    assert(!problems.includes("customer-problems"), prefix + "removed section must remain absent");
     assert(ir.includes("data-business") && ir.includes('id="ir-request-form"'), prefix + "business and IR contact required");
     for (const [name, source] of [["home", home], ["guide", guide]]) {
       const nav = source.match(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
