@@ -419,7 +419,6 @@ function renderHomePage(source) {
     "        </div>",
     "      </article>",
     "",
-    '      <div class="story-end-spacer" aria-hidden="true"></div>',
     "    </section>",
     "  </main>",
   ].join("\n");

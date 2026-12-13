@@ -1,13 +1,4 @@
 // Shared final rendering for the Korean templates and English snapshots.
-const features = [
-  ['쉐도잉', '문장을 듣고 소리와 리듬에 맞춰 따라 말합니다.', 'Shadowing', 'Listen to a sentence and speak along with its rhythm.'],
-  ['훈련 콘텐츠', '단어와 구동사, 숙어부터 회화와 상황별 리허설까지 골라 훈련합니다.', 'Training content', 'Choose words, phrasal verbs, idioms, conversations or scenario rehearsals.'],
-  ['개인화 훈련', '훈련 기록을 살펴보고 더 익히고 싶은 표현을 다시 말합니다.', 'Personal training', 'Use your training history to revisit expressions you want to master.'],
-  ['훈련 에이전트', '지난 훈련을 바탕으로 재훈련할 내용을 추천받습니다.', 'Training agent', 'Get suggestions for what to revisit based on past sessions.'],
-  ['퀴즈', '익힌 표현을 스스로 떠올리고 답을 확인합니다.', 'Quizzes', 'Recall expressions and check your answers.'],
-  ['챌린지룸', '다른 사람과 목표를 정하고 함께 훈련합니다.', 'Challenge rooms', 'Set goals and train with others.'],
-  ['크리에이터', '직접 만든 훈련 콘텐츠를 채널에서 공유합니다.', 'Creators', 'Share your own training material on your channel.'],
-];
 const problems = [
   ['아는 표현도 입 밖으로 나오지 않을 때', '듣고 따라 말한 뒤, 단서 없이 표현을 떠올려 말하는 훈련을 연구합니다.', 'When familiar words escape you', 'We study how speaking along and then recalling phrases without prompts can help.'],
   ['시간을 들여도 성과가 불분명할 때', '어떤 간격으로 몇 번 반복해야 표현을 오래 기억하는지 살펴봅니다.', 'When progress is hard to gauge', 'We examine how the timing and frequency of repetition affect recall.'],
@@ -39,8 +30,6 @@ export function overview(file, html, identity) {
     const text = home ? identity.freedomStatement : identity.companyIntroBody;
     const links = home ? '<p class="overview-links"><a href="' + prefix + '/company">' + t('회사소개', 'About') + '</a><a href="' + prefix + '/research">' + t('말하기 훈련 연구', 'Speaking research') + '</a></p>' : '';
     html = html.replace(/<\/h1>(?:<p class="overview-copy">.*?<\/p>)?(?:<p class="overview-links">.*?<\/p>)?/, '</h1><p class="overview-copy">' + text + '</p>' + links);
-    if (home) html = html.replace(/(?:<section id="training-features"[\s\S]*?<\/section>)?(?=<section class="product-feature" id="naepopquiz-studio")/,
-      '<section id="training-features" class="product-feature"><h3>' + t('주요 기능', 'Training features') + '</h3>' + list(features, en) + '</section>');
   }
   if (page === 'problems.html') {
     html = html.replace(/<h1>.*?<\/h1>\s*<p class="problems-hero-copy">.*?<\/p>/,

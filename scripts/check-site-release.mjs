@@ -846,7 +846,7 @@ async function checkSharedSiteShell() {
   assert(companyTemplate.includes('class="story-section magnetic-section career-panel company-history-panel"'), "company.template.html must render history in an index-style sticky story section.");
   assert(!companyTemplate.includes("company-notices-panel"), "company.template.html must not render the removed notices section.");
   assert(!companyTemplate.includes("__COMPANY_NOTICES_"), "company.template.html must not include removed notice injection markers.");
-  assert(companyTemplate.includes('class="story-end-spacer"'), "company.template.html must use the same end spacer as index.html.");
+  assert(companyTemplate.includes('class="story-end-spacer"'), "company.template.html must retain the company slide spacer.");
   assert(!companyTemplate.includes("company-detail-page"), "company.template.html must not use the legacy company detail body class.");
   assert(!companyTemplate.includes("company-slide"), "company.template.html must not use the legacy company slide layout.");
   assert(!companyTemplate.includes("company-end-spacer"), "company.template.html must not use the legacy company end spacer.");
@@ -1250,7 +1250,8 @@ async function checkCreatorHierarchy() {
     const problems = await read(prefix + "problems.html");
     const company = await read(prefix + "company.html");
     const ir = await read(prefix + "ir.html");
-    assert((home.match(/id="training-features"/g) || []).length === 1 && home.includes(prefix ? "Training agent" : "훈련 에이전트"), prefix + "training features missing");
+    assert(!home.includes('id="training-features"') && !home.includes('class="story-end-spacer"'), prefix + "product must end without a feature list or spacer");
+    assert((home.match(/id="home-hero-lines"/g) || []).length === 1, prefix + "single home introduction required");
     assert((company.match(/class="company-core-value-card"/g) || []).length === 5, prefix + "five core values required");
     assert((problems.match(/<dt>/g) || []).length >= 6 && problems.indexOf('id="customer-problems"') >= 0 && problems.indexOf('id="customer-problems"') < problems.indexOf('class="problem-card-list"'), prefix + "customer problems must precede collaboration");
     assert(ir.includes("data-business") && ir.includes('id="ir-request-form"'), prefix + "business and IR contact required");

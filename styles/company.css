@@ -2214,6 +2214,9 @@ body.ir-request-page {
 }
 
 /* Product content stays in normal flow so its feature and documentation remain reachable. */
+/* The home and product links share a document. Only the home entry shows the introduction. */
+main:has(.product-overview) > .hero-motto { position: static; }
+main:has(.product-overview:target, .product-overview :target) > .hero-motto { display: none; }
 .product-overview { position: relative; overflow: visible; padding-bottom: 48px; }
 .product-feature { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--npq-color-outline-variant); scroll-margin-top: calc(var(--header-offset) + 16px); }
 .product-feature h3 { margin: 0 0 16px; font-size: var(--npq-type-headline-medium-font-size); line-height: var(--npq-type-headline-medium-line-height); }
