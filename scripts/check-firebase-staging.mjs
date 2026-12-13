@@ -61,10 +61,12 @@ for (const relativePath of files.filter((name) => name.endsWith(".html") || name
 for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
   const source = await readFile(path.join(DIST, relativePath), "utf8");
   if (source.includes('class="site-header"')) {
-    const header = source.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] || '';
+    // HTML serialized inside a script is not an additional rendered control.
+    const markup = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const header = markup.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] || '';
     assert(!header.includes('data-theme-open'), `${relativePath} appearance must not be in the header.`);
-    assert((source.match(/data-theme-open/g) || []).length === 1, `${relativePath} must have one footer appearance control.`);
-    assert(/<nav class="footer-links"[^>]*>[\s\S]*?data-theme-open[\s\S]*?<\/nav>/.test(source), `${relativePath} appearance must share the footer utility links.`);
+    assert((markup.match(/data-theme-open/g) || []).length === 1, `${relativePath} must have one footer appearance control.`);
+    assert(/<nav class="footer-links"[^>]*>[\s\S]*?data-theme-open[\s\S]*?<\/nav>/.test(markup), `${relativePath} appearance must share the footer utility links.`);
   }
   if (!source.includes('id="ir-request-form"') && !source.includes('class="problem-application-form"')) continue;
   const prefix = "../".repeat(relativePath.split("/").length - 1);
@@ -74,7 +76,7 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
 const manifest = JSON.parse(await readFile(path.join(DIST, "release-manifest.json"), "utf8"));
 const companyPrivacy = await readFile(path.join(DIST, "company-privacy.html"), "utf8");
 const privacyContact = await readFile(path.join(DIST, "privacy-contact.html"), "utf8");
-assert(companyPrivacy.includes('href="privacy-contact.html"'), "Company privacy policy must link to its contact page.");
+assert(companyPrivacy.includes('href="/privacy-contact"'), "Company privacy policy must link to its canonical contact page.");
 assert(privacyContact.includes('href="/company-privacy"'), "Privacy contact page must link back to the company privacy policy.");
 assert(manifest.schemaId === "npq.company_site_release.v1", "release manifest schema is invalid.");
 assert(manifest.environment === "staging", "release manifest must target staging.");

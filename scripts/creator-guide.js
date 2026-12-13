@@ -6,7 +6,11 @@
   const wide = matchMedia('(min-width: 768px)');
   let selected = sections.find(s => '#'+s.id === location.hash)?.id || sections[0]?.id;
   function render() {
-    for (const section of sections) section.hidden = wide.matches && section.id !== selected;
+    for (const section of sections) {
+      section.hidden = false;
+      section.setAttribute('data-creator-panel', '');
+      section.toggleAttribute('data-creator-selected', section.id === selected);
+    }
     for (const link of links) {
       if (wide.matches && link.hash === '#'+selected) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

@@ -42,6 +42,9 @@ body {background:var(--surface);}
 .creator-context { color: var(--npq-color-on-surface-variant); }
 .creator-features > div { padding-block: 16px; border-bottom: 1px solid var(--npq-color-outline-variant); }
 .creator-section[hidden] { display: none; }
+@media(min-width:768px) {
+  [data-creator-panel]:not([data-creator-selected]) { display: none; }
+}
 @media(max-width:767px) {
   .creator-layout { display: block; }
   .creator-contents { display: none; }

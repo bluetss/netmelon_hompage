@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
+import { composeCompanyPage, composeUtilityShell, composeNotFound } from './company-layout.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -182,14 +183,41 @@ await writeFile(
 
 const {splitProductPages} = await import('./split-product-pages.mjs');
 await splitProductPages(DIST);
+const referenceShell = await readFile(path.join(DIST, 'index.html'), 'utf8');
+const englishShell = await readFile(path.join(DIST, 'en/index.html'), 'utf8');
+await writeFile(path.join(DIST, '404.html'), composeNotFound(referenceShell), 'utf8');
+await writeFile(path.join(DIST, 'en/404.html'), composeNotFound(englishShell, true), 'utf8');
+for (const utility of ['install.html', 'data-deletion.html']) {
+  const target = path.join(DIST, utility);
+  const source = (await readFile(target, 'utf8'))
+    .replace("fetchJsonData('data-deletion.json')", "fetchJsonData('/data-deletion.json')")
+    .replace("fetchJsonData('translations.json')", "fetchJsonData('/translations.json')")
+    .replaceAll("urlParams.get('lang') === 'en'", "(urlParams.get('lang') === 'en' || location.pathname.startsWith('/en/'))")
+    .replace("new URLSearchParams(location.search).get('lang') === 'en'", "(new URLSearchParams(location.search).get('lang') === 'en' || location.pathname.startsWith('/en/'))");
+  const route = utility.replace(/\.html$/, '');
+  const ko = composeUtilityShell(source, referenceShell)
+    .replace(/(<a class="lang-link" href=")[^"]+/, '$1/en/' + route)
+    .replace('</head>', `<script>if(new URLSearchParams(location.search).get('lang')==='en')location.replace('/en/${route}'+location.search)</script></head>`);
+  const en = composeUtilityShell(source.replace('<html lang="ko">', '<html lang="en">'), englishShell)
+    .replace(/(<a class="lang-link" href=")[^"]+/, '$1/' + route);
+  await writeFile(target, ko, 'utf8');
+  await writeFile(path.join(DIST, 'en', utility), en, 'utf8');
+}
 const htmlFiles = await listHtmlFiles();
+const publishedFiles = new Set(htmlFiles);
+const layoutPages = [];
 for (const relativePath of htmlFiles) {
   const html = await readFile(path.join(DIST, relativePath), "utf8");
   if (html.includes('id="ir-request-form"') || html.includes('class="problem-application-form"')) {
     await injectRuntimeConfig(relativePath);
   }
   await injectPublicLinks(relativePath);
+  const target = path.join(DIST, relativePath);
+  const page = composeCompanyPage(await readFile(target, 'utf8'), relativePath, publishedFiles);
+  await writeFile(target, page.html, 'utf8');
+  layoutPages.push({...page, html: undefined});
 }
+await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPages, null, 2) + '\n');
 
 await writeFile(
   path.join(DIST, "robots.txt"),
@@ -198,6 +226,18 @@ await writeFile(
 );
 
 const assetOptimization = await optimizeSiteAssets(DIST, htmlFiles);
+// Hosting serves the root 404 for every unknown path. Reuse the already optimized
+// English shell in place, preserving the missing URL and its real HTTP 404 status.
+const englishError = await readFile(path.join(DIST, 'en/404.html'), 'utf8');
+const errorFragments = {
+  '.site-header': englishError.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0],
+  main: englishError.match(/<main\b[\s\S]*?<\/main>/)?.[0],
+  '.site-footer': englishError.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0],
+};
+if (Object.values(errorFragments).some(value => !value)) throw Error('Localized 404 shell missing');
+const errorScript = `<script>if(location.pathname.startsWith('/en/')){document.documentElement.lang='en';document.title='Page not found | Netmelon';for(const [selector,html] of Object.entries(${JSON.stringify(errorFragments).replaceAll('<', '\\u003c')}))document.querySelector(selector).outerHTML=html}</script>`;
+const rootError = path.join(DIST, '404.html');
+await writeFile(rootError, (await readFile(rootError, 'utf8')).replace('</body>', errorScript + '</body>'), 'utf8');
 
 const companySource = await readJson("data/company-source.ko.json");
 const openProblems = await readJson("data/company-open-problems.ko.json");

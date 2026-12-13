@@ -90,3 +90,14 @@ test('preserves inline overrides between stylesheet links in their exact cascade
   assert.ok(css.indexOf('color:red')<css.indexOf('color:blue'));
   assert.ok(!html.includes('<style'));
 }));
+
+test('company composition sits outside the legacy page cascade layer',async()=>fixture(async(root,put)=>{
+  await put('styles/company-layout.css','.shared-action{color:green}');
+  await put('index.html','<body data-company-page><link rel="stylesheet" href="styles/page.css"><style>.page .nested .shared-action{color:red}</style><link rel="stylesheet" href="styles/company-layout.css"></body>');
+  await optimizeSiteAssets(root,['index.html']);
+  const html=await readFile(path.join(root,'index.html'),'utf8');
+  const css=await readFile(path.join(root,html.match(/href="\/([^"]+)/)[1]),'utf8');
+  assert.ok(css.startsWith('@layer site-base {'));
+  assert.ok(css.includes('.page .nested .shared-action{color:red}'));
+  assert.ok(css.endsWith('}\n.shared-action{color:green}'));
+}));
