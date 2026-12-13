@@ -16,10 +16,20 @@
   const downloadToggle = document.querySelector(".download-toggle");
   const downloadDropdown = document.querySelector(".download-dropdown");
   if (!header || !menuToggle || !nav) return;
+  const english = document.documentElement.lang.startsWith('en');
+  const route = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  nav.querySelectorAll('a:not(.lang-link)').forEach(link => {
+    const destination = new URL(link.href).pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    const current = destination !== '/' && (route === destination || route.startsWith(destination + '/'));
+    link.classList.toggle('is-current', current);
+    if (current) link.setAttribute('aria-current', route === destination ? 'page' : 'true');
+    else link.removeAttribute('aria-current');
+  });
 
   const closeMenu = () => {
     header.classList.remove("menu-open");
     menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute('aria-label', english ? 'Open menu' : '메뉴 열기');
   };
 
   const closeDownloadMenu = () => {
@@ -38,6 +48,7 @@
     closeDownloadMenu();
     header.classList.toggle("menu-open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? (english ? 'Close menu' : '메뉴 닫기') : (english ? 'Open menu' : '메뉴 열기'));
   });
 
   if (downloadToggle) {
@@ -71,6 +82,10 @@
 
   document.addEventListener("keydown", (event) => {
     if (document.querySelector('.web-theme-dialog[open]')) return;
-    if (event.key === "Escape") closeAllMenus();
+    if (event.key === "Escape") {
+      const open = header.classList.contains('menu-open');
+      closeAllMenus();
+      if (open) menuToggle.focus({preventScroll:true});
+    }
   });
 })();

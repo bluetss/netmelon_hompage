@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
+import { composeCompanyPage, composeUtilityShell, composeNotFound } from './company-layout.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -182,14 +183,40 @@ await writeFile(
 
 const {splitProductPages} = await import('./split-product-pages.mjs');
 await splitProductPages(DIST);
+const referenceShell = await readFile(path.join(DIST, 'index.html'), 'utf8');
+const englishShell = await readFile(path.join(DIST, 'en/index.html'), 'utf8');
+await writeFile(path.join(DIST, '404.html'), composeNotFound(referenceShell), 'utf8');
+await writeFile(path.join(DIST, 'en/404.html'), composeNotFound(englishShell, true), 'utf8');
+for (const utility of ['install.html', 'data-deletion.html']) {
+  const target = path.join(DIST, utility);
+  const source = (await readFile(target, 'utf8'))
+    .replace("fetchJsonData('data-deletion.json')", "fetchJsonData('/data-deletion.json')")
+    .replace("fetchJsonData('translations.json')", "fetchJsonData('/translations.json')")
+    .replaceAll("urlParams.get('lang') === 'en'", "(urlParams.get('lang') === 'en' || location.pathname.startsWith('/en/'))")
+    .replace("new URLSearchParams(location.search).get('lang') === 'en'", "(new URLSearchParams(location.search).get('lang') === 'en' || location.pathname.startsWith('/en/'))");
+  const route = utility.replace(/\.html$/, '');
+  const ko = composeUtilityShell(source, referenceShell)
+    .replace(/(<a class="lang-link" href=")[^"]+/, '$1/en/' + route)
+    .replace('</head>', `<script>if(new URLSearchParams(location.search).get('lang')==='en')location.replace('/en/${route}'+location.search)</script></head>`);
+  const en = composeUtilityShell(source.replace('<html lang="ko">', '<html lang="en">'), englishShell)
+    .replace(/(<a class="lang-link" href=")[^"]+/, '$1/' + route);
+  await writeFile(target, ko, 'utf8');
+  await writeFile(path.join(DIST, 'en', utility), en, 'utf8');
+}
 const htmlFiles = await listHtmlFiles();
+const layoutPages = [];
 for (const relativePath of htmlFiles) {
   const html = await readFile(path.join(DIST, relativePath), "utf8");
   if (html.includes('id="ir-request-form"') || html.includes('class="problem-application-form"')) {
     await injectRuntimeConfig(relativePath);
   }
   await injectPublicLinks(relativePath);
+  const target = path.join(DIST, relativePath);
+  const page = composeCompanyPage(await readFile(target, 'utf8'), relativePath);
+  await writeFile(target, page.html, 'utf8');
+  layoutPages.push({...page, html: undefined});
 }
+await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPages, null, 2) + '\n');
 
 await writeFile(
   path.join(DIST, "robots.txt"),
