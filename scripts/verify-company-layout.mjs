@@ -104,24 +104,25 @@ try {
         const smallActions=actions.filter(a=>a.getBoundingClientRect().height<47).length;
         const narrowCards=cards.filter(c=>Math.abs(c.getBoundingClientRect().width-document.querySelector('[data-company-layout]').getBoundingClientRect().width)>2).length;
         const invalidImages=[...document.querySelectorAll('.product-card-media img[src]')].filter(i=>i.complete&&!i.naturalWidth).length;
+        const badCreatorStudioActions=!!document.querySelector('.creator-document')&&document.querySelectorAll('.creator-document a.creator-button.primary').length!==1;
         const root=getComputedStyle(document.documentElement);
         const token=name=>{const v=root.getPropertyValue('--npq-type-'+name+'-font-size').trim();if(!/^[0-9.]+(?:rem|px)$/.test(v))throw Error('Unresolved font token: '+name);return parseFloat(v)*(v.endsWith('rem')?parseFloat(root.fontSize):1)};
         const buttonRadius=parseFloat(root.getPropertyValue('--npq-radius-button'));
         if(!Number.isFinite(buttonRadius))throw Error('Unresolved button radius token');
         const headings=[...document.querySelectorAll('[data-company-card] :is(h1,h2,h3)')];
         const badTypography=headings.filter(n=>{
-          const nested=n.tagName==='H3'||n.matches('.job-title')||n.tagName==='H2'&&n.closest('.creator-section,.policy-content,.company-privacy-document,.job-row,.detail-section,.info-card,.structure-card,.contact-card,.ir-card,.ir-form-card');
-          const role=n.tagName==='H1'&&n.closest('.hero-motto-copy')?(innerWidth<768?'display-small':'display-large'):nested?'title-large':innerWidth<768?'headline-small':'headline-large';
+          const nested=n.tagName==='H3'||n.matches('.job-title')||n.tagName==='H2'&&n.closest('.policy-content,.company-privacy-document,.job-row,.detail-section,.info-card,.structure-card,.contact-card,.ir-card,.ir-form-card');
+          const role=nested?'title-large':innerWidth<768?'headline-small':'headline-large';
           return Math.abs(parseFloat(getComputedStyle(n).fontSize)-token(role))>.2||getComputedStyle(n).fontFamily!==getComputedStyle(document.body).fontFamily;
         }).length;
         const badPadding=cards.filter(c=>Math.abs(parseFloat(getComputedStyle(c).paddingTop)-24)>1).length;
         const badControls=actions.filter(a=>Math.abs(parseFloat(getComputedStyle(a).fontSize)-token('title-small'))>.2||Math.abs(parseFloat(getComputedStyle(a).borderTopLeftRadius)-buttonRadius)>1).length;
         const stops=cards.map(c=>({actual:parseFloat(getComputedStyle(c).top),expected:Math.min(header.offsetHeight,innerHeight-c.offsetHeight),height:c.offsetHeight}));
         const badStops=stops.filter(s=>!Number.isFinite(s.actual)||Math.abs(s.actual-s.expected)>2);
-        return {overflow,cards:cards.length,badCards,narrowCards,badTypography,badPadding,badControls,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
+        return {overflow,cards:cards.length,badCards,narrowCards,badTypography,badPadding,badControls,badCreatorStudioActions,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
       })()`);
       results.push({route:page.route,width,height,...result});
-      if(result.overflow>1||result.badCards||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
+      if(result.overflow>1||result.badCards||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badCreatorStudioActions||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
     }
     console.log(JSON.stringify({route:page.route,checked:viewports.length,failures:failures.filter(f=>f.route===page.route)}));
   }

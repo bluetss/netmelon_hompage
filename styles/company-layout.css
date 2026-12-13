@@ -53,12 +53,7 @@
   font-weight: var(--npq-type-headline-large-font-weight);
   margin-block: 0 var(--company-space-sm); max-width: none; overflow-wrap: anywhere;
 }
-[data-company-page] [data-company-card] .hero-motto-copy h1 {
-  font-size: var(--npq-type-display-large-font-size);
-  line-height: var(--npq-type-display-large-line-height);
-  letter-spacing: var(--npq-type-display-large-letter-spacing);
-}
-[data-company-page] [data-company-card] :is(h3,.creator-section h2,.policy-content h2,.company-privacy-document h2) {
+[data-company-page] [data-company-card] :is(h3,.policy-content h2,.company-privacy-document h2) {
   font-size: var(--npq-type-title-large-font-size);
   line-height: var(--npq-type-title-large-line-height);
   letter-spacing: var(--npq-type-title-large-letter-spacing);
@@ -173,10 +168,6 @@
   [data-company-page] [data-company-card] :is(h1,h2) {
     font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height);
     letter-spacing: var(--npq-type-headline-small-letter-spacing);
-  }
-  [data-company-page] [data-company-card] .hero-motto-copy h1 {
-    font-size: var(--npq-type-display-small-font-size); line-height: var(--npq-type-display-small-line-height);
-    letter-spacing: var(--npq-type-display-small-letter-spacing);
   }
   [data-company-page] [data-company-card] .hero-motto-copy { padding-inline: 0; }
   [data-company-page] .product-entry-buttons { width: 100%; }
