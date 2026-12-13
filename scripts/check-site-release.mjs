@@ -391,7 +391,9 @@ async function checkCompanyAssets() {
         assert(startIndex >= 0 && endIndex >= 0, `${targetFile} is missing ${renderSlot.slotId} asset markers.`);
         if (startIndex >= 0 && endIndex >= 0) {
           const segment = targetHtml.slice(startIndex + renderSlot.startMarker.length, endIndex);
-          const renderedIds = [...segment.matchAll(/data-asset-id="([^"]+)"/g)].map((match) => clean(match[1]));
+          const relocated = renderSlot.slotId === 'company.index.product_screens'
+            ? targetHtml.match(/<div class="studio-shot-track">\s*(<figure class="app-shot shot-2"[\s\S]*?<\/figure>)/)?.[1] || '' : '';
+          const renderedIds = [...(segment + relocated).matchAll(/data-asset-id="([^"]+)"/g)].map((match) => clean(match[1]));
           const expectedIds = Array.isArray(slots[renderSlot.slotId])
             ? slots[renderSlot.slotId].map((reference) => clean(reference?.assetId))
             : [];
@@ -812,8 +814,8 @@ async function checkSharedSiteShell() {
   const headerNavLabels = Array.from(headerNav.matchAll(/<a(?:\b|__)[^>]*>([\s\S]*?)<\/a>/gi))
     .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
   assert(
-    headerNavLabels.join("|") === "회사소개|풀고 있는 문제|제품소개|리서치|크리에이터|채용|IR|회사 공고|ENGLISH",
-    `partials/site-header.html global nav must be exactly 회사소개, 풀고 있는 문제, 제품소개, 리서치, 크리에이터, 채용, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
+    headerNavLabels.join("|") === "회사소개|제품소개|풀고 있는 문제|리서치|채용|크리에이터|IR|회사 공고|ENGLISH",
+    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 풀고 있는 문제, 리서치, 채용, 크리에이터, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
   );
 
   for (const route of forbiddenHeaderRoutes) {
@@ -846,7 +848,7 @@ async function checkSharedSiteShell() {
   assert(companyTemplate.includes('class="story-section magnetic-section career-panel company-history-panel"'), "company.template.html must render history in an index-style sticky story section.");
   assert(!companyTemplate.includes("company-notices-panel"), "company.template.html must not render the removed notices section.");
   assert(!companyTemplate.includes("__COMPANY_NOTICES_"), "company.template.html must not include removed notice injection markers.");
-  assert(companyTemplate.includes('class="story-end-spacer"'), "company.template.html must use the same end spacer as index.html.");
+  assert(companyTemplate.includes('class="story-end-spacer"'), "company.template.html must retain the company slide spacer.");
   assert(!companyTemplate.includes("company-detail-page"), "company.template.html must not use the legacy company detail body class.");
   assert(!companyTemplate.includes("company-slide"), "company.template.html must not use the legacy company slide layout.");
   assert(!companyTemplate.includes("company-end-spacer"), "company.template.html must not use the legacy company end spacer.");
@@ -1250,9 +1252,10 @@ async function checkCreatorHierarchy() {
     const problems = await read(prefix + "problems.html");
     const company = await read(prefix + "company.html");
     const ir = await read(prefix + "ir.html");
-    assert((home.match(/id="training-features"/g) || []).length === 1 && home.includes(prefix ? "Training agent" : "훈련 에이전트"), prefix + "training features missing");
+    assert(!home.includes('id="training-features"') && !home.includes('class="story-end-spacer"'), prefix + "product must end without a feature list or spacer");
+    assert((home.match(/id="home-hero-lines"/g) || []).length === 1, prefix + "single home introduction required");
     assert((company.match(/class="company-core-value-card"/g) || []).length === 5, prefix + "five core values required");
-    assert((problems.match(/<dt>/g) || []).length >= 6 && problems.indexOf('id="customer-problems"') >= 0 && problems.indexOf('id="customer-problems"') < problems.indexOf('class="problem-card-list"'), prefix + "customer problems must precede collaboration");
+    assert(!problems.includes("customer-problems"), prefix + "removed section must remain absent");
     assert(ir.includes("data-business") && ir.includes('id="ir-request-form"'), prefix + "business and IR contact required");
     for (const [name, source] of [["home", home], ["guide", guide]]) {
       const nav = source.match(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
@@ -1265,11 +1268,11 @@ async function checkCreatorHierarchy() {
     }
     const product = home.match(/<article[^>]*id="naepopquiz-app"[\s\S]*?<\/article>/)?.[0] || '';
     assert(product.includes('id="naepopquiz-studio"'), prefix + 'Studio must be a feature inside the app product.');
-    assert(product.includes('id="official-documents"'), prefix + 'Documentation must be inside the app product.');
+    assert(!product.includes('id="official-documents"'), prefix + 'Company product introduction must omit the documentation section.');
     assert(!/<article[^>]*id="naepopquiz-studio"/.test(home), prefix + 'Studio must not be a separate product article.');
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
-    assert(breadcrumb.includes('href="' + productHref + '"') && breadcrumb.includes('aria-current="page"'), prefix + "guide must expose product context and a working return route.");
-    assert(guide.includes('class="is-current" href="' + productHref + '"'), prefix + "guide must mark Products current using the home section URL.");
+    assert(!breadcrumb, prefix + "creator breadcrumb removed");
+    assert(guide.includes('class="is-current" href="' + href + '"'), prefix + "guide must mark Products current using the home section URL.");
   }
 }
 

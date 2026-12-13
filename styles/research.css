@@ -121,23 +121,26 @@
   letter-spacing: var(--npq-type-title-medium-letter-spacing);
 }
 
-.research-checklist-table thead th:nth-child(2) {
-  width: clamp(3.75rem, 16%, 7rem);
-  text-align: center;
-}
 
-.research-checklist-table .research-implementation-state {
-  text-align: center;
-  font-size: var(--npq-type-title-medium-font-size);
-  font-weight: var(--npq-type-title-medium-font-weight);
-  line-height: var(--npq-type-title-medium-line-height);
-  letter-spacing: var(--npq-type-title-medium-letter-spacing);
-}
-
-.research-checklist .research-checklist-legend {
-  margin-block: 1rem 0;
-  font-size: var(--npq-type-label-medium-font-size);
-  font-weight: var(--npq-type-label-medium-font-weight);
-  line-height: var(--npq-type-label-medium-line-height);
-  letter-spacing: var(--npq-type-label-medium-letter-spacing);
+.research-main { max-width: 72rem; padding-block: 48px 72px; color: var(--npq-color-on-surface); }
+.research-intro { max-width: 48rem; margin-bottom: 48px; }
+.research-intro p, .research-summary { font-size: var(--npq-type-body-large-font-size); line-height: var(--npq-type-body-large-line-height); }
+.research-section { padding-top: 32px; margin-top: 48px; border-top: 1px solid var(--npq-color-outline-variant); scroll-margin-top: calc(var(--header-offset) + 24px); }
+.research-paper { padding-block: 24px; border-color: var(--npq-color-outline-variant); }
+.research-paper h3 { max-width: 60ch; }
+.research-paper a { text-decoration-thickness: 1px; }
+.research-paper a:hover { color: var(--npq-color-primary); }
+.research-meta { color: var(--npq-color-on-surface-variant); margin-block: 8px; }
+.research-summary { max-width: 72ch; margin-bottom: 0; }
+.research-checklist-table { font-size: var(--npq-type-body-medium-font-size); line-height: var(--npq-type-body-medium-line-height); }
+.research-checklist-table :is(th,td) { padding: 16px; border-color: var(--npq-color-outline-variant); }
+.research-checklist-table thead th { background: var(--npq-color-surface-container); }
+.research-checklist-table tbody th { color: var(--npq-color-on-surface-variant); }
+.research-actions { margin-top: 48px; padding-block: 32px; border-top: 1px solid var(--npq-color-outline-variant); }
+.research-actions h2 { font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); }
+.research-actions .story-link { margin: 8px 12px 0 0; }
+@media(max-width:767px) {
+  .research-main { padding-block: 32px 48px; }
+  .research-checklist-table :is(th,td) { padding: 12px 8px; }
+  .research-actions .story-link { display: flex; justify-content: center; margin-right: 0; }
 }
