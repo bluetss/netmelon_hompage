@@ -84,7 +84,7 @@ assert(manifest.origins?.company === "https://company-dev.netmelonai.com", "rele
 assert(manifest.origins?.appLanding === expectedAppLandingOrigin, "release manifest app landing origin is invalid.");
 assert(manifest.origins?.studio === expectedAppLandingOrigin, "release manifest unified Studio origin is invalid.");
 
-for (const relativePath of ["index.html", "en/index.html"]) {
+for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.html"]) {
   const source = await readFile(path.join(DIST, relativePath), "utf8");
   const links = [...source.matchAll(/<a\b[^>]*class="[^"]*studio-cta[^>]*href="([^"]+)"/g)];
   assert(links.length > 0 && links.every(match => match[1] === expectedAppLandingOrigin + "/studio"),

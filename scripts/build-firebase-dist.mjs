@@ -180,6 +180,8 @@ await writeFile(
   "utf8",
 );
 
+const {splitProductPages} = await import('./split-product-pages.mjs');
+await splitProductPages(DIST);
 const htmlFiles = await listHtmlFiles();
 for (const relativePath of htmlFiles) {
   const html = await readFile(path.join(DIST, relativePath), "utf8");
