@@ -154,9 +154,62 @@
   border: 0; border-top: 1px solid var(--npq-color-outline-variant);
   border-radius: 0; box-shadow: none; background: transparent;
 }
-[data-company-page] [data-company-layout] :is(.company-core-value-grid,.list-info,.technology-grid,.problem-detail-grid,.compact-grid,.message-grid,.principle-grid,.contact-grid) {
+[data-company-page] [data-company-layout] :is(.list-info,.technology-grid,.problem-detail-grid,.compact-grid,.message-grid,.principle-grid,.contact-grid) {
   display: grid; grid-template-columns: minmax(0,1fr); gap: 0;
 }
+[data-company-page] [data-company-layout] .company-core-value-grid {
+  display: grid; width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--company-space-lg);
+}
+[data-company-page] .company-core-value-card span { color: var(--npq-color-on-surface-variant); }
+[data-company-page] .company-core-value-card :is(h3,p) { margin-block: var(--company-space-xs) 0; }
+/* One readable item rhythm for research references and recruitment roles. */
+[data-company-page] [data-company-layout] :is(.research-paper,.job-row) {
+  padding: var(--company-space-md) 0; margin: 0;
+  border: 0; border-top: 1px solid var(--npq-color-outline-variant);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+[data-company-page] .job-row { grid-template-columns: minmax(0,1fr); gap: var(--company-space-sm); }
+[data-company-page] [data-company-layout] :is(.research-paper h3,.job-title) { max-width: 60ch; margin: 0; }
+[data-company-page] [data-company-layout] :is(.research-summary,.job-mission) {
+  max-width: 72ch; margin: var(--company-space-xs) 0 0;
+  color: var(--npq-color-on-surface-variant);
+  font-size: var(--npq-type-body-large-font-size); line-height: var(--npq-type-body-large-line-height);
+}
+[data-company-page] [data-company-layout] .research-meta { margin: var(--company-space-xs) 0; }
+[data-company-page] [data-company-layout] .meta-chip {
+  min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: var(--npq-color-on-surface-variant);
+  font-size: var(--npq-type-body-small-font-size); line-height: var(--npq-type-body-small-line-height);
+}
+[data-company-page] .job-side { flex-wrap: wrap; gap: var(--company-space-sm); }
+[data-company-page] .job-arrow { border: 0; border-radius: 0; background: transparent; }
+[data-company-page] :is(.research-papers,.job-list) { margin: 0; border: 0; }
+[data-company-page] [data-company-layout] table {
+  width: 100%; border-collapse: collapse; font-family: var(--npq-font-family-base);
+  font-size: var(--npq-type-body-medium-font-size); line-height: var(--npq-type-body-medium-line-height);
+}
+[data-company-page] [data-company-layout] table :is(th,td) {
+  padding: var(--company-space-sm); text-align: start; vertical-align: top;
+  border: 0; border-bottom: 1px solid var(--npq-color-outline-variant); background: transparent;
+}
+[data-company-page] [data-company-layout] table thead th {
+  color: var(--npq-color-on-surface-variant);
+  font-size: var(--npq-type-body-small-font-size); line-height: var(--npq-type-body-small-line-height);
+}
+[data-company-page] .job-skeleton { pointer-events: none; }
+[data-company-page] .job-skeleton .job-main { display: grid; gap: var(--company-space-xs); }
+[data-company-page] .skeleton-line {
+  display: block; position: relative; overflow: hidden; width: 95%; height: 24px;
+  border-radius: var(--npq-radius-button); background: var(--npq-color-surface-container-high);
+}
+[data-company-page] .skeleton-line.title { width: 72%; height: 28px; }
+[data-company-page] .skeleton-line.meta { width: 45%; height: 16px; }
+[data-company-page] .skeleton-line::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--npq-color-on-surface-variant) 20%,transparent) 50%,transparent 85%);
+  transform: translateX(-100%); animation: company-skeleton-shimmer 1.6s linear infinite;
+}
+@keyframes company-skeleton-shimmer { to { transform: translateX(100%); } }
 [data-company-page] [data-company-layout] .problem-card > summary,
 [data-company-page] [data-company-layout] .problem-card-body {
   padding-inline: 0;
@@ -169,6 +222,7 @@
   line-height: var(--npq-type-body-large-line-height);
 }
 @media(max-width:767px) {
+  [data-company-page] [data-company-layout] .company-core-value-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
   .product-card-content { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "media"; }
   .product-install-qr { display: none; }
   .product-detail-page .site-header .download-menu { display: none; }
@@ -181,6 +235,7 @@
   [data-company-page] .product-entry-buttons [data-company-action] { flex: 1 1 auto; }
 }
 @media(prefers-reduced-motion:reduce) {
+  [data-company-page] .skeleton-line::after { animation: none; }
   html { scroll-behavior: auto; }
   [data-company-page] *, [data-company-page] *::before, [data-company-page] *::after {
     animation-duration: .01ms !important; transition-duration: .01ms !important;

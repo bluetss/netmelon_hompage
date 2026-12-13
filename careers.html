@@ -241,7 +241,12 @@
         </div>
 
         <p class="job-count" data-careers-ready hidden><strong id="job-count">0</strong>개 의 포지션이 열려있어요.</p>
-        <div class="job-list" id="job-list"></div>
+        <div class="job-list careers-skeleton" id="careers-skeleton" aria-hidden="true">
+          <div class="job-row job-skeleton"><div class="job-main"><span class="skeleton-line title"></span><span class="skeleton-line"></span></div><div class="job-side"><span class="skeleton-line meta"></span></div></div>
+          <div class="job-row job-skeleton"><div class="job-main"><span class="skeleton-line title"></span><span class="skeleton-line"></span></div><div class="job-side"><span class="skeleton-line meta"></span></div></div>
+          <div class="job-row job-skeleton"><div class="job-main"><span class="skeleton-line title"></span><span class="skeleton-line"></span></div><div class="job-side"><span class="skeleton-line meta"></span></div></div>
+        </div>
+        <div class="job-list" id="job-list" data-careers-ready hidden></div>
         <div class="empty-state" id="empty-state" hidden>조건에 맞는 포지션이 없습니다.</div>
 
         <section class="list-info" data-careers-ready hidden aria-label="채용 기준 정보">
@@ -472,6 +477,7 @@
       const previewAllowed = ["company-dev.netmelonai.com", "app-dev.naepopquiz.com", "npq-company-dev.web.app", "localhost", "127.0.0.1"].includes(window.location.hostname) || /^npq-company-dev--[a-z0-9-]+\.web\.app$/.test(window.location.hostname);
 
       const completeDataLoad = (hasData = true) => {
+        document.getElementById("careers-skeleton").hidden = true;
         listView.setAttribute("aria-busy", "false");
         careersReadyContent.forEach((element) => { element.hidden = !hasData; });
       };
