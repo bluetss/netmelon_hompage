@@ -50,11 +50,16 @@
   }
   window.addEventListener('resize',update);
   const homeInstall=stack.querySelector('.home-product-intro .product-install-action');
-  if(homeInstall && 'IntersectionObserver' in window) {
-    const visibility=new IntersectionObserver(entries=>{
-      document.body.classList.toggle('home-install-visible',entries[0].isIntersecting);
-    }, {rootMargin:'-76px 0px 0px 0px'});
-    visibility.observe(homeInstall);
+  if(homeInstall) {
+    const updateHeaderDownload=()=>{
+      const bounds=homeInstall.getBoundingClientRect();
+      const headerBottom=header?.getBoundingClientRect().bottom || 0;
+      document.body.classList.toggle('home-install-visible',bounds.bottom>headerBottom && bounds.top<innerHeight);
+    };
+    window.addEventListener('scroll',updateHeaderDownload,{passive:true});
+    window.addEventListener('resize',updateHeaderDownload);
+    if('IntersectionObserver' in window)new IntersectionObserver(updateHeaderDownload).observe(homeInstall);
+    updateHeaderDownload();
   }
   stack.querySelectorAll('.product-card-media img').forEach(image=>image.addEventListener('load',update));
   update();
