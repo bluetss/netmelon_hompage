@@ -70,7 +70,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["careers-en.js", "creator-guide.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["card-stack.js", "careers-en.js", "creator-guide.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);

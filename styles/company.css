@@ -2215,8 +2215,6 @@ body.ir-request-page {
 
 /* Product content stays in normal flow so its feature and documentation remain reachable. */
 /* The home and product links share a document. Only the home entry shows the introduction. */
-main:has(.product-overview, .home-product-intro) > .hero-motto { position: static; }
-main:has(.product-overview:target, .product-overview :target) > .hero-motto { display: none; }
 .product-overview { position: relative; overflow: visible; padding-bottom: 48px; }
 .product-feature { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--npq-color-outline-variant); scroll-margin-top: calc(var(--header-offset) + 16px); }
 .product-feature h3 { margin: 0 0 16px; font-size: var(--npq-type-headline-medium-font-size); line-height: var(--npq-type-headline-medium-line-height); }
@@ -2252,3 +2250,15 @@ main:has(.product-overview:target, .product-overview :target) > .hero-motto { di
 @media (max-width: 920px) {
   .home-product-intro h2 { font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); }
 }
+
+/* Each card remains readable to its bottom before the following card covers it. */
+.narrative-card-stack .story-scroll { display: contents; }
+.narrative-card-stack .stack-card {
+  position: sticky;
+  top: var(--stack-top, var(--header-offset));
+  min-height: calc(100svh - var(--header-offset));
+  overflow: visible;
+  isolation: isolate;
+}
+.narrative-card-stack .home-product-intro { z-index: 2; }
+.narrative-card-stack .studio-panel.stack-card { margin-top: 0; padding-top: 0; padding-bottom: 48px; }
