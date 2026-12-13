@@ -10,7 +10,7 @@
       const compact=innerWidth<768;
       const height=Math.max(120,Math.min(...products.map(card=>{
         const copy=card.querySelector('.product-card-copy');
-        return innerHeight-top-42-(compact?copy.offsetHeight+24:0);
+        return innerHeight-top-50-(compact?copy.offsetHeight+24:0);
       })));
       products.forEach(card=>{
         card.style.setProperty('--product-media-height',height+'px');
