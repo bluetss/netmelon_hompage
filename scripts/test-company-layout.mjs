@@ -20,6 +20,12 @@ test('quoted greater-than characters do not split original attributes', () => {
   const html = shell('<section title="A > B"><p>Original</p></section>');
   assert.ok(composeCompanyPage(html, 'fixture.html').html.includes('title="A > B" data-company-card'));
 });
+test('legal contact references remain text links in both document templates', () => {
+  for (const content of ['<article class="company-privacy-document">','<article class="policy-content">']) {
+    const result = composeCompanyPage(shell(content + '<a href="mailto:privacy@example.com">Contact</a></article>'), 'document.html');
+    assert.ok(result.html.includes('<a href="mailto:privacy@example.com">Contact</a>'));
+  }
+});
 test('transparent wrappers share one stack; nested article/form is not split', () => {
   assert.equal(composeCompanyPage(shell('<section class="story-scroll"><article><section>Nested</section></article><article>Next</article></section>'), 'company.html').cards, 2);
 });

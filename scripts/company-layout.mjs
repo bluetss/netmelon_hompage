@@ -42,6 +42,7 @@ export function composeCompanyPage(html, route) {
   if (!main) throw Error(`Missing main: ${route}`);
   const body = all.find(n => n.tag === 'body');
   const head = all.find(n => n.tag === 'head');
+  const legalDocument = has(main, 'legal-page') || all.some(n => has(n, 'policy-content') || has(n, 'company-privacy-document'));
   const edits = [];
   const add = (pos, value) => edits.push({pos, value});
   const attr = (node, value) => add(node.openEnd - 1, ' ' + value);
@@ -72,7 +73,7 @@ export function composeCompanyPage(html, route) {
       'problem-detail-link', 'problem-career-link', 'problem-intake-submit', 'back-link',
       'install-dialog-back', 'download-toggle', 'problem-interest', 'problems-hero-jump'].includes(c)) ||
       (node.tag === 'a' && node.attrs.href?.startsWith('mailto:') &&
-        descendants(main).includes(node) && !has(main, 'legal-page'));
+        descendants(main).includes(node) && !legalDocument);
     if (!action) continue;
     const primary = classes.some(c => ['primary', 'apply-button', 'problem-intake-submit',
       'product-install-action', 'product-studio-action', 'download-toggle', 'problem-interest'].includes(c));
@@ -113,6 +114,7 @@ export function composeNotFound(reference, english = false) {
   const label = english ? 'Go to homepage' : '홈으로 가기';
   let html = reference.slice(0, main.start) + '<main><section><h1>' + title + '</h1><p><a class="story-link" href="' + (english ? '/en/' : '/') + '">' + label + '</a></p></section></main>' + reference.slice(main.end);
   return html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + title + ' | Netmelon</title>')
+    .replace(/(<a class="lang-link" href=")[^"]+/, '$1' + (english ? '/404' : '/en/404'))
     .replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, '')
     .replace(/<dialog class="install-dialog"[\s\S]*?<\/dialog>/g, '')
     .replace(/<script src="\/scripts\/install-dialog.js"[^>]*><\/script>/g, '');
