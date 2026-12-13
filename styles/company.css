@@ -2262,3 +2262,10 @@ body.ir-request-page {
 }
 .narrative-card-stack .home-product-intro { z-index: 2; }
 .narrative-card-stack .studio-panel.stack-card { margin-top: 0; padding-top: 0; padding-bottom: 48px; }
+/* Extend the containing block so the final card has its own sticky interval. */
+.narrative-card-stack::after {
+  content: "";
+  display: block;
+  height: calc(100svh - var(--header-offset));
+  pointer-events: none;
+}
