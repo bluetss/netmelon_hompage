@@ -149,10 +149,17 @@
 .install-dialog-heading h2 { margin: 0; font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); }
 .install-dialog .product-install-qr { margin: var(--company-space-md) auto 0; }
 .home-install-visible .site-header .download-menu { display: none; }
-[data-company-page] [data-company-layout] :is(.info-card,.structure-card,.contact-card,.company-core-value-card,.ir-card,.ir-form-card,.problem-card) {
-  padding: var(--company-space-md); border: 1px solid var(--npq-color-outline-variant);
-  border-radius: var(--npq-radius-card); box-shadow: none;
-  background: var(--npq-color-surface-container-low);
+[data-company-page] [data-company-layout] :is(.info-card,.structure-card,.contact-card,.company-core-value-card,.ir-card,.ir-form-card,.problem-card,.problem-detail-section,.problem-application-form,.technology-section,.technology-card,.stack-card,.quote-card,.ir-step-list li):not([data-company-card]) {
+  padding: var(--company-space-lg) 0; min-height: 0;
+  border: 0; border-top: 1px solid var(--npq-color-outline-variant);
+  border-radius: 0; box-shadow: none; background: transparent;
+}
+[data-company-page] [data-company-layout] :is(.company-core-value-grid,.list-info,.technology-grid,.problem-detail-grid,.compact-grid,.message-grid,.principle-grid,.contact-grid) {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 0;
+}
+[data-company-page] [data-company-layout] .problem-card > summary,
+[data-company-page] [data-company-layout] .problem-card-body {
+  padding-inline: 0;
 }
 [data-company-page] [data-company-layout] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) {
   width: 100%; max-width: 100%; padding: 12px 16px;

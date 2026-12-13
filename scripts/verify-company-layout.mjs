@@ -35,11 +35,11 @@ const base=process.env.COMPANY_VERIFY_ORIGIN || 'http://127.0.0.1:4174';
 const settle=()=>new Promise(resolve=>setTimeout(resolve,200));
 async function waitForCareerContent() {
   await evaluate(`new Promise((resolve,reject)=>{
-    const ready=()=>{const loading=document.querySelector('#careers-loading');return !loading||loading.hidden};
+    const ready=()=>document.querySelector('#list-view')?.getAttribute('aria-busy')!=='true';
     if(ready()){resolve();return;}
     const observer=new MutationObserver(()=>{if(ready()){clearTimeout(timer);observer.disconnect();resolve();}});
     const timer=setTimeout(()=>{observer.disconnect();reject(Error('Career content did not finish loading'));},10000);
-    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-busy']});
   })`);
 }
 async function navigate(route){
@@ -105,6 +105,7 @@ try {
         const narrowCards=cards.filter(c=>Math.abs(c.getBoundingClientRect().width-document.querySelector('[data-company-layout]').getBoundingClientRect().width)>2).length;
         const invalidImages=[...document.querySelectorAll('.product-card-media img[src]')].filter(i=>i.complete&&!i.naturalWidth).length;
         const badCreatorStudioActions=!!document.querySelector('.creator-document')&&document.querySelectorAll('.creator-document a.creator-button.primary').length!==1;
+        const badContentSurfaces=[...document.querySelectorAll('.info-card,.structure-card,.contact-card,.company-core-value-card,.ir-card,.ir-form-card,.problem-card,.problem-detail-section,.problem-application-form,.technology-section,.technology-card,.stack-card,.quote-card,.ir-step-list li')].filter(n=>!n.matches('[data-company-card]')&&visible(n)).filter(n=>{const s=getComputedStyle(n);return parseFloat(s.borderTopLeftRadius)!==0||s.boxShadow!=='none'||s.backgroundColor!=='rgba(0, 0, 0, 0)'}).length;
         const root=getComputedStyle(document.documentElement);
         const token=name=>{const v=root.getPropertyValue('--npq-type-'+name+'-font-size').trim();if(!/^[0-9.]+(?:rem|px)$/.test(v))throw Error('Unresolved font token: '+name);return parseFloat(v)*(v.endsWith('rem')?parseFloat(root.fontSize):1)};
         const buttonRadius=parseFloat(root.getPropertyValue('--npq-radius-button'));
@@ -119,10 +120,10 @@ try {
         const badControls=actions.filter(a=>Math.abs(parseFloat(getComputedStyle(a).fontSize)-token('title-small'))>.2||Math.abs(parseFloat(getComputedStyle(a).borderTopLeftRadius)-buttonRadius)>1).length;
         const stops=cards.map(c=>({actual:parseFloat(getComputedStyle(c).top),expected:Math.min(header.offsetHeight,innerHeight-c.offsetHeight),height:c.offsetHeight}));
         const badStops=stops.filter(s=>!Number.isFinite(s.actual)||Math.abs(s.actual-s.expected)>2);
-        return {overflow,cards:cards.length,badCards,narrowCards,badTypography,badPadding,badControls,badCreatorStudioActions,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
+        return {overflow,cards:cards.length,badCards,narrowCards,badTypography,badPadding,badControls,badCreatorStudioActions,badContentSurfaces,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
       })()`);
       results.push({route:page.route,width,height,...result});
-      if(result.overflow>1||result.badCards||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badCreatorStudioActions||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
+      if(result.overflow>1||result.badCards||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badCreatorStudioActions||result.badContentSurfaces||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
     }
     console.log(JSON.stringify({route:page.route,checked:viewports.length,failures:failures.filter(f=>f.route===page.route)}));
   }
