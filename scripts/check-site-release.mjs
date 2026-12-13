@@ -1266,7 +1266,7 @@ async function checkCreatorHierarchy() {
     }
     const product = home.match(/<article[^>]*id="naepopquiz-app"[\s\S]*?<\/article>/)?.[0] || '';
     assert(product.includes('id="naepopquiz-studio"'), prefix + 'Studio must be a feature inside the app product.');
-    assert(product.includes('id="official-documents"'), prefix + 'Documentation must be inside the app product.');
+    assert(!product.includes('id="official-documents"'), prefix + 'Company product introduction must omit the documentation section.');
     assert(!/<article[^>]*id="naepopquiz-studio"/.test(home), prefix + 'Studio must not be a separate product article.');
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     assert(breadcrumb.includes('href="' + productHref + '"') && breadcrumb.includes('aria-current="page"'), prefix + "guide must expose product context and a working return route.");

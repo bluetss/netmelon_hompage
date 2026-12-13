@@ -40,7 +40,7 @@ async function update(directory = '') {
         : [['about', '앱 기능 안내'], ['help', '사용 안내 및 지원'], ['policies', '약관 및 정책']];
       const prefix = en ? 'en/' : '';
       const links = entries.map(([slug, label]) => '<li><a class="story-link" data-app-info-path="/' + prefix + slug + '" href="https://naepopquiz.com/' + prefix + slug + '">' + label + '</a></li>').join('');
-      const docs = '<section class="product-feature" id="official-documents" aria-labelledby="product-documents-title"><h3 id="product-documents-title">' + (en ? 'Official documentation' : '공식 문서') + '</h3><ul>' + links + '<li><a class="story-link" href="/' + prefix + 'creators">' + (en ? 'Studio and creator guide' : '스튜디오·크리에이터 안내') + '</a></li></ul></section>';
+      const docs = '';
       const composed = product.replace('story-section magnetic-section app-panel', 'story-section app-panel product-overview')
         .replace(/\s*<\/div>\s*<\/article>$/, feature + docs + '</div></article>');
       html = html.replace(product, composed).replace(studio, '');
