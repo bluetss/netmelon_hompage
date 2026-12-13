@@ -1,5 +1,6 @@
 /* Shared company composition. Values inherit the NPQ typography and colour source. */
 :root {
+  --company-primary-action-foreground: var(--npq-color-on-primary);
   --company-space-xs: 8px;
   --company-space-sm: 16px;
   --company-space-md: 24px;
@@ -7,6 +8,9 @@
   --company-space-xl: 48px;
   --company-gutter: clamp(16px, 3vw, 32px);
   --company-content-width: 1120px;
+}
+:root:not([data-theme="dark"]) {
+  --company-primary-action-foreground: var(--npq-color-on-surface);
 }
 [data-company-page] { margin: 0; padding: 0; color: var(--npq-color-on-surface); }
 [data-company-page] *, [data-company-page] *::before, [data-company-page] *::after { box-sizing: border-box; }
@@ -85,7 +89,7 @@
   white-space: normal; overflow-wrap: anywhere; box-shadow: none; cursor: pointer;
 }
 [data-company-page] [data-company-action="primary"] {
-  background: var(--npq-color-primary); color: var(--npq-color-on-primary); border-color: var(--npq-color-primary);
+  background: var(--npq-color-primary); color: var(--company-primary-action-foreground); border-color: var(--npq-color-primary);
 }
 [data-company-page] [data-company-action]::after { content: none; }
 [data-company-page] [data-company-action].download-toggle::after { content: "▾"; }
@@ -96,6 +100,9 @@
 }
 [data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card) {
   text-decoration: underline; text-underline-offset: .2em;
+}
+:root:not([data-theme="dark"]) [data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card):hover {
+  color: var(--npq-color-on-primary-container);
 }
 [data-company-page] :is(.product-entry-buttons,.problem-card-actions,.ir-form-actions,.detail-actions) {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;

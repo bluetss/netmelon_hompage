@@ -132,6 +132,42 @@
   원래의 단일 푸터 테마 제어·헤더 배제·푸터 위치 조건은 그대로 유지한다.
 - 통합·배포는 실행하지 않았다. 후속 staging 실제 확인과 제출 결과 read-back은 아직 남아 있다.
 
+### 추가 완료 감리: 밝은 테마 대비 보완
+
+아래 레이아웃·동작 검사 통과에는 색 대비 검사가 포함되지 않았다. 따라서 접근성 항목과
+전체 목표를 완료로 판정하지 않는다. App 정본과 생성된 웹 토큰에서 밝은 테마의
+`primary=#00BFA5`, `onPrimary=#FFFFFF` 조합은 2.334:1이다. 연구 목록 링크의 hover도
+primary 글자와 흰 배경을 사용한다. 일반 글자 기준 4.5:1에 미달한다.
+근거는 [WCAG 2.2 SC 1.4.3 설명](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)이다.
+
+| 조합 | 대비 | 상태 |
+|---|---:|---|
+| 보완 전 민트 배경 + 흰 글자 | 2.334:1 | 미충족 |
+| 기존 민트 배경 + 기존 onSurface 짙은 글자 | 7.599:1 | 사용자 선택·회사 CSS 반영 |
+| 기존 primaryContainer 연한 민트 + onPrimaryContainer 짙은 민트 글자 | 7.582:1 | 비교안, 미적용 |
+| 기존 onPrimaryContainer 짙은 민트 링크 + 흰 배경 | 8.632:1 | 본문 링크 hover 보완안 |
+
+이는 기존 정본 토큰의 색 조합 계산 근거다. 실제 테마 UI의 측정 결과는
+`/tmp/company-contrast-live.json`에 별도로 기록할 예정이며 아직 실측하지 못했다. 본문·보조 글자·오류 색·어두운 테마의
+확인한 조합은 `/tmp/company-contrast-inventory.json`에서 기준을 충족했다.
+수치는 표시용으로 반올림하며 판정에는 반올림 전 값을 사용한다.
+
+사용자는 “민트 배경 유지 + 짙은 본문색 글자”를 선택했다. 회사의
+`--company-primary-action-foreground`만 밝은 테마에서 onSurface로 연결했다.
+어두운 테마는 기존 onPrimary 결속을 유지하고 App 공통 토큰은 변경하지 않았다.
+본문 참조 링크의 밝은 테마 hover는 기존 onPrimaryContainer로 연결했다.
+`test-company-contrast.mjs`의 세 회귀는 실제 CSS 선언과 정본 토큰을 해석해 반올림 전
+대비를 검사하며 밝은 버튼·어두운 버튼·밝은 링크 hover 모두 통과했다.
+전체 정적 검사는 구성·대비 12개, 자산·기존 검사 10개를 통과했다.
+
+실측 시작 전 관리 브라우저가 DISCONNECTED가 되었고, 해당 관리 로그에서
+“Session identification tab was closed”, “Existing session identification mismatch; preserve its window”를 확인했다.
+공식 installed/source open 경로 모두 같은 연결 보호에 걸려 검증 명령이 실행되지 않았다.
+창·프로필·로그인 상태는 보존했고 사용자에게 기존 연결 확인 탭 복원을 요청했다.
+fresh ownership 확인 전 CDP에 우회 연결하지 않는다.
+복원 후 실제 밝은/어두운 테마·hover와 원래 테마 선택 복귀를 검증한다.
+후속 통합과 staging 검증도 별도 남은 단계다.
+
 ### 로컬 사용자 화면 검증 결과
 
 | 범위 | 확인 | 결과 |
