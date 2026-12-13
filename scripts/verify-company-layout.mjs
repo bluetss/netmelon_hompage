@@ -71,6 +71,9 @@ try {
     await navigate(page.route.replace(/index\.html$/,'').replace(/\.html$/,''));
     for(const [width,height] of viewports){
       await run('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+      // Background/minimized Chrome can defer resize delivery until rendering.
+      // Request a real frame before measuring; do not synthesize product events.
+      await run('Page.captureScreenshot',{format:'jpeg',quality:1});
       await settle();
       if(process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1') await evaluate('window.dispatchEvent(new Event("resize"))');
       const result=await evaluate(`(()=>{
