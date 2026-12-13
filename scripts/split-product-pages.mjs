@@ -9,6 +9,7 @@ export async function splitProductPages(root) {
     const route='/'+prefix+'products/naepopquiz';
     let detail=html.replace(/<section class="hero hero-motto"[\s\S]*?(?=<section class="story-scroll">)/,'');
     detail=detail.replace(/<title>.*?<\/title>/, '<title>'+ (prefix?'Naepopquiz | Netmelon':'내팝퀴즈 | 네트멜론')+'</title>');
+    detail=detail.replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://netmelonai.com'+route+'">');
     detail=detail.replace(/((?:href|src)=")(?!\/|https?:|data:|#|mailto:)([^"]+)"/g,'$1/'+prefix+'$2"');
     await mkdir(path.join(root,prefix,'products'),{recursive:true});
     await writeFile(path.join(root,prefix,'products/naepopquiz.html'),detail);

@@ -89,6 +89,11 @@ for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.
   const links = [...source.matchAll(/<a\b[^>]*class="[^"]*studio-cta[^>]*href="([^"]+)"/g)];
   assert(links.length > 0 && links.every(match => match[1] === expectedAppLandingOrigin + "/studio"),
     `${relativePath} Studio CTA must target the unified staging product.`);
+  assert(!source.includes('id="home-hero-lines"') && source.includes('id="naepopquiz-studio"'), `${relativePath} must contain product details without the company slogan.`);
+}
+for (const prefix of ['', 'en/']) {
+  const home = await readFile(path.join(DIST, prefix, 'index.html'), 'utf8');
+  assert(home.includes('id="home-hero-lines"') && !home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {
