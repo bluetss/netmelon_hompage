@@ -14,7 +14,7 @@ export async function splitProductPages(root) {
     await mkdir(path.join(root,prefix,'products'),{recursive:true});
     await writeFile(path.join(root,prefix,'products/naepopquiz.html'),detail);
     const intro=html.match(/<p id="home-app-copy">.*?<\/p>/)?.[0]||'';
-    const teaser='<section class="story-scroll"><article class="story-section product-overview"><div class="story-content"><h2>'+ (prefix?'Naepopquiz, a speaking training app':'내팝퀴즈, 말하기 훈련 앱')+'</h2>'+intro+'<a class="story-link" href="'+route+'">'+(prefix?'Discover Naepopquiz':'내팝퀴즈 알아보기')+'</a></div></article></section></main>';
+    const teaser='<section class="story-scroll"><article class="story-section home-product-intro"><div class="shell"><div class="hero-motto-copy"><h2>'+ (prefix?'Naepopquiz, a speaking training app':'내팝퀴즈, 말하기 훈련 앱')+'</h2>'+intro+'<a class="story-link" href="'+route+'">'+(prefix?'Discover Naepopquiz':'내팝퀴즈 알아보기')+'</a></div></div></article></section></main>';
     await writeFile(file,html.replace(product,teaser));
   }
   async function links(dir) {

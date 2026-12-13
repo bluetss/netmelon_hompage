@@ -2243,3 +2243,12 @@ main:has(.product-overview:target, .product-overview :target) > .hero-motto { di
 .product-overview .app-shot-track { grid-template-columns: minmax(0, 1fr); }
 .product-overview .studio-shot-track { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .product-overview .studio-shotcase:has(.app-shot) { display: block; margin-top: 24px; }
+
+.home-product-intro { min-height: calc(100svh - var(--header-offset)); background: var(--npq-color-surface-bright); }
+.home-product-intro .hero-motto-copy { min-height: calc(100svh - var(--header-offset)); }
+.home-product-intro h2 { margin: 0; max-width: 100%; font-size: var(--npq-type-display-large-font-size); line-height: var(--npq-type-display-large-line-height); letter-spacing: var(--npq-type-display-large-letter-spacing); font-weight: var(--npq-weight-semibold); text-wrap: balance; }
+.home-product-intro p { max-width: 42rem; margin: 24px auto; font-size: var(--npq-type-reading-compact-font-size); line-height: var(--npq-type-reading-compact-line-height); text-wrap: balance; }
+.home-product-intro .story-link { align-self: center; }
+@media (max-width: 920px) {
+  .home-product-intro h2 { font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); }
+}
