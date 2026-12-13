@@ -49,6 +49,13 @@
     if(header)observer.observe(header);
   }
   window.addEventListener('resize',update);
+  const homeInstall=stack.querySelector('.home-product-intro .product-install-action');
+  if(homeInstall && 'IntersectionObserver' in window) {
+    const visibility=new IntersectionObserver(entries=>{
+      document.body.classList.toggle('home-install-visible',entries[0].isIntersecting);
+    }, {rootMargin:'-76px 0px 0px 0px'});
+    visibility.observe(homeInstall);
+  }
   stack.querySelectorAll('.product-card-media img').forEach(image=>image.addEventListener('load',update));
   update();
 })();

@@ -2383,3 +2383,6 @@ body.ir-request-page {
 @media(max-width:767px) {
   .product-detail-page .site-header .download-menu { display: none; }
 }
+
+.home-install-visible .site-header .download-menu { display: none; }
+.home-product-intro .product-entry-buttons { justify-content: center; }
