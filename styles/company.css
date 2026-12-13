@@ -2235,3 +2235,8 @@ main:has(.product-overview:target, .product-overview :target) > .hero-motto { di
 }
 .overview-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
 .overview-links a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; text-underline-offset: 4px; }
+
+/* Keep screenshots in document flow so their full height precedes Studio. */
+.product-overview .app-shotcase { margin-top: 16px; width: 100%; max-width: 760px; overflow: visible; align-self: center; }
+.product-overview .app-shot-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; min-height: 0; transform: none; transition: none; will-change: auto; }
+.product-overview .app-shot { position: relative; inset: auto; width: 100%; max-width: 300px; transform: none; box-sizing: border-box; }

@@ -28,8 +28,8 @@ export function overview(file, html, identity) {
   if (page === 'index.html' || page === 'company.html') {
     const home = page === 'index.html';
     const text = home ? identity.freedomStatement : identity.companyIntroBody;
-    const links = home ? '<p class="overview-links"><a href="' + prefix + '/company">' + t('회사소개', 'About') + '</a><a href="' + prefix + '/research">' + t('말하기 훈련 연구', 'Speaking research') + '</a></p>' : '';
-    html = html.replace(/<\/h1>(?:<p class="overview-copy">.*?<\/p>)?(?:<p class="overview-links">.*?<\/p>)?/, '</h1><p class="overview-copy">' + text + '</p>' + links);
+    html = html.replace(/<p class="overview-links">.*?<\/p>/g, '');
+    html = html.replace(/<\/h1>(?:<p class="overview-copy">.*?<\/p>)?/, '</h1><p class="overview-copy">' + text + '</p>');
   }
   if (page === 'problems.html') {
     html = html.replace(/<h1>.*?<\/h1>\s*<p class="problems-hero-copy">.*?<\/p>/,
