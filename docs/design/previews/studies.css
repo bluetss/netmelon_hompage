@@ -150,13 +150,14 @@
 @media(prefers-reduced-motion:no-preference){
  [data-study="b"] .ready .device-frame:not([data-screen="shadow"]) {
   translate:var(--shift) 0;scale:.83;opacity:0;
-  transition:translate 1.12s cubic-bezier(.2,.76,.2,1),scale 1.12s ease-out,opacity .32s ease;
+  transition:none;
  }
- [data-study="b"] .ready .device-frame[data-screen="studio"] {transition-delay:.13s}
- [data-study="b"] .ready .device-frame[data-screen="agent"] {transition-delay:.38s}
+ [data-study="b"] .ready .device-frame[data-screen="studio"] {--delay:.18s}
+ [data-study="b"] .ready .device-frame[data-screen="agent"] {--delay:.36s}
  [data-study="b"] .ready.revealed .device-frame:not([data-screen="shadow"]) {
-  translate:0;scale:1;opacity:1;
+  translate:0;scale:1;opacity:1;animation:spread 1.3s cubic-bezier(.19,.72,.25,1) var(--delay,0s) both;
  }
  [data-study="b"] .revealed [data-screen="shadow"] {animation:settle 1.25s cubic-bezier(.2,.76,.2,1)}
+ @keyframes spread {from{translate:var(--shift) 0;scale:.83;opacity:0}35%{opacity:1}to{translate:0;scale:1;opacity:1}}
  @keyframes settle {from{scale:1.09;translate:0 4%}to{scale:1;translate:0}}
 }

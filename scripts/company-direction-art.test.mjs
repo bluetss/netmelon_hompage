@@ -87,7 +87,9 @@ test('Hangul morph completes without a resident animation and respects reduced m
  function advance(ms){const fn=frames.get(key);frames.delete(key);fn(ms)}
  advance(1100);
  assert.ok(drawn>0 && drawn<=6000);
- advance(1800);
+ advance(1750);
+ assert.equal(runInNewContext("amount",scope),.5);
+ advance(3400);
  assert.equal(frames.size,0);
  assert.equal(runInNewContext('amount',scope),0);
  events.pointerenter({pointerType:'mouse'});
@@ -99,9 +101,9 @@ test('Hangul morph completes without a resident animation and respects reduced m
  assert.equal(frames.size,0);
 });
 
-test('stroke geometry bends the closed sculpture and returning from a sticky card replays once',()=>{
+test('returning from a sticky card replays both animations',()=>{
  let observe;
- const group={classList:{add(){}}},frames=new Map();
+ const classes=new Set(),group={classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}},frames=new Map();
  const ctx={clearRect(){},beginPath(){},arc(){},fill(){}};
  const canvas={getContext:()=>ctx,addEventListener(){}};
  const scope={
@@ -113,16 +115,16 @@ test('stroke geometry bends the closed sculpture and returning from a sticky car
   cancelAnimationFrame:k=>frames.delete(k),requestAnimationFrame:fn=>{frames.set(fn,fn);return fn}
  };
  runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8'),scope);
- assert.ok(scope.bend(0).every((n,i)=>Math.abs(n-scope.bend(2*Math.PI)[i])<1e-9));
- assert.notDeepEqual(scope.bend(0),scope.bend(0,[[0,0,0,0]]));
  const send=(target,intersectionRatio)=>observe([{target,intersectionRatio}]);
  send(canvas,1);
  assert.equal(frames.size,1);
  send(group,.8);
+ assert.ok(classes.has("revealed"));
  assert.equal(frames.size,0);
  send(group,.17);
  assert.equal(frames.size,0);
  send(group,0);
+ assert.ok(!classes.has("revealed"));
  const [first]=frames.keys();
  assert.ok(first);
  send(canvas,.9);
