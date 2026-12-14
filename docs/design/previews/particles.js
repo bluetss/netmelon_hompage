@@ -76,47 +76,64 @@ const coastline=
 'M562,963 565,963 564,966 576,968 576,970 581,971 580,973 559,973 545,971 542,969 523,965 535,965 538,967 551,968 563,967 561,966 563,965Z'+
 'M511,964 520,965 513,966Z';
 const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
-// 말: geometric harmonics
-// The same two angular coordinates travel through all three surfaces.
+// 말: distribute each particle along a stroke and around its cross-section.
 function angles(i,n){
- const rows=Math.sqrt(n)/2;
- return [Math.floor(i/rows)*tau/(4*rows),(i%rows)*tau/rows];
+ return [i/n,i*2.39996323];
 }
-function project(x,y,z,tilt,roll,shine){
- const h=y*Math.cos(tilt)-z*Math.sin(tilt);
- const depth=y*Math.sin(tilt)+z*Math.cos(tilt);
- const scale=1320/(1440-depth);
- return [600+scale*(x*Math.cos(roll)-h*Math.sin(roll)),
-         540+scale*(x*Math.sin(roll)+h*Math.cos(roll)),
-         .52+.27*shine+depth/2200,shine];
+// Sweep a rippling tube along each stroke of 말.
+const strokes=[
+ [251,191,641,191],[600,191,600,490],[641,490,251,490],[292,490,292,191],
+ [790,117,790,540],[790,321,978,321],
+ [303,620,833,620],[792,620,792,766],[833,766,262,766],[303,766,303,912],[262,912,832,912]
+];
+function speech(t,a){
+ const f=t*strokes.length,[x,y,u,v]=strokes[Math.floor(f)];
+ const X=x+(u-x)*(f%1),Y=y+(v-y)*(f%1);
+ const phase=.013*X+.009*Y;
+ const d=(41+6*Math.sin(phase))*Math.cos(a);
+ return [X+(x===u?d:0)+25*Math.sin(Y/157)+9*Math.sin(a),
+         Y+(y===v?d:0)+26*Math.sin(X/137+Y/309),
+         .59+.35*Math.sin(a),.5+.5*Math.cos(a+phase*.52)];
 }
-// The four strokes of ㅁ, two of ㅏ and five of ㄹ drive folds, not outlines.
-function speech(a,b){
- const r=307+119*Math.cos(b)+31*Math.sin(4*a+b);
- const z=163*Math.sin(2*a)+92*Math.sin(b)+20*Math.cos(5*a-b);
- const p=project(r*Math.cos(a),r*Math.sin(a),z,.95,-.44,.5+.5*Math.cos(b-2*a));
- p[1]-=82;
- return p;
+// Cross two families of winding strands over a round fruit with a T-shaped vine.
+function lattice(t,a){
+ if(t<.047){
+  const u=t/.047;
+  const x=u<.35?600+18*Math.sin(u*7)+15*Math.cos(a):436+522*(u-.35);
+  const y=u<.35?244-354*u:110+24*Math.sin(u*6-2.3)+14*Math.sin(a);
+  return [x,y,.72+.26*Math.sin(a),.5+.5*Math.cos(a)];
+ }
+ const f=(t-.047)/.953*48;
+ const angle=(f%1-.5)*Math.PI;
+ const side=Math.floor(f)%2?1:-1;
+ const longitude=tau*Math.floor(f/2)/24+side*angle*1.45+.065*Math.sin(6*angle+side)+.013*Math.cos(a);
+ const z=Math.cos(longitude)*Math.cos(angle);
+ const x=Math.sin(longitude)*Math.cos(angle);
+ const y=Math.sin(angle);
+ return [600+383*x*(1+.045*y),601+391*y+4*Math.sin(a)+16*Math.exp(-35*x*x)*Math.max(-y,0),
+         z<0?.08:.66+.33*z,side>0?.92:.48];
 }
-// Opposite helices weave across a pinched, lobed shell.
-function lattice(a,b){
- const phase=b+2*a;
- const cross=Math.cos(12*a+5*b)*Math.cos(12*a-5*b);
- const r=238+176*Math.cos(phase)+41*Math.sin(3*a)+9*cross;
- const z=207*Math.sin(phase)+104*Math.cos(3*a);
- return project(r*Math.cos(a),r*Math.sin(a),z,.78,.42,.5+.5*Math.cos(phase-3*a));
-}
-// Twisted meridians open into a polar vortex around a tilted axis.
+// Warp a lattice of particles into wave fronts on a sphere. The outer
+// strands leave its surface, disappearing behind the far hemisphere.
 function wave(i,n){
- const [a,b]=angles(i,n);
- const lat=b+.33*Math.sin(3*a+b);
- const lon=a+.84*Math.sin(b)+.21*Math.cos(2*a);
- const r=253+179*Math.cos(lat)+47*Math.sin(2*a-b);
- const z=243*Math.sin(lat)+95*Math.sin(2*a);
- const p=project(r*Math.cos(lon),r*Math.sin(lon),z,1.05,-.41,.5+.5*Math.cos(lat+2*a));
- p[0]=600+1.11*(p[0]-643);
- p[1]=540+1.11*(p[1]-585);
- return p;
+ const rows=Math.sqrt(n)/2;
+ const u=((i%(4*rows))+.5)/(4*rows);
+ const v=(Math.floor(i/(4*rows))+.5)/rows;
+ const a=tau*u;
+ if(v<.22){
+  const k=v/.22-.5;
+  const r=471+82*k*Math.sin(2*a+.8)+28*Math.cos(3*a);
+  const x=r*Math.cos(a),y=168*Math.sin(a)+92*Math.sin(2*a+.5)+k*205;
+  const X=.876*x+.482*y,Y=.876*y-.482*x;
+  const hidden=Math.sin(a)<0 && X*X+Y*Y<435*435;
+  return [600+X,540+Y,hidden?0:.48+.3*Math.cos(a*2+k*4),.5+.5*Math.sin(a*2+k*4)];
+ }
+ const phi=Math.PI*((v-.22)/.78-.5);
+ const x=Math.cos(a)*Math.cos(phi),y=Math.sin(phi),z=Math.sin(a)*Math.cos(phi);
+ const twist=.65*Math.sin(3*y+1.4*x)+.3*z;
+ const X=x*Math.cos(twist)-y*Math.sin(twist);
+ const Y=x*Math.sin(twist)+y*Math.cos(twist);
+ return [600+435*X,540+435*Y,z<0?.07:.14+.36*(1-z),.5+.5*Math.sin(a+phi*2)];
 }
 function particle(i,n){
  const [a,b]=angles(i,n);
@@ -124,23 +141,35 @@ function particle(i,n){
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;
-// Only the particles sample the coastline. No solid map behind the sculpture.
-function lightLand(points){
- if(!shore)return;
- const mask=document.createElement('canvas');
- mask.width=1200;mask.height=1080;
- const brush=mask.getContext('2d');
- brush.fill(shore,'evenodd');
- const pixels=brush.getImageData(0,0,1200,1080).data;
- for(const [p] of points){
-  const offset=4*(Math.floor(p[1])*1200+Math.floor(p[0]));
-  if(pixels[offset+3])p[2]=Math.min(1,p[2]+.15);
-  else p[2]*=.73;
+function weave(){
+ const path=new Path2D();
+ for(let j=-85;j<=85;j++){
+  const v=j/85;
+  for(let k=-65;k<=65;k++){
+   const u=k/65;
+   const y=v+.13*Math.sin(4*u+3*v)+.07*Math.cos(6*u-4*v);
+   const x=u+.12*Math.cos(y*4);
+   path[k===-65?'moveTo':'lineTo'](600+540*x,540+565*y);
+  }
  }
+ return path;
 }
+const threads=shore?weave():null;
 function globeLayer(alpha){
  if(!shore || alpha<=0)return;
- const light=palette[1];
+ const [ink,light]=palette;
+ ctx.save();
+ ctx.clip(shore,'evenodd');
+ const glint=ctx.createLinearGradient(250,190,865,900);
+ glint.addColorStop(0,ink);
+ glint.addColorStop(.36,light);
+ glint.addColorStop(.65,ink);
+ glint.addColorStop(1,light);
+ ctx.globalAlpha=.76*alpha;
+ ctx.strokeStyle=glint;
+ ctx.lineWidth=compact.matches?3.7:3.1;
+ ctx.stroke(threads);
+ ctx.restore();
  ctx.save();
  ctx.globalAlpha=alpha;
  for(const [x,y] of islands){
@@ -176,10 +205,8 @@ function render(){
  palette=colors;
  if(cloud.length!==n){
   cloud=Array.from({length:n},(_,i)=>particle(i,n));
-  lightLand(cloud);
  }
  cloud.forEach(p=>{
-
 
   p.radius=(compact.matches?3.05:1.85)*(1+.19*(p[0][3]-.5));
  });
