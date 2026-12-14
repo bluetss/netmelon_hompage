@@ -3,7 +3,7 @@ export function directionArtwork(html,name,productHtml,lang){
  const en=lang==='en';
  if(name==='home'||name==='company'){
   const photo=name==='company';
-  const art=`<img class="direction-connection${photo?' direction-conversation':''}" src="/__design/direction/${name}.png" width="${photo?1672:1752}" height="${photo?941:897}" alt="">`;
+  const art=`<img class="direction-connection${photo?' direction-conversation':''}" src="/__design/direction/${name}.png" width="${photo?1672:1774}" height="${photo?941:887}" alt="">`;
   const lead=/(<p class="overview-copy"[^>]*>[\s\S]*?<\/p>)/;
   if(!lead.test(html))throw Error(name+' introduction missing');
   return html.replace(lead,'$1'+art);
