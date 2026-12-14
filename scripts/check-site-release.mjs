@@ -1236,8 +1236,8 @@ async function checkLocaleRouteAndUiParity() {
   assert(englishCareersRuntime.includes('new URLSearchParams(window.location.search).get("job_id")'), "English career detail router must resolve job_id from the URL.");
   assert(englishIr.includes('id="ir-request-form"') && englishIr.includes('name="consent"'), "en/ir.html must preserve the IR request and consent structure.");
   assert(englishProblems.includes('class="problem-application-form"'), "en/problems.html review preview must expose the proposal form structure.");
-  assert(englishProblems.includes('<summary><div class="problem-card-title">'), "en/problems.html must keep each card copy in the shared title column.");
-  assert(englishProblems.includes('class="problem-summary"'), "en/problems.html must use the shared summary wrapping contract.");
+  assert(englishProblems.includes('<summary><div class="company-row-main">'), "en/problems.html must keep each card copy in the shared title column.");
+  assert(englishProblems.includes('class="company-row-description problem-summary"'), "en/problems.html must use the shared summary wrapping contract.");
   const companyPrivacy = await read("company-privacy.html");
   const englishCompanyPrivacy = await read("en/company-privacy.html");
   assert(companyPrivacy.includes("보유기간과 파기") && companyPrivacy.includes("해당 요청의 처리가 끝날 때까지") && companyPrivacy.includes("검토용 초안"), "company-privacy.html must disclose the reviewed draft retention and erasure terms.");

@@ -93,7 +93,10 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
   const children = select(main).filter(n => !['script', 'style'].includes(n.tag) && !has(n, 'story-end-spacer'));
   const whole = contract ? contract.outerLayout === 'document-card' : has(main, 'creator-page') || has(main, 'legal-page') || has(main, 'install-page') ||
     children.some(n => !['section', 'article', 'header', 'div'].includes(n.tag));
-  if (whole) {
+  if(has(main,'research-main') && main.attrs['data-research-composed']==='true') {
+    cards=children;
+    if(!cards.length||cards.some(card=>!('data-company-card' in card.attrs)))throw Error('Research card composition missing');
+  } else if (whole) {
     add(main.openEnd, '<div class="company-card" data-company-card>');
     add(main.endStart, '</div>');
     cards = [main];
@@ -127,7 +130,7 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
     if (!action) continue;
     const primary = classes.some(c => ['primary', 'apply-button', 'problem-intake-submit',
       'product-install-action', 'product-studio-action', 'download-toggle', 'problem-interest'].includes(c));
-    attr(node, `data-company-action="${primary ? 'primary' : 'secondary'}"`);
+    if (!('data-company-action' in node.attrs)) attr(node, `data-company-action="${primary ? 'primary' : 'secondary'}"`);
   }
   add(head.endStart, '<link rel="stylesheet" href="/styles/company-layout.css">\n');
   if (!html.includes('src="/scripts/card-stack.js"')) add(body.endStart, '<script src="/scripts/card-stack.js" defer></script>');

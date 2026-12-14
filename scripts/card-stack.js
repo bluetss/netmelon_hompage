@@ -1,7 +1,7 @@
 (() => {
   const stack=document.querySelector('[data-company-layout]');
   if(!stack)return;
-  const cards=[...stack.querySelectorAll('[data-company-card]')];
+  let cards=[...stack.querySelectorAll('[data-company-card]')];
   const header=document.querySelector('.site-header');
   document.addEventListener('keydown',event=>{
     if(event.key==='Tab')document.body.classList.add('company-keyboard-navigation');
@@ -41,11 +41,10 @@
     stack.style.setProperty('--company-final-hold',visible.length ? Math.max(0,innerHeight-top)+'px' : '0px');
     stack.classList.add('company-stack-ready');
   }
-  if('ResizeObserver' in window){
-    const observer=new ResizeObserver(update);
-    cards.forEach(card=>observer.observe(card));
-    if(header)observer.observe(header);
-  }
+  const sizeObserver='ResizeObserver' in window?new ResizeObserver(update):null;
+  function observeCards(){sizeObserver?.disconnect();cards.forEach(card=>sizeObserver?.observe(card));if(header)sizeObserver?.observe(header);}
+  observeCards();
+  stack.addEventListener('company:content-updated',()=>{cards=[...stack.querySelectorAll('[data-company-card]')];observeCards();update();});
   window.addEventListener('resize',update);
   window.addEventListener('pageshow',update);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});

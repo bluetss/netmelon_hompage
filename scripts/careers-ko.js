@@ -547,20 +547,21 @@
 
       const createJobRow = (job) => {
         const link = document.createElement("a");
-        link.className = "job-row";
+        link.className = "job-row company-content-row";
+        link.dataset.companyComponent = "content-item";
         link.href = `careers.html?job_id=${encodeURIComponent(job.id)}`;
         link.setAttribute("aria-label", `${job.title} 상세 보기`);
 
         const left = document.createElement("div");
-        left.className = "job-main";
+        left.className = "job-main company-row-main";
 
         const title = document.createElement("h2");
         title.dataset.companyComponent = 'item-title';
-        title.className = "job-title";
+        title.className = "job-title company-row-title";
         title.textContent = job.title;
 
         const mission = document.createElement("p");
-        mission.className = "job-mission";
+        mission.className = "job-mission company-row-description";
         mission.textContent = job.mission;
 
         left.appendChild(title);
@@ -579,7 +580,7 @@
         }
 
         const right = document.createElement("div");
-        right.className = "job-side";
+        right.className = "job-side company-row-meta";
         right.appendChild(createMetaChip(job.team, "team"));
         right.appendChild(createMetaChip(job.employmentType));
 

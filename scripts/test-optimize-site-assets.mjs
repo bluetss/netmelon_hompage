@@ -107,3 +107,15 @@ test('company composition sits outside the legacy page cascade layer',async()=>f
   assert.ok(!css.includes('.site-nav{display:flex}'), 'No-JS navigation stays out of the live cascade');
   assert.match(html,/<noscript><style>[\s\S]*\.site-nav\{display:flex\}[\s\S]*<\/style><\/noscript>/);
 }));
+test("module dependency changes invalidate the entry URL and retain executable imports",async()=>fixture(async(root,put)=>{
+ await put("scripts/row.mjs","export const title=1;");
+ await put("scripts/view.mjs",'import {title} from "./row.mjs";\nexport const view=title;');
+ await put("scripts/entry.mjs",'import {view} from "./view.mjs";\nwindow.view=view;');
+ await put("index.html",'<script type="module" src="scripts/entry.mjs"></script>');
+ await optimizeSiteAssets(root,["index.html"]);
+ const html=await readFile(path.join(root,"index.html"),"utf8");const entry=html.match(/src="\/(assets\/[^\"]+\.js)"/)[1];
+ const js=await readFile(path.join(root,entry),"utf8");const dependency=js.match(/from "\/(assets\/[^\"]+\.js)"/)[1];
+ assert.match(await readFile(path.join(root,dependency),"utf8"),/from "\/assets\/site\.[a-f0-9]{64}\.js"/);assert.ok(!js.includes(".mjs"));
+ await put("scripts/row.mjs","export const title=2;");await put("scripts/view.mjs",'import {title} from "./row.mjs";\nexport const view=title;');await put("scripts/entry.mjs",'import {view} from "./view.mjs";\nwindow.view=view;');await put("index.html",'<script type="module" src="scripts/entry.mjs"></script>');
+ await optimizeSiteAssets(root,["index.html"]);assert.ok(!(await readFile(path.join(root,"index.html"),"utf8")).includes(entry));
+}));

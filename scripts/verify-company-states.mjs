@@ -41,7 +41,7 @@ try {
   await evaluate('document.fonts.ready');
   const geometryExpression = `(()=>[...document.querySelectorAll('#job-list .job-row')].map(row=>[row,...row.querySelectorAll('.job-title,.job-mission,.job-tech-tag,.meta-chip,.job-arrow')].map(n=>{const r=n.getBoundingClientRect();return {className:n.className.replace(' job-skeleton',''),x:r.x,y:r.y,width:r.width,height:r.height}})))()`;
   const before = await evaluate(geometryExpression);
-  if(!fail && [390,1440].includes(width))await writeFile('/tmp/company-careers-loading-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  if(process.env.COMPANY_VERIFY_CAPTURE!=='0' && !fail && [390,1440].includes(width))await writeFile('/tmp/company-careers-loading-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
   await run(fail?'Fetch.failRequest':'Fetch.continueRequest',fail?{requestId,errorReason:'Failed'}:{requestId});
   await evaluate(`new Promise((resolve,reject)=>{const list=document.querySelector('#list-view');if(list.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Career completion timeout'))},10000);const o=new MutationObserver(()=>{if(list.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(list,{attributes:true,attributeFilter:['aria-busy']})})`);
   const result=await evaluate(`({busy:document.querySelector('#list-view').getAttribute('aria-busy'),countHidden:document.querySelector('.job-count').hidden,filtersHidden:document.querySelector('.filters').hidden,skeletonHidden:!document.querySelector('#careers-skeleton'),error:document.querySelector('#hero-headline').textContent.includes('불러오지 못')})`);
@@ -49,7 +49,7 @@ try {
   let geometry = null;
   if (!fail) {
     const after = await evaluate(geometryExpression);
-    if([390,1440].includes(width))await writeFile('/tmp/company-careers-loaded-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    if(process.env.COMPANY_VERIFY_CAPTURE!=='0' && [390,1440].includes(width))await writeFile('/tmp/company-careers-loaded-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
     const differences = [];
     if (before.length !== after.length) differences.push('row count');
     before.forEach((row,i)=>row.forEach((box,j)=>{

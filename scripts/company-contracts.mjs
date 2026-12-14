@@ -48,7 +48,7 @@ export const componentRules=Object.freeze({
   eyebrow:['story-kicker','ir-kicker','hero-eyebrow','problems-kicker'],
   lead:['overview-copy','company-freedom-statement','problems-hero-copy','ir-subtitle'],
   'action-group':['product-entry-buttons','problem-card-actions','ir-form-actions','detail-actions'],
-  'content-item':['info-card','structure-card','contact-card','company-core-value-card','ir-card','ir-form-card','problem-card','problem-detail-section','problem-application-form','technology-section','technology-card','stack-card','quote-card','research-paper','job-row'],
+  'content-item':['company-content-row','info-card','structure-card','contact-card','company-core-value-card','ir-card','ir-form-card','problem-card','problem-detail-section','problem-application-form','technology-section','technology-card','stack-card','quote-card','research-paper','job-row'],
   'item-list':['list-info','technology-grid','problem-detail-grid','compact-grid','message-grid','principle-grid','contact-grid'],
   meta:['story-kicker','research-meta','ir-kicker','meta-chip'],
 });

@@ -20,8 +20,20 @@ export async function optimizeSiteAssets(dist, htmlFiles) {
     retained.add(name);
     return '/' + name;
   }
+  const activeModules=new Set();
   async function asset(relative) {
-    if (!emitted.has(relative)) emitted.set(relative, await emit(await readFile(path.join(dist, relative)), path.posix.extname(relative).slice(1)));
+    if(activeModules.has(relative))throw Error("Circular JavaScript module: "+relative);
+    if (!emitted.has(relative)) {
+      let bytes=await readFile(path.join(dist,relative));
+      if(relative.endsWith('.mjs')) {
+        activeModules.add(relative);
+        let source=bytes.toString('utf8');
+        const imports=[...source.matchAll(/^import\s+[^\n]+?\s+from\s+['"](\.[^'"]+)['"];?/gm)];
+        for(const match of imports)source=source.replace(match[0],match[0].replace(match[1],await asset(local(match[1],relative))));
+        bytes=Buffer.from(source);activeModules.delete(relative);
+      }
+      emitted.set(relative,await emit(bytes,relative.endsWith('.mjs')?'js':path.posix.extname(relative).slice(1)));
+    }
     return emitted.get(relative);
   }
   async function css(relative, ancestors = []) {

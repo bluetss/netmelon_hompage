@@ -1,5 +1,6 @@
 // Browser-test response fixture, never a server/Hosting deployment. GET only,
 // exact public company staging origin, local dist only, bounded request count.
+import {createHash} from 'node:crypto';
 import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
 export function artifactPath(url,root=path.resolve('dist')) {
@@ -11,7 +12,7 @@ export function artifactPath(url,root=path.resolve('dist')) {
   if(result!==root&&!result.startsWith(root+path.sep))throw Error('Fixture path escapes artifact');
   return result;
 }
-export async function installArtifactFixture(run,events) {
+export async function installArtifactFixture(run,events,{researchResponse}={}) {
   const root=path.resolve('dist');
   await run('Network.enable');
   await run('Network.setBlockedURLs',{urls:['https://company-dev.netmelonai.com/cdn-cgi/rum*','*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
@@ -26,6 +27,19 @@ export async function installArtifactFixture(run,events) {
         receipt.blockedTelemetry++;
         await run('Fetch.failRequest',{requestId,errorReason:'BlockedByClient'});
         return;
+      }
+      if(request.method==='GET' && new URL(request.url).pathname==='/web-cms/public/company-research') {
+        const locale=new URL(request.url).searchParams.get('locale');
+        if(!['ko','en'].includes(locale))throw Error('Research fixture locale mismatch');
+        let snapshot=JSON.parse(await readFile(path.resolve('data/company-research.'+locale+'.json'),'utf8'));
+        const override=researchResponse?await researchResponse({snapshot,locale,request}):null;
+        if(override?.status){await run('Fetch.fulfillRequest',{requestId,responseCode:override.status,responseHeaders:[{name:'Content-Type',value:'application/json'}],body:Buffer.from('{}').toString('base64')});return}
+        if(override?.snapshot)snapshot=override.snapshot;
+        const canonical=JSON.stringify(snapshot,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
+        const sourceHash=createHash('sha256').update(canonical).digest('hex');
+        const body=Buffer.from(JSON.stringify(override?.published||{...snapshot,lifecycleStatus:'published',sourceHash,sourceVersionId:'local-artifact-fixture'})).toString('base64');
+        receipt.syntheticResearchReads=(receipt.syntheticResearchReads||0)+1;
+        await run('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body});return;
       }
       if(!['GET','HEAD'].includes(request.method))throw Error('Fixture blocks method '+request.method+' '+new URL(request.url).pathname);
       if(++receipt.requests>receipt.limit)throw Error('Artifact fixture request bound exceeded');

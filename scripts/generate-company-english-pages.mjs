@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -517,7 +518,7 @@ function renderCompanyPage(source) {
 }
 
 function renderCareerListItem(job) {
-  return `<a class="job-row" data-primary-problems="${htmlEscape((job.primaryProblemIds || []).join(" "), true)}" href="careers.html?job_id=${encodeURIComponent(job.id)}"><div class="job-main"><h2 class="job-title">${htmlEscape(job.title)}</h2><p class="job-mission">${htmlEscape(job.mission)}</p></div><div class="job-side"><span class="meta-chip team">${htmlEscape(job.team)}</span><span class="job-arrow">→</span></div></a>`;
+  return `<a class="job-row company-content-row" data-primary-problems="${htmlEscape((job.primaryProblemIds || []).join(" "), true)}" href="careers.html?job_id=${encodeURIComponent(job.id)}"><div class="job-main company-row-main"><h2 class="job-title company-row-title">${htmlEscape(job.title)}</h2><p class="job-mission company-row-description">${htmlEscape(job.mission)}</p></div><div class="job-side company-row-meta"><span class="meta-chip team">${htmlEscape(job.team)}</span><span class="job-arrow">→</span></div></a>`;
 }
 
 function renderCareerSection(title, items) {
@@ -675,20 +676,7 @@ function renderAnnouncementList(announcements, source) {
       "    </section>",
     ].join("\n");
   }
-  const rows = announcements.map((item) => [
-    '          <li class="announcement-item">',
-    `            <a href="announcements/${htmlEscape(item.slug, true)}.html">`,
-    '              <span class="announcement-item-date">',
-    `                <time datetime="${htmlEscape(item.publishedAt, true)}">${htmlEscape(item.publishedAt.replaceAll("-", "."))}</time>`,
-    "              </span>",
-    '              <span class="announcement-item-copy">',
-    `                <strong>${htmlEscape(item.title)}</strong>`,
-    `                <span class="announcement-item-summary">${htmlEscape(item.summary)}</span>`,
-    "              </span>",
-    '              <span class="announcement-item-arrow" aria-hidden="true">→</span>',
-    "            </a>",
-    "          </li>",
-  ].join("\n")).join("\n");
+  const rows = announcements.map(item => `<li class="announcement-item company-content-row"><a href="announcements/${htmlEscape(item.slug,true)}.html">${contentRowBody({title:item.title,description:item.summary,descriptionClass:'announcement-item-summary',titleTag:'h2',meta:[{text:item.publishedAt.replaceAll('-','.'),dateTime:item.publishedAt}]})}<span class="announcement-item-arrow" aria-hidden="true">→</span></a></li>`).join("\n");
   return [
     '<section class="announcement-section" aria-labelledby="announcement-list-title">',
     '      <div class="shell announcement-layout">',
@@ -875,7 +863,7 @@ function renderEnglishProblemCard(item) {
   const career = renderEnglishCareerLink(item);
   const solution = accepting ? `<button class="problem-interest" type="button" data-problem-application-toggle aria-expanded="false" aria-controls="${panelId}"><span data-problem-application-label>Send solution</span></button>` : "";
   const form = accepting ? `<section class="problem-application" id="${panelId}" hidden><div class="problem-application-head"><h3>${htmlEscape(item.category)} solution</h3><p>Tell us how you would approach and validate this problem.</p></div>${renderEnglishProblemForm(item, "/en/company-privacy")}</section>` : "";
-  return `<details class="problem-card" id="${htmlEscape(item.slug, true)}"><summary><div class="problem-card-title"><div class="problem-meta"><span class="${accepting ? "is-open" : ""}">${item.status === "open" ? "Open" : "Exploring"}</span><span>${htmlEscape(item.category)}</span></div><h3>${htmlEscape(item.title)}</h3><p class="problem-summary">${htmlEscape(item.summary)}</p></div></summary><div class="problem-card-body"><div class="problem-card-actions"><a class="problem-detail-link" href="/en/problems/${htmlEscape(item.slug, true)}">View problem</a>${solution}${career}</div>${form}</div></details>`;
+  return `<details class="problem-card company-content-row" id="${htmlEscape(item.slug, true)}"><summary>${contentRowBody({title:item.title,description:item.summary,descriptionClass:"problem-summary",meta:[({open:"Open",exploring:"Exploring",paused:"Paused",closed:"Closed"})[item.status] || item.status,item.category]})}</summary><div class="problem-card-body"><div class="problem-card-actions"><a class="problem-detail-link" href="/en/problems/${htmlEscape(item.slug, true)}">View problem</a>${solution}${career}</div>${form}</div></details>`;
 }
 
 function renderOpenProblemsPage(source, payload, problems) {
