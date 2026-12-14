@@ -40,7 +40,7 @@
  --voice-wash:color-mix(in srgb,var(--voice-mint) 10%,transparent);
 }
 [data-company-page] [data-company-type="home"] .hero-motto {
- background:radial-gradient(ellipse 62% 42% at 52% 70%,var(--voice-wash),transparent),var(--npq-color-surface-bright);
+ background:radial-gradient(ellipse 62% 42% at 52% 70%,var(--voice-wash),transparent),var(--npq-color-surface);
 }
 [data-company-page] [data-company-type="home"] .hero-motto .hero-motto-copy {
  width:100%;max-width:none;padding-top:clamp(var(--company-space-lg),9svh,100px);
@@ -62,7 +62,7 @@
 .voice span:nth-of-type(2){left:23%;bottom:5%}
 .voice span:nth-of-type(3){right:12%;bottom:12%}
 [data-company-page] [data-company-type="home"] .home-product-intro {
- background:linear-gradient(120deg,var(--voice-wash),transparent 80%),var(--npq-color-surface-bright);
+ background:linear-gradient(120deg,var(--voice-wash),transparent 80%),var(--npq-color-surface);
 }
 @media(max-width:600px){
  .voice svg:first-child {display:none}
@@ -97,7 +97,7 @@
  display:block;width:100%;height:auto;aspect-ratio:6/13;
  border-radius:var(--npq-radius-card);
  box-shadow:0 12px 32px color-mix(in srgb,var(--npq-color-on-surface) 11%,transparent);
- background:var(--npq-color-surface-bright);
+ background:var(--npq-color-surface);
 }
 @media(max-width:700px) {
  .voice-product {grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,440px)}

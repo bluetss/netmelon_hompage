@@ -1,9 +1,14 @@
-// A closed, twisted surface sampled in depth order. Single render, no animation loop.
+// Repaint only when the shared appearance or the size class changes.
 const canvas=document.querySelector('[data-study="b"] canvas');
 const ctx=canvas.getContext('2d');
-if(ctx){
+const compact=matchMedia('(max-width:600px)');
+function render(){
  const points=[];
- const rows=matchMedia('(max-width:600px)').matches?54:88;
+ const rows=compact.matches?54:88;
+ const style=getComputedStyle(canvas);
+ const body=style.getPropertyValue('--particle-body').trim();
+ const edge=style.getPropertyValue('--particle-edge').trim();
+ ctx.clearRect(0,0,canvas.width,canvas.height);
  const count=rows*4;
  const tau=Math.PI*2;
  for(let i=0;i<count;i++){
@@ -21,9 +26,15 @@ if(ctx){
  for(const [x,y,z,scale,b,a] of points.sort((p,q)=>p[2]-q[2])){
   const light=(1+Math.cos(b-2*a))*.5;
   ctx.globalAlpha=Math.min(1,.6+z/1600+.2*light);
-  ctx.fillStyle=light>.88?'#E6EEFA':'#00BFA5';
+  ctx.fillStyle=light>.88?edge:body;
   ctx.beginPath();
   ctx.arc(x,y,(1.4+light*1.1)*scale*88/rows,0,tau);
   ctx.fill();
  }
+}
+
+if(ctx){
+ render();
+ compact.addEventListener('change',render);
+ new MutationObserver(render).observe(document.documentElement,{attributeFilter:['data-theme']});
 }

@@ -42,3 +42,27 @@ test('each study replaces the waveform while preserving the four screens and act
   }
  }
 });
+
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+test('B repaints the canvas using the active palette on theme and width changes',()=>{
+ const colors=new Set();
+ let themeChanged,sizeChanged,clears=0;
+ const compact={matches:true,addEventListener(_,fn){sizeChanged=fn}};
+ const ctx={clearRect(){clears++;colors.clear()},beginPath(){},arc(){},fill(){colors.add(this.fillStyle)}};
+ const canvas={getContext:()=>ctx};
+ let palette=['ink','mint'];
+ runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8'),{
+  document:{querySelector:()=>canvas,documentElement:{}},
+  getComputedStyle:()=>({getPropertyValue:key=>palette[key==='--particle-body'?0:1]}),
+  matchMedia:()=>compact,
+  MutationObserver:class{constructor(fn){themeChanged=fn}observe(_,options){assert.equal(options.attributeFilter[0],'data-theme')}}
+ });
+ assert.deepEqual(colors,new Set(palette));
+ palette=['mint','ice'];
+ themeChanged();
+ assert.deepEqual(colors,new Set(palette));
+ compact.matches=false;
+ sizeChanged();
+ assert.equal(clears,3);
+});

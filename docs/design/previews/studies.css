@@ -1,6 +1,6 @@
 /* These rules are included only in the three review documents. */
 [data-company-page] main[data-study] .hero-motto {
- background:white;overflow:clip;
+ background:var(--npq-color-surface);overflow:clip;
  --field:min(82svh,58vw);
 }
 [data-company-page] main[data-study] .hero-motto .shell {
@@ -30,9 +30,15 @@
 .study-art :is(svg,canvas){display:block;width:100%;height:auto}
 [data-company-page] main[data-study="a"] .study-art svg {transform:scale(1.16) translateX(3%)}
 [data-company-page] main[data-study="b"] .hero-motto {
- background:#111722;color:#E6EEFA;
+ background:var(--npq-color-surface);color:var(--npq-color-on-surface);
+ --particle-body:#00564B;
+ --particle-edge:#00BFA5;
 }
-[data-company-page] main[data-study="b"] .hero-motto :is(#home-hero-lines,.hero-line,.hero-emphasis,.overview-copy) {color:#E6EEFA}
+:root[data-theme="dark"] main[data-study="b"] .hero-motto {
+ --particle-body:#00BFA5;
+ --particle-edge:#E6EEFA;
+}
+[data-company-page] main[data-study="b"] .hero-motto :is(#home-hero-lines,.hero-line,.hero-emphasis) {color:var(--npq-color-on-surface)}
 [data-company-page] main[data-study="b"] .hero-motto .hero-motto-copy {
  grid-template-columns:54% 46%;padding:0 clamp(24px,6vw,144px) 0 0;
 }
@@ -68,8 +74,8 @@
 [data-study] .voice-product img:nth-child(2){grid-column:5/14;z-index:2}
 [data-study] .voice-product img:nth-child(3){grid-column:10/18;transform:translateY(2%) rotate(5deg);z-index:1}
 [data-study] .voice-product img:nth-child(4){grid-column:15/21;transform:translateY(6%) rotate(10deg)}
-[data-company-page] main[data-study="b"] .home-product-intro {background:#E6EEFA}
-[data-company-page] main[data-study="c"] .home-product-intro {background:white}
+[data-company-page] main[data-study="b"] .home-product-intro {background:color-mix(in srgb,var(--npq-color-primary) 6%,var(--npq-color-surface))}
+[data-company-page] main[data-study="c"] .home-product-intro {background:var(--npq-color-surface)}
 [data-study="c"] .voice-product img:nth-child(n){transform:none;border-radius:0}
 [data-study="c"] .voice-product img:nth-child(odd){align-self:end}
 @media(max-width:899px){
