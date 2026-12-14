@@ -267,6 +267,37 @@
   background-color: var(--npq-color-surface-container-low);
 }
 [data-company-page] .careers-main { background: none; }
+/* One inset per viewport card; internal wrappers must not add another gutter. */
+[data-company-page] [data-company-card] > :is(.problems-section-head,.problem-card-list,.announcement-section),
+[data-company-page] [data-company-card] .announcement-section > .announcement-layout {
+  width: 100%; max-width: none; margin-inline: 0; padding: 0;
+}
+[data-company-page] [data-company-card].problems-hero { align-items: start; }
+[data-company-page] [data-company-card] .problems-section-head { margin-block: 0 var(--company-space-lg); }
+/* Keep the existing reading axes and columns; use one vertical rhythm inside them. */
+[data-company-page] [data-company-card] :is(.hero-motto-copy,.story-content:not(.product-card-content),.product-card-copy,.problems-hero-inner,.problems-section-head,.announcement-section-copy) {
+  row-gap: 0;
+}
+[data-company-page] [data-company-card] .problems-hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
+[data-company-page] [data-company-card] :is(.hero-motto-copy,.story-content:not(.product-card-content),.product-card-copy,.problems-hero-inner,.problems-section-head,.announcement-section-copy) > * {
+  margin-block: 0;
+}
+[data-company-page] [data-company-card] :is(.hero-motto-copy,.story-content:not(.product-card-content),.product-card-copy,.problems-hero-inner,.problems-section-head,.announcement-section-copy) > * + * {
+  margin-block-start: var(--company-space-sm);
+}
+[data-company-page] [data-company-card] :is(.hero-motto-copy,.story-content:not(.product-card-content),.product-card-copy,.problems-hero-inner,.problems-section-head,.announcement-section-copy) > [data-company-component="eyebrow"] + * {
+  margin-block-start: var(--company-space-xs);
+}
+[data-company-page] [data-company-card] :is(.hero-motto-copy,.story-content,.research-intro,.announcement-section-copy,.problems-hero-inner,.problems-section-head) > p:not([data-company-component="eyebrow"]),
+[data-company-page] [data-company-card] .creator-context {
+  max-width: var(--company-copy-width);
+}
+[data-company-page] [data-company-layout] [data-company-card] .ir-request-grid > :is(.ir-card,.ir-form-card) {
+  padding-top: 0; border-top: 0;
+}
+@media(max-width:767px) {
+  [data-company-page] [data-company-card] .creator-document > .creator-section:first-child { padding-top: 0; }
+}
 @media(max-width:767px) {
   [data-company-page] [data-company-layout] .company-core-value-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
   .product-card-content { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "media"; }
