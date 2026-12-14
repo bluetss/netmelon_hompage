@@ -1,17 +1,4 @@
 /* Review proposal only. Existing App tokens, content, actions and card stack. */
-.direction-connection{position:relative;display:grid;grid-template-columns:1fr 1.35fr .35fr;align-items:center;gap:var(--company-space-lg);max-width:900px;margin:var(--company-space-xl) auto 0;text-align:left}
-.direction-expressions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--company-space-sm)}
-.direction-expressions span{display:block;font-size:var(--npq-type-headline-small-font-size);font-weight:var(--npq-type-title-large-font-weight);padding:var(--company-space-xs) var(--company-space-sm);border:1px solid var(--npq-color-outline-variant);border-radius:var(--npq-radius-card);background:var(--npq-color-surface-container-low)}
-.direction-expressions span:nth-child(2){color:var(--npq-color-on-primary-container);background:var(--npq-color-primary-container);margin-left:var(--company-space-lg)}
-.direction-expressions span:nth-child(3){margin-left:var(--company-space-sm)}
-.direction-connection-images{position:relative;padding-right:var(--company-space-xl);padding-bottom:var(--company-space-lg)}
-.direction-home-training{height:320px;border-radius:var(--npq-radius-card);overflow:hidden;border:1px solid var(--npq-color-outline-variant)}
-.direction-home-training img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
-.direction-home-studio{position:absolute;right:0;bottom:0;width:48%;height:170px;overflow:hidden;border:4px solid var(--npq-color-surface-bright);border-radius:var(--npq-radius-card)}
-.direction-home-studio img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
-.direction-wave{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
-.direction-wave i{display:block;width:4px;flex-shrink:0;height:var(--wave-height);border-radius:var(--npq-radius-button);background:var(--npq-color-primary)}
-.direction-connection figcaption{grid-column:1/-1;font-size:var(--npq-type-body-small-font-size);color:var(--npq-color-on-surface-variant);text-align:center}
 [data-company-page] [data-company-card] .direction-product-media{position:relative;display:block;padding:var(--company-space-md) var(--company-space-md) var(--company-space-xl) 0;max-width:540px;min-width:0}
 .direction-device{width:62%;margin:0;border:1px solid var(--npq-color-outline-variant);border-radius:var(--npq-radius-card);overflow:hidden}
 .direction-device img{display:block;width:100%;height:auto}
@@ -47,16 +34,21 @@
 [data-company-page] .product-card-media .app-shot {--product-frame-width:100%;max-width:400px}
 [data-company-page] .product-card-media .app-shot img {--product-image-width:100%;width:100%;height:auto}
 @media(max-width:767px){
- .direction-connection{grid-template-columns:minmax(0,1fr);gap:var(--company-space-md)}
- .direction-expressions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--company-space-xs)}
- .direction-expressions span{font-size:var(--npq-type-title-medium-font-size)}
- .direction-expressions span:nth-child(n){margin-left:0}
- .direction-connection-images{width:min(100%,360px);margin:auto;padding-right:var(--company-space-lg)}
- .direction-home-training{height:260px}
- .direction-wave{display:none}
  [data-company-page] [data-company-card] .direction-product-media{width:100%;max-width:420px;margin-inline:auto}
  [data-company-page] [data-company-card] #home-hero-lines{font-size:var(--npq-type-headline-large-font-size);line-height:var(--npq-type-headline-large-line-height);letter-spacing:var(--npq-type-headline-large-letter-spacing)}
  [data-company-page] [data-company-card] .product-card-content{grid-template-columns:minmax(0,1fr);gap:var(--company-space-lg)}
  [data-company-page] [data-company-card] .product-card-copy > :is(h1,h2){max-width:none}
  [data-company-page] .product-card-media .app-shot{max-width:320px}
+}
+[data-company-card] .direction-connection {
+ display:block;
+ margin:var(--company-space-lg) auto 0;
+ width:min(100%, 92svh, 960px);
+ height:auto;
+ mix-blend-mode:multiply;
+}
+[data-company-card] .direction-conversation {
+ width:min(100%, 72svh, 760px);
+ border-radius:var(--npq-radius-card);
+ mix-blend-mode:normal;
 }
