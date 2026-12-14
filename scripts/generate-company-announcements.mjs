@@ -200,7 +200,6 @@ function renderAnnouncementContent(announcements, emptyState) {
       '<section class="story-scroll announcement-empty-scroll" aria-label="회사 공고 상태">',
       '      <article class="story-section magnetic-section app-panel announcement-empty-panel" id="announcements">',
       '        <div class="story-content announcement-empty-content">',
-      '          <p class="story-kicker">Notice</p>',
       `          <h2 class="story-title" id="announcement-empty-title">${htmlEscape(emptyState.title)}</h2>`,
       `          <p>${htmlEscape(emptyState.body)}</p>`,
       "        </div>",
