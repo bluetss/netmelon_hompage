@@ -69,3 +69,32 @@ test('B repaints the canvas using the active palette on theme and width changes'
  sizeChanged();
  assert.equal(clears,3);
 });
+
+test('Hangul morph completes without a resident animation and respects reduced motion',()=>{
+ const events={},frames=new Map();
+ let key=0,drawn=0;
+ const motion={matches:false,addEventListener(_,fn){events.change=fn}};
+ const ctx={clearRect(){drawn=0},beginPath(){},arc(x,y){assert.ok(Number.isFinite(x+y))},fill(){drawn++},fillRect(){drawn++}};
+ const canvas={getContext:()=>ctx,addEventListener(name,fn){events[name]=fn}};
+ const scope={
+  window:{},document:{querySelector:()=>canvas,documentElement:{}},
+  getComputedStyle:()=>({getPropertyValue:()=>'mint'}),
+  matchMedia:q=>q.includes('motion')?motion:{matches:true,addEventListener(){}},
+  MutationObserver:class{observe(){}},performance:{now:()=>0},
+  cancelAnimationFrame:k=>frames.delete(k),requestAnimationFrame:fn=>{frames.set(++key,fn);return key}
+ };
+ runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8'),scope);
+ function advance(ms){const fn=frames.get(key);frames.delete(key);fn(ms)}
+ advance(1100);
+ assert.ok(drawn>0 && drawn<=6000);
+ advance(1800);
+ assert.equal(frames.size,0);
+ assert.equal(runInNewContext('amount',scope),0);
+ events.pointerenter({pointerType:'mouse'});
+ advance(1200);
+ assert.equal(runInNewContext('amount',scope),1);
+ motion.matches=true;
+ events.change();
+ events.pointerenter({pointerType:'mouse'});
+ assert.equal(frames.size,0);
+});
