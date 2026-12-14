@@ -165,7 +165,7 @@ img {
 .hero-motto > .shell { min-width: 0; }
 
 .hero-emphasis {
-  color: var(--npq-color-on-primary-container);
+  color: inherit;
 }
 
 .story-scroll {
