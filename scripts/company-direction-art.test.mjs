@@ -70,44 +70,42 @@ test('B repaints the canvas using the active palette on theme and width changes'
  assert.equal(clears,3);
 });
 
-test('Mouth and app mark morph completes without a resident animation and respects reduced motion',()=>{
- const events={},frames=new Map();
- let key=0,drawn=0;
- const motion={matches:false,addEventListener(_,fn){events.change=fn}};
- const ctx={clearRect(){drawn=0},beginPath(){},arc(x,y){assert.ok(Number.isFinite(x+y))},fill(){drawn++},fillRect(){drawn++}};
- const canvas={getContext:()=>ctx,addEventListener(name,fn){events[name]=fn}};
+test('first card follows scroll in either direction without a clock or hover',()=>{
+ const events={},motion={matches:false,addEventListener(_,fn){events.motion=fn}};
+ const ctx={clearRect(){},beginPath(){},arc(){},fill(){},fillRect(){}};
+ const canvas={getContext:()=>ctx,closest:()=>({})};
+ const window={scrollY:0,addEventListener(name,fn){events[name]=fn}};
  const scope={
-  window:{},document:{querySelector:()=>canvas,documentElement:{}},
-  getComputedStyle:()=>({getPropertyValue:()=>'mint'}),
+  window,document:{querySelector:()=>canvas,documentElement:{}},
+  getComputedStyle:()=>({getPropertyValue:key=>key==='--stack-hold'?'800px':'mint'}),
   matchMedia:q=>q.includes('motion')?motion:{matches:true,addEventListener(){}},
-  MutationObserver:class{observe(){}},performance:{now:()=>0},
-  cancelAnimationFrame:k=>frames.delete(k),requestAnimationFrame:fn=>{frames.set(++key,fn);return key}
+  MutationObserver:class{observe(){}}
  };
- runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8'),scope);
- function advance(ms){const fn=frames.get(key);frames.delete(key);fn(ms)}
- advance(1100);
- assert.ok(drawn>0 && drawn<=6000);
- advance(1750);
- assert.equal(runInNewContext("amount",scope),.5);
- advance(3400);
- assert.equal(frames.size,0);
- assert.equal(runInNewContext('amount',scope),0);
- events.pointerenter({pointerType:'mouse'});
- advance(1200);
- assert.equal(runInNewContext('amount',scope),1);
+ const value=runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8')+'\n;()=>amount',scope);
+ for(const [y,expected] of [[0,1],[152,.75],[376,.5],[592,.25],[800,0],[592,.25],[376,.5],[0,1]]){
+  window.scrollY=y;
+  events.scroll();
+  assert.ok(Math.abs(value()-expected)<1e-8);
+ }
  motion.matches=true;
- events.change();
- events.pointerenter({pointerType:'mouse'});
- assert.equal(frames.size,0);
+ window.scrollY=152;
+ events.motion();
+ assert.equal(value(),1);
+ window.scrollY=376;
+ events.pageshow();
+ assert.equal(value(),.5);
+ window.scrollY=740;
+ events.resize();
+ assert.equal(value(),0);
 });
 
-test('returning from a sticky card replays both animations',()=>{
+test('second card reveals again after scrolling back',()=>{
  let observe;
  const classes=new Set(),group={classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}},frames=new Map();
  const ctx={clearRect(){},beginPath(){},arc(){},fill(){}};
- const canvas={getContext:()=>ctx,addEventListener(){}};
+ const canvas={getContext:()=>ctx,closest:()=>({})};
  const scope={
-  window:{IntersectionObserver:true},document:{querySelector:s=>s==='.voice-product'?group:canvas,documentElement:{}},
+  window:{IntersectionObserver:true,addEventListener(){},innerHeight:800,scrollY:0},document:{querySelector:s=>s==='.voice-product'?group:canvas,documentElement:{}},
   getComputedStyle:()=>({getPropertyValue:()=>'mint'}),
   matchMedia:q=>({matches:q.includes('max-width'),addEventListener(){}}),
   MutationObserver:class{observe(){}},performance:{now:()=>0},
@@ -116,8 +114,7 @@ test('returning from a sticky card replays both animations',()=>{
  };
  runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8'),scope);
  const send=(target,intersectionRatio)=>observe([{target,intersectionRatio}]);
- send(canvas,1);
- assert.equal(frames.size,1);
+
  send(group,.8);
  assert.ok(classes.has("revealed"));
  assert.equal(frames.size,0);
@@ -125,10 +122,8 @@ test('returning from a sticky card replays both animations',()=>{
  assert.equal(frames.size,0);
  send(group,0);
  assert.ok(!classes.has("revealed"));
- const [first]=frames.keys();
- assert.ok(first);
- send(canvas,.9);
- assert.ok(frames.has(first));
+ send(group,.65);
+ assert.ok(classes.has("revealed"));
 });
 
 test('one coastline and three island coordinates on the Korea-centred globe',()=>{

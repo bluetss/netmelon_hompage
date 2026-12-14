@@ -138,7 +138,6 @@
  [data-study="b"] .study-art canvas {transform:scale(1.22)}
 }
 
-[data-study="b"] .study-art canvas {pointer-events:auto}
 [data-study="b"] .product-entry-buttons {gap:var(--company-space-xs)}
 [data-study="b"] .product-entry-buttons a[data-company-action] {
  min-height:48px;padding-inline:clamp(16px,1.4vw,22px);font-weight:600;
