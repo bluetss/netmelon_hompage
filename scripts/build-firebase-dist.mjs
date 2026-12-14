@@ -2,6 +2,7 @@
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
+import {companyStagingRobots} from './company-staging-robots.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -241,7 +242,7 @@ await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPa
 
 await writeFile(
   path.join(DIST, "robots.txt"),
-  "User-agent: *\nDisallow: /\n",
+  companyStagingRobots,
   "utf8",
 );
 

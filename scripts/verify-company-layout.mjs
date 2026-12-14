@@ -1,6 +1,7 @@
 // Run only inside npq browser run, against the owned Windows Chrome target.
 import {readFile, writeFile} from 'node:fs/promises';
 import {installArtifactFixture} from './company-artifact-fixture.mjs';
+import {verificationRelease} from './company-verification-release.mjs';
 const endpoint = process.env.NPQ_BROWSER_CDP_ENDPOINT;
 if (!endpoint) throw Error('Managed Chrome required');
 const {webSocketDebuggerUrl} = await (await fetch(endpoint + '/json/version')).json();
@@ -30,7 +31,7 @@ const evaluate=async expression=>{
 };
 const failures=[], results=[];
 let artifact;
-const release=JSON.parse(await readFile('dist/release-manifest.json','utf8'));
+const release=await verificationRelease();
 const mode=['flows','navigation'].includes(process.env.COMPANY_VERIFY_MODE)?process.env.COMPANY_VERIFY_MODE:process.env.COMPANY_VERIFY_SWEEP==='1'?'resize':process.env.COMPANY_VERIFY_SYNTHETIC_RESIZE==='1'?'synthetic':'browser';
 const base=process.env.COMPANY_VERIFY_ORIGIN || 'http://127.0.0.1:4174';
 // Minimized/background Chrome may suspend requestAnimationFrame entirely.

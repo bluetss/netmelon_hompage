@@ -1,5 +1,7 @@
 # 회사 홈페이지 디자인 체계 구현·검증
 
+후속 실제 게시본 검사: [통합 배포 후 검증](POSTDEPLOY_VALIDATION_20261214.ko.md). 아래는 배포 전 산출물 검사이며 CDN 보완 사항은 후속 결과를 함께 확인한다.
+
 계획: [IMPLEMENTATION_PLAN.ko.md](IMPLEMENTATION_PLAN.ko.md)
 기계 판독 근거: [VALIDATION_20261214.json](VALIDATION_20261214.json)
 시작 소스: `6c7f5cba02f0b0bcd5cd94071e19fbf7429afb90`.

@@ -1,0 +1,7 @@
+# Minimal reproduction of the existing staging CDN's prepended directives.
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+User-agent: GPTBot
+Disallow: /

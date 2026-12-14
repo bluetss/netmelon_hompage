@@ -1,0 +1,103 @@
+{
+  "deployedSourceCommit": "07645f8df6c5b2af22b5e5f992b6d2f97710188d",
+  "implementationCommit": "adfad9868f967f59f7d36ab3085c086a99fdbe48",
+  "origin": "https://company-dev.netmelonai.com",
+  "verificationScope": "actual published staging; no response interception",
+  "browserId": "39e0276b-3e10-420f-a701-2f75a1d45b7e",
+  "sourceTreeDiffFromImplementation": [],
+  "checks": {
+    "layout": {
+      "passed": 84,
+      "failed": 0
+    },
+    "flows": {
+      "passed": 40,
+      "failed": 0
+    },
+    "navigation": {
+      "passed": 16,
+      "failed": 0
+    },
+    "progressiveFallback": {
+      "passed": 34,
+      "failed": 7,
+      "failures": [
+        {
+          "name": "company-native-navigation",
+          "ok": false
+        },
+        {
+          "name": "research-native-navigation",
+          "ok": false
+        },
+        {
+          "name": "products/naepopquiz-native-navigation",
+          "ok": false
+        },
+        {
+          "name": "creators-native-navigation",
+          "ok": false
+        },
+        {
+          "name": "ir-native-navigation",
+          "ok": false
+        },
+        {
+          "name": "data-deletion-native-navigation",
+          "ok": false
+        },
+        {
+          "name": "en/data-deletion-native-navigation",
+          "ok": false
+        }
+      ]
+    }
+  },
+  "fileAudit": {
+    "requested": 92,
+    "downloadedBytes": 2566154,
+    "byteIdentical": 40,
+    "knownCloudflareEmailTransformedHtml": 51,
+    "unexpectedHtmlContentDifferences": [],
+    "developmentCatalogHttpStatus": 404,
+    "allHtmlHaveNoindexHeader": true
+  },
+  "emailProbe": [
+    {
+      "noScript": true,
+      "visibleMenuLinks": 9,
+      "visibleForms": 0,
+      "footerMailtoLinks": 0,
+      "obfuscatedFooterAddresses": 3,
+      "footerProtectedLinks": 3
+    },
+    {
+      "noScript": false,
+      "visibleMenuLinks": 0,
+      "visibleForms": 0,
+      "footerMailtoLinks": 3,
+      "obfuscatedFooterAddresses": 0,
+      "footerProtectedLinks": 0
+    }
+  ],
+  "confirmedIssues": [
+    {
+      "id": "COMPANY-CF-NOSCRIPT-EMAIL",
+      "cause": "Cloudflare Email Address Obfuscation rewrites mailto anchors to /cdn-cgi/l/email-protection and requires its injected decoder",
+      "impact": "No-JS footer has 0 mailto links and 3 protected addresses; JS enabled restores 3 mailto links",
+      "minimumRemedy": "Exempt required company contact anchors with documented email_off markers, or a staging-host-only configuration rule"
+    },
+    {
+      "id": "COMPANY-CF-ROBOTS-CONFLICT",
+      "cause": "Cloudflare Managed content prepends User-agent:* Allow:/ before the origin User-agent:* Disallow:/",
+      "impact": "Crawl blocking conflicts; noindex,nofollow,noarchive response headers remain on all 51 public HTML pages",
+      "minimumRemedy": "Exclude this staging hostname from the managed robots addition; preserve production crawler policy"
+    }
+  ],
+  "productOrCloudMutations": [],
+  "notVerified": [
+    "actual IR/proposal persistence, email delivery and administrator read-back (intake remains disabled)",
+    "actual search index state",
+    "App/native devices (company web-only)"
+  ]
+}

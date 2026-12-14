@@ -48,7 +48,7 @@ const problemUrls = sitemap.match(/<loc>https:\/\/netmelonai\.com\/problems\/[^<
 assert(problemUrls.length === 9, "staging sitemap must contain the nine canonical problem detail URLs.");
 
 const robots = await readFile(path.join(DIST, "robots.txt"), "utf8");
-assert(robots === "User-agent: *\nDisallow: /\n", "staging robots.txt must block all crawling.");
+assert(robots === "User-agent: *\nDisallow: /\nDisallow: /*$\n", "staging robots.txt must block crawling even with a CDN root Allow rule.");
 
 const runtimeConfig = await readFile(path.join(DIST, "scripts", "runtime-config.js"), "utf8");
 assert(runtimeConfig.includes(JSON.stringify(expectedApiBase)), "runtime config does not match the expected intake API.");

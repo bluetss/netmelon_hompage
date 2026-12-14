@@ -1,6 +1,7 @@
 // Run only inside npq browser run, against the owned Windows Chrome target.
 import {readFile, writeFile} from 'node:fs/promises';
 import {installArtifactFixture} from './company-artifact-fixture.mjs';
+import {verificationRelease} from './company-verification-release.mjs';
 const endpoint = process.env.NPQ_BROWSER_CDP_ENDPOINT;
 if (!endpoint) throw Error('Managed Chrome required');
 const {webSocketDebuggerUrl} = await (await fetch(endpoint + '/json/version')).json();
@@ -29,9 +30,10 @@ const evaluate=async expression=>{
   return result.result.value;
 };
 
-const release=JSON.parse(await readFile('dist/release-manifest.json','utf8'));
+const release=await verificationRelease();
 const evidence=[];
-const check=(name,data)=>{evidence.push({name,...data});if(!data.ok)throw Error(name+': '+JSON.stringify(data));};
+const failures=[];
+const check=(name,data)=>{evidence.push({name,...data});if(!data.ok)failures.push({name,...data});};
 const base=process.env.COMPANY_VERIFY_ORIGIN||'http://127.0.0.1:4174';
 let artifact;
 const capture=async()=>{if(process.env.COMPANY_VERIFY_CAPTURE!=='0')await run('Page.captureScreenshot',{format:'jpeg',quality:1});};
@@ -45,7 +47,8 @@ try {
   await run('Page.enable');await run('Network.enable');
   if(process.env.COMPANY_VERIFY_ARTIFACT==='1')artifact=await installArtifactFixture(run,events);
   await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
-  for(const width of [320,1440]) for(const locale of ['ko','en']) {
+  // Development catalog is intentionally absent from the published site.
+  if(process.env.COMPANY_VERIFY_LIVE!=='1')for(const width of [320,1440]) for(const locale of ['ko','en']) {
     await run('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     await navigate('__design/'+locale);
     for(const theme of ['light','dark']) {
@@ -76,12 +79,13 @@ try {
     if(route.includes('data-deletion'))check(route+'-static-document',await evaluate(`({ok:document.querySelector('#policy-content').textContent.trim().length>100})`));
     if(route==='products/naepopquiz')check(route+'-no-script-image',await evaluate(`(()=>{const placeholders=[...document.querySelectorAll('img[data-site-src]')];const actual=document.querySelector('.product-card-media noscript img');return {ok:placeholders.every(n=>!n.getClientRects().length)&&!!actual?.naturalWidth&&actual.getBoundingClientRect().top<innerHeight,hiddenPlaceholders:placeholders.filter(n=>!n.getClientRects().length).length,actualTop:actual?.getBoundingClientRect().top}})()`));
   }
-  console.log(JSON.stringify({checks:evidence.length,passed:true}));
-}catch(error){process.exitCode=1;console.error(error.message)}finally{
+  if(failures.length)process.exitCode=1;
+  console.log(JSON.stringify({checks:evidence.length,passed:!failures.length,failures}));
+}catch(error){failures.push({operationError:error.message});process.exitCode=1;console.error(error.message)}finally{
   if(artifact){await artifact.complete();if(artifact.receipt.failures.length){process.exitCode=1;console.error(JSON.stringify(artifact.receipt.failures));}}
   await run('Emulation.setScriptExecutionDisabled',{value:false});
   await run('Emulation.setEmulatedMedia',{features:[]});
   await run('Emulation.clearDeviceMetricsOverride');
   await run('Network.setBlockedURLs',{urls:[]});
-  await writeFile('/tmp/company-design-browser-results.json',JSON.stringify({sourceCommit:release.sourceCommit,sourceDirty:release.sourceDirty,captureEnabled:process.env.COMPANY_VERIFY_CAPTURE!=='0',artifact:artifact?.receipt,evidence},null,2)+'\n');ws.close();
+  await writeFile('/tmp/company-design-browser-results.json',JSON.stringify({sourceCommit:release.sourceCommit,sourceDirty:release.sourceDirty,captureEnabled:process.env.COMPANY_VERIFY_CAPTURE!=='0',artifact:artifact?.receipt,evidence,failures},null,2)+'\n');ws.close();
 }

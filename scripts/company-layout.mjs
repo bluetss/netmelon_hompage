@@ -80,7 +80,7 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
   const head = all.find(n => n.tag === 'head');
   const legalDocument = has(main, 'legal-page') || all.some(n => has(n, 'policy-content') || has(n, 'company-privacy-document'));
   const edits = [];
-  const add = (pos, value) => edits.push({pos, value});
+  const add = (pos, value) => edits.push({pos, value, sequence:edits.length});
   const attr = (node, value) => add(node.openEnd - 1, ' ' + value);
   // The shared final hold replaces the former Company-only empty spacer.
   for (const node of all.filter(n => has(n, 'story-end-spacer'))) attr(node, 'hidden');
@@ -109,6 +109,12 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
   }
   if (!cards.length) throw Error(`No content cards: ${route}`);
   for (const node of all) {
+    // Keep intended public contact links usable without the CDN's JS decoder.
+    // These are Cloudflare's documented opt-out markers, scoped to the anchor.
+    if(node.tag==='a'&&node.attrs.href?.startsWith('mailto:')) {
+      add(node.start,'<!--email_off-->');
+      add(node.end,'<!--/email_off-->');
+    }
     const role=componentRole(node);
     if(role && !('data-company-component' in node.attrs)) attr(node, `data-company-component="${role}"`);
     if (node.tag !== 'a' && node.tag !== 'button') continue;
@@ -125,7 +131,7 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
   }
   add(head.endStart, '<link rel="stylesheet" href="/styles/company-layout.css">\n');
   if (!html.includes('src="/scripts/card-stack.js"')) add(body.endStart, '<script src="/scripts/card-stack.js" defer></script>');
-  for (const {pos, value} of edits.sort((a, b) => b.pos - a.pos)) html = html.slice(0, pos) + value + html.slice(pos);
+  for (const {pos, value} of edits.sort((a, b) => b.pos - a.pos || b.sequence - a.sequence)) html = html.slice(0, pos) + value + html.slice(pos);
   return {html, route, cards: cards.length};
 }
 
