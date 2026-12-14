@@ -1,0 +1,62 @@
+// Run only inside npq browser run, against the owned Windows Chrome target.
+import {readFile, writeFile} from 'node:fs/promises';
+import {installArtifactFixture} from './company-artifact-fixture.mjs';
+import {verificationRelease} from './company-verification-release.mjs';
+const endpoint = process.env.NPQ_BROWSER_CDP_ENDPOINT;
+if (!endpoint) throw Error('Managed Chrome required');
+const {webSocketDebuggerUrl} = await (await fetch(endpoint + '/json/version')).json();
+const ws = new WebSocket(webSocketDebuggerUrl);
+await new Promise((resolve,reject) => {ws.onopen=resolve; ws.onerror=reject;});
+let sequence=0;
+const pending=new Map(), events=new Map();
+ws.onmessage=({data})=>{
+  const message=JSON.parse(data);
+  if(message.id){pending.get(message.id)?.(message);pending.delete(message.id);}
+  else events.get(message.method)?.(message);
+};
+const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
+  const id=++sequence;
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timeout'));},15000);
+  pending.set(id,message=>{clearTimeout(timer);message.error?reject(Error(message.error.message)):resolve(message.result);});
+  ws.send(JSON.stringify({id,method,params,sessionId}));
+});
+const ownedTargets=(await call('Target.getTargets')).targetInfos;
+const targetId=process.env.NPQ_BROWSER_TARGET_ID || ownedTargets.find(t=>t.type==='page'&&t.url.startsWith('http://127.0.0.1:4174/'))?.targetId || (await call('Target.createTarget',{url:'about:blank',background:true})).targetId;
+const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});
+const run=(method,params={})=>call(method,params,sessionId);
+const evaluate=async expression=>{
+  const result=await run('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+  return result.result.value;
+};
+
+const release=await verificationRelease();const results=[],failures=[];let fixture;
+const base='https://company-dev.netmelonai.com';
+async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),15000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
+try {
+ if(process.env.COMPANY_VERIFY_ARTIFACT==='1')fixture=await installArtifactFixture(run,events);
+ await run('Network.enable');await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*','https://company-dev.netmelonai.com/cdn-cgi/rum*']});
+ for(const width of [1440,390])for(const locale of ['', 'en/'])for(const route of ['', 'company','products/naepopquiz','problems','research','ir','careers','creators','announcement']){
+  await run('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});await navigate(locale+route);
+  await evaluate(`new Promise((resolve,reject)=>{const n=document.querySelector('#list-view');if(!n||n.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Career readiness timeout'))},10000);const o=new MutationObserver(()=>{if(n.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(n,{attributes:true,attributeFilter:['aria-busy']})})`);
+  const cards=await evaluate(`(()=>{const visible=n=>!!n.getClientRects().length;return [...document.querySelectorAll('[data-company-card]')].filter(visible).map((card,index)=>{const c=card.getBoundingClientRect(),s=getComputedStyle(card),h=[...card.querySelectorAll('h1,h2')].find(visible);if(!h)return {index,missingHeading:true};const r=h.getBoundingClientRect();const p=h.nextElementSibling;const eyebrow=h.previousElementSibling;const first=eyebrow&&visible(eyebrow)&&eyebrow.matches('[data-company-component="eyebrow"]')?eyebrow:h;const lead=p?.matches('p')&&visible(p)&&!p.matches('[data-company-component="eyebrow"]')?p:null;return {index,className:card.className,title:h.textContent.trim().replace(/\s+/g,' ').slice(0,70),titleY:r.top-c.top,titleX:r.left-c.left,firstY:first.getBoundingClientRect().top-c.top,gutter:parseFloat(s.paddingLeft),eyebrowGap:first!==h?r.top-first.getBoundingClientRect().bottom:null,leadGap:lead?lead.getBoundingClientRect().top-r.bottom:null,align:getComputedStyle(h).textAlign,overflow:document.documentElement.scrollWidth>innerWidth+1}})})()`);
+  for(const card of cards){
+   const errors=[];
+   if(card.missingHeading||card.overflow)errors.push('missing heading/overflow');
+   if(Math.abs(card.firstY-25)>1)errors.push('first content inset');
+   if(card.eyebrowGap!==null&&Math.abs(card.eyebrowGap-8)>1)errors.push('label-title gap');
+   if(card.leadGap!==null&&Math.abs(card.leadGap-16)>1)errors.push('title-lead gap');
+   const centered=route===''||route==='company'&&card.index===0;
+   const sidebar=route==='creators'&&width>=768;
+   if(!centered&&!sidebar&&Math.abs(card.titleX-card.gutter)>1)errors.push('nested horizontal inset');
+   if(errors.length)failures.push({route:locale+route,width,...card,errors});
+  }
+  results.push({route:locale+route,width,cards});
+  if(!locale&&['company','problems','ir','creators','announcement'].includes(route))await writeFile('/tmp/company-spacing-'+(process.env.COMPANY_VERIFY_LIVE==='1'?'live':'artifact')+'-'+route+'-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+ }
+}finally{
+ if(fixture)await fixture.complete();await run('Network.setBlockedURLs',{urls:[]});await run('Emulation.clearDeviceMetricsOverride');await run('Page.navigate',{url:base+'/'});ws.close();
+}
+if(fixture?.receipt.failures.length)failures.push({fixtureErrors:fixture.receipt.failures});
+await writeFile('/tmp/company-spacing-'+(process.env.COMPANY_VERIFY_LIVE==='1'?'live':'artifact')+'-results.json',JSON.stringify({release,results,failures,fixture:fixture?.receipt},null,2)+'\n');
+console.log(JSON.stringify({conditions:results.length,cards:results.reduce((n,r)=>n+r.cards.length,0),failures}));if(failures.length)process.exitCode=1;
