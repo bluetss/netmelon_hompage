@@ -1,0 +1,60 @@
+{
+  "sourceCommit": "39c23a666957ba7858275040cc8b9c10028e390d",
+  "deployedCommit": "ec481563e6c1f32a0b7dfd7f05dde160fc5e99d0",
+  "origin": "https://company-dev.netmelonai.com",
+  "integrationTask": "NPQ-HOMEPAGE-COMPANY-CDN-REMEDY-20261214",
+  "integrationRun": "e628e856-834b-4997-823d-0f20c5103fbe",
+  "publicBrowserChecks": 41,
+  "publicBrowserFailures": [],
+  "formerFailedEmailRoutesPassed": [
+    "company-native-navigation",
+    "research-native-navigation",
+    "products/naepopquiz-native-navigation",
+    "creators-native-navigation",
+    "ir-native-navigation",
+    "data-deletion-native-navigation",
+    "en/data-deletion-native-navigation"
+  ],
+  "emailProbe": [
+    {
+      "noScript": true,
+      "visibleMenuLinks": 9,
+      "visibleForms": 0,
+      "footerMailtoLinks": 3,
+      "obfuscatedFooterAddresses": 0,
+      "footerProtectedLinks": 0
+    },
+    {
+      "noScript": false,
+      "visibleMenuLinks": 0,
+      "visibleForms": 0,
+      "footerMailtoLinks": 3,
+      "obfuscatedFooterAddresses": 0,
+      "footerProtectedLinks": 0
+    }
+  ],
+  "robotsChecks": 384,
+  "allCorrectedRobotsDecisions": "deny",
+  "referenceSource": {
+    "googleRobotstxtCommit": "22b355ff855419e6a3ff8ff09c0ad7fdb17116f9",
+    "abseilTag": "20240722.0",
+    "sourceHashes": {
+      "robots.cc": "d05a7fa74c0e8b9fc440d15f4c3ae9a80873c0d950e569de2926303fd75ed473",
+      "robots.h": "912f3a5c6821f8a9a97269f9598b7f29ac1edf1ee20e173f1dd2d9ca48fb0bd5",
+      "LICENSE": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "abseil-20240722.0.tar.gz": "f50e5ac311a81382da7fa75b97310e4b9006474f9560ac46f54a9967f07d4ae3"
+    }
+  },
+  "liveRobotsSha256": "ea7a86415c1bc1196367a9495d439b360325680d48a3986e11430606fb2dd723",
+  "liveRobotsHeader": "noindex, nofollow, noarchive",
+  "regressionEquivalence": {
+    "runtimeFilesEquivalent": 91,
+    "unexpectedDifferences": [],
+    "intentionalRobotsChange": true,
+    "normalization": "Remove only email opt-out comments (literal/serialized) and restore ordering of the same adjacent data attributes"
+  },
+  "publicIntakeConfigured": false,
+  "cloudBuildSubmissions": 0,
+  "cloudflareZoneMutations": 0,
+  "productionMutations": 0
+}

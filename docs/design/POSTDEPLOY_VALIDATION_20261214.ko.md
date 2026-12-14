@@ -1,5 +1,7 @@
 # 통합 배포 후 회사 홈페이지 실제 검증
 
+후속 조치 완료: 아래는 `07645f8d…` 게시 당시의 원인·실패 기록이다. 두 CDN 문제는 수정 게시 `ec481563e6c1f32a0b7dfd7f05dde160fc5e99d0`에서 [실제 재검증을 통과했다](CDN_REMEDY_20261214.ko.md#실제-staging-재검증-완료). 과거 실패 결과는 그대로 보존한다.
+
 대상: https://company-dev.netmelonai.com
 
 게시 소스: `07645f8df6c5b2af22b5e5f992b6d2f97710188d` (clean).

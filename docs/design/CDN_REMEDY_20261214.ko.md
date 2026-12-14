@@ -41,3 +41,18 @@ Disallow: /*$
 기존 `npm run check`, layout/대비/계약/문서 원문 검사와 공개 contact 테스트 3건을 통과했다. 이전 레이아웃·앱설치·폼 오류·복귀 근거는 UI/JS/CSS에 영향이 없어 재사용한다. 실제 CDN의 opt-out 처리와 robots 합성 응답은 staging 게시 뒤 별도로 확인해야 하며 로컬 통과로 대체하지 않는다.
 
 변경은 정적 빌드 HTML 주석·robots와 로컬 검증뿐이다. 신규/확장된 조회·주기 작업·재시도·서버·provider 호출·Cloud Build·DB 변경이 없으며 기존 회사 staging Hosting만 사용한다. 새 리소스와 공용 API/운영 traffic 변경을 포함하지 않는다.
+
+## 실제 staging 재검증 완료
+
+- 소스 커밋: `39c23a666957ba7858275040cc8b9c10028e390d`.
+- 통합·게시 SHA: `ec481563e6c1f32a0b7dfd7f05dde160fc5e99d0`, clean release 확인.
+- 공식 통합 실행: `e628e856-834b-4997-823d-0f20c5103fbe`, 회사 Preview 브랜치 PR 통합·eligible 세션 전파 완료.
+- 기존 `npq-company-dev` Hosting 배포 완료. 운영 main·Cloudflare zone 설정 변경 없음.
+- 실제 CDN 통과 게시본을 관리 Windows Chrome에서 41조건 재검증: 모두 통과. 기존 실패 7개 JS 미사용 문의 경로도 모두 통과.
+- 동일 회사 페이지 JS 사용/미사용을 대조해 두 모드 모두 footer `mailto:` 3개, CF 보호 링크 0개를 확인했다. 메일을 발송하지 않았다.
+- 실제 canonical `/robots.txt` 응답으로 Google 공식 파서를 추가 실행: 이전 재현/수정 원본/CDN 결합/실제 게시 응답 총 384조건, 수정된 3응답 모두 차단.
+- CDN의 관리 `Allow: /` 문구 자체는 남지만, 종료 앵커를 명시한 더 구체적인 차단 규칙이 적용됨을 실제 응답 파싱으로 확인했다. `noindex, nofollow, noarchive` 헤더도 유지된다.
+- 이메일 opt-out 주석(직렬화된 경우 포함)과 같은 속성 순서만 분리하면 나머지 91개 runtime 파일은 기존 검증본과 동일하다. robots 이외의 새 UI·JS·CSS 동작 차이가 없어 기존 84화면·40흐름·16탐색 근거를 재사용한다.
+- 이번 빌드의 레이아웃·대비·계약·문서 원문·공개 contact 테스트 18건 통과. 근거 파일: [실제 재검증 기록](CDN_REMEDY_LIVE_20261214.json).
+
+이로써 앞선 게시 검증의 `COMPANY-CF-NOSCRIPT-EMAIL`과 `COMPANY-CF-ROBOTS-CONFLICT`를 해당 staging 게시 SHA에서 해결했다. 실제 접수 저장·SMTP·검색 색인 상태·App 실기기 검증을 새로 주장하지 않는다. Chrome과 기존 앱/기기 데이터는 보존했다.
