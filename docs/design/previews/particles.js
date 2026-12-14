@@ -80,38 +80,59 @@ const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
 function angles(i,n){
  return [i/n,i*2.39996323];
 }
-// Sweep a rippling tube along each stroke of 말.
+// Bézier centre lines for ㅁ, ㅏ and ㄹ.
 const strokes=[
- [251,191,641,191],[600,191,600,490],[641,490,251,490],[292,490,292,191],
- [790,117,790,540],[790,321,978,321],
- [303,620,833,620],[792,620,792,766],[833,766,262,766],[303,766,303,912],[262,912,832,912]
+ [278,219,391,163,523,172,602,199],[602,199,627,313,576,395,587,476],
+ [587,476,498,438,365,470,267,493],[267,493,305,378,254,298,278,219],
+ [810,109,735,222,838,373,768,539],[789,327,854,292,920,362,994,281],
+ [289,625,425,568,675,672,817,603],[817,603,841,678,809,725,781,763],
+ [781,763,636,790,435,686,300,772],[300,772,266,818,268,865,282,912],
+ [282,912,459,847,615,1010,898,866]
 ];
 function speech(t,a){
- const f=t*strokes.length,[x,y,u,v]=strokes[Math.floor(f)];
- const X=x+(u-x)*(f%1),Y=y+(v-y)*(f%1);
- const phase=.013*X+.009*Y;
- const d=(41+6*Math.sin(phase))*Math.cos(a);
- return [X+(x===u?d:0)+25*Math.sin(Y/157)+9*Math.sin(a),
-         Y+(y===v?d:0)+26*Math.sin(X/137+Y/309),
-         .59+.35*Math.sin(a),.5+.5*Math.cos(a+phase*.52)];
+ const f=t*strokes.length,s=f%1,r=1-s;
+ const [x,y,h,k,m,n,u,v]=strokes[Math.floor(f)];
+ const X=r*r*r*x+3*s*r*r*h+3*s*s*r*m+s*s*s*u;
+ const Y=r*r*r*y+3*s*r*r*k+3*s*s*r*n+s*s*s*v;
+ const dx=r*r*(h-x)+2*r*s*(m-h)+s*s*(u-m);
+ const dy=r*r*(k-y)+2*r*s*(n-k)+s*s*(v-n);
+ const phase=2.9*f+.5*Math.sin(6*s);
+ const strand=Math.sin(a);
+ const width=37+19*Math.cos(phase);
+ const d=(strand*width+7*Math.sin(a*2+phase))/Math.hypot(dx,dy);
+ const shine=.5+.5*Math.cos(phase+2*strand);
+ return [X-d*dy,Y+d*dx,.36+.58*shine,shine];
 }
-// Cross two families of winding strands over a round fruit with a T-shaped vine.
+// Distance between the first two nearest sites of a 3D cellular field.
+function rind(x,y,z){
+ const I=Math.floor(x),J=Math.floor(y),K=Math.floor(z);
+ let first=Infinity,second=Infinity;
+ for(let i=I-1;i<=I+1;i++)for(let j=J-1;j<=J+1;j++)for(let k=K-1;k<=K+1;k++){
+  let hash=Math.imul(i,73856093)^Math.imul(j,19349663)^Math.imul(k,83492791);
+  hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
+  const dx=x-i-.12-.76*(hash&255)/255;
+  const dy=y-j-.12-.76*((hash>>>8)&255)/255;
+  const dz=z-k-.12-.76*((hash>>>16)&255)/255;
+  const distance=dx*dx+dy*dy+dz*dz;
+  if(distance<first){second=first;first=distance}
+  else if(distance<second)second=distance;
+ }
+ return Math.max(0,1-4.8*(Math.sqrt(second)-Math.sqrt(first)));
+}
 function lattice(t,a){
- if(t<.047){
-  const u=t/.047;
-  const x=u<.35?600+18*Math.sin(u*7)+15*Math.cos(a):436+522*(u-.35);
-  const y=u<.35?244-354*u:110+24*Math.sin(u*6-2.3)+14*Math.sin(a);
+ if(t<.044){
+  const u=t/.044;
+  const x=u<.35?591+27*Math.sin(u*7)+11*Math.cos(a):418+550*(u-.35);
+  const y=u<.35?245-327*u:108+33*Math.sin(u*6-2.5)+12*Math.sin(a);
   return [x,y,.72+.26*Math.sin(a),.5+.5*Math.cos(a)];
  }
- const f=(t-.047)/.953*48;
- const angle=(f%1-.5)*Math.PI;
- const side=Math.floor(f)%2?1:-1;
- const longitude=tau*Math.floor(f/2)/24+side*angle*1.45+.065*Math.sin(6*angle+side)+.013*Math.cos(a);
- const z=Math.cos(longitude)*Math.cos(angle);
- const x=Math.sin(longitude)*Math.cos(angle);
- const y=Math.sin(angle);
- return [600+383*x*(1+.045*y),601+391*y+4*Math.sin(a)+16*Math.exp(-35*x*x)*Math.max(-y,0),
-         z<0?.08:.66+.33*z,side>0?.92:.48];
+ const r=Math.sqrt((t-.044)/.956),z=Math.sqrt(1-r*r);
+ const x=r*Math.cos(a),y=r*Math.sin(a);
+ const ridge=rind(8*x+.37*Math.sin(7*y),8*y+.38*Math.cos(6*x),8*z);
+ const light=.5+.5*Math.sin(3*x+2*y+z);
+ const scale=385+11*Math.sin(4*a+1.4*y)+5*ridge;
+ return [600+scale*x*(1+.04*y),607+scale*y+15*Math.exp(-40*x*x)*Math.max(0,-y),
+         .09+.12*z+.73*ridge,.32+.42*light+.26*ridge];
 }
 // Warp a lattice of particles into wave fronts on a sphere. The outer
 // strands leave its surface, disappearing behind the far hemisphere.
@@ -123,14 +144,14 @@ function wave(i,n){
  if(v<.22){
   const k=v/.22-.5;
   const r=471+82*k*Math.sin(2*a+.8)+28*Math.cos(3*a);
-  const x=r*Math.cos(a),y=168*Math.sin(a)+92*Math.sin(2*a+.5)+k*205;
+  const x=r*Math.cos(a),y=142*Math.sin(a)+105*Math.sin(2*a+.5)+k*195+29*Math.sin(3*a+4*k);
   const X=.876*x+.482*y,Y=.876*y-.482*x;
   const hidden=Math.sin(a)<0 && X*X+Y*Y<435*435;
   return [600+X,540+Y,hidden?0:.48+.3*Math.cos(a*2+k*4),.5+.5*Math.sin(a*2+k*4)];
  }
  const phi=Math.PI*((v-.22)/.78-.5);
  const x=Math.cos(a)*Math.cos(phi),y=Math.sin(phi),z=Math.sin(a)*Math.cos(phi);
- const twist=.65*Math.sin(3*y+1.4*x)+.3*z;
+ const twist=.87*Math.sin(3*y+1.4*x)+.38*z+.19*Math.sin(5*x-3*y);
  const X=x*Math.cos(twist)-y*Math.sin(twist);
  const Y=x*Math.sin(twist)+y*Math.cos(twist);
  return [600+435*X,540+435*Y,z<0?.07:.14+.36*(1-z),.5+.5*Math.sin(a+phi*2)];
@@ -147,8 +168,8 @@ function weave(){
   const v=j/85;
   for(let k=-65;k<=65;k++){
    const u=k/65;
-   const y=v+.13*Math.sin(4*u+3*v)+.07*Math.cos(6*u-4*v);
-   const x=u+.12*Math.cos(y*4);
+   const y=v+.14*Math.sin(4*u+3*v)+.09*Math.cos(6*u-4*v)+.045*Math.sin(9*u+6*v);
+   const x=u+.16*Math.cos(y*4+u);
    path[k===-65?'moveTo':'lineTo'](600+540*x,540+565*y);
   }
  }
@@ -165,7 +186,7 @@ function globeLayer(alpha){
  glint.addColorStop(.36,light);
  glint.addColorStop(.65,ink);
  glint.addColorStop(1,light);
- ctx.globalAlpha=.76*alpha;
+ ctx.globalAlpha=.66*alpha;
  ctx.strokeStyle=glint;
  ctx.lineWidth=compact.matches?3.7:3.1;
  ctx.stroke(threads);
@@ -183,6 +204,10 @@ function globeLayer(alpha){
  }
  ctx.restore();
 }
+// Quadratic arc with a perpendicular offset. Endpoints remain exact.
+function arcCoordinate(start,end,across,t){
+ return start+(end-start)*t+1.04*t*(1-t)*across;
+}
 function paint(value){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  const moving=value!==0 && value!==.5 && value!==1;
@@ -190,7 +215,8 @@ function paint(value){
  const index=value>.5?1:0,t=value*2-index;
  for(let i=0;i<cloud.length;i+=step){
   const p=cloud[i],a=p[index],b=p[index+1];
-  const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;
+  const x=arcCoordinate(a[0],b[0],a[1]-b[1],t);
+  const y=arcCoordinate(a[1],b[1],b[0]-a[0],t);
   ctx.globalAlpha=a[2]+(b[2]-a[2])*t;
   ctx.fillStyle=palette[Number(a[3]+(b[3]-a[3])*t>.86)];
   const r=p.radius*(moving?1.4:1);

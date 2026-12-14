@@ -158,11 +158,24 @@ test('wave points leave the globe but stay inside the artwork at both sizes',()=
 
 test('all three surfaces stay inside the frame throughout interpolation',()=>{
  const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ const arc=runInNewContext(source.slice(source.indexOf('function arcCoordinate'),source.indexOf('function paint('))+'arcCoordinate');
+ function checkArc(start,end,across,size){
+  const t=.5+(end-start)/(2.08*across);
+  if(t>0 && t<1){
+   const value=arc(start,end,across,t);
+   assert.ok(value>6 && value<size-6);
+  }
+ }
  const particle=runInNewContext('const tau=Math.PI*2;'+source.slice(source.indexOf('function angles('),source.indexOf('let palette;'))+'particle');
  for(const n of [11664,30976]){
   for(let i=0;i<n;i++){
-   // Each transition is a convex combination of adjacent endpoints.
+   // Check both endpoints and the interior extremum of each quadratic.
    const points=particle(i,n);
+   for(let j=0;j<2;j++){
+    const [x,y]=points[j],[u,v]=points[j+1];
+    checkArc(x,u,y-v,1200);
+    checkArc(y,v,u-x,1080);
+   }
    assert.equal(points.length,3);
    for(const [x,y,alpha,light] of points){
     assert.ok(x>12 && x<1188 && y>12 && y<1068);
