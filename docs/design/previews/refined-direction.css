@@ -133,3 +133,39 @@
 @media(max-width:899px){
  .product-demo {width:min(100%,23svh,280px)}
 }
+
+/* Keep navigation quiet and give the two actions distinct weights. */
+[data-company-page] .site-header :is(.site-nav a,.lang-link) {
+ font-weight:500;letter-spacing:-.015em;
+}
+[data-company-page] .site-header .site-nav a[aria-current="page"] {
+ color:var(--npq-color-on-surface);font-weight:700;
+ text-decoration:underline;text-decoration-color:var(--company-accent);
+ text-underline-offset:.48em;text-decoration-thickness:2px;
+}
+[data-company-page] .site-header .menu-toggle {border-radius:50%}
+[data-company-page] :is(.site-header,.product-entry-buttons,[data-company-component="action-group"]) [data-company-action] {
+ min-height:44px;padding-inline:var(--company-space-sm);
+ border:0;border-radius:999px;box-shadow:none;font-weight:600;letter-spacing:-.015em;
+}
+[data-company-page] [data-company-layout] [data-company-action="secondary"] {
+ background:color-mix(in srgb,var(--npq-color-on-surface) 7%,transparent);
+ color:var(--npq-color-on-surface);
+}
+@media(hover:hover) {
+ [data-company-page] .site-header :is(.site-nav a,.lang-link):hover {
+  color:var(--company-accent);
+ }
+ [data-company-page] [data-company-layout] [data-company-action="secondary"]:hover {
+  background:color-mix(in srgb,var(--npq-color-on-surface) 12%,transparent);
+ }
+ [data-company-page] .product-entry-buttons [data-company-action="primary"]:hover {
+  box-shadow:0 5px 16px color-mix(in srgb,var(--npq-color-primary) 22%,transparent);
+ }
+}
+@media(prefers-reduced-motion:no-preference) {
+ [data-company-page] :is(.site-header,.product-entry-buttons) :is(a,button) {
+  transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,scale .18s ease;
+ }
+ [data-company-page] :is(.site-header,.product-entry-buttons) [data-company-action]:active {scale:.97}
+}
