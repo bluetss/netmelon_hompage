@@ -1,0 +1,32 @@
+/* Review proposal only. Existing App tokens, content, actions and card stack. */
+[data-company-page] [data-company-card] #home-hero-lines {
+ font-size:var(--npq-type-display-large-font-size);
+ line-height:var(--npq-type-display-large-line-height);
+ letter-spacing:var(--npq-type-display-large-letter-spacing);
+ font-weight:var(--npq-type-display-large-font-weight);
+ max-width:18ch;margin-inline:auto;text-wrap:balance;
+}
+[data-company-page] [data-company-card] .hero-motto-copy > .overview-copy {
+ max-width:48ch;color:var(--npq-color-on-surface-variant);
+}
+[data-company-page] [data-company-card] .hero-motto-copy > * + * {margin-top:var(--company-space-lg)}
+[data-company-page] [data-company-card] .product-card-content {
+ grid-template-columns:minmax(0,1fr) minmax(280px,400px);
+ gap:var(--company-space-xl);align-items:center;
+}
+[data-company-page] [data-company-card] .product-card-copy > :is(h1,h2) {
+ font-size:var(--npq-type-headline-large-font-size);
+ line-height:var(--npq-type-headline-large-line-height);
+ font-weight:var(--npq-type-title-large-font-weight);
+ max-width:16ch;text-wrap:balance;
+}
+[data-company-page] [data-company-card] .product-card-copy > p {max-width:36ch}
+[data-company-page] [data-company-card] .product-card-copy > .product-entry-buttons {margin-top:var(--company-space-lg)}
+[data-company-page] .product-card-media .app-shot {--product-frame-width:100%;max-width:400px}
+[data-company-page] .product-card-media .app-shot img {--product-image-width:100%;width:100%;height:auto}
+@media(max-width:767px){
+ [data-company-page] [data-company-card] #home-hero-lines{font-size:var(--npq-type-headline-large-font-size);line-height:var(--npq-type-headline-large-line-height);letter-spacing:var(--npq-type-headline-large-letter-spacing)}
+ [data-company-page] [data-company-card] .product-card-content{grid-template-columns:minmax(0,1fr);gap:var(--company-space-lg)}
+ [data-company-page] [data-company-card] .product-card-copy > :is(h1,h2){max-width:none}
+ [data-company-page] .product-card-media .app-shot{max-width:320px}
+}
