@@ -1,40 +1,98 @@
-"""Generate the inline globe masks from Natural Earth 1:50m GeoJSON.
-Usage: python3 scripts/company_globe.py ne_50m_land.geojson ne_50m_admin_0_countries.geojson
+"""Bake a perspective coastline from Natural Earth 1:50m GeoJSON.
+Usage: python3 scripts/company_globe.py ne_50m_land.geojson
 Source: https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
 """
-import json,math,bisect,sys
+import bisect
+import json
+import math
 from pathlib import Path
+import sys
+
+# Camera distance in Earth radii. Use one perspective for the whole sphere.
+D = 1.18
+S = math.sqrt(D * D - 1)
+P = math.radians(36.3)
+R = 435
+
+
 def scan(features):
- rows={}
- for f in features:
-  g=f['geometry']
-  for poly in ([g['coordinates']] if g['type']=='Polygon' else g['coordinates']):
-   for ring in poly:
-    for (x,y),(a,b) in zip(ring,ring[1:]):
-     for k in range(math.ceil(min(y,b)*40),math.ceil(max(y,b)*40)):
-      rows.setdefault(k,[]).append(x+(a-x)*(k/40-y)/(b-y))
- for row in rows.values():row.sort()
- return rows
-land=scan(json.load(open(sys.argv[1]))['features'])
-kor=scan([f for f in json.load(open(sys.argv[2]))['features'] if f['properties']['ADM0_A3']=='KOR'])
-def mask(n):
- bits=[];highlight=[]
- for i in range(n):
-  r=math.sqrt(i/n);a=i*2.39996323
-  c=math.asin(r)*(.34+.66*r**3);s=math.sin(c);z=math.cos(c)
-  p=math.radians(36.3)
-  lat=math.asin(math.sin(p)*z-math.cos(p)*s*math.sin(a))
-  lon=127.8+math.degrees(math.atan2(s*math.cos(a),math.cos(p)*z+math.sin(p)*s*math.sin(a)))
-  if lon>180:lon-=360
-  k=round(math.degrees(lat)*40)
-  bits.append(bisect.bisect(land.get(k,[]),lon)%2)
-  if bisect.bisect(kor.get(k,[]),lon)%2:highlight.append(i)
- print(n,len(highlight))
- return ''.join('%x'%sum(bits[i+j]<<j for j in range(4)) for i in range(0,n,4)),highlight
-out='// Natural Earth 1:50m land and admin-0, four land samples per hexadecimal digit.\nconst masks={\n'
-for n in [11664,30976]:
- h,k=mask(n)
- out+=str(n)+":{land:\n"+"+\n".join("'"+h[i:i+110]+"'" for i in range(0,len(h),110))+",korea:new Set("+str(k)+")},\n"
-target=Path(__file__).resolve().parents[1]/'docs/design/previews/particles.js'
-source=target.read_text()
-target.write_text(source[:source.index('// Natural Earth')]+out+'};\n'+source[source.index('// 말:'):])
+    rows = {}
+    for feature in features:
+        g = feature['geometry']
+        for poly in ([g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']):
+            for ring in poly:
+                for (x, y), (a, b) in zip(ring, ring[1:]):
+                    for k in range(math.ceil(min(y,b)*80), math.ceil(max(y,b)*80)):
+                        rows.setdefault(k, []).append(x+(a-x)*(k/80-y)/(b-y))
+    for row in rows.values():
+        row.sort()
+    return rows
+
+
+def solid(x, y):
+    r = math.hypot(x, y) / R
+    if r > 1:
+        return False
+    c = math.asin(D*r/math.hypot(S,r)) - math.atan(r/S)
+    s, z = math.sin(c), math.cos(c)
+    lat = math.asin(math.sin(P)*z-math.cos(P)*s*y/(r*R))
+    lon = 127.8+math.degrees(math.atan2(s*x/(r*R), math.cos(P)*z+math.sin(P)*s*y/(r*R)))
+    return bisect.bisect(land.get(round(math.degrees(lat)*80), []),lon)%2
+
+
+def project(lat, lon):
+    q, a = math.radians(lat), math.radians(lon-127.8)
+    z = math.sin(P)*math.sin(q)+math.cos(P)*math.cos(q)*math.cos(a)
+    scale = R*S/(D-z)
+    return [round(600+scale*math.cos(q)*math.sin(a),2),
+            round(540-scale*(math.cos(P)*math.sin(q)-math.sin(P)*math.cos(q)*math.cos(a)),2)]
+
+
+def simplify(points):
+    x,y = points[0]
+    dx,dy = points[-1][0]-x,points[-1][1]-y
+    dist, split = max((abs((a-x)*dy-(b-y)*dx),i) for i,(a,b) in enumerate(points))
+    if dist <= 1.25*math.hypot(dx,dy):
+        return [points[0],points[-1]]
+    return simplify(points[:split+1])[:-1]+simplify(points[split:])
+
+
+# Trace the edges separating sea and land, then simplify once at build time.
+land = scan(json.loads(Path(sys.argv[1]).read_text())['features'])
+edges = {}
+previous = [False]*(2*R+1)
+for y in range(-R,R+1):
+    left = False
+    for j,x in enumerate(range(-R,R+1)):
+        current = solid(x+.5,y+.5)
+        pivot = (600+x,540+y)
+        for other,neighbor,forward in [(previous[j],(601+x,540+y),current),
+                                       (left,(600+x,541+y),not current)]:
+            if current != other:
+                start,end = (pivot,neighbor) if forward else (neighbor,pivot)
+                edges.setdefault(start,[]).append(end)
+        left = previous[j] = current
+
+paths = []
+while edges:
+    line = [next(iter(edges))]
+    while True:
+        start = line[-1]
+        line.append(edges[start].pop())
+        if not edges[start]:
+            del edges[start]
+        if line[-1] == line[0]:
+            break
+    if len(line) >= 11:
+        mid = len(line)//2
+        path = simplify(line[:mid+1])[:-1]+simplify(line[mid:])[:-1]
+        if len(path)>2:
+            paths.append('M'+' '.join(f'{x},{y}' for x,y in path)+'Z')
+
+out = "// Natural Earth 1:50m, generated by scripts/company_globe.py.\nconst coastline=\n"
+out += "+\n".join(repr(path) for path in paths)+";\n"
+# Smithsonian Global Volcanism Program (Ulleungdo), Korea MOF (Dokdo, Dongdo).
+out += f"const islands=[{project(37.5,130.87)},{project(37.24078,131.86956)}];\n"
+target = Path(__file__).resolve().parents[1]/'docs/design/previews/particles.js'
+source = target.read_text()
+target.write_text(source[:source.index('// Natural Earth')]+out+source[source.index('// 말:'):])

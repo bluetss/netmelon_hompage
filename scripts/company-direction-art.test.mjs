@@ -131,15 +131,12 @@ test('returning from a sticky card replays both animations',()=>{
  assert.ok(frames.has(first));
 });
 
-test('both globe resolutions place Korea at the centre and preserve the surrounding sea',()=>{
+test('one coastline and two distinct island markers on the Korea-centred globe',()=>{
  const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
- const masks=runInNewContext(source.slice(source.indexOf('const masks='),source.indexOf('function language'))+'masks');
- for(const n of [11664,30976]){
-  const {land,korea}=masks[n];
-  assert.equal(land.length*4,n);
-  assert.ok(korea.has(0));
-  assert.ok(korea.size>60);
-  assert.ok(Math.max(...korea)<n*.05);
-  assert.ok(land.includes('0') && land.includes('f'));
- }
+ const {coast,points}=runInNewContext(source.slice(source.indexOf('const coastline='),source.indexOf('// 말:'))+'({coast:coastline,points:islands})');
+ assert.ok(coast.startsWith('M') && coast.endsWith('Z'));
+ assert.equal(points.length,2);
+ const [[x,y],[u,v]]=points;
+ assert.ok(x>600 && y<540 && v>y && u-x>18);
+ assert.doesNotMatch(source,/masks|p\.korea/);
 });
