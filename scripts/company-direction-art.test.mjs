@@ -10,6 +10,7 @@ for(const lang of ['ko','en']){
   const [hero,app]=directionArtwork(home,'home',lang).split('<section>');
   assert.doesNotMatch(hero,/<img|<video/);
   assert.equal(hero.match(/class="voice-track"/g).length,4);
+  assert.deepEqual([...app.matchAll(/class="device-frame" data-screen="(\w+)"/g)].map(m=>m[1]),['feed','shadow','studio','agent']);
   assert.equal(app.match(/<img /g).length,4);
   assert.doesNotMatch(hero+app,/gallery.js|<video|<button|\.mp4/);
   assert.ok(app.includes('href="/install"'));

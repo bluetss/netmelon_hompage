@@ -39,11 +39,6 @@
  --particle-edge:#E6EEFA;
 }
 [data-company-page] main[data-study="b"] .hero-motto :is(#home-hero-lines,.hero-line,.hero-emphasis) {color:var(--npq-color-on-surface)}
-[data-company-page] main[data-study="b"] .hero-motto .hero-motto-copy {
- grid-template-columns:54% 46%;padding:0 clamp(24px,6vw,144px) 0 0;
-}
-[data-company-page] main[data-study="b"] .hero-motto #home-hero-lines, [data-company-page] main[data-study="b"] .hero-motto .overview-copy {grid-column:2}
-[data-company-page] main[data-study="b"] .hero-motto .study-art {grid-column:1}
 [data-company-page] main[data-study="c"] .hero-motto .hero-motto-copy {
  grid-template-columns:56% 44%;padding-left:5vw;align-content:stretch;
  grid-template-rows:1fr auto;
@@ -66,18 +61,34 @@
  text-align:start;justify-content:flex-start;word-break:keep-all;
 }
 [data-study] .voice-product {
- grid-area:1/1;display:grid;grid-template-columns:repeat(20,1fr);gap:0;
+ grid-area:1/1;display:grid;grid-template-columns:repeat(100,minmax(0,1fr));gap:0;
  width:min(100%,85svh);padding-block:var(--company-space-xl);
 }
-[data-study] .voice-product img {grid-row:1;align-self:center}
-[data-study] .voice-product img:nth-child(1){grid-column:1/8;transform:translateY(4%) rotate(-8deg)}
-[data-study] .voice-product img:nth-child(2){grid-column:5/14;z-index:2}
-[data-study] .voice-product img:nth-child(3){grid-column:10/18;transform:translateY(2%) rotate(5deg);z-index:1}
-[data-study] .voice-product img:nth-child(4){grid-column:15/21;transform:translateY(6%) rotate(10deg)}
+[data-study] .device-frame {grid-row:1;align-self:center;container-type:inline-size;position:relative}
+[data-study] [data-screen="agent"] {grid-column:1/27;--shift:130%}
+[data-study] [data-screen="feed"] {grid-column:16/49;z-index:2;--shift:55%}
+[data-study] [data-screen="shadow"] {grid-column:35/75;z-index:3}
+[data-study] [data-screen="studio"] {grid-column:68/101;z-index:1;--shift:-82%}
+.device-rim {
+ display:block;position:relative;padding:2.7cqi;border-radius:15cqi;
+ background:linear-gradient(115deg,#55565a,#eceae6 15%,#555658 40%,#bbb9b5 70%,#424348);
+ box-shadow:inset 0 0 0 .45cqi #373739,0 4cqi 9cqi -3cqi #090d183d;
+}
+.device-rim::before {
+ content:"";position:absolute;inset:1cqi;border-radius:14cqi;background:#09090b;
+}
+.voice-product .device-rim img {position:relative;border-radius:12.3cqi;box-shadow:none}
+.device-rim::after {
+ content:"";position:absolute;top:3.9cqi;left:37%;width:26%;height:4.5cqi;
+ border-radius:4cqi;background:#070709;
+}
+.device-frame::before,.device-frame::after {
+ content:"";position:absolute;top:26%;left:-.55cqi;width:1cqi;height:7%;
+ background:#727276;border-radius:.5cqi;box-shadow:0 18cqi #727276;
+}
+.device-frame::after {left:auto;right:-.55cqi;top:31%;height:11%;box-shadow:none}
 [data-company-page] main[data-study="b"] .home-product-intro {background:color-mix(in srgb,var(--npq-color-primary) 6%,var(--npq-color-surface))}
 [data-company-page] main[data-study="c"] .home-product-intro {background:var(--npq-color-surface)}
-[data-study="c"] .voice-product img:nth-child(n){transform:none;border-radius:0}
-[data-study="c"] .voice-product img:nth-child(odd){align-self:end}
 @media(max-width:899px){
  [data-company-page] main[data-study] .hero-motto .hero-motto-copy {
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
@@ -107,17 +118,18 @@
  @keyframes turn-in {from{transform:rotate(-12deg) scale(.9)}}
  @keyframes cut-in {from{clip-path:inset(0 0 55% 0)}to{clip-path:inset(0)}}
  @supports (animation-timeline:view()){
-  [data-study] .voice-product img {animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-  [data-study] .voice-product img:nth-child(1){--shift:30%}
-  [data-study] .voice-product img:nth-child(n+3){--shift:-30%}
-  @keyframes unfold {from{translate:var(--shift,0) 5%;scale:.93}to{translate:0;scale:1}}
+  [data-study] .voice-product {view-timeline:--phones block}
+  [data-study] .device-frame:not([data-screen="shadow"]) {
+   animation:unfold linear both;animation-timeline:--phones;animation-range:entry 0% entry 85%;
+  }
+  @keyframes unfold {from{translate:var(--shift) 0;scale:.92}to{translate:0;scale:1}}
  }
 }
 @media(min-width:900px) {
  [data-company-page] main[data-study] #company.hero-motto {padding-inline:0}
  [data-company-page] main[data-study] #company.hero-motto .shell {max-width:100%;width:100%}
  [data-company-page] main[data-study="c"] #company .study-art {height:calc(100svh - 10rem)}
- [data-company-page] main[data-study="b"] .study-art canvas {transform:scale(1.21) translateY(-5%)}
+ [data-company-page] main[data-study="b"] .study-art canvas {transform:scale(1.12) translateY(-5%)}
 }
 @media(max-width:899px){
  [data-company-page] main[data-study="b"] .hero-motto #home-hero-lines,

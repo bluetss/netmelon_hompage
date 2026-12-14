@@ -27,7 +27,7 @@ function homeDirection(html,screen,lang){
  const actions=/(<div class="product-entry-buttons"[^>]*>[\s\S]*?<\/div>\s*<\/div>)/;
  if(!lead.test(html)||!actions.test(html))throw Error('Expected home introduction and app actions');
  const product='/__design/direction/'+lang+'-product-refined';
- return html.replace(/href="(?:\/en)?\/products\/naepopquiz"/g,'href="'+product+'"').replace(lead,'$1'+art).replace(actions,
+ return html.replace(/href="(?:\/en)?\/products\/naepopquiz"/g,'href="'+product+'"').replace('home-product-intro stack-card"','home-product-intro stack-card" id="app-preview"').replace(lead,'$1'+art).replace(actions,
   '$1<figure class="voice-product">'+screen+'</figure>');
 }
 

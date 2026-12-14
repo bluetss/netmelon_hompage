@@ -8,7 +8,7 @@ export const screens = {
 const base='/__design/direction/media/ko/';
 export function screenshots(lang){
  return Object.entries(screens).map(([key,labels])=>
-  `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
+  `<span class="device-frame" data-screen="${key}"><span class="device-rim"><img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}"></span></span>`
  ).join('');
 }
 export function demo(lang,key){
