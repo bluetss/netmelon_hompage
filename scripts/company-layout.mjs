@@ -169,3 +169,8 @@ export function composeNotFound(reference, english = false) {
     .replace(/<dialog class="install-dialog"[\s\S]*?<\/dialog>/g, '')
     .replace(/<script src="\/scripts\/install-dialog.js"[^>]*><\/script>/g, '');
 }
+
+/** JSON inside an inert script must round-trip even publisher text containing </script>. */
+export function serializeLayoutSeed(value) {
+  return JSON.stringify(value).replace(/</g, () => String.fromCharCode(92) + 'u003c');
+}

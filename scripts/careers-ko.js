@@ -77,9 +77,9 @@
       const previewAllowed = ["company-dev.netmelonai.com", "app-dev.naepopquiz.com", "npq-company-dev.web.app", "localhost", "127.0.0.1"].includes(window.location.hostname) || /^npq-company-dev--[a-z0-9-]+\.web\.app$/.test(window.location.hostname);
 
       const completeDataLoad = (hasData = true) => {
-        document.getElementById("careers-skeleton").hidden = true;
+        document.getElementById("careers-skeleton")?.remove();
         listView.setAttribute("aria-busy", "false");
-        careersReadyContent.forEach((element) => { element.hidden = !hasData; });
+        careersReadyContent.forEach((element) => { element.hidden = !hasData; element.inert = !hasData; });
       };
 
       const isValidLink = (value) => /^https?:\/\//i.test(value) || /^mailto:/i.test(value);
@@ -476,6 +476,12 @@
         }
       };
 
+      const selectListedJobs = (fallbackJobs, publicJobs) => {
+        const previewJobs = previewAllowed ? fallbackJobs.filter(job => String(job.status || 'open').toLowerCase() === 'closed') : [];
+        const previewIds = new Set(previewJobs.flatMap(job => [String(job.id || ''),String(job.slug || '')]).filter(Boolean));
+        return [...previewJobs,...publicJobs.filter(job => !previewIds.has(String(job.id || '')) && !previewIds.has(String(job.slug || '')))];
+      };
+
       const fetchData = async () => {
         const firestoreResult = Promise.race([
           fetchJobsFromFirestore(),
@@ -488,14 +494,8 @@
         ]);
         const fallback = await fetchLocalData();
         const fallbackJobs = Array.isArray(fallback.jobs) ? fallback.jobs : [];
-        const publicFallbackJobs = fallbackJobs.filter((job) => String(job.status || "open").toLowerCase() !== "closed");
-        const previewJobs = previewAllowed
-          ? fallbackJobs.filter((job) => String(job.status || "open").toLowerCase() === "closed")
-          : [];
-        const withPreviewJobs = (publicJobs) => {
-          const previewIds = new Set(previewJobs.flatMap((job) => [String(job.id || ""), String(job.slug || "")]).filter(Boolean));
-          return [...previewJobs, ...publicJobs.filter((job) => !previewIds.has(String(job.id || "")) && !previewIds.has(String(job.slug || "")))];
-        };
+        const publicFallbackJobs = fallbackJobs.filter(job => String(job.status || 'open').toLowerCase() !== 'closed');
+        const withPreviewJobs = publicJobs => selectListedJobs(fallbackJobs,publicJobs);
         const companySource = readBuildTimeCompanySource();
         const fromFirestore = await firestoreResult;
 
@@ -701,18 +701,22 @@
         }
       };
 
-      const renderList = (data) => {
-        completeDataLoad();
-        listView.hidden = false;
-        detailView.hidden = true;
-        document.title = "네트멜론 채용";
-
+      const renderListHero = (data) => {
         heroTagline.textContent = data.tagline || "";
         heroHeadline.textContent = data.headline || "";
         heroIntro.innerHTML = (data.intro || []).map(markdownToHtml).join(" ");
         heroTagline.hidden = !data.tagline;
         heroHeadline.hidden = !data.headline;
         heroIntro.hidden = !(data.intro && data.intro.length);
+      };
+
+      const renderList = (data) => {
+        completeDataLoad();
+        listView.hidden = false;
+        detailView.hidden = true;
+        document.title = "네트멜론 채용";
+
+        renderListHero(data);
 
         if (data.headline) {
           updateMeta('meta[name="description"]', data.headline);
@@ -794,6 +798,22 @@
         if (technologySection) technologySection.hidden = true;
       };
 
+      // Use precisely the same renderer and public snapshot for the loading geometry.
+      // The snapshot is masked/inert until the actual request resolves, not reported as live data.
+      const layoutSeed = document.getElementById('careers-layout-seed');
+      const skeleton = document.getElementById('careers-skeleton');
+      if (layoutSeed && skeleton && !jobId) {
+        const seed = JSON.parse(layoutSeed.textContent);
+        renderListHero({...seed,headline:readBuildTimeCompanySource()?.recruitingOneLiner || seed.headline});
+        const listed = selectListedJobs(seed.jobs || [], (seed.jobs || []).filter(job => String(job.status || 'open').toLowerCase() !== 'closed'));
+        const jobs = problemId ? listed.filter(job => mappedPrimaryProblemIds(job).includes(problemId)) : listed;
+        for (const job of jobs) {
+          const row = createJobRow(job);
+          row.removeAttribute('href'); row.removeAttribute('aria-label');
+          row.classList.add('job-skeleton');
+          skeleton.appendChild(row);
+        }
+      }
       fetchData()
         .then((data) => {
           if (jobId) {

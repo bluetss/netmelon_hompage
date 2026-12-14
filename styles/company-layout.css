@@ -192,20 +192,24 @@
   color: var(--npq-color-on-surface-variant);
   font-size: var(--npq-type-body-small-font-size); line-height: var(--npq-type-body-small-line-height);
 }
+/* Loading occupies the real list with the real row DOM and line wrapping. */
+[data-company-page] #careers-skeleton { display: contents; }
 [data-company-page] .job-skeleton { pointer-events: none; }
-[data-company-page] .job-skeleton .job-main { display: grid; gap: var(--company-space-xs); }
-[data-company-page] .skeleton-line {
-  display: block; position: relative; overflow: hidden; width: 95%; height: 24px;
-  border-radius: var(--npq-radius-button); background: var(--npq-color-surface-container-high);
+[data-company-page] .job-skeleton :is(.job-title,.job-mission,.job-tech-tag,.meta-chip,.job-arrow) {
+  position: relative; overflow: hidden; color: transparent !important;
+  background: var(--npq-color-surface-container-high) !important;
+  border-color: transparent !important; border-radius: var(--npq-radius-button);
 }
-[data-company-page] .skeleton-line.title { width: 72%; height: 28px; }
-[data-company-page] .skeleton-line.meta { width: 45%; height: 16px; }
-[data-company-page] .skeleton-line::after {
-  content: ''; position: absolute; inset: 0;
+[data-company-page] .job-skeleton :is(.job-title,.job-mission,.job-tech-tag,.meta-chip,.job-arrow)::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--npq-color-on-surface-variant) 20%,transparent) 50%,transparent 85%);
   transform: translateX(-100%); animation: company-skeleton-shimmer 1.6s linear infinite;
 }
 @keyframes company-skeleton-shimmer { to { transform: translateX(100%); } }
+[data-company-page] #list-view[aria-busy="true"] .job-count {
+  display: grid !important; visibility: hidden; pointer-events: none;
+}
+[data-company-page] #list-view[aria-busy="true"] .job-count { display: block !important; }
 [data-company-page] [data-company-layout] .problem-card > summary,
 [data-company-page] [data-company-layout] .problem-card-body {
   padding-inline: 0;
@@ -217,6 +221,57 @@
   font-family: var(--npq-font-family-base); font-size: var(--npq-type-body-large-font-size);
   line-height: var(--npq-type-body-large-line-height);
 }
+/* Shared editorial language; preserve each page's existing reading axis/grid. */
+:root {
+  --company-ink: var(--npq-color-on-surface);
+  --company-muted: var(--npq-color-on-surface-variant);
+  --company-accent: var(--npq-color-on-primary-container);
+  --company-rule: var(--npq-color-outline-variant);
+  --company-copy-width: 65ch;
+  --company-motion-fast: 160ms;
+  --company-motion-easing: ease-out;
+}
+[data-company-page] [data-company-card] {
+  background-image:
+    radial-gradient(circle at 100% 0%, transparent 0 119px, color-mix(in srgb,var(--npq-color-primary) 7%,transparent) 120px 121px,transparent 122px),
+    linear-gradient(135deg,color-mix(in srgb,var(--npq-color-primary) 4%,transparent),transparent 42%);
+  background-repeat: no-repeat;
+}
+[data-company-page] [data-company-card] [data-company-component="section-title"] {
+  color: var(--company-ink); text-wrap: balance; overflow-wrap: break-word;
+}
+[data-company-page] [data-company-card] [data-company-component="eyebrow"] {
+  color: var(--company-accent); font-weight: var(--npq-type-label-large-font-weight);
+  font-size: var(--npq-type-label-large-font-size); line-height: var(--npq-type-label-large-line-height);
+  letter-spacing: var(--npq-type-label-large-letter-spacing); text-transform: none;
+  margin: 0 0 var(--company-space-xs);
+}
+[data-company-page] [data-company-card] :is([data-company-component="lead"],.research-intro > p,#hero-intro,.hero-motto-copy > .overview-copy) {
+  max-width: var(--company-copy-width); color: var(--company-muted);
+  font-size: var(--npq-type-body-large-font-size); font-weight: var(--npq-type-body-large-font-weight);
+  line-height: var(--npq-type-body-large-line-height); letter-spacing: var(--npq-type-body-large-letter-spacing);
+  text-wrap: pretty;
+}
+[data-company-page] [data-company-component="intro"] { max-width: 100%; }
+[data-company-page] [data-company-layout] :is(.job-tech-tag,.job-tool-tag,.job-experience-tag) {
+  color: var(--company-muted); background: var(--npq-color-surface-container-low);
+  border-color: var(--company-rule); border-radius: var(--npq-radius-button);
+}
+[data-company-page] [data-company-layout] .filters {
+  background: var(--npq-color-surface-container-low); border-radius: var(--npq-radius-button);
+  border: 1px solid var(--company-rule); box-shadow: none;
+}
+[data-company-page] :is([data-company-action],.job-row,.problem-card > summary,.creator-contents a) {
+  transition: background-color var(--company-motion-fast) var(--company-motion-easing),
+    color var(--company-motion-fast) var(--company-motion-easing),
+    border-color var(--company-motion-fast) var(--company-motion-easing);
+}
+[data-company-page] [data-company-action]:hover { filter: none; border-color: var(--company-accent); }
+[data-company-page] [data-company-action]:active { box-shadow: inset 0 0 0 1px var(--company-accent); }
+[data-company-page] :is(.job-row,.problem-card > summary,.creator-contents a):hover {
+  background-color: var(--npq-color-surface-container-low);
+}
+[data-company-page] .careers-main { background: none; }
 @media(max-width:767px) {
   [data-company-page] [data-company-layout] .company-core-value-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
   .product-card-content { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "media"; }
@@ -231,7 +286,7 @@
   [data-company-page] .product-entry-buttons [data-company-action] { flex: 1 1 auto; }
 }
 @media(prefers-reduced-motion:reduce) {
-  [data-company-page] .skeleton-line::after { animation: none; }
+  [data-company-page] .job-skeleton ::after { animation: none; }
   html { scroll-behavior: auto; }
   [data-company-page] *, [data-company-page] *::before, [data-company-page] *::after {
     animation: none !important; transition: none !important;
