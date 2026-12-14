@@ -26,3 +26,19 @@ test('missing media slot fails the build and company page stays unchanged',()=>{
  for(const page of ['home','product'])assert.throws(()=>directionArtwork('',page,'en'));
  assert.equal(directionArtwork(home,'company','en'),home);
 });
+
+import {studies,studyPage} from './company-art-studies.mjs';
+test('each study replaces the waveform while preserving the four screens and actions',()=>{
+ for(const lang of ['ko','en']){
+  const original=directionArtwork('<head></head><main data-company-layout>'+home+'</main>','home',lang);
+  for(const id of studies){
+   const page=studyPage(original,id);
+   assert.ok(page.includes('data-study="'+id+'"'));
+   assert.doesNotMatch(page,/voice-track|<video|setInterval/);
+   assert.equal(page.match(/<img /g).length,4);
+   assert.equal(page.match(/<a href=/g).length,2);
+   assert.equal(page.includes('particles.js'),id==='b');
+   assert.ok(page.includes(lang+'-product-refined'));
+  }
+ }
+});

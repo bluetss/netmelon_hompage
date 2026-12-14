@@ -1,0 +1,123 @@
+/* These rules are included only in the three review documents. */
+[data-company-page] main[data-study] .hero-motto {
+ background:white;overflow:clip;
+ --field:min(82svh,58vw);
+}
+[data-company-page] main[data-study] .hero-motto .shell {
+ max-width:none;width:100%;padding:0;
+}
+[data-company-page] main[data-study] .hero-motto .hero-motto-copy {
+ display:grid;align-content:center;align-items:center;justify-items:start;
+ grid-template-columns:46% 54%;grid-template-rows:auto auto;
+ text-align:start;min-height:calc(100svh - 10rem);
+ padding:0 0 0 clamp(24px,7vw,144px);margin:0;
+}
+[data-company-page] main[data-study] .hero-motto #home-hero-lines {
+ grid-column:1;grid-row:1;align-self:end;max-width:100%;
+ margin:0;text-align:start;font-size:clamp(30px,4.1vw,84px);
+ line-height:1.18;letter-spacing:-.045em;word-break:keep-all;
+}
+[data-study] .hero-line {display:block}
+[data-company-page] main[data-study] .hero-motto .overview-copy {
+ grid-column:1;grid-row:2;align-self:start;text-align:start;
+ max-width:min(40ch,92%);margin:var(--company-space-xl) 0 0;
+ line-height:1.65;text-wrap:pretty;word-break:keep-all;
+}
+[data-company-page] main[data-study] .hero-motto .study-art {
+ grid-area:1/2/3/3;margin:0;justify-self:center;
+ width:100%;max-width:var(--field);pointer-events:none;
+}
+.study-art :is(svg,canvas){display:block;width:100%;height:auto}
+[data-company-page] main[data-study="a"] .study-art svg {transform:scale(1.16) translateX(3%)}
+[data-company-page] main[data-study="b"] .hero-motto {
+ background:#111722;color:#E6EEFA;
+}
+[data-company-page] main[data-study="b"] .hero-motto :is(#home-hero-lines,.hero-line,.hero-emphasis,.overview-copy) {color:#E6EEFA}
+[data-company-page] main[data-study="b"] .hero-motto .hero-motto-copy {
+ grid-template-columns:54% 46%;padding:0 clamp(24px,6vw,144px) 0 0;
+}
+[data-company-page] main[data-study="b"] .hero-motto #home-hero-lines, [data-company-page] main[data-study="b"] .hero-motto .overview-copy {grid-column:2}
+[data-company-page] main[data-study="b"] .hero-motto .study-art {grid-column:1}
+[data-company-page] main[data-study="c"] .hero-motto .hero-motto-copy {
+ grid-template-columns:56% 44%;padding-left:5vw;align-content:stretch;
+ grid-template-rows:1fr auto;
+}
+[data-company-page] main[data-study="c"] .hero-motto #home-hero-lines {
+ align-self:start;padding-top:4vh;font-weight:var(--npq-type-title-large-font-weight);
+ font-size:clamp(36px,5vw,104px);line-height:1.06;
+}
+[data-company-page] main[data-study="c"] .hero-motto .overview-copy {
+ border-top:1px solid currentColor;padding-top:var(--company-space-md);
+ margin-bottom:var(--company-space-xl);
+}
+[data-company-page] main[data-study="c"] .hero-motto .study-art {align-self:stretch;overflow:hidden;max-width:none}
+[data-study="c"] .study-art svg {height:100%;object-fit:cover}
+[data-company-page] main[data-study] .home-product-intro .shell{
+ display:grid;grid-template-columns:56% 1fr;align-items:center;justify-items:start;
+}
+[data-company-page] main[data-study] .home-product-intro .hero-motto-copy {grid-area:1/2;text-align:start;align-items:start}
+[data-company-page] main[data-study] .home-product-intro :is(h2,p,.product-entry-buttons) {
+ text-align:start;justify-content:flex-start;word-break:keep-all;
+}
+[data-study] .voice-product {
+ grid-area:1/1;display:grid;grid-template-columns:repeat(20,1fr);gap:0;
+ width:min(100%,85svh);padding-block:var(--company-space-xl);
+}
+[data-study] .voice-product img {grid-row:1;align-self:center}
+[data-study] .voice-product img:nth-child(1){grid-column:1/8;transform:translateY(4%) rotate(-8deg)}
+[data-study] .voice-product img:nth-child(2){grid-column:5/14;z-index:2}
+[data-study] .voice-product img:nth-child(3){grid-column:10/18;transform:translateY(2%) rotate(5deg);z-index:1}
+[data-study] .voice-product img:nth-child(4){grid-column:15/21;transform:translateY(6%) rotate(10deg)}
+[data-company-page] main[data-study="b"] .home-product-intro {background:#E6EEFA}
+[data-company-page] main[data-study="c"] .home-product-intro {background:white}
+[data-study="c"] .voice-product img:nth-child(n){transform:none;border-radius:0}
+[data-study="c"] .voice-product img:nth-child(odd){align-self:end}
+@media(max-width:899px){
+ [data-company-page] main[data-study] .hero-motto .hero-motto-copy {
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
+  min-height:0;padding:clamp(24px,5svh,48px) 6vw 0;
+ }
+ [data-company-page] main[data-study] .hero-motto #home-hero-lines {
+  grid-area:1/1;font-size:clamp(25px,8.25vw,56px);padding:0;
+ }
+ [data-company-page] main[data-study] .hero-motto .overview-copy {
+  grid-area:2/1;margin:var(--company-space-md) 0;max-width:42ch;
+ }
+ [data-company-page] main[data-study] .hero-motto .study-art {
+  grid-area:3/1;width:100%;max-width:min(48svh,100%);
+ }
+ [data-company-page] main[data-study="c"] .hero-motto .study-art {
+  max-width:100%;height:clamp(190px,40svh,500px);
+ }
+ [data-company-page] main[data-study] .home-product-intro .shell {grid-template-columns:1fr;gap:var(--company-space-lg)}
+ [data-company-page] main[data-study] .home-product-intro .hero-motto-copy {grid-area:1/1}
+ [data-study] .voice-product {grid-area:2/1;width:min(93%,52svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-study="a"] .study-art g {animation:print-in .8s ease-out}
+ [data-study="b"] canvas {animation:turn-in 1.4s ease-out}
+ [data-study="c"] .study-art {animation:cut-in .65s ease-out}
+ @keyframes print-in {from{opacity:.45}}
+ @keyframes turn-in {from{transform:rotate(-12deg) scale(.9)}}
+ @keyframes cut-in {from{clip-path:inset(0 0 55% 0)}to{clip-path:inset(0)}}
+ @supports (animation-timeline:view()){
+  [data-study] .voice-product img {animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  [data-study] .voice-product img:nth-child(1){--shift:30%}
+  [data-study] .voice-product img:nth-child(n+3){--shift:-30%}
+  @keyframes unfold {from{translate:var(--shift,0) 5%;scale:.93}to{translate:0;scale:1}}
+ }
+}
+@media(min-width:900px) {
+ [data-company-page] main[data-study] #company.hero-motto {padding-inline:0}
+ [data-company-page] main[data-study] #company.hero-motto .shell {max-width:100%;width:100%}
+ [data-company-page] main[data-study="c"] #company .study-art {height:calc(100svh - 10rem)}
+ [data-company-page] main[data-study="b"] .study-art canvas {transform:scale(1.21) translateY(-5%)}
+}
+@media(max-width:899px){
+ [data-company-page] main[data-study="b"] .hero-motto #home-hero-lines,
+ [data-company-page] main[data-study="b"] .hero-motto .overview-copy {grid-column:1}
+}
+[data-study] .hero-motto :is(h1,.overview-copy) {position:relative;z-index:1}
+@media(max-width:899px){
+ [data-study="b"] .study-art canvas {transform:scale(1.22)}
+}
