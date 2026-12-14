@@ -130,3 +130,16 @@ test('returning from a sticky card replays both animations',()=>{
  send(canvas,.9);
  assert.ok(frames.has(first));
 });
+
+test('both globe resolutions place Korea at the centre and preserve the surrounding sea',()=>{
+ const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ const masks=runInNewContext(source.slice(source.indexOf('const masks='),source.indexOf('function language'))+'masks');
+ for(const n of [11664,30976]){
+  const {land,korea}=masks[n];
+  assert.equal(land.length*4,n);
+  assert.ok(korea.has(0));
+  assert.ok(korea.size>60);
+  assert.ok(Math.max(...korea)<n*.05);
+  assert.ok(land.includes('0') && land.includes('f'));
+ }
+});
