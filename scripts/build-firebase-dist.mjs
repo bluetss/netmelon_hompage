@@ -2,12 +2,15 @@
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
+import {generateResearch} from './company-research.mjs';
 import {companyStagingRobots} from './company-staging-robots.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+
+await generateResearch();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,7 +76,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -219,6 +222,12 @@ for (const relativePath of htmlFiles) {
   const html = await readFile(path.join(DIST, relativePath), "utf8");
   if (html.includes('id="ir-request-form"') || html.includes('class="problem-application-form"')) {
     await injectRuntimeConfig(relativePath);
+  }
+  if(['research.html','en/research.html'].includes(relativePath)) {
+    const researchTarget=path.join(DIST,relativePath);
+    let html=await readFile(researchTarget,'utf8');
+    html=html.replace('</body>','<script type="module" src="/scripts/research-runtime.mjs"></script></body>');
+    await writeFile(researchTarget,html);
   }
   await injectPublicLinks(relativePath);
   const target = path.join(DIST, relativePath);

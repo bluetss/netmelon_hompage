@@ -1,0 +1,542 @@
+{
+  "actionTitle": "직접 말하기 훈련을 시작해 보세요.",
+  "categories": [
+    {
+      "id": "speech",
+      "papers": [
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인 · 학습 에이전트",
+          "conclusion": "구두 교정 피드백은 학습자가 제2언어로 말할 때 문법을 더 정확하게 사용하는 데 도움이 됐습니다.",
+          "date": "2026.11",
+          "id": "paper-94cbfb76a309a9d6",
+          "title": "Effects of Oral Corrective Feedback on Grammatical Accuracy in L2 Speaking",
+          "url": "https://doi.org/10.1177/13621688261499464"
+        },
+        {
+          "application": "듣고 따라 말하기 · 대사와 음성 재생",
+          "conclusion": "말하기 과제를 반복하면 제2언어 발화 성과가 평균적으로 개선됐으며 효과는 과제와 반복 방식에 따라 달랐습니다.",
+          "date": "2025.12",
+          "id": "paper-7a1ad9cfc2c6ec42",
+          "title": "Task Repetition and L2 Oral Performance",
+          "url": "https://doi.org/10.1016/j.system.2025.103868"
+        },
+        {
+          "application": "듣고 따라 말하기 · 의미 단위 쉐도잉",
+          "conclusion": "연구 44편을 종합한 결과, 쉐도잉은 발화를 더 알아듣기 쉽게 하고 강세·리듬·억양과 유창성을 기르는 데 도움이 될 수 있습니다.",
+          "date": "2025.09",
+          "id": "paper-cee9749d4782727e",
+          "title": "A Systematic Review of Research on the Use of Shadowing for Second Language Pronunciation Teaching",
+          "url": "https://doi.org/10.1080/29984475.2025.2546827"
+        },
+        {
+          "application": "의미 단위 쉐도잉",
+          "conclusion": "일본 대학생을 대상으로 한 두 실험에서 선택적 쉐도잉은 영어 단어를 듣고 이해하거나 소리 내어 말하는 능력을 높였습니다.",
+          "date": "2025",
+          "id": "paper-9b98df1c2db776c5",
+          "title": "Developing a New Shadowing Procedure for Listening Vocabulary: Selective Shadowing",
+          "url": "https://eric.ed.gov/?id=EJ1499392"
+        }
+      ],
+      "title": "쉐도잉·듣기·말하기"
+    },
+    {
+      "id": "language-learning",
+      "papers": [
+        {
+          "application": "듣고 따라 말하기 · 콘텐츠 퀴즈와 정답 확인",
+          "conclusion": "문장 속 문법 단서에 주목하도록 가르치면 외국어 문장을 해석하는 능력이 향상될 수 있습니다.",
+          "date": "2026.10",
+          "id": "paper-0924a53919530471",
+          "title": "Processing Instruction in English as a Foreign Language Context",
+          "url": "https://doi.org/10.1007/s43545-026-01787-w"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정 · 복습 퀴즈",
+          "conclusion": "일본인 영어 학습자 69명의 실험에서 복습 일정에 따른 차이는 명시적 어휘 검사에서 나타났습니다.",
+          "date": "2026.06",
+          "id": "paper-b8afb060240707e4",
+          "title": "Effects of Spacing on the Acquisition of Explicit and Implicit Vocabulary Knowledge",
+          "url": "https://doi.org/10.14746/ssllt.49487"
+        },
+        {
+          "application": "대사와 음성 재생 · 원문·번역 듣기",
+          "conclusion": "자막이 있는 영상을 반복해서 보면 영상 속 외국어 단어를 우연히 익힐 기회가 늘어납니다.",
+          "date": "2026.03",
+          "id": "paper-1083a0307683bd3d",
+          "title": "Optimizing the Effectiveness of Captioned Viewing for Incidental Second Language Vocabulary Learning",
+          "url": "https://doi.org/10.1002/tesq.70081"
+        },
+        {
+          "application": "대사와 음성 재생 · 원문·번역 듣기",
+          "conclusion": "영상과 음성을 함께 제공하는 자료는 제2언어 학습에 도움이 되며, 효과는 자료 구성과 평가 방식에 따라 달라집니다.",
+          "date": "2026.02",
+          "id": "paper-991e2edb4c8eb085",
+          "title": "The Effects of Audiovisual Input on Second Language Learning",
+          "url": "https://doi.org/10.1017/S0272263126101612"
+        },
+        {
+          "application": "단어 음성을 듣고 반복 재생하며 낯선 소리를 단어와 연결해 익힙니다.",
+          "conclusion": "음운 단기기억은 낯선 단어의 소리를 잠시 유지하는 데 관여해 새 단어를 익히는 능력과 관련됩니다.",
+          "date": "2026.01",
+          "id": "paper-a70a7dccc6620897",
+          "title": "Revisiting the Effects of Phonological Short-Term Memory on Second Language Vocabulary Acquisition",
+          "url": "https://doi.org/10.1075/itl.25009.kur"
+        },
+        {
+          "application": "대사와 음성 재생 · 원문·번역 듣기",
+          "conclusion": "자막이 있는 영상만으로도 학습자가 따로 외우지 않은 외국어 단어 일부를 익힐 수 있었습니다.",
+          "date": "2025",
+          "id": "paper-47a631026a55526a",
+          "title": "Incidental Vocabulary Acquisition Through Captioned Viewing",
+          "url": "https://eric.ed.gov/?id=EJ1489062"
+        },
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인 · 복습 퀴즈",
+          "conclusion": "누적 퀴즈를 본 학습자는 총연습량이 비슷해도 앞서 배운 단어를 더 자주 복습했고, 어휘상의 이점은 실제로 복습했을 때 나타났습니다.",
+          "date": "2025",
+          "id": "paper-4f5f878bc291ee2a",
+          "title": "Cumulative Testing for L2 Vocabulary Learning",
+          "url": "https://doi.org/10.1002/tesq.3391"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정 · 복습 퀴즈",
+          "conclusion": "제2언어 학습에서는 몰아서 복습하는 것보다 간격을 둔 복습이 평균적으로 효과적이었습니다.",
+          "date": "2022",
+          "id": "paper-dc016bed58ab6ea9",
+          "title": "The Effects of Spaced Practice on Second Language Learning",
+          "url": "https://doi.org/10.1111/lang.12479"
+        }
+      ],
+      "title": "어휘·문법·표현 습득"
+    },
+    {
+      "id": "memory",
+      "papers": [
+        {
+          "application": "의미 단위 쉐도잉",
+          "conclusion": "반복되는 순서를 학습할 때 사람은 다음 요소를 예측하고 여러 요소를 하나의 단위로 묶습니다.",
+          "date": "2026.11.25",
+          "id": "paper-00e8c71bd467f149",
+          "title": "The what, how and where of statistical learning",
+          "url": "https://doi.org/10.1038/s41583-026-01100-x"
+        },
+        {
+          "application": "훈련을 반복하면서 발화 시도와 결과를 기록합니다.",
+          "conclusion": "시냅스의 연결 강도가 바뀌는 과정은 경험을 저장하고 기존 기억을 업데이트하는 데 관여합니다.",
+          "date": "2026.11.18",
+          "id": "paper-907fcaa2c283e89f",
+          "title": "The Intersection of Synaptic Plasticity and Engram",
+          "url": "https://doi.org/10.5607/en26001"
+        },
+        {
+          "application": "복습 일정을 확인하고 알림을 설정해 시간을 두고 표현을 다시 훈련할 수 있습니다.",
+          "conclusion": "수면 상태는 기억이 공고해지고 기존 경험과 새 정보가 통합되는 방식에 영향을 줍니다.",
+          "date": "2026.11.12",
+          "id": "paper-81283b805c119d84",
+          "title": "Sleep and Memory: Consolidation, Updating, and State-Dependent Control",
+          "url": "https://doi.org/10.1007/s11910-026-01534-x"
+        },
+        {
+          "application": "이전에 연습한 표현을 다시 열어 듣고 말하면서 복습할 수 있습니다.",
+          "conclusion": "해마와 대뇌피질의 상호작용은 경험을 오래 남는 기억으로 바꾸는 과정에 관여합니다.",
+          "date": "2026.08",
+          "id": "paper-b1a136d9ec1d8357",
+          "title": "Hippocampal–Cortical Circuits and Memory",
+          "url": "https://doi.org/10.1177/10738584261469147"
+        },
+        {
+          "application": "같은 표현을 다시 말하거나 퀴즈로 풀고 새로 얻은 결과를 훈련 기록에 남깁니다.",
+          "conclusion": "기억을 저장하거나 다시 불러올 때 관련 신경세포 집단의 시냅스 연결이 달라집니다.",
+          "date": "2026.03",
+          "id": "paper-39566c16d5754b86",
+          "title": "Engram Synapses and Synapse Dynamics in Memory Processing",
+          "url": "https://doi.org/10.1111/jnc.70404"
+        },
+        {
+          "application": "사용자의 훈련과 복습 기록을 바탕으로 다음 복습 시점을 정합니다.",
+          "conclusion": "별아교세포도 기억을 저장하고 다시 활성화하는 세포 회로에 기여할 수 있습니다.",
+          "date": "2026.01",
+          "id": "paper-dfe89b6d2df12042",
+          "title": "Astroengrams: Rethinking the Cellular Substrate for Memory",
+          "url": "https://doi.org/10.1038/s41583-025-01012-2"
+        },
+        {
+          "application": "듣고 따라 말하기 · 콘텐츠 퀴즈와 정답 확인",
+          "conclusion": "기억을 떠올리는 과정에는 경험을 처음과 동일하게 재생하는 것보다 여러 정보를 재구성하는 일이 포함됩니다.",
+          "date": "2025.12",
+          "id": "paper-1f268b4f578d58bd",
+          "title": "The Cognitive Neuroscience of Memory Representations",
+          "url": "https://doi.org/10.1016/j.neubiorev.2025.106417"
+        },
+        {
+          "application": "과거 훈련 이력을 바탕으로 다시 볼 표현과 복습 시점을 안내합니다.",
+          "conclusion": "장기기억에 관여하는 신경회로와 기억 유지 방식은 성장하면서 달라집니다.",
+          "date": "2025.08",
+          "id": "paper-5b46a0a8bea557f3",
+          "title": "Long-Term Memory Engrams From Development to Adulthood",
+          "url": "https://doi.org/10.1002/hipo.70032"
+        },
+        {
+          "application": "표현을 떠올려 말하거나 퀴즈에서 답하는 행동을 훈련 기록으로 남깁니다.",
+          "conclusion": "특정 경험과 연결된 신경세포 집단이 재활성화되면 기억에 대응하는 행동이 나타날 수 있습니다.",
+          "date": "2025.05",
+          "id": "paper-8dc2ebc958c6d3ba",
+          "title": "Engram and Behavior: How Memory Is Stored in the Brain",
+          "url": "https://doi.org/10.1016/j.nlm.2025.108047"
+        }
+      ],
+      "title": "뇌신경과학과 기억"
+    },
+    {
+      "id": "recall",
+      "papers": [
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인 · 학습 기록 기반 복습 일정",
+          "conclusion": "초·중등 교실 연구 53편에서 인출·간격·교차 연습 모두 평균적으로 학습 향상에 도움이 됐습니다.",
+          "date": "2026.10",
+          "id": "paper-3ae1ad308181e180",
+          "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice",
+          "url": "https://doi.org/10.1007/s10648-026-10225-5"
+        },
+        {
+          "application": "콘텐츠 퀴즈에서 배운 표현을 다시 떠올립니다.",
+          "conclusion": "작업기억 훈련의 효과는 연습과 유사한 과제에서 더 쉽게 나타나며 먼 과제로의 전이는 제한됩니다.",
+          "date": "2026.09",
+          "id": "paper-f04c97e8fe202038",
+          "title": "The Asymmetry of Working Memory Training Transfer",
+          "url": "https://doi.org/10.3758/s13423-026-02994-5"
+        },
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인",
+          "conclusion": "외국어 단어 학습에서 피드백을 받으며 정답을 떠올리는 방식은 단순히 다시 읽는 방식과 다른 뇌 활성 패턴을 보였습니다.",
+          "date": "2026.06",
+          "id": "paper-e2975cc2dd37b248",
+          "title": "Neural Correlates of Retrieval Practice with Feedback in Foreign Vocabulary Learning",
+          "url": "https://doi.org/10.1016/j.bandl.2026.105765"
+        },
+        {
+          "application": "말하기 퀴즈에서 음성 안내를 듣고 응답한 뒤 결과를 확인합니다.",
+          "conclusion": "컴퓨터 작업기억 훈련 후 관찰되는 뇌 활성 변화는 여러 연구에서 보고됐지만 위치와 방향은 훈련 조건에 따라 달랐습니다.",
+          "date": "2026.03",
+          "id": "paper-7da74ceac86c7197",
+          "title": "Meta-analysis of Computerised Working Memory Training",
+          "url": "https://doi.org/10.1038/s41746-026-02478-9"
+        },
+        {
+          "application": "훈련 목록으로 여러 콘텐츠를 묶어 순서대로 복습할 수 있습니다.",
+          "conclusion": "외울 항목을 익숙한 장소나 이동 경로에 연결하면 순서대로 떠올리는 데 도움이 됩니다.",
+          "date": "2025.06",
+          "id": "paper-2b1ccd56af95b120",
+          "title": "The Method of Loci in the Context of Psychological Research",
+          "url": "https://doi.org/10.1111/bjop.12799"
+        },
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인",
+          "conclusion": "교실 연구 222편을 종합한 결과, 퀴즈를 통한 인출은 이후 학습 성과를 높였습니다.",
+          "date": "2021",
+          "id": "paper-4a263751d265effb",
+          "title": "Testing (Quizzing) Boosts Classroom Learning",
+          "url": "https://doi.org/10.1037/bul0000309"
+        },
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인 · 복습 퀴즈",
+          "conclusion": "수업 중 정답을 기억에서 꺼내 보는 활동은 여러 실제 교육 환경에서 학습 성과를 높였습니다.",
+          "date": "2021",
+          "id": "paper-b1c832137d2dd5a9",
+          "title": "Retrieval Practice Consistently Benefits Student Learning",
+          "url": "https://doi.org/10.1007/s10648-021-09595-9"
+        },
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인 · 학습 기록 기반 복습 일정",
+          "conclusion": "학습법 비교에서 복습 간격을 두거나 기억에서 정답을 떠올리는 전략은 대체로 효과적이었습니다.",
+          "date": "2021",
+          "id": "paper-f5568022336d611b",
+          "title": "A Meta-Analysis of Ten Learning Techniques",
+          "url": "https://doi.org/10.3389/feduc.2021.581216"
+        },
+        {
+          "application": "콘텐츠 퀴즈와 정답 확인 · 학습 기록 기반 복습 일정",
+          "conclusion": "검토한 학습법 중 연습 시험과 분산 학습은 여러 학습 조건에서 활용도가 높았습니다.",
+          "date": "2013",
+          "id": "paper-5f6045c885ac4c8c",
+          "title": "Improving Students&#x27; Learning With Effective Learning Techniques",
+          "url": "https://doi.org/10.1177/1529100612453266"
+        }
+      ],
+      "title": "기억과 학습 효율"
+    },
+    {
+      "id": "physiology",
+      "papers": [
+        {
+          "application": "복습 추천에는 실제 훈련 결과를 사용합니다. 스트레스나 호르몬 수치는 사용하지 않습니다.",
+          "conclusion": "급성 스트레스가 연상 기억에 미치는 영향은 스트레스를 받기 전의 코르티솔 수준에 따라 달라졌습니다.",
+          "date": "2026.09",
+          "id": "paper-2db3b059cdaa1d91",
+          "title": "Baseline Cortisol Level Moderated the Effect of Stress on Associative Memory",
+          "url": "https://doi.org/10.1016/j.nlm.2026.108219"
+        },
+        {
+          "application": "학습 내용은 다음 복습 일정에서 다시 열 수 있습니다. 일정은 수면 기록을 사용하지 않습니다.",
+          "conclusion": "학습 후 수면은 새로 익힌 얼굴에 대한 기억을 공고화하는 데 도움이 될 수 있습니다.",
+          "date": "2026.06",
+          "id": "paper-2ee0e198e2d7b1ca",
+          "title": "The Role of Sleep in Strengthening Face Learning and Memory Consolidation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42380545/"
+        },
+        {
+          "application": "운동과 연결된 인지 훈련 기능은 제공하지 않습니다.",
+          "conclusion": "여러 연구를 종합한 결과, 운동은 평균적으로 기억력과 전반적 인지 수행 및 실행 기능에 도움이 됐습니다.",
+          "date": "2025.03",
+          "id": "paper-ba2b5b0b180efd5b",
+          "title": "Effectiveness of Exercise for Improving Cognition, Memory and Executive Function",
+          "url": "https://doi.org/10.1136/bjsports-2024-108589"
+        },
+        {
+          "application": "훈련 결과를 기록해 다음 복습에 사용합니다. 스트레스 상태를 평가하지 않습니다.",
+          "conclusion": "급성 스트레스의 영향은 스트레스가 경험을 처음 기억할 때 생겼는지, 기억을 다시 꺼낼 때 생겼는지에 따라 달랐습니다.",
+          "date": "2017",
+          "id": "paper-16fc22781a2a7653",
+          "title": "The Effects of Acute Stress on Episodic Memory",
+          "url": "https://doi.org/10.1037/bul0000100"
+        }
+      ],
+      "title": "수면·스트레스·운동과 기억"
+    },
+    {
+      "id": "language-brain",
+      "papers": [
+        {
+          "application": "개인화에는 각자의 훈련 기록을 활용해 다음 복습을 추천합니다.",
+          "conclusion": "개인별 뇌 연결망을 분석하면 사람마다 위치가 조금씩 다른 언어 네트워크를 식별할 수 있었습니다.",
+          "date": "2026.08",
+          "id": "paper-581226adbf8ec429",
+          "title": "A Language Network in the Individualized Functional Connectomes of 1199 Human Brains",
+          "url": "https://doi.org/10.1038/s41467-026-75745-8"
+        },
+        {
+          "application": "성인 학습자도 음성을 듣고 같은 문장을 여러 번 따라 말할 수 있습니다.",
+          "conclusion": "성인의 제2언어 학습 중에도 뇌 구조와 기능의 변화가 관찰됐습니다.",
+          "date": "2026.08",
+          "id": "paper-47d57a54aab14db3",
+          "title": "Neuroplasticity in Adult Second Language Learning",
+          "url": "https://doi.org/10.3389/fnhum.2026.1824559"
+        },
+        {
+          "application": "원문과 번역을 듣고 학습 언어별 콘텐츠로 말하기를 훈련합니다.",
+          "conclusion": "이중언어 교육과 인지 제어의 관계는 사용하는 언어와 학습 환경에 따라 달라질 수 있습니다.",
+          "date": "2026.08",
+          "id": "paper-571034eeb87269de",
+          "title": "Bilingual Education and Cognitive Control",
+          "url": "https://doi.org/10.1016/j.tine.2026.100297"
+        },
+        {
+          "application": "대사를 들은 뒤 같은 표현을 소리 내어 말하는 훈련을 제공합니다.",
+          "conclusion": "언어 이해와 생성은 분산된 뇌 영역을 연결하는 여러 백질 경로에 의존합니다.",
+          "date": "2026.01",
+          "id": "paper-831f5853d8e53fc6",
+          "title": "Brain Structural Networks Underlying Language",
+          "url": "https://doi.org/10.1152/physrev.00004.2025"
+        },
+        {
+          "application": "대사와 음성 재생 · 콘텐츠 퀴즈와 정답 확인",
+          "conclusion": "어휘와 문법을 익히는 과정에서 기억의 유형과 지도 방식의 역할은 학습 대상에 따라 다릅니다.",
+          "date": "2025",
+          "id": "paper-d260c8018879fa20",
+          "title": "The Role of Memory and Instruction in the Acquisition of Vocabulary and Grammar",
+          "url": "https://doi.org/10.1016/j.jml.2025.104660"
+        },
+        {
+          "application": "듣기와 말하기를 한 쉐도잉 흐름에서 연습합니다.",
+          "conclusion": "뇌의 핵심 언어 네트워크는 다양한 언어 과제에 반응하면서 주변의 다른 기능 네트워크와 구별됩니다.",
+          "date": "2024",
+          "id": "paper-b41f767df6751616",
+          "title": "The Language Network as a Natural Kind Within the Broader Landscape of the Human Brain",
+          "url": "https://doi.org/10.1038/s41583-024-00802-4"
+        },
+        {
+          "application": "대사와 음성 재생 · 듣고 따라 말하기",
+          "conclusion": "언어와 사고에 관한 신경과학 연구를 종합한 저자들은 언어의 주된 역할을 의사소통으로 봅니다.",
+          "date": "2024",
+          "id": "paper-f75dc02084dca9de",
+          "title": "Language Is Primarily a Tool for Communication Rather Than Thought",
+          "url": "https://doi.org/10.1038/s41586-024-07522-w"
+        },
+        {
+          "application": "학습 에이전트",
+          "conclusion": "인공 언어 모델을 사용하면 사람의 언어 처리에 대한 계산적 가설을 검토할 수 있습니다.",
+          "date": "2024",
+          "id": "paper-f2870ddaa2b4ae76",
+          "title": "Language in Brains, Minds, and Machines",
+          "url": "https://doi.org/10.1146/annurev-neuro-120623-101142"
+        },
+        {
+          "application": "복습 시점은 학습자의 훈련 결과에 따라 달라집니다. 연령에 따라 문법 훈련을 배정하지 않습니다.",
+          "conclusion": "대규모 영어 자료를 분석한 결과, 문법 학습 능력은 청소년기 후반까지 높게 유지된 뒤 점차 낮아졌습니다.",
+          "date": "2018",
+          "id": "paper-ae6922c9ad5434db",
+          "title": "A Critical Period for Second Language Acquisition",
+          "url": "https://doi.org/10.1016/j.cognition.2018.04.007"
+        }
+      ],
+      "title": "언어 습득과 뇌"
+    },
+    {
+      "id": "ai",
+      "papers": [
+        {
+          "application": "학습 에이전트",
+          "conclusion": "고등학생 수학 실험에서 생성형 AI 튜터는 인간 튜터와 독립 검색과는 다른 방식으로 어려운 문제를 풀 때의 자율 학습을 지원했습니다.",
+          "date": "2026.11.13",
+          "id": "paper-e8f5309a3ed5c870",
+          "title": "Human Tutoring, Generative AI Tutoring and Independent Internet Search",
+          "url": "https://doi.org/10.1111/bjet.70100"
+        },
+        {
+          "application": "학습 에이전트 · 복습 퀴즈",
+          "conclusion": "대조 연구 48편을 종합한 결과, 생성형 AI를 활용한 제2언어 학습에서 평균적으로 성취도가 높았습니다.",
+          "date": "2026.11.11",
+          "id": "paper-dab6b0a58b843bed",
+          "title": "When Does GenAI Work for L2 Learning?",
+          "url": "https://doi.org/10.1002/rev3.70252"
+        },
+        {
+          "application": "학습 에이전트 · 듣고 따라 말하기",
+          "conclusion": "연구 19편을 종합한 결과, 음성으로 대화하는 언어 모델 챗봇은 제2언어 학습 성과를 높였고 효과는 학습자 수준과 상호작용 방식에 따라 달랐습니다.",
+          "date": "2026.10.08",
+          "id": "paper-2df0948e8f7fa0f2",
+          "title": "Effects of Speech-enabled LLM-based Chatbots on L2 Learning Outcomes",
+          "url": "https://doi.org/10.1515/iral-2026-0172"
+        },
+        {
+          "application": "대사와 음성 재생 · 콘텐츠 퀴즈와 정답 확인 · 학습 에이전트",
+          "conclusion": "디지털·AI 도구의 효과는 어떤 언어 기능을 연습하고 어떻게 학습을 지원하는지에 따라 달라집니다.",
+          "date": "2026.09",
+          "id": "paper-99cd91c8e1c9ac0b",
+          "title": "The Impact of Digital and Artificial Intelligence Technologies on the Improvement of Foreign Language Skills",
+          "url": "https://doi.org/10.1002/jcal.70325"
+        },
+        {
+          "application": "듣고 따라 말하기 · 콘텐츠 퀴즈와 정답 확인 · 학습 에이전트",
+          "conclusion": "영어 교육에서 새 기술의 활용 효과는 기술 자체보다 과제와 학습 목적에 어떻게 결합하는지에 따라 달라집니다.",
+          "date": "2026.07",
+          "id": "paper-e3e3974c24e28292",
+          "title": "A Systematic Review of Emerging Technology Applications for Teaching English as a Foreign Language",
+          "url": "https://doi.org/10.1016/j.edurev.2026.100795"
+        },
+        {
+          "application": "학습 에이전트 · 콘텐츠 퀴즈와 정답 확인 · 복습 퀴즈",
+          "conclusion": "연구 51편을 종합한 결과, 생성형 AI를 활용한 학습에서 말하기·쓰기·어휘 등을 포함한 언어 성취도가 평균적으로 높았습니다.",
+          "date": "2026.02",
+          "id": "paper-6b64eed52e107ae9",
+          "title": "A Meta-analysis of Generative AI Effects on Language Proficiency",
+          "url": "https://doi.org/10.1007/s10791-026-10015-1"
+        },
+        {
+          "application": "의미 단위 쉐도잉",
+          "conclusion": "디지털 언어학습에서 작업기억의 부담을 줄이는 방식에 따라 같은 도구도 학습자에게 다르게 작용할 수 있습니다.",
+          "date": "2026.02",
+          "id": "paper-e3e4f60b6a09669a",
+          "title": "Working Memory in Technology-enhanced Language Learning",
+          "url": "https://doi.org/10.3389/fpsyg.2026.1758104"
+        },
+        {
+          "application": "학습 에이전트 · 복습 알림",
+          "conclusion": "생성형 AI의 피드백과 상호작용은 영어 학습 동기와 학습 자신감을 지원할 수 있습니다.",
+          "date": "2025.11",
+          "id": "paper-4d8d78adb3b131f7",
+          "title": "Unveiling the Effects of GenAI on Motivation of Learning English",
+          "url": "https://doi.org/10.1016/j.edurev.2025.100744"
+        },
+        {
+          "application": "학습 에이전트",
+          "conclusion": "대학 물리학 수업의 무작위 실험에서 연구진의 AI 튜터를 사용한 학생은 교실 활동 집단보다 더 많은 내용을 학습했습니다.",
+          "date": "2025.06",
+          "id": "paper-98f83f89ec4b9fa5",
+          "title": "AI Tutoring Outperforms In-class Active Learning",
+          "url": "https://doi.org/10.1038/s41598-025-97652-6"
+        }
+      ],
+      "title": "AI와 언어 학습"
+    },
+    {
+      "id": "scheduling",
+      "papers": [
+        {
+          "application": "학습 기록 기반 복습 일정 · 복습 퀴즈",
+          "conclusion": "대학 영어 수업에서 개인별 복습 간격을 적용한 집단은 시간이 지난 뒤 학습 내용을 더 잘 기억했습니다.",
+          "date": "2026",
+          "id": "paper-83d18f421072eab9",
+          "title": "Adaptive Spaced-repetition Training, Working Memory, and Long-term Recall",
+          "url": "https://doi.org/10.1016/j.lmot.2026.102310"
+        },
+        {
+          "application": "학습 에이전트",
+          "conclusion": "학습 이력에 맞춰 언어 모델의 도움을 조절하면 온라인 프로그래밍 교육에서 필요한 지원을 개인화할 수 있습니다.",
+          "date": "2026.09",
+          "id": "paper-cbf7ae2501402b81",
+          "title": "Adaptive Large Language Model Scaffolding Supports Online Programming Education",
+          "url": "https://doi.org/10.1007/s44217-026-02172-8"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정 · 복습 퀴즈",
+          "conclusion": "학습자의 지식 상태를 추정하고 강화학습을 결합하면 개인별 학습 순서를 선택할 수 있습니다.",
+          "date": "2026.06",
+          "id": "paper-1cab61e983ad459e",
+          "title": "Adaptive Learning Path Generation Using Knowledge Tracing and Reinforcement Learning",
+          "url": "https://doi.org/10.1177/10554181261461016"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정",
+          "conclusion": "망각을 포함해 지식 변화를 추적하면 마지막 연습 이후 달라지는 학습자의 상태를 표현할 수 있습니다.",
+          "date": "2026.03",
+          "id": "paper-c303e58f698e5133",
+          "title": "Adaptive Knowledge Tracing with Dynamic Memory and Reinforcement Learning",
+          "url": "https://doi.org/10.3390/s26061878"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정 · 복습 퀴즈",
+          "conclusion": "지식 추적 예측을 특성별로 분해하면 어떤 학습 이력과 과제 특성이 예측에 기여했는지 확인할 수 있습니다.",
+          "date": "2026.01",
+          "id": "paper-b8ac285ca1bb0934",
+          "title": "Interpretable Knowledge Tracing via Fine-grained Multi-feature Attribution",
+          "url": "https://doi.org/10.1016/j.physa.2025.131068"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정",
+          "conclusion": "기억이 시간에 따라 바뀌는 방식과 복습 비용을 함께 모델링하면 개인별 복습 간격을 계산할 수 있습니다.",
+          "date": "2023",
+          "id": "paper-05e07e8bc7c292fb",
+          "title": "Optimizing Spaced Repetition Schedule by Capturing the Dynamics of Memory",
+          "url": "https://ieeexplore.ieee.org/abstract/document/10059206/"
+        },
+        {
+          "application": "학습 기록 기반 복습 일정",
+          "conclusion": "망각 가능성에 따라 복습 시점을 조정하는 모형은 제한된 복습량에서 기억 유지 효율을 높일 수 있습니다.",
+          "date": "2019",
+          "id": "paper-e07f4f7e0011160c",
+          "title": "Enhancing Human Learning via Spaced Repetition Optimization",
+          "url": "https://doi.org/10.1073/pnas.1815156116"
+        }
+      ],
+      "title": "기억 예측과 복습 일정"
+    }
+  ],
+  "implementationColumns": [
+    "논문",
+    "앱에서 할 수 있는 것"
+  ],
+  "implementationIntro": "논문 목록과 같은 순서로, 각 연구 주제가 앱의 어떤 훈련이나 복습 기능과 연결되는지 정리했습니다. 부분 구현은 연구 주제의 일부를 앱 기능으로 이용할 수 있다는 뜻입니다.",
+  "implementationTitle": "내팝퀴즈 앱에는 이렇게 구현되어 있어요",
+  "installLabel": "앱 설치",
+  "intro": "네트멜론은 언어 습득과 말하기 훈련에 관한 연구를 검토하고, 연구에서 다룬 방법을 내팝퀴즈에 어떻게 적용했는지 소개합니다.",
+  "lifecycleStatus": "published",
+  "locale": "ko",
+  "publishedAt": "2026-12-14T05:30:05.547737+00:00",
+  "schemaId": "npq.company_research.v1",
+  "siteId": "company",
+  "sourceHash": "0a74cfd2894c3bc8cede3b82e32366afe221b1b642dda6537b4d51054b3a0ec0",
+  "sourceVersionId": "research_ko_000000000001_0a74cfd2894c3bc8cede3b82e32366afe221b1b642dda6537b4d51054b3a0ec0",
+  "title": "말하기 훈련을 더 효과적으로 만드는 방법을 연구합니다.",
+  "webLabel": "웹 둘러보기"
+}

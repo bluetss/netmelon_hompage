@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -209,20 +210,7 @@ function renderAnnouncementContent(announcements, emptyState) {
     ].join("\n");
   }
 
-  const rows = announcements.map((item) => [
-    '          <li class="announcement-item">',
-    `            <a href="announcements/${htmlEscape(item.slug, true)}.html">`,
-    '              <span class="announcement-item-date">',
-    `                <time datetime="${htmlEscape(item.publishedAt, true)}">${htmlEscape(item.publishedAt.replaceAll("-", "."))}</time>`,
-    "              </span>",
-    '              <span class="announcement-item-copy">',
-    `                <strong>${htmlEscape(item.title)}</strong>`,
-    item.summary ? `                <span class="announcement-item-summary">${htmlEscape(item.summary)}</span>` : "",
-    "              </span>",
-    '              <span class="announcement-item-arrow" aria-hidden="true">→</span>',
-    "            </a>",
-    "          </li>",
-  ].filter(Boolean).join("\n")).join("\n");
+  const rows = announcements.map(item => `<li class="announcement-item company-content-row"><a href="announcements/${htmlEscape(item.slug,true)}.html">${contentRowBody({title:item.title,description:item.summary,descriptionClass:'announcement-item-summary',titleTag:'h2',meta:[{text:item.publishedAt.replaceAll('-','.'),dateTime:item.publishedAt}]})}<span class="announcement-item-arrow" aria-hidden="true">→</span></a></li>`).join("\n");
 
   return [
     '<section class="announcement-section" aria-labelledby="announcement-list-title">',

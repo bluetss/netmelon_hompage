@@ -123,7 +123,7 @@ try {
         if(!Number.isFinite(buttonRadius))throw Error('Unresolved button radius token');
         const headings=[...document.querySelectorAll('[data-company-card] :is(h1,h2,h3)')];
         const badTypography=headings.filter(n=>{
-          const nested=n.tagName==='H3'||n.matches('.job-title')||n.tagName==='H2'&&n.closest('.policy-content,.company-privacy-document,.job-row,.detail-section,.info-card,.structure-card,.contact-card,.ir-card,.ir-form-card');
+          const nested=n.tagName==='H3'||n.matches('[data-company-component=item-title],.job-title,.company-row-title')||n.tagName==='H2'&&n.closest('.policy-content,.company-privacy-document,.job-row,.detail-section,.info-card,.structure-card,.contact-card,.ir-card,.ir-form-card');
           const role=nested?'title-large':innerWidth<768?'headline-small':'headline-large';
           return Math.abs(parseFloat(getComputedStyle(n).fontSize)-token(role))>.2||getComputedStyle(n).fontFamily!==getComputedStyle(document.body).fontFamily;
         }).length;
@@ -163,7 +163,7 @@ try {
   if(process.env.COMPANY_VERIFY_MODE === 'flows') {
     const check=(name,value)=>{results.push({name,...value});if(!value.ok)failures.push({name,...value});console.log(JSON.stringify(results.at(-1)));};
     for(const locale of ['', 'en/']) {
-      for(const [route,width,height,card] of process.env.COMPANY_VERIFY_CAPTURE ? [['',1440,900],['products/naepopquiz',1440,900],['products/naepopquiz',1440,900,1],['company',1440,900],['research',1440,900],['creators',1024,768],['creators',390,844],['products/naepopquiz',390,844],['products/naepopquiz',390,844,1],['ir',390,844]] : []) {
+      for(const [route,width,height,card] of process.env.COMPANY_VERIFY_CAPTURE==='1' ? [['',1440,900],['products/naepopquiz',1440,900],['products/naepopquiz',1440,900,1],['company',1440,900],['research',1440,900],['creators',1024,768],['creators',390,844],['products/naepopquiz',390,844],['products/naepopquiz',390,844,1],['ir',390,844]] : []) {
         await run('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
         await navigate(locale+route);
         if(card)await evaluate(`document.querySelectorAll('[data-company-card]')[${card}].scrollIntoView({block:'start',behavior:'instant'})`);
@@ -188,7 +188,7 @@ try {
         await run('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
       }
       check(locale+'install-focus-trap',await evaluate(`({ok:document.querySelector('#app-install-dialog').contains(document.activeElement)})`));
-      if(process.env.COMPANY_VERIFY_CAPTURE)await writeFile('/tmp/company-layout-'+(locale?'en':'ko')+'-install-dialog.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+      if(process.env.COMPANY_VERIFY_CAPTURE==='1')await writeFile('/tmp/company-layout-'+(locale?'en':'ko')+'-install-dialog.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
       await run('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await run('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27}); await settle();
       check(locale+'install-return',await evaluate(`({ok:!document.querySelector('#app-install-dialog').open&&document.activeElement.matches('.product-install-action')&&document.body.style.overflow!=='hidden'})`));

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -177,16 +178,9 @@ function renderApplication(problem, careers) {
 function renderProblem(problem, careerMap) {
   const isOpen = problem.status === "open" || problem.status === "exploring";
   return [
-    '<details class="problem-card" id="' + htmlEscape(problem.slug, true) + '">',
+    '<details class="problem-card company-content-row" id="' + htmlEscape(problem.slug, true) + '">',
     "<summary>",
-    '<div class="problem-card-title">',
-    '<div class="problem-meta">',
-    '<span class="' + (isOpen ? "is-open" : "") + '">' + htmlEscape(STATUS_LABEL[problem.status]) + "</span>",
-    "<span>" + htmlEscape(problem.category) + "</span>",
-    "</div>",
-    "<h3>" + htmlEscape(problem.title) + "</h3>",
-    '<p class="problem-summary">' + htmlEscape(problem.summary) + "</p>",
-    "</div>",
+    contentRowBody({title:problem.title,description:problem.summary,descriptionClass:"problem-summary",meta:[STATUS_LABEL[problem.status],problem.category]}),
     "</summary>",
     '<div class="problem-card-body">',
     '<p class="problem-why">' + htmlEscape(problem.whyItMatters) + "</p>",

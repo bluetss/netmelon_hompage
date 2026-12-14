@@ -89,10 +89,10 @@
 [data-company-page] :is(a,button,input,textarea,select):focus-visible {
   outline: 2px solid var(--npq-color-on-primary-container); outline-offset: 4px;
 }
-[data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card) {
+[data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card):not(.company-content-row a) {
   text-decoration: underline; text-underline-offset: .2em;
 }
-:root:not([data-theme="dark"]) [data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card):hover {
+:root:not([data-theme="dark"]) [data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card):not(.company-content-row a):hover {
   color: var(--npq-color-on-primary-container);
 }
 [data-company-page] [data-company-component="action-group"] {
@@ -295,6 +295,49 @@
 [data-company-page] [data-company-layout] [data-company-card] .ir-request-grid > :is(.ir-card,.ir-form-card) {
   padding-top: 0; border-top: 0;
 }
+/* Shared editorial row: careers, research, open problems and announcements. */
+[data-company-page] [data-company-layout] [data-company-card] [data-company-component="content-item"].company-content-row {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: var(--company-space-sm);
+  margin: 0; padding: var(--company-space-md) 0;
+  border: 0; border-top: 1px solid var(--company-rule); border-radius: 0;
+  background: transparent; box-shadow: none; min-width: 0;
+}
+[data-company-page] [data-company-layout] .company-row-main { min-width: 0; grid-column: 1 / -1; }
+[data-company-page] [data-company-layout] .company-row-title {
+  margin: 0; max-width: 60ch; color: var(--company-ink);
+  font-size: var(--npq-type-title-large-font-size); line-height: var(--npq-type-title-large-line-height);
+  font-weight: var(--npq-type-title-large-font-weight); letter-spacing: var(--npq-type-title-large-letter-spacing);
+}
+[data-company-page] [data-company-layout] .company-row-description {
+  margin: var(--company-space-xs) 0 0; max-width: 72ch; color: var(--company-muted);
+  font-size: var(--npq-type-body-large-font-size); line-height: var(--npq-type-body-large-line-height);
+}
+[data-company-page] [data-company-layout] .company-row-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+  gap: var(--company-space-sm); margin: 0; grid-column: 1;
+  color: var(--company-muted); font-size: var(--npq-type-body-small-font-size); line-height: var(--npq-type-body-small-line-height);
+}
+[data-company-page] [data-company-layout] .company-row-meta > * { margin: 0; }
+[data-company-page] [data-company-layout] :is(.problem-card-list,.announcement-list,.company-content-list) { gap: 0; padding: 0; list-style: none; }
+[data-company-page] [data-company-layout] .company-content-row.announcement-item,
+[data-company-page] [data-company-layout] .company-content-row.problem-card { display: block; }
+[data-company-page] [data-company-layout] :is(.company-content-row.announcement-item > a,.company-content-row.problem-card > summary) {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--company-space-sm);
+  padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--company-ink); text-decoration: none; align-items: start;
+}
+[data-company-page] [data-company-layout] .company-content-row.problem-card > summary::after,
+[data-company-page] [data-company-layout] .announcement-item-arrow {
+  grid-column: 2; grid-row: 2; align-self: center; justify-self: end;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  padding: 0; min-height: 0; color: var(--company-muted);
+}
+[data-company-page] [data-company-layout] .company-row-meta .job-arrow { margin-inline-start: auto; }
+[data-company-page] [data-company-layout] .company-row-title a { color: inherit; text-decoration: none; }
+[data-company-page] [data-company-layout] .company-row-title a:hover { text-decoration: underline; }
+[data-company-page] [data-company-layout] .announcement-section-header { border: 0; padding-bottom: 0; }
+[data-company-page] [data-company-layout] .announcement-layout { gap: var(--company-space-sm); }
+[data-company-page] [data-company-layout] .problems-section-head { margin-bottom: var(--company-space-sm); }
 @media(max-width:767px) {
   [data-company-page] [data-company-card] .creator-document > .creator-section:first-child { padding-top: 0; }
 }

@@ -1,0 +1,542 @@
+{
+  "actionTitle": "Put speaking training into practice.",
+  "categories": [
+    {
+      "id": "speech",
+      "papers": [
+        {
+          "application": "Content quizzes and answer feedback · Learning agent",
+          "conclusion": "Oral corrective feedback helped learners use grammar more accurately when speaking a second language.",
+          "date": "2026.11",
+          "id": "paper-94cbfb76a309a9d6",
+          "title": "Effects of Oral Corrective Feedback on Grammatical Accuracy in L2 Speaking",
+          "url": "https://doi.org/10.1177/13621688261499464"
+        },
+        {
+          "application": "Listen and repeat · Dialogue and audio playback",
+          "conclusion": "Repeating a speaking task improved second-language oral performance on average, with gains depending on the task and repetition method.",
+          "date": "2025.12",
+          "id": "paper-7a1ad9cfc2c6ec42",
+          "title": "Task Repetition and L2 Oral Performance",
+          "url": "https://doi.org/10.1016/j.system.2025.103868"
+        },
+        {
+          "application": "Listen and repeat · Shadowing by phrase",
+          "conclusion": "A review of 44 studies found that shadowing can make speech easier to understand and support stress, rhythm, intonation, and fluency.",
+          "date": "2025.09",
+          "id": "paper-cee9749d4782727e",
+          "title": "A Systematic Review of Research on the Use of Shadowing for Second Language Pronunciation Teaching",
+          "url": "https://doi.org/10.1080/29984475.2025.2546827"
+        },
+        {
+          "application": "Shadowing by phrase",
+          "conclusion": "In two studies with Japanese university students, selective shadowing improved the ability to recognize or produce English words in spoken form.",
+          "date": "2025",
+          "id": "paper-9b98df1c2db776c5",
+          "title": "Developing a New Shadowing Procedure for Listening Vocabulary: Selective Shadowing",
+          "url": "https://eric.ed.gov/?id=EJ1499392"
+        }
+      ],
+      "title": "Shadowing, listening, and speaking"
+    },
+    {
+      "id": "language-learning",
+      "papers": [
+        {
+          "application": "Listen and repeat · Content quizzes and answer feedback",
+          "conclusion": "Teaching learners to notice grammatical cues can improve their interpretation of foreign-language sentences.",
+          "date": "2026.10",
+          "id": "paper-0924a53919530471",
+          "title": "Processing Instruction in English as a Foreign Language Context",
+          "url": "https://doi.org/10.1007/s43545-026-01787-w"
+        },
+        {
+          "application": "Review scheduling based on practice history · Review quizzes",
+          "conclusion": "Among 69 Japanese learners of English, review schedules differed in their effects on explicit vocabulary tests.",
+          "date": "2026.06",
+          "id": "paper-b8afb060240707e4",
+          "title": "Effects of Spacing on the Acquisition of Explicit and Implicit Vocabulary Knowledge",
+          "url": "https://doi.org/10.14746/ssllt.49487"
+        },
+        {
+          "application": "Dialogue and audio playback · Listen to original text and translation",
+          "conclusion": "Repeated viewing with captions can support incidental learning of words heard in the video.",
+          "date": "2026.03",
+          "id": "paper-1083a0307683bd3d",
+          "title": "Optimizing the Effectiveness of Captioned Viewing for Incidental Second Language Vocabulary Learning",
+          "url": "https://doi.org/10.1002/tesq.70081"
+        },
+        {
+          "application": "Dialogue and audio playback · Listen to original text and translation",
+          "conclusion": "Audiovisual materials can support second-language learning, with gains varying by material and assessment.",
+          "date": "2026.02",
+          "id": "paper-991e2edb4c8eb085",
+          "title": "The Effects of Audiovisual Input on Second Language Learning",
+          "url": "https://doi.org/10.1017/S0272263126101612"
+        },
+        {
+          "application": "Listen to and replay vocabulary audio to practice connecting unfamiliar sounds with words.",
+          "conclusion": "Phonological short-term memory helps retain unfamiliar sound patterns and is linked to learning new words.",
+          "date": "2026.01",
+          "id": "paper-a70a7dccc6620897",
+          "title": "Revisiting the Effects of Phonological Short-Term Memory on Second Language Vocabulary Acquisition",
+          "url": "https://doi.org/10.1075/itl.25009.kur"
+        },
+        {
+          "application": "Dialogue and audio playback · Listen to original text and translation",
+          "conclusion": "Learners acquired some unfamiliar second-language words incidentally from captioned video.",
+          "date": "2025",
+          "id": "paper-47a631026a55526a",
+          "title": "Incidental Vocabulary Acquisition Through Captioned Viewing",
+          "url": "https://eric.ed.gov/?id=EJ1489062"
+        },
+        {
+          "application": "Content quizzes and answer feedback · Review quizzes",
+          "conclusion": "Learners given cumulative quizzes revisited older words more often without doing more practice overall, and vocabulary benefits depended on actually reviewing.",
+          "date": "2025",
+          "id": "paper-4f5f878bc291ee2a",
+          "title": "Cumulative Testing for L2 Vocabulary Learning",
+          "url": "https://doi.org/10.1002/tesq.3391"
+        },
+        {
+          "application": "Review scheduling based on practice history · Review quizzes",
+          "conclusion": "Spaced practice outperformed massed practice on average for second-language learning.",
+          "date": "2022",
+          "id": "paper-dc016bed58ab6ea9",
+          "title": "The Effects of Spaced Practice on Second Language Learning",
+          "url": "https://doi.org/10.1111/lang.12479"
+        }
+      ],
+      "title": "Vocabulary, grammar, and expression"
+    },
+    {
+      "id": "memory",
+      "papers": [
+        {
+          "application": "Shadowing by phrase",
+          "conclusion": "People learn recurring sequences by predicting what comes next and chunking several elements into a unit.",
+          "date": "2026.11.25",
+          "id": "paper-00e8c71bd467f149",
+          "title": "The what, how and where of statistical learning",
+          "url": "https://doi.org/10.1038/s41583-026-01100-x"
+        },
+        {
+          "application": "Track each speaking attempt and its result as you practice repeatedly.",
+          "conclusion": "Changes in synaptic strength help explain both memory storage and the updating of existing memories.",
+          "date": "2026.11.18",
+          "id": "paper-907fcaa2c283e89f",
+          "title": "The Intersection of Synaptic Plasticity and Engram",
+          "url": "https://doi.org/10.5607/en26001"
+        },
+        {
+          "application": "Use review scheduling and reminders to revisit expressions after a break.",
+          "conclusion": "Sleep helps consolidate memories and shapes how new information is integrated with previous experience.",
+          "date": "2026.11.12",
+          "id": "paper-81283b805c119d84",
+          "title": "Sleep and Memory: Consolidation, Updating, and State-Dependent Control",
+          "url": "https://doi.org/10.1007/s11910-026-01534-x"
+        },
+        {
+          "application": "Return to previously practiced expressions to listen and speak again.",
+          "conclusion": "Interactions between the hippocampus and cortex help turn experiences into lasting memories.",
+          "date": "2026.08",
+          "id": "paper-b1a136d9ec1d8357",
+          "title": "Hippocampal–Cortical Circuits and Memory",
+          "url": "https://doi.org/10.1177/10738584261469147"
+        },
+        {
+          "application": "Practice an expression again or answer it in a quiz, and keep the new result in your history.",
+          "conclusion": "Synaptic connections within memory-related cell populations change as memories are stored and retrieved.",
+          "date": "2026.03",
+          "id": "paper-39566c16d5754b86",
+          "title": "Engram Synapses and Synapse Dynamics in Memory Processing",
+          "url": "https://doi.org/10.1111/jnc.70404"
+        },
+        {
+          "application": "Set the next review time using the learner’s practice and review history.",
+          "conclusion": "Astrocytes may contribute to the cellular circuits that store memories and reactivate them during recall.",
+          "date": "2026.01",
+          "id": "paper-dfe89b6d2df12042",
+          "title": "Astroengrams: Rethinking the Cellular Substrate for Memory",
+          "url": "https://doi.org/10.1038/s41583-025-01012-2"
+        },
+        {
+          "application": "Listen and repeat · Content quizzes and answer feedback",
+          "conclusion": "Remembering an experience involves reconstructing its details from distributed representations.",
+          "date": "2025.12",
+          "id": "paper-1f268b4f578d58bd",
+          "title": "The Cognitive Neuroscience of Memory Representations",
+          "url": "https://doi.org/10.1016/j.neubiorev.2025.106417"
+        },
+        {
+          "application": "Use earlier practice history to suggest which expressions to revisit and when.",
+          "conclusion": "The circuits involved in long-term memory and the way memories persist change over development.",
+          "date": "2025.08",
+          "id": "paper-5b46a0a8bea557f3",
+          "title": "Long-Term Memory Engrams From Development to Adulthood",
+          "url": "https://doi.org/10.1002/hipo.70032"
+        },
+        {
+          "application": "Record recall through spoken practice attempts and quiz answers.",
+          "conclusion": "Reactivating cell populations associated with an experience can elicit behavior linked to that memory.",
+          "date": "2025.05",
+          "id": "paper-8dc2ebc958c6d3ba",
+          "title": "Engram and Behavior: How Memory Is Stored in the Brain",
+          "url": "https://doi.org/10.1016/j.nlm.2025.108047"
+        }
+      ],
+      "title": "Neuroscience and memory"
+    },
+    {
+      "id": "recall",
+      "papers": [
+        {
+          "application": "Content quizzes and answer feedback · Review scheduling based on practice history",
+          "conclusion": "Across 53 school classroom studies, retrieval, spacing, and interleaving improved learning on average.",
+          "date": "2026.10",
+          "id": "paper-3ae1ad308181e180",
+          "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice",
+          "url": "https://doi.org/10.1007/s10648-026-10225-5"
+        },
+        {
+          "application": "Recall learned expressions in content quizzes.",
+          "conclusion": "Working-memory training transfers more readily to similar tasks than to substantially different ones.",
+          "date": "2026.09",
+          "id": "paper-f04c97e8fe202038",
+          "title": "The Asymmetry of Working Memory Training Transfer",
+          "url": "https://doi.org/10.3758/s13423-026-02994-5"
+        },
+        {
+          "application": "Content quizzes and answer feedback",
+          "conclusion": "Retrieval with feedback and repeated study of foreign words produced different patterns of brain activity.",
+          "date": "2026.06",
+          "id": "paper-e2975cc2dd37b248",
+          "title": "Neural Correlates of Retrieval Practice with Feedback in Foreign Vocabulary Learning",
+          "url": "https://doi.org/10.1016/j.bandl.2026.105765"
+        },
+        {
+          "application": "Listen to the prompt, answer aloud, and see the result in a speaking quiz.",
+          "conclusion": "Neuroimaging studies have found changes after computerized working-memory training, with patterns varying by training conditions.",
+          "date": "2026.03",
+          "id": "paper-7da74ceac86c7197",
+          "title": "Meta-analysis of Computerised Working Memory Training",
+          "url": "https://doi.org/10.1038/s41746-026-02478-9"
+        },
+        {
+          "application": "Group content into a training playlist and review it in sequence.",
+          "conclusion": "Associating items with familiar locations along a route can aid ordered recall.",
+          "date": "2025.06",
+          "id": "paper-2b1ccd56af95b120",
+          "title": "The Method of Loci in the Context of Psychological Research",
+          "url": "https://doi.org/10.1111/bjop.12799"
+        },
+        {
+          "application": "Content quizzes and answer feedback",
+          "conclusion": "Across 222 studies, classroom quizzing improved later learning outcomes.",
+          "date": "2021",
+          "id": "paper-4a263751d265effb",
+          "title": "Testing (Quizzing) Boosts Classroom Learning",
+          "url": "https://doi.org/10.1037/bul0000309"
+        },
+        {
+          "application": "Content quizzes and answer feedback · Review quizzes",
+          "conclusion": "Retrieval practice improved learning across a range of applied classroom settings.",
+          "date": "2021",
+          "id": "paper-b1c832137d2dd5a9",
+          "title": "Retrieval Practice Consistently Benefits Student Learning",
+          "url": "https://doi.org/10.1007/s10648-021-09595-9"
+        },
+        {
+          "application": "Content quizzes and answer feedback · Review scheduling based on practice history",
+          "conclusion": "Comparisons of learning techniques generally favor spacing and retrieving answers from memory.",
+          "date": "2021",
+          "id": "paper-f5568022336d611b",
+          "title": "A Meta-Analysis of Ten Learning Techniques",
+          "url": "https://doi.org/10.3389/feduc.2021.581216"
+        },
+        {
+          "application": "Content quizzes and answer feedback · Review scheduling based on practice history",
+          "conclusion": "Practice testing and distributed practice showed broad usefulness across learning conditions.",
+          "date": "2013",
+          "id": "paper-5f6045c885ac4c8c",
+          "title": "Improving Students&#x27; Learning With Effective Learning Techniques",
+          "url": "https://doi.org/10.1177/1529100612453266"
+        }
+      ],
+      "title": "Memory and effective learning"
+    },
+    {
+      "id": "physiology",
+      "papers": [
+        {
+          "application": "Review recommendations use practice performance and do not use stress or hormone measurements.",
+          "conclusion": "The effect of acute stress on associative memory varied with baseline cortisol levels.",
+          "date": "2026.09",
+          "id": "paper-2db3b059cdaa1d91",
+          "title": "Baseline Cortisol Level Moderated the Effect of Stress on Associative Memory",
+          "url": "https://doi.org/10.1016/j.nlm.2026.108219"
+        },
+        {
+          "application": "Reopen study material at the next review; scheduling does not use sleep records.",
+          "conclusion": "Sleep after learning can help consolidate memory for newly learned faces.",
+          "date": "2026.06",
+          "id": "paper-2ee0e198e2d7b1ca",
+          "title": "The Role of Sleep in Strengthening Face Learning and Memory Consolidation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42380545/"
+        },
+        {
+          "application": "The app does not offer exercise-based cognitive training.",
+          "conclusion": "Synthesized evidence found average benefits of exercise for memory, overall cognition, and executive function.",
+          "date": "2025.03",
+          "id": "paper-ba2b5b0b180efd5b",
+          "title": "Effectiveness of Exercise for Improving Cognition, Memory and Executive Function",
+          "url": "https://doi.org/10.1136/bjsports-2024-108589"
+        },
+        {
+          "application": "Practice results inform later reviews; the app does not assess stress.",
+          "conclusion": "The effect of acute stress differed depending on whether it occurred around initial encoding or later recall.",
+          "date": "2017",
+          "id": "paper-16fc22781a2a7653",
+          "title": "The Effects of Acute Stress on Episodic Memory",
+          "url": "https://doi.org/10.1037/bul0000100"
+        }
+      ],
+      "title": "Sleep, stress, exercise, and memory"
+    },
+    {
+      "id": "language-brain",
+      "papers": [
+        {
+          "application": "Personalized review recommendations draw on each learner’s practice history.",
+          "conclusion": "Individualized brain maps identified a language network despite variation in its location across people.",
+          "date": "2026.08",
+          "id": "paper-581226adbf8ec429",
+          "title": "A Language Network in the Individualized Functional Connectomes of 1199 Human Brains",
+          "url": "https://doi.org/10.1038/s41467-026-75745-8"
+        },
+        {
+          "application": "Adult learners can listen and repeat the same sentence multiple times.",
+          "conclusion": "Brain-imaging studies observed structural and functional changes during adult second-language learning.",
+          "date": "2026.08",
+          "id": "paper-47d57a54aab14db3",
+          "title": "Neuroplasticity in Adult Second Language Learning",
+          "url": "https://doi.org/10.3389/fnhum.2026.1824559"
+        },
+        {
+          "application": "Listen to original speech and translation, and practice speaking with content in your study language.",
+          "conclusion": "The relationship between bilingual education and cognitive control can depend on the language experience and learning context.",
+          "date": "2026.08",
+          "id": "paper-571034eeb87269de",
+          "title": "Bilingual Education and Cognitive Control",
+          "url": "https://doi.org/10.1016/j.tine.2026.100297"
+        },
+        {
+          "application": "Listen to dialogue and then say the same expression aloud.",
+          "conclusion": "Language comprehension and production depend on multiple white-matter pathways connecting distributed brain regions.",
+          "date": "2026.01",
+          "id": "paper-831f5853d8e53fc6",
+          "title": "Brain Structural Networks Underlying Language",
+          "url": "https://doi.org/10.1152/physrev.00004.2025"
+        },
+        {
+          "application": "Dialogue and audio playback · Content quizzes and answer feedback",
+          "conclusion": "The roles of memory and instruction differ depending on whether learners are acquiring vocabulary or grammar.",
+          "date": "2025",
+          "id": "paper-d260c8018879fa20",
+          "title": "The Role of Memory and Instruction in the Acquisition of Vocabulary and Grammar",
+          "url": "https://doi.org/10.1016/j.jml.2025.104660"
+        },
+        {
+          "application": "Practice listening and speaking in one shadowing flow.",
+          "conclusion": "A core language network responds across language tasks and is distinguishable from neighboring functional systems.",
+          "date": "2024",
+          "id": "paper-b41f767df6751616",
+          "title": "The Language Network as a Natural Kind Within the Broader Landscape of the Human Brain",
+          "url": "https://doi.org/10.1038/s41583-024-00802-4"
+        },
+        {
+          "application": "Dialogue and audio playback · Listen and repeat",
+          "conclusion": "Drawing on neuroscientific evidence, the authors argue that language serves primarily as a tool for communication.",
+          "date": "2024",
+          "id": "paper-f75dc02084dca9de",
+          "title": "Language Is Primarily a Tool for Communication Rather Than Thought",
+          "url": "https://doi.org/10.1038/s41586-024-07522-w"
+        },
+        {
+          "application": "Learning agent",
+          "conclusion": "Artificial language models offer a way to test computational hypotheses about human language processing.",
+          "date": "2024",
+          "id": "paper-f2870ddaa2b4ae76",
+          "title": "Language in Brains, Minds, and Machines",
+          "url": "https://doi.org/10.1146/annurev-neuro-120623-101142"
+        },
+        {
+          "application": "Review timing responds to learner performance; grammar practice is not assigned by age.",
+          "conclusion": "A large English-language dataset suggested that grammar-learning ability remains high until late adolescence and then declines.",
+          "date": "2018",
+          "id": "paper-ae6922c9ad5434db",
+          "title": "A Critical Period for Second Language Acquisition",
+          "url": "https://doi.org/10.1016/j.cognition.2018.04.007"
+        }
+      ],
+      "title": "Language and the brain"
+    },
+    {
+      "id": "ai",
+      "papers": [
+        {
+          "application": "Learning agent",
+          "conclusion": "In a high-school mathematics experiment, the AI tutor offered a distinct form of support for independent practice compared with a human tutor and unguided search.",
+          "date": "2026.11.13",
+          "id": "paper-e8f5309a3ed5c870",
+          "title": "Human Tutoring, Generative AI Tutoring and Independent Internet Search",
+          "url": "https://doi.org/10.1111/bjet.70100"
+        },
+        {
+          "application": "Learning agent · Review quizzes",
+          "conclusion": "Across 48 controlled studies, generative AI interventions improved measured second-language achievement on average.",
+          "date": "2026.11.11",
+          "id": "paper-dab6b0a58b843bed",
+          "title": "When Does GenAI Work for L2 Learning?",
+          "url": "https://doi.org/10.1002/rev3.70252"
+        },
+        {
+          "application": "Learning agent · Listen and repeat",
+          "conclusion": "Across 19 studies, speech-enabled language-model chatbots improved second-language outcomes, with gains varying by proficiency and interaction format.",
+          "date": "2026.10.08",
+          "id": "paper-2df0948e8f7fa0f2",
+          "title": "Effects of Speech-enabled LLM-based Chatbots on L2 Learning Outcomes",
+          "url": "https://doi.org/10.1515/iral-2026-0172"
+        },
+        {
+          "application": "Dialogue and audio playback · Content quizzes and answer feedback · Learning agent",
+          "conclusion": "Benefits from digital and AI tools vary with the language skill targeted and the support the tool provides.",
+          "date": "2026.09",
+          "id": "paper-99cd91c8e1c9ac0b",
+          "title": "The Impact of Digital and Artificial Intelligence Technologies on the Improvement of Foreign Language Skills",
+          "url": "https://doi.org/10.1002/jcal.70325"
+        },
+        {
+          "application": "Listen and repeat · Content quizzes and answer feedback · Learning agent",
+          "conclusion": "Benefits of emerging technologies depend on how they are combined with the task and language-learning goal.",
+          "date": "2026.07",
+          "id": "paper-e3e3974c24e28292",
+          "title": "A Systematic Review of Emerging Technology Applications for Teaching English as a Foreign Language",
+          "url": "https://doi.org/10.1016/j.edurev.2026.100795"
+        },
+        {
+          "application": "Learning agent · Content quizzes and answer feedback · Review quizzes",
+          "conclusion": "Across 51 studies, generative AI interventions improved average language achievement across measures including speaking, writing, and vocabulary.",
+          "date": "2026.02",
+          "id": "paper-6b64eed52e107ae9",
+          "title": "A Meta-analysis of Generative AI Effects on Language Proficiency",
+          "url": "https://doi.org/10.1007/s10791-026-10015-1"
+        },
+        {
+          "application": "Shadowing by phrase",
+          "conclusion": "The same digital language-learning tool can affect learners differently depending on its working-memory demands.",
+          "date": "2026.02",
+          "id": "paper-e3e4f60b6a09669a",
+          "title": "Working Memory in Technology-enhanced Language Learning",
+          "url": "https://doi.org/10.3389/fpsyg.2026.1758104"
+        },
+        {
+          "application": "Learning agent · Review reminders",
+          "conclusion": "Generative AI feedback and interaction can support motivation and confidence in English learning.",
+          "date": "2025.11",
+          "id": "paper-4d8d78adb3b131f7",
+          "title": "Unveiling the Effects of GenAI on Motivation of Learning English",
+          "url": "https://doi.org/10.1016/j.edurev.2025.100744"
+        },
+        {
+          "application": "Learning agent",
+          "conclusion": "In a randomized university physics study, students using the researchers’ AI tutor learned more than those in an active classroom session.",
+          "date": "2025.06",
+          "id": "paper-98f83f89ec4b9fa5",
+          "title": "AI Tutoring Outperforms In-class Active Learning",
+          "url": "https://doi.org/10.1038/s41598-025-97652-6"
+        }
+      ],
+      "title": "AI and language learning"
+    },
+    {
+      "id": "scheduling",
+      "papers": [
+        {
+          "application": "Review scheduling based on practice history · Review quizzes",
+          "conclusion": "In university English classes, students using adaptive review schedules showed better delayed recall.",
+          "date": "2026",
+          "id": "paper-83d18f421072eab9",
+          "title": "Adaptive Spaced-repetition Training, Working Memory, and Long-term Recall",
+          "url": "https://doi.org/10.1016/j.lmot.2026.102310"
+        },
+        {
+          "application": "Learning agent",
+          "conclusion": "Adapting language-model support to learner history can personalize help in online programming education.",
+          "date": "2026.09",
+          "id": "paper-cbf7ae2501402b81",
+          "title": "Adaptive Large Language Model Scaffolding Supports Online Programming Education",
+          "url": "https://doi.org/10.1007/s44217-026-02172-8"
+        },
+        {
+          "application": "Review scheduling based on practice history · Review quizzes",
+          "conclusion": "Combining estimated knowledge with reinforcement learning lets a system select individual learning sequences.",
+          "date": "2026.06",
+          "id": "paper-1cab61e983ad459e",
+          "title": "Adaptive Learning Path Generation Using Knowledge Tracing and Reinforcement Learning",
+          "url": "https://doi.org/10.1177/10554181261461016"
+        },
+        {
+          "application": "Review scheduling based on practice history",
+          "conclusion": "Tracking forgetting lets a model represent changes in knowledge since the learner last practiced.",
+          "date": "2026.03",
+          "id": "paper-c303e58f698e5133",
+          "title": "Adaptive Knowledge Tracing with Dynamic Memory and Reinforcement Learning",
+          "url": "https://doi.org/10.3390/s26061878"
+        },
+        {
+          "application": "Review scheduling based on practice history · Review quizzes",
+          "conclusion": "Attributing knowledge predictions to specific features reveals which learner history and task details influenced them.",
+          "date": "2026.01",
+          "id": "paper-b8ac285ca1bb0934",
+          "title": "Interpretable Knowledge Tracing via Fine-grained Multi-feature Attribution",
+          "url": "https://doi.org/10.1016/j.physa.2025.131068"
+        },
+        {
+          "application": "Review scheduling based on practice history",
+          "conclusion": "Modeling changes in memory alongside review costs allows individual review intervals to be optimized.",
+          "date": "2023",
+          "id": "paper-05e07e8bc7c292fb",
+          "title": "Optimizing Spaced Repetition Schedule by Capturing the Dynamics of Memory",
+          "url": "https://ieeexplore.ieee.org/abstract/document/10059206/"
+        },
+        {
+          "application": "Review scheduling based on practice history",
+          "conclusion": "Scheduling reviews based on predicted forgetting can improve retention efficiency under a limited review budget.",
+          "date": "2019",
+          "id": "paper-e07f4f7e0011160c",
+          "title": "Enhancing Human Learning via Spaced Repetition Optimization",
+          "url": "https://doi.org/10.1073/pnas.1815156116"
+        }
+      ],
+      "title": "Memory prediction and review schedules"
+    }
+  ],
+  "implementationColumns": [
+    "Paper",
+    "What you can do in the app"
+  ],
+  "implementationIntro": "See how each research topic connects to training or review features in the app, in the same order as the paper list. Partially implemented means the app offers a feature that covers part of the research topic.",
+  "implementationTitle": "How Naepopquiz puts research into practice",
+  "installLabel": "Get the app",
+  "intro": "We review research on language acquisition and speaking, and show how the methods studied are used in Naepopquiz.",
+  "lifecycleStatus": "published",
+  "locale": "en",
+  "publishedAt": "2026-12-14T05:30:08.966476+00:00",
+  "schemaId": "npq.company_research.v1",
+  "siteId": "company",
+  "sourceHash": "7fd214b3662bc7a210aa08a487996c1fbad681d603466512632f6fd1c5b4decd",
+  "sourceVersionId": "research_en_000000000001_7fd214b3662bc7a210aa08a487996c1fbad681d603466512632f6fd1c5b4decd",
+  "title": "How can we make speaking training more effective?",
+  "webLabel": "Explore the web app"
+}

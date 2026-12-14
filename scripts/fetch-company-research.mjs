@@ -1,0 +1,15 @@
+import {writeFile,rename} from 'node:fs/promises';
+import {validateResearch} from './research-view.mjs';
+const language=process.env.COMPANY_RESEARCH_LOCALE||'ko';
+if(!['ko','en'].includes(language))throw Error('Research locale must be ko or en');
+const base=process.env.COMPANY_RESEARCH_API_BASE;
+if(!base)throw Error('Explicit COMPANY_RESEARCH_API_BASE required');
+const url=new URL('/web-cms/public/company-research',base);url.searchParams.set('locale',language);
+if(url.protocol!=='https:')throw Error('HTTPS API required');
+const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+if(!response.ok)throw Error('Research snapshot HTTP '+response.status);
+const data=await response.json();validateResearch(data);
+if(data.locale!==language||data.lifecycleStatus!=='published'||!/^research_(ko|en)_[0-9]{12}_[a-f0-9]{64}$/.test(data.sourceVersionId||'')||!/^[a-f0-9]{64}$/.test(data.sourceHash||''))throw Error('Invalid published research provenance');
+const target=new URL('../data/company-research.'+language+'.json',import.meta.url);
+const temporary=new URL(target.href+'.tmp');await writeFile(temporary,JSON.stringify(data,null,2)+'\n');await rename(temporary,target);
+console.log('Research published snapshot refreshed: '+language);

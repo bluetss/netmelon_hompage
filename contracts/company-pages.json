@@ -340,8 +340,8 @@
       "locale": "en",
       "pageType": "editorial-list",
       "outerLayout": "section-stack",
-      "contentSource": "en/research.html",
-      "loading": "build-time",
+      "contentSource": "data/company-research.en.json",
+      "loading": "bounded-data-request",
       "motion": "restrained-with-static-fallback",
       "visualBaseline": "review-required"
     },
@@ -510,8 +510,8 @@
       "locale": "ko",
       "pageType": "editorial-list",
       "outerLayout": "section-stack",
-      "contentSource": "research.html",
-      "loading": "build-time",
+      "contentSource": "data/company-research.ko.json",
+      "loading": "bounded-data-request",
       "motion": "restrained-with-static-fallback",
       "visualBaseline": "review-required"
     },

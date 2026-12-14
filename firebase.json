@@ -50,6 +50,15 @@
             }
           ]
         }
+      ],
+      "rewrites": [
+        {
+          "source": "/web-cms/public/company-research",
+          "run": {
+            "serviceId": "naepopquiz-flask-server-dev",
+            "region": "us-central1"
+          }
+        }
       ]
     }
   ]
