@@ -1,3 +1,4 @@
+import {gallery} from './company-screen-gallery.mjs';
 // Two responses with the same syllable envelope and a slight phase shift.
 // Decorative only. No microphone, playback controls or sampled voice data.
 function voice(width, count, height) {
@@ -28,18 +29,17 @@ function homeDirection(html,screen){
  return html.replace(lead,'$1'+art).replace(actions,
   '$1<figure class="voice-product"><div aria-hidden="true">'+voice(720,81,360)+'</div>'+screen+'</figure>');
 }
-// Local design review only: reuse the exact public product screenshots.
-export function directionArtwork(html,name,productHtml,lang){
- const en=lang==='en';
+
+export function directionArtwork(html,name,lang){
  if(name==='company')return html;
- const images=[...productHtml.matchAll(/<img\b[^>]*data-site-src="[^\"]+"[^>]*>/g)].map((m,i)=>m[0].replace(/data-site-src="[^\"]+"/,'src="/__design/direction/screen-'+i+'.png"').replace('loading="lazy"','loading="eager"'));
- if(images.length!==2)throw Error('Expected the two existing product screenshots');
- const image=(i)=>images[i];
- if(name==='home')return homeDirection(html,image(0));
+ const script='<script defer src="/__design/direction/gallery.js"></script>';
+ const page=html.replace('</head>',script+'</head>');
+ if(name==='home')return homeDirection(page,gallery(lang,'feed'));
  let i=0;
- const result=html.replace(/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/g,()=>{
-  const studio=i===1;const screenshot=image(i++);
-  return `<div class="product-card-media direction-product-media"><figure class="direction-device">${screenshot}</figure><figure class="direction-detail ${studio?'direction-detail-studio':'direction-detail-training'}"><div class="direction-detail-window">${screenshot}</div><figcaption>${studio?(en?'Start with what you want to say.':'말하고 싶은 내용에서 시작합니다.'):(en?'Listen to the words. Make them yours.':'듣고, 직접 말하는 훈련.')}</figcaption></figure></div>`;
+ const result=page.replace(/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/g,()=>{
+  const active=i++===0?'shadow':'studio';
+  return '<div class="product-card-media direction-product-media">'+gallery(lang,active)+'</div>';
  });
- if(i!==2)throw Error('Product artwork did not bind both cards');return result;
+ if(i!==2)throw Error('Product artwork did not bind both cards');
+ return result;
 }

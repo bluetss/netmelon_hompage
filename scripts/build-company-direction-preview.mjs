@@ -1,16 +1,16 @@
+import {screens,clips} from './company-screen-gallery.mjs';
 // Explicit local review artifact only; never add to the Hosting build pipeline.
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
 import {directionArtwork} from './company-direction-art.mjs';
 const out='dist/__design/direction';
 await mkdir(out,{recursive:true});
-// Two bounded public-asset reads per explicit build; preview rendering stays local.
-const productSource=await readFile('dist/products/naepopquiz.html','utf8');
-const sources=[...productSource.matchAll(/<img\b[^>]*data-site-src="([^\"]+)"[^>]*>/g)];
-if(sources.length!==2)throw Error('Public product images missing');
-for(const [i,match] of sources.entries()){
- const response=await fetch(match[1].replaceAll('&amp;','&'),{signal:AbortSignal.timeout(15000)});
- if(!response.ok)throw Error('Public product image HTTP '+response.status);
- await writeFile(out+'/screen-'+i+'.png',Buffer.from(await response.arrayBuffer()));
+const media='docs/design/previews/media/ko';
+await mkdir(out+'/media/ko',{recursive:true});
+await copyFile('docs/design/previews/gallery.js',out+'/gallery.js');
+for(const key of Object.keys(screens)){
+ for(const ext of clips.has(key)?['webp','mp4']:['webp']){
+  await copyFile(media+'/'+key+'.'+ext,out+'/media/ko/'+key+'.'+ext);
+ }
 }
 const css=await readFile('docs/design/previews/refined-direction.css','utf8');
 const sheets=(await readFile('dist/index.html','utf8')).match(/<link rel="stylesheet"[^>]+>/g).join('');
@@ -25,7 +25,7 @@ for(const locale of ['', 'en/'])for(const [name,path] of [['home','index.html'],
    if(source.startsWith('/* Shared web appearance behavior.'))page=page.replace(match[0],'');
   }
   if(variant==='refined'){
-   page=directionArtwork(page,name,productSource,lang);
+   page=directionArtwork(page,name,lang);
    page=page.replace('</head>','<style>'+css+'</style></head>');
   }
   await writeFile(`${out}/${lang}-${name}-${variant}.html`,page);
