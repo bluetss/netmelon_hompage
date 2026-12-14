@@ -80,17 +80,21 @@ const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
 function angles(i,n){
  return [i/n,i*2.39996323];
 }
-// A pair of folded sound waves share the same opening.
-function mouth(t,a){
- const side=t<.5?-1:1;
- const u=(t*2)%1,x=2*u-1;
- const taper=Math.sin(Math.PI*u)**.74;
- const twist=a+3*x+side*.6;
- const bend=side<0?51*Math.cos(7*x+.35):36*Math.sin(4*x);
- const width=95+31*Math.sin(4*x+side);
- const y=540-52*x+side*taper*(172+bend+width*Math.cos(twist));
- const shine=.5+.5*Math.cos(twist+3*x);
- return [600+446*x+69*taper*Math.sin(twist),y+32*Math.sin(5*x+twist),.34+.61*shine,shine];
+// A breath opens the right-hand seam of a folded tube. Its two ends
+// diverge rather than closing around a literal mouth outline.
+function mouth(i,n){
+ const rows=Math.sqrt(n)/2;
+ const u=Math.floor(i/rows)/(4*rows-1);
+ const b=tau*(i%rows)/rows;
+ const a=.33+u*(tau-.66);
+ const twist=1.5*a+.58*Math.sin(2*a);
+ const wide=135+40*Math.cos(3*a);
+ const d=wide*Math.sin(b)*Math.cos(twist)+43*Math.cos(b)*Math.sin(twist);
+ const h=wide*Math.sin(b)*Math.sin(twist)-43*Math.cos(b)*Math.cos(twist);
+ const x=(369+d)*Math.cos(a)+54*Math.sin(2*a);
+ const y=(216+d)*Math.sin(a)+112*Math.sin(2*a+.75)+h*.8;
+ const light=.5+.5*Math.sin(b-twist);
+ return [577+x*.94+y*.24,536+y*.94-x*.24,.32+.46*light+.16*Math.sin(a),light];
 }
 // Interpolate between the two rounded contours of npq-brand.80fa4bff6cc8b32c.svg.
 function rim(t,a){
@@ -126,31 +130,27 @@ function appMark(t,a){
  const cap=offset*32*Math.sin(a)/Math.hypot(dx,dy);
  return [88+X-d*dy+cap*dx,28+Y+d*dx+cap*dy,.78+.21*Math.cos(a),.8+.2*Math.sin(a)];
 }
-// Warp a lattice of particles into wave fronts on a sphere. The outer
-// strands leave its surface, disappearing behind the far hemisphere.
+// Three oblique families of meridians with unequal precession.
 function wave(i,n){
  const rows=Math.sqrt(n)/2;
- const u=((i%(4*rows))+.5)/(4*rows);
- const v=(Math.floor(i/(4*rows))+.5)/rows;
- const a=tau*u;
- if(v<.22){
-  const k=v/.22-.5;
-  const r=469+128*k*Math.sin(2*a+.8)+32*Math.cos(3*a);
-  const x=r*Math.cos(a),y=264*Math.sin(a)+101*Math.sin(2*a+.5)+k*236+32*Math.sin(3*a+4*k);
-  const X=.91*(.876*x+.482*y),Y=.876*y-.482*x;
-  const hidden=Math.sin(a)<0 && X*X+Y*Y<435*435;
-  return [600+X,540+Y,hidden?0:.48+.3*Math.cos(a*2+k*4),.5+.5*Math.sin(a*2+k*4)];
- }
- const phi=Math.PI*((v-.22)/.78-.5);
- const x=Math.cos(a)*Math.cos(phi),y=Math.sin(phi),z=Math.sin(a)*Math.cos(phi);
- const twist=.87*Math.sin(3*y+1.4*x)+.38*z+.19*Math.sin(5*x-3*y);
+ const a=tau*(i%(4*rows))/(4*rows);
+ const band=Math.floor(i/(4*rows))*3/rows;
+ const k=Math.floor(band),v=band-k-.5;
+ const tilt=[-.66,.92,2.64][k];
+ const phase=2*a+2.1*k;
+ const r=425+42*Math.sin(phase)+v*117*Math.cos(a+k);
+ const x=r*Math.cos(a);
+ const y=(133+48*k)*Math.sin(a)+89*Math.sin(phase)+v*(198+87*Math.cos(phase));
+ const z=Math.sin(a+.4*k);
+ const twist=tilt+.26*Math.sin(a+k)+v*.34;
  const X=x*Math.cos(twist)-y*Math.sin(twist);
  const Y=x*Math.sin(twist)+y*Math.cos(twist);
- return [600+435*X,540+435*Y,z<0?.07:.22+.53*(1-z),.5+.5*Math.sin(a+phi*2)];
+ const light=.5+.5*Math.cos(phase+3*v);
+ return [600+X,540+Y,.44+.24*z+.20*light,light];
 }
 function particle(i,n){
  const [a,b]=angles(i,n);
- return [wave(i,n),appMark(a,b),mouth(a,b)];
+ return [wave(i,n),appMark(a,b),mouth(i,n)];
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;
@@ -173,11 +173,11 @@ function globeLayer(alpha){
  const [ink,light]=palette;
  ctx.save();
  ctx.clip(shore,'evenodd');
- const glint=ctx.createLinearGradient(250,190,865,900);
+ const glint=ctx.createRadialGradient(600,540,38,600,540,356);
  glint.addColorStop(0,ink);
  glint.addColorStop(.36,light);
  glint.addColorStop(.65,ink);
- glint.addColorStop(1,light);
+ glint.addColorStop(1,"transparent");
  ctx.globalAlpha=.42*alpha;
  ctx.strokeStyle=glint;
  ctx.lineWidth=compact.matches?3.7:3.1;

@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {studies,studyPage} from './company-art-studies.mjs';
 import {screens} from './company-screen-gallery.mjs';
 // Explicit local review artifact only; never add to the Hosting build pipeline.
@@ -14,7 +15,9 @@ for(const key of Object.keys(screens)){
  }
 }
 const artCSS=await readFile('docs/design/previews/studies.css','utf8');
-await copyFile('docs/design/previews/particles.js',out+'/particles.js');
+const particles=await readFile('docs/design/previews/particles.js');
+const version=createHash('sha256').update(particles).digest('hex').slice(0,12);
+await writeFile(out+'/particles.js',particles);
 const css=await readFile('docs/design/previews/refined-direction.css','utf8');
 const index=await readFile('dist/index.html','utf8');
 const sheets=index.match(/<link rel="stylesheet"[^>]+>/g).join('');
@@ -49,7 +52,7 @@ for(const locale of ['', 'en/'])for(const [name,path] of pages){
    page=previewLinks(page);
    page=page.replace('</head>','<style>'+css+'</style></head>');
    if(name==='home')for(const id of studies){
-    const study=studyPage(page,id).replace('</head>','<style>'+artCSS+'</style></head>');
+    const study=studyPage(page,id).replace("particles.js", "particles.js?v="+version).replace('</head>','<style>'+artCSS+'</style></head>');
     await writeFile(out+'/'+lang+'-home-'+id+'.html',study);
    }
   }
