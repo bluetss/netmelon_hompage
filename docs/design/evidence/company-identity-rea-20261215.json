@@ -1,0 +1,54 @@
+{
+  "scope": "local-static-source-review-not-runtime-or-visual-validation",
+  "source": {
+    "repository": "/home/seungwoo/myworks/dev/npq-worktrees/sessions/npq_homepage/netmelon_homepage",
+    "head": "2a128a3e3324116437a142e74625496e439dea78",
+    "files": [
+      {
+        "path": "scripts/company-overview.mjs",
+        "sha256": "59a36a67ea68edd2c77557356ec5cf145c255d0e01a1aa8616738d896bb1be60"
+      },
+      {
+        "path": "scripts/inject-company-source.mjs",
+        "sha256": "fbeb7f4a7616abb28a8f02377fb1e67f229ae85a8cc9e28251b86e5c9dfc8bd3"
+      },
+      {
+        "path": "scripts/company-direction-art.mjs",
+        "sha256": "e99b3d72a7d211d5f09637ced23fd01689a4ed8a14c70db313668d7693c735dc"
+      },
+      {
+        "path": "scripts/build-company-direction-preview.mjs",
+        "sha256": "2a1ffb00ef6c3d41f52a8adf79285fd3c747609c94ae00f6b9a7b2af4d79cea6"
+      },
+      {
+        "path": "scripts/split-product-pages.mjs",
+        "sha256": "d1e1a9fcedd1c68b4fd988c6d9429d02a12225eb9510f3298304fda84d043aca"
+      },
+      {
+        "path": "scripts/product-entry-actions.mjs",
+        "sha256": "993dd38acb7db6ab0940ddead7d85f874ace22da06f8889d26484b8341b47d98"
+      }
+    ]
+  },
+  "evidenceId": "ev_7fe5f101e08390a38c5c400d06f45ba160052e7c0c6c398320e0ebb074738441",
+  "inputDigest": "fbbcc7f2cb7bcfa33beb0e087cedd7a4aa41fef68a0d5257023c81cc65c5bc00",
+  "statistics": {
+    "relevant_files": 6,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 48160,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 6,
+    "visited_ast_nodes": 5254,
+    "findings": 26,
+    "modules": 0,
+    "parse_failures": 0
+  },
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+  ],
+  "rawEvidence": "/tmp/company-identity-rea-focused.json"
+}
