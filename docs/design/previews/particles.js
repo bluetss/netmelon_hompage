@@ -76,102 +76,71 @@ const coastline=
 'M562,963 565,963 564,966 576,968 576,970 581,971 580,973 559,973 545,971 542,969 523,965 535,965 538,967 551,968 563,967 561,966 563,965Z'+
 'M511,964 520,965 513,966Z';
 const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
-// 말: centre lines for ㅁ, ㅏ and the final ㄹ.
-const paths=[
- [258,200,652,200],[610,200,610,500],[652,500,258,500],[300,500,300,200],
- [800,140,800,545],[800,335,976,335],
- [325,626,855,626],[813,626,813,764],[855,764,283,764],[325,764,325,907],[283,907,835,907]
-];
-function language(t,angle){
- const f=t*paths.length,[x,y,u,v]=paths[Math.floor(f)];
- const d=42*Math.cos(angle*1.727);
- return [x+(u-x)*(f%1)+(x===u?d:0),y+(v-y)*(f%1)+(y===v?d:0)];
+// 말: geometric harmonics
+// The same two angular coordinates travel through all three surfaces.
+function angles(i,n){
+ const rows=Math.sqrt(n)/2;
+ return [Math.floor(i/rows)*tau/(4*rows),(i%rows)*tau/rows];
 }
-function rind(x,y){
- // Distance to the nearest warped Voronoi edge.
- const u=14*x+.23*Math.sin(29*y+5*x),v=14*y+.21*Math.cos(32*x-4*y);
- let near=10,next=10;
- for(let i=Math.floor(u)-1;i<=Math.floor(u)+1;i++){
-  for(let j=Math.floor(v)-1;j<=Math.floor(v)+1;j++){
-   const dx=u-i-.5-.33*Math.sin(54*i+19*j);
-   const dy=v-j-.5-.33*Math.cos(21*i-82*j);
-   const d=dx*dx+dy*dy;
-   if(d<near){next=near;near=d}
-   else if(d<next)next=d;
-  }
- }
- return Math.sqrt(next)-Math.sqrt(near)<.19;
+function project(x,y,z,tilt,roll,shine){
+ const h=y*Math.cos(tilt)-z*Math.sin(tilt);
+ const depth=y*Math.sin(tilt)+z*Math.cos(tilt);
+ const scale=1320/(1440-depth);
+ return [600+scale*(x*Math.cos(roll)-h*Math.sin(roll)),
+         540+scale*(x*Math.sin(roll)+h*Math.cos(roll)),
+         .52+.27*shine+depth/2200,shine];
+}
+// The four strokes of ㅁ, two of ㅏ and five of ㄹ drive folds, not outlines.
+function speech(a,b){
+ const r=307+119*Math.cos(b)+31*Math.sin(4*a+b);
+ const z=163*Math.sin(2*a)+92*Math.sin(b)+20*Math.cos(5*a-b);
+ const p=project(r*Math.cos(a),r*Math.sin(a),z,.95,-.44,.5+.5*Math.cos(b-2*a));
+ p[1]-=82;
+ return p;
+}
+// Opposite helices weave across a pinched, lobed shell.
+function lattice(a,b){
+ const phase=b+2*a;
+ const cross=Math.cos(12*a+5*b)*Math.cos(12*a-5*b);
+ const r=238+176*Math.cos(phase)+41*Math.sin(3*a)+9*cross;
+ const z=207*Math.sin(phase)+104*Math.cos(3*a);
+ return project(r*Math.cos(a),r*Math.sin(a),z,.78,.42,.5+.5*Math.cos(phase-3*a));
+}
+// Twisted meridians open into a polar vortex around a tilted axis.
+function wave(i,n){
+ const [a,b]=angles(i,n);
+ const lat=b+.33*Math.sin(3*a+b);
+ const lon=a+.84*Math.sin(b)+.21*Math.cos(2*a);
+ const r=253+179*Math.cos(lat)+47*Math.sin(2*a-b);
+ const z=243*Math.sin(lat)+95*Math.sin(2*a);
+ const p=project(r*Math.cos(lon),r*Math.sin(lon),z,1.05,-.41,.5+.5*Math.cos(lat+2*a));
+ p[0]=600+1.11*(p[0]-643);
+ p[1]=540+1.11*(p[1]-585);
+ return p;
 }
 function particle(i,n){
- const t=i/n,a=i*2.39996323,r=Math.sqrt(t);
- const x=r*Math.cos(a),y=r*Math.sin(a),z=Math.sqrt(1-t);
- const globe=wave(i,n);
- const net=rind(x/(1+z)*1.65,y/(1+z)*1.65);
- const light=.55+.35*z-.23*(x+y);
- const melon=[600+385*x*(1+.035*y),608+392*y+14*Math.exp(-38*x*x)*Math.max(0,-y),net?.96:.12+.34*light];
- if(Math.sin(i*71.37)*1931%1>.931){
-  const d=13*Math.sin(a);
-  if(t<.35)melon.splice(0,3,600+d+20*Math.sin(t*7),245-352*t,.98);
-  else {
-   const u=(t-.35)/.65;
-   melon.splice(0,3,443+343*u,107+25*Math.sin(u*4.7-.7)+d,.98);
-  }
- }
- return [globe,melon,[...language(t,a),.58+.4*Math.sin(a)]];
+ const [a,b]=angles(i,n);
+ return [wave(i,n),lattice(a,b),speech(a,b)];
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;
-// Warp a lattice of particles into wave fronts on a sphere. The outer
-// strands leave its surface, disappearing behind the far hemisphere.
-function wave(i,n){
- const rows=Math.sqrt(n)/2;
- const u=((i%(4*rows))+.5)/(4*rows);
- const v=(Math.floor(i/(4*rows))+.5)/rows;
- const a=tau*u;
- if(v<.22){
-  const k=v/.22-.5;
-  const r=491+92*k*Math.sin(2*a+.8)+28*Math.cos(3*a);
-  const x=r*Math.cos(a),y=168*Math.sin(a)+92*Math.sin(2*a+.5)+k*205;
-  const X=.876*x+.482*y,Y=.876*y-.482*x;
-  const hidden=Math.sin(a)<0 && X*X+Y*Y<435*435;
-  return [600+X,540+Y,hidden?0:.63+.32*Math.cos(a*2+k*4)];
+// Only the particles sample the coastline. No solid map behind the sculpture.
+function lightLand(points){
+ if(!shore)return;
+ const mask=document.createElement('canvas');
+ mask.width=1200;mask.height=1080;
+ const brush=mask.getContext('2d');
+ brush.fill(shore,'evenodd');
+ const pixels=brush.getImageData(0,0,1200,1080).data;
+ for(const [p] of points){
+  const offset=4*(Math.floor(p[1])*1200+Math.floor(p[0]));
+  if(pixels[offset+3])p[2]=Math.min(1,p[2]+.15);
+  else p[2]*=.73;
  }
- const phi=Math.PI*((v-.22)/.78-.5);
- const x=Math.cos(a)*Math.cos(phi),y=Math.sin(phi),z=Math.sin(a)*Math.cos(phi);
- const twist=.65*Math.sin(3*y+1.4*x)+.3*z;
- const X=x*Math.cos(twist)-y*Math.sin(twist);
- const Y=x*Math.sin(twist)+y*Math.cos(twist);
- return [600+435*X,540+435*Y,z<0?.07:.16+.36*(1-z)];
 }
-function weave(){
- const path=new Path2D();
- for(let j=-85;j<=85;j++){
-  const v=j/85;
-  for(let k=-65;k<=65;k++){
-   const u=k/65;
-   const y=v+.13*Math.sin(4*u+3*v)+.07*Math.cos(6*u-4*v);
-   const x=u+.12*Math.cos(y*4);
-   path[k===-65?'moveTo':'lineTo'](600+540*x,540+565*y);
-  }
- }
- return path;
-}
-const threads=shore?weave():null;
 function globeLayer(alpha){
  if(!shore || alpha<=0)return;
- const [ink,light]=palette;
- ctx.save();
- ctx.clip(shore,'evenodd');
- const glint=ctx.createLinearGradient(250,190,865,900);
- glint.addColorStop(0,ink);
- glint.addColorStop(.36,light);
- glint.addColorStop(.65,ink);
- glint.addColorStop(1,light);
- ctx.globalAlpha=.91*alpha;
- ctx.strokeStyle=glint;
- ctx.lineWidth=compact.matches?4.1:3.25;
- ctx.stroke(threads);
- ctx.restore();
+ const light=palette[1];
  ctx.save();
  ctx.globalAlpha=alpha;
  for(const [x,y] of islands){
@@ -194,7 +163,7 @@ function paint(value){
   const p=cloud[i],a=p[index],b=p[index+1];
   const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;
   ctx.globalAlpha=a[2]+(b[2]-a[2])*t;
-  ctx.fillStyle=p.colors[Math.round(2*value)];
+  ctx.fillStyle=palette[Number(a[3]+(b[3]-a[3])*t>.86)];
   const r=p.radius*(moving?1.4:1);
   if(moving)ctx.fillRect(x-r,y-r,2*r,2*r);
   else {ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
@@ -205,11 +174,14 @@ function render(){
  const n=compact.matches?11664:30976,style=getComputedStyle(canvas);
  const colors=['--particle-body','--particle-edge'].map(key=>style.getPropertyValue(key).trim());
  palette=colors;
- if(cloud.length!==n)cloud=Array.from({length:n},(_,i)=>particle(i,n));
- cloud.forEach((p,i)=>{
+ if(cloud.length!==n){
+  cloud=Array.from({length:n},(_,i)=>particle(i,n));
+  lightLand(cloud);
+ }
+ cloud.forEach(p=>{
 
-  p.colors=[colors[i%2],colors[Number(p[1][2]>.9)],colors[Number(i%5===0)]];
-  p.radius=(compact.matches?3.05:1.85)*(1+.15*Math.sin(i));
+
+  p.radius=(compact.matches?3.05:1.85)*(1+.19*(p[0][3]-.5));
  });
  paint(amount);
 }

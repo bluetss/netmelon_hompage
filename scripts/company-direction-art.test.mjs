@@ -144,7 +144,7 @@ test('one coastline and three distinct island markers on the Korea-centred globe
 
 test('wave points leave the globe but stay inside the artwork at both sizes',()=>{
  const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
- const wave=runInNewContext('const tau=Math.PI*2;'+source.slice(source.indexOf('function wave('),source.indexOf('function weave('))+'wave');
+ const wave=runInNewContext('const tau=Math.PI*2;'+source.slice(source.indexOf('function angles('),source.indexOf('let palette;'))+'wave');
  for(const n of [11664,30976]){
   let outside=0;
   for(let i=0;i<n;i++){
@@ -153,5 +153,21 @@ test('wave points leave the globe but stay inside the artwork at both sizes',()=
    if(alpha>0 && Math.hypot(x-600,y-540)>435)outside++;
   }
   assert.ok(outside>n*.03);
+ }
+});
+
+test('all three surfaces stay inside the frame throughout interpolation',()=>{
+ const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ const particle=runInNewContext('const tau=Math.PI*2;'+source.slice(source.indexOf('function angles('),source.indexOf('let palette;'))+'particle');
+ for(const n of [11664,30976]){
+  for(let i=0;i<n;i++){
+   // Each transition is a convex combination of adjacent endpoints.
+   const points=particle(i,n);
+   assert.equal(points.length,3);
+   for(const [x,y,alpha,light] of points){
+    assert.ok(x>12 && x<1188 && y>12 && y<1068);
+    assert.ok(alpha>=0 && alpha<=1 && light>=0 && light<=1);
+   }
+  }
  }
 });
