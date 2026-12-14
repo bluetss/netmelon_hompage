@@ -76,63 +76,56 @@ const coastline=
 'M562,963 565,963 564,966 576,968 576,970 581,971 580,973 559,973 545,971 542,969 523,965 535,965 538,967 551,968 563,967 561,966 563,965Z'+
 'M511,964 520,965 513,966Z';
 const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
-// 말: distribute each particle along a stroke and around its cross-section.
+// Particle forms: a speaking mouth, the App mark and the globe.
 function angles(i,n){
  return [i/n,i*2.39996323];
 }
-// Bézier centre lines for ㅁ, ㅏ and ㄹ.
-const strokes=[
- [278,219,391,163,523,172,602,199],[602,199,627,313,576,395,587,476],
- [587,476,498,438,365,470,267,493],[267,493,305,378,254,298,278,219],
- [810,109,735,222,838,373,768,539],[789,327,854,292,920,362,994,281],
- [289,625,425,568,675,672,817,603],[817,603,841,678,809,725,781,763],
- [781,763,636,790,435,686,300,772],[300,772,266,818,268,865,282,912],
- [282,912,459,847,615,1010,898,866]
+// Two curved lip surfaces with a continuous opening at the corners.
+function mouth(t,a){
+ const upper=t<.5;
+ const u=(t*2)%1,x=2*u-1;
+ const taper=Math.pow(Math.sin(Math.PI*u),.82);
+ const bow=Math.exp(-((Math.abs(x)-.29)**2)/.034);
+ const depth=.5+.5*Math.cos(a);
+ const gap=upper?76+18*bow:105;
+ const width=upper?99+77*bow:137+19*Math.cos(5*x);
+ const y=540+24*x+17*Math.sin(3*x)+(upper?-1:1)*taper*(gap+width*depth);
+ const shine=.5+.5*Math.sin(a+4*x+(upper?0:2));
+ return [600+432*x+16*taper*Math.sin(a),y,.38+.56*shine,shine];
+}
+// Interpolate between the two rounded contours of npq-brand.80fa4bff6cc8b32c.svg.
+function rim(t,a){
+ const side=Math.floor(t*4),s=t*4-side;
+ const d=.5+.5*Math.cos(a);
+ const rx=164-12*d,ry=38-12*d,r=236-78*d;
+ const horizontal=side%2===0;
+ const half=horizontal?rx:ry;
+ const len=2*half+r*Math.PI/2;
+ const q=s*len;
+ const arc=Math.max(0,q-2*half)/r;
+ const along=Math.min(q,2*half)-half+r*Math.sin(arc);
+ const across=(horizontal?ry:rx)+r*Math.cos(arc);
+ const sign=side<2?1:-1;
+ const shine=.5+.5*Math.sin(a+tau*t*2);
+ return [600+sign*(horizontal?along:across),540+sign*(horizontal?-across:along),.5+.46*shine,shine];
+}
+const signal=[
+ [284,536,354,536,356,420,430,420],
+ [430,420,512,420,494,610,574,610],
+ [574,610,650,610,638,446,742,446]
 ];
-function speech(t,a){
- const f=t*strokes.length,s=f%1,r=1-s;
- const [x,y,h,k,m,n,u,v]=strokes[Math.floor(f)];
+function appMark(t,a){
+ if(t<.77)return rim(t/.77,a);
+ const f=(t-.77)/.23*3,s=f%1,r=1-s;
+ const [x,y,h,k,m,n,u,v]=signal[Math.floor(f)];
  const X=r*r*r*x+3*s*r*r*h+3*s*s*r*m+s*s*s*u;
  const Y=r*r*r*y+3*s*r*r*k+3*s*s*r*n+s*s*s*v;
  const dx=r*r*(h-x)+2*r*s*(m-h)+s*s*(u-m);
  const dy=r*r*(k-y)+2*r*s*(n-k)+s*s*(v-n);
- const phase=2.9*f+.5*Math.sin(6*s);
- const strand=Math.sin(a);
- const width=37+19*Math.cos(phase);
- const d=(strand*width+7*Math.sin(a*2+phase))/Math.hypot(dx,dy);
- const shine=.5+.5*Math.cos(phase+2*strand);
- return [X-d*dy,Y+d*dx,.36+.58*shine,shine];
-}
-// Distance between the first two nearest sites of a 3D cellular field.
-function rind(x,y,z){
- const I=Math.floor(x),J=Math.floor(y),K=Math.floor(z);
- let first=Infinity,second=Infinity;
- for(let i=I-1;i<=I+1;i++)for(let j=J-1;j<=J+1;j++)for(let k=K-1;k<=K+1;k++){
-  let hash=Math.imul(i,73856093)^Math.imul(j,19349663)^Math.imul(k,83492791);
-  hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
-  const dx=x-i-.12-.76*(hash&255)/255;
-  const dy=y-j-.12-.76*((hash>>>8)&255)/255;
-  const dz=z-k-.12-.76*((hash>>>16)&255)/255;
-  const distance=dx*dx+dy*dy+dz*dz;
-  if(distance<first){second=first;first=distance}
-  else if(distance<second)second=distance;
- }
- return Math.max(0,1-4.8*(Math.sqrt(second)-Math.sqrt(first)));
-}
-function lattice(t,a){
- if(t<.044){
-  const u=t/.044;
-  const x=u<.35?591+27*Math.sin(u*7)+11*Math.cos(a):418+550*(u-.35);
-  const y=u<.35?245-327*u:108+33*Math.sin(u*6-2.5)+12*Math.sin(a);
-  return [x,y,.72+.26*Math.sin(a),.5+.5*Math.cos(a)];
- }
- const r=Math.sqrt((t-.044)/.956),z=Math.sqrt(1-r*r);
- const x=r*Math.cos(a),y=r*Math.sin(a);
- const ridge=rind(8*x+.37*Math.sin(7*y),8*y+.38*Math.cos(6*x),8*z);
- const light=.5+.5*Math.sin(3*x+2*y+z);
- const scale=385+11*Math.sin(4*a+1.4*y)+5*ridge;
- return [600+scale*x*(1+.04*y),607+scale*y+15*Math.exp(-40*x*x)*Math.max(0,-y),
-         .09+.12*z+.73*ridge,.32+.42*light+.26*ridge];
+ const offset=Math.min(1,Math.max(0,(Math.abs(f-1.5)-1.4)*10));
+ const d=32*Math.cos(a)/Math.hypot(dx,dy);
+ const cap=offset*32*Math.sin(a)/Math.hypot(dx,dy);
+ return [88+X-d*dy+cap*dx,28+Y+d*dx+cap*dy,.78+.21*Math.cos(a),.8+.2*Math.sin(a)];
 }
 // Warp a lattice of particles into wave fronts on a sphere. The outer
 // strands leave its surface, disappearing behind the far hemisphere.
@@ -158,7 +151,7 @@ function wave(i,n){
 }
 function particle(i,n){
  const [a,b]=angles(i,n);
- return [wave(i,n),lattice(a,b),speech(a,b)];
+ return [wave(i,n),appMark(a,b),mouth(a,b)];
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;
@@ -191,18 +184,7 @@ function globeLayer(alpha){
  ctx.lineWidth=compact.matches?3.7:3.1;
  ctx.stroke(threads);
  ctx.restore();
- ctx.save();
- ctx.globalAlpha=alpha;
- for(const [x,y] of islands){
-  ctx.beginPath();
-  ctx.arc(x,y,compact.matches?7.6:6,0,tau);
-  ctx.strokeStyle=getComputedStyle(canvas).getPropertyValue('--npq-color-surface');
-  ctx.lineWidth=4;
-  ctx.stroke();
-  ctx.fillStyle=light;
-  ctx.fill();
- }
- ctx.restore();
+
 }
 // Quadratic arc with a perpendicular offset. Endpoints remain exact.
 function arcCoordinate(start,end,across,t){
@@ -231,6 +213,19 @@ function render(){
  palette=colors;
  if(cloud.length!==n){
   cloud=Array.from({length:n},(_,i)=>particle(i,n));
+  // Move ordinary particles to island positions without changing their style.
+  const placed=new Set();
+  for(const [x,y] of islands){
+   let nearest,dist=Infinity;
+   for(const [p] of cloud){
+    if(p[2]<.14 || placed.has(p))continue;
+    const d=(p[0]-x)**2+(p[1]-y)**2;
+    if(d<dist){nearest=p;dist=d}
+   }
+   placed.add(nearest);
+   nearest[0]=x;
+   nearest[1]=y;
+  }
  }
  cloud.forEach(p=>{
 

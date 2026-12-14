@@ -70,7 +70,7 @@ test('B repaints the canvas using the active palette on theme and width changes'
  assert.equal(clears,3);
 });
 
-test('Hangul morph completes without a resident animation and respects reduced motion',()=>{
+test('Mouth and app mark morph completes without a resident animation and respects reduced motion',()=>{
  const events={},frames=new Map();
  let key=0,drawn=0;
  const motion={matches:false,addEventListener(_,fn){events.change=fn}};
@@ -131,9 +131,9 @@ test('returning from a sticky card replays both animations',()=>{
  assert.ok(frames.has(first));
 });
 
-test('one coastline and three distinct island markers on the Korea-centred globe',()=>{
+test('one coastline and three island coordinates on the Korea-centred globe',()=>{
  const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
- const {coast,points}=runInNewContext(source.slice(source.indexOf('const coastline='),source.indexOf('// 말:'))+'({coast:coastline,points:islands})');
+ const {coast,points}=runInNewContext(source.slice(source.indexOf('const coastline='),source.indexOf('// Particle forms:'))+'({coast:coastline,points:islands})');
  assert.ok(coast.startsWith('M') && coast.endsWith('Z'));
  assert.equal(points.length,3);
  const [[x,y],[u,v],[m,n]]=points;
@@ -181,6 +181,26 @@ test('all three surfaces stay inside the frame throughout interpolation',()=>{
     assert.ok(x>12 && x<1188 && y>12 && y<1068);
     assert.ok(alpha>=0 && alpha<=1 && light>=0 && light<=1);
    }
+  }
+ }
+});
+
+test('islands replace ordinary particles with unchanged brightness and radius',()=>{
+ const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ for(const matches of [true,false]){
+  const ctx={clearRect(){},beginPath(){},arc(){},fill(){}};
+  const scope={document:{querySelector:()=>({getContext:()=>ctx}),documentElement:{}},
+   getComputedStyle:()=>({getPropertyValue:()=>'mint'}),
+   matchMedia:()=>({matches,addEventListener(){}}),
+   MutationObserver:class{observe(){}}};
+  const {cloud,islands,wave}=runInNewContext(source+'\n;({cloud,islands,wave})',scope);
+  for(const [x,y] of islands){
+   const i=cloud.findIndex(p=>p[0][0]===x && p[0][1]===y);
+   assert.ok(i>=0);
+   const original=wave(i,cloud.length);
+   assert.equal(cloud[i][0][2],original[2]);
+   assert.equal(cloud[i][0][3],original[3]);
+   assert.equal(cloud[i].radius,(matches?3.05:1.85)*(1+.19*(original[3]-.5)));
   }
  }
 });

@@ -96,4 +96,4 @@ out += "+\n".join(repr(path) for path in paths)+";\n"
 out += f"const islands=[{project(37.5,130.87)},{project(37.24078,131.86956)},{project(33.1184,126.2674)}];\n"
 target = Path(__file__).resolve().parents[1]/'docs/design/previews/particles.js'
 source = target.read_text()
-target.write_text(source[:source.index('// Natural Earth')]+out+source[source.index('// 말:'):])
+target.write_text(source[:source.index('// Natural Earth')]+out+source[source.index('// Particle forms:'):])
