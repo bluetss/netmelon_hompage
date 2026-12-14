@@ -419,7 +419,6 @@ async function main() {
   const buildMeta = "<!-- Open Problem Source generated at build time: sourceVersionId=" + htmlEscape(source.sourceVersionId, true) + ", sourceHash=" + htmlEscape(source.sourceHash, true) + ", publishedAt=" + htmlEscape(source.publishedAt || "unknown", true) + " -->";
   output = replaceOnce(output, "<!-- __OPEN_PROBLEMS_BUILD_META__ -->", buildMeta);
   output = replaceOnce(output, "<!-- __OPEN_PROBLEMS_SCHEMA__ -->", escapeScriptJson(buildSchema(source, problems)));
-  output = replaceOnce(output, "<!-- __OPEN_PROBLEMS_EYEBROW__ -->", htmlEscape(source.eyebrow));
   output = replaceOnce(output, "<!-- __OPEN_PROBLEMS_HEADLINE__ -->", htmlEscape(source.headline));
   output = replaceOnce(output, "<!-- __OPEN_PROBLEMS_INTRO__ -->", htmlEscape(source.intro));
   output = replaceOnce(output, "<!-- __OPEN_PROBLEMS_CARDS__ -->", problems.map((problem) => renderProblem(problem, careerMap)).join("\n"));

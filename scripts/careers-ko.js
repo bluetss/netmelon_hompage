@@ -31,7 +31,6 @@
       const careersReadyContent = document.querySelectorAll("[data-careers-ready]");
       const listView = document.getElementById("list-view");
       const detailView = document.getElementById("detail-view");
-      const heroTagline = document.getElementById("hero-tagline");
       const heroHeadline = document.getElementById("hero-headline");
       const heroIntro = document.getElementById("hero-intro");
       const searchInput = document.getElementById("search-input");
@@ -703,10 +702,8 @@
       };
 
       const renderListHero = (data) => {
-        heroTagline.textContent = data.tagline || "";
         heroHeadline.textContent = data.headline || "";
         heroIntro.innerHTML = (data.intro || []).map(markdownToHtml).join(" ");
-        heroTagline.hidden = !data.tagline;
         heroHeadline.hidden = !data.headline;
         heroIntro.hidden = !(data.intro && data.intro.length);
       };
@@ -788,7 +785,6 @@
         completeDataLoad(false);
         listView.hidden = false;
         detailView.hidden = true;
-        heroTagline.hidden = true;
         heroHeadline.hidden = false;
         heroIntro.hidden = false;
         heroHeadline.textContent = "채용 정보를 불러오지 못했습니다.";

@@ -590,7 +590,7 @@ function renderCareersPage(source, jobs) {
     '  <main class="careers-main">',
     '    <section class="view list-view" id="list-view">',
     '      <div class="shell">',
-    '        <div class="list-hero"><p class="hero-eyebrow">NETMELON CAREERS</p>',
+    '        <div class="list-hero">',
     `          <h1 id="hero-headline">${htmlEscape(description)}</h1>`,
     '          <p id="hero-intro">Review each role\'s mission, responsibilities, and qualifications.</p></div>',
     '        <div class="filters" role="group" aria-label="Job filters">',
@@ -635,7 +635,7 @@ function renderIrPage(source) {
     '  <main class="ir-main">',
     '    <section class="ir-flow" aria-label="IR request overview">',
     '      <article class="ir-slide ir-request-slide" id="ir-request"><div class="ir-slide-inner ir-request-grid">',
-    `        <section class="ir-card"><p class="ir-kicker">Investor Relations</p><h1 class="ir-title wide">${htmlEscape(description)}</h1><p class="ir-subtitle">Leave your contact details and review purpose. We will respond after reviewing the request.</p></section>`,
+    `        <section class="ir-card"><h1 class="ir-title wide">${htmlEscape(description)}</h1><p class="ir-subtitle">Leave your contact details and review purpose. We will respond after reviewing the request.</p></section>`,
     '        <section class="ir-form-card" aria-label="IR materials request form"><h2>Request IR materials</h2>',
     '          <form id="ir-request-form" novalidate><div class="ir-form-grid">',
     '            <label class="ir-field"><span>Name *</span><input type="text" name="name" autocomplete="name" required></label>',
@@ -667,7 +667,6 @@ function renderAnnouncementList(announcements, source) {
       '<section class="story-scroll announcement-empty-scroll" aria-label="Company announcement status">',
       '      <article class="story-section magnetic-section app-panel announcement-empty-panel" id="announcements">',
       '        <div class="story-content announcement-empty-content">',
-      '          <p class="story-kicker">Notice</p>',
       `          <h1 class="story-title" id="announcement-empty-title">${htmlEscape(identity.announcementEmptyTitle)}</h1>`,
       `          <p>${htmlEscape(identity.announcementEmptyBody)}</p>`,
       "        </div>",
@@ -871,7 +870,7 @@ function renderOpenProblemsPage(source, payload, problems) {
   const schema = pageSchema(source, { type: "CollectionPage", id: "problems", name: "Netmelon | Open problems", description, pathName: "problems.html" });
   const head = renderHead({ title: "Netmelon | Open problems", description, canonicalPath: "problems.html", schema, sourceVersionId: payload.sourceVersionId }) + '\n  <link rel="stylesheet" href="../styles/problems.css">';
   const cards = problems.map(renderEnglishProblemCard).join("\n");
-  const main = `<main class="problems-main"><section class="problems-hero"><div class="problems-hero-inner"><p class="problems-kicker">${htmlEscape(payload.eyebrow)}</p><h1>${htmlEscape(payload.headline)}</h1><p class="problems-hero-copy">${htmlEscape(description)}</p></div></section><section class="problems-collection"><div class="problems-section-head"><p class="problems-kicker">What we are solving</p><h2>Problems to solve together</h2></div><div class="problem-card-list">${cards}</div></section></main><script src="../scripts/problem-intake.js" defer></script>`;
+  const main = `<main class="problems-main"><section class="problems-hero"><div class="problems-hero-inner"><h1>${htmlEscape(payload.headline)}</h1><p class="problems-hero-copy">${htmlEscape(description)}</p></div></section><section class="problems-collection"><div class="problems-section-head"><h2>Problems to solve together</h2></div><div class="problem-card-list">${cards}</div></section></main><script src="../scripts/problem-intake.js" defer></script>`;
   return pageShell({ head, headerActive: "problems", main });
 }
 
