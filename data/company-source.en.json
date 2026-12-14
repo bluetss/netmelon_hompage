@@ -17,7 +17,7 @@
           "segments": [
             {
               "order": 1,
-              "text": "From thoughts to words.",
+              "text": "My thoughts into words.",
               "emphasis": false
             }
           ]
@@ -27,43 +27,43 @@
           "segments": [
             {
               "order": 1,
-              "text": "From potential to ability.",
+              "text": "My words connect me to the world.",
               "emphasis": true
             }
           ]
         }
       ],
-      "plainText": "From thoughts to words. From potential to ability.",
+      "plainText": "My thoughts into words. My words connect me to the world.",
       "key": "thoughts_to_words"
     },
-    "freedomStatement": "Netmelon builds technology that helps people express their thoughts freely.",
+    "freedomStatement": "Netmelon builds technology that helps people express their thoughts freely and connect with the wider world.",
     "mission": "We develop technology and services that help people speak freely and express their ideas.",
     "vision": "A world where everyone can express their thoughts freely in the language they choose.",
-    "companyIntroTitle": "From thoughts to words. From potential to ability.",
+    "companyIntroTitle": "My thoughts into words. My words connect me to the world.",
     "companyIntroBody": "We study how thoughts take shape in speech. We build products that help people develop the skills to say what they mean with less time and effort.",
     "appIntroTitle": "Naepopquiz, a speaking training app",
     "appIntroBody": "Create material about what you want to say. Listen, speak along and repeat until you can use the expressions in conversation.",
     "studioIntroTitle": "Studio for training with your own stories",
     "studioIntroBody": "Studio is the content creation feature in Naepopquiz. Turn stories you want to tell into training content, edit and share it, then listen and speak along in the app.",
     "recruitingOneLiner": "Join us in building technology that helps people express their ideas freely.",
-    "irOneLiner": "Netmelon builds technology that helps people express their thoughts freely.",
+    "irOneLiner": "Netmelon builds technology that helps people express their thoughts freely and connect with the wider world.",
     "announcementEmptyTitle": "Updates are on the way.",
     "announcementEmptyBody": "When company announcements are published, they will appear here.",
     "homepageHeroLines": [
       {
         "order": 0,
-        "text": "From thoughts to words.",
+        "text": "My thoughts into words.",
         "emphasis": false
       },
       {
         "order": 1,
-        "text": "From potential to ability.",
+        "text": "My words connect me to the world.",
         "emphasis": true
       }
     ],
-    "homepageHeroLine1": "From thoughts to words.",
-    "homepageHeroLine2": "From potential to ability.",
-    "tagline": "From thoughts to words. From potential to ability."
+    "homepageHeroLine1": "My thoughts into words.",
+    "homepageHeroLine2": "My words connect me to the world.",
+    "tagline": "My thoughts into words. My words connect me to the world."
   },
   "coreValues": [
     {

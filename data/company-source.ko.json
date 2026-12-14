@@ -45,7 +45,7 @@
           "segments": [
             {
               "order": 1,
-              "text": "생각을 말로,",
+              "text": "나의 생각을 말로,",
               "emphasis": false
             }
           ]
@@ -55,41 +55,41 @@
           "segments": [
             {
               "order": 1,
-              "text": "가능성을 능력으로.",
+              "text": "나의 말로 세상과 연결.",
               "emphasis": true
             }
           ]
         }
       ],
-      "plainText": "생각을 말로, 가능성을 능력으로.",
+      "plainText": "나의 생각을 말로, 나의 말로 세상과 연결.",
       "title": "회사 대표 문구"
     },
     "campaignMessage": "공부하지 마세요. 그냥 따라 말하세요.",
     "companyIntroBody": "우리는 생각이 말로 이어지는 과정을 연구합니다. 사람들이 원하는 표현을 익히는 데 드는 시간과 노력을 줄이는 제품을 만듭니다.",
-    "companyIntroTitle": "생각을 말로, 가능성을 능력으로.",
+    "companyIntroTitle": "나의 생각을 말로, 나의 말로 세상과 연결.",
     "companyName": "Netmelon",
-    "freedomStatement": "네트멜론은 사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술 기업입니다.",
-    "homepageHeroLine1": "생각을 말로,",
-    "homepageHeroLine2": "가능성을 능력으로.",
+    "freedomStatement": "네트멜론은 사람들이 자신의 생각을 자유롭게 표현하고, 더 넓은 세상과 연결될 수 있도록 돕는 기술 기업입니다.",
+    "homepageHeroLine1": "나의 생각을 말로,",
+    "homepageHeroLine2": "나의 말로 세상과 연결.",
     "homepageHeroLines": [
       {
         "order": 0,
-        "text": "생각을 말로,",
+        "text": "나의 생각을 말로,",
         "emphasis": false
       },
       {
         "order": 1,
-        "text": "가능성을 능력으로.",
+        "text": "나의 말로 세상과 연결.",
         "emphasis": true
       }
     ],
-    "irOneLiner": "네트멜론은 사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술 기업입니다.",
+    "irOneLiner": "네트멜론은 사람들이 자신의 생각을 자유롭게 표현하고, 더 넓은 세상과 연결될 수 있도록 돕는 기술 기업입니다.",
     "koreanName": "네트멜론",
     "mission": "사람들이 자신의 생각을 자유롭게 말하고 표현할 수 있도록 돕는 기술과 서비스를 만듭니다.",
     "recruitingOneLiner": "사람들이 자신의 생각을 자유롭게 표현하도록 돕는 기술을 함께 만들 동료를 찾습니다.",
     "studioIntroBody": "스튜디오는 내팝퀴즈의 콘텐츠 제작 기능입니다. 말하고 싶은 이야기를 훈련 콘텐츠로 만들고, 직접 수정하고 공유하며, 앱에서 바로 듣고 따라 말할 수 있습니다.",
     "studioIntroTitle": "내 이야기로 훈련하는 스튜디오",
-    "tagline": "생각을 말로, 가능성을 능력으로.",
+    "tagline": "나의 생각을 말로, 나의 말로 세상과 연결.",
     "vision": "누구나 원하는 언어로 자신의 생각을 자유롭게 표현할 수 있는 세상."
   },
   "isDefault": false,
