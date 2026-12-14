@@ -98,3 +98,33 @@ test('Hangul morph completes without a resident animation and respects reduced m
  events.pointerenter({pointerType:'mouse'});
  assert.equal(frames.size,0);
 });
+
+test('stroke geometry bends the closed sculpture and returning from a sticky card replays once',()=>{
+ let observe;
+ const group={classList:{add(){}}},frames=new Map();
+ const ctx={clearRect(){},beginPath(){},arc(){},fill(){}};
+ const canvas={getContext:()=>ctx,addEventListener(){}};
+ const scope={
+  window:{IntersectionObserver:true},document:{querySelector:s=>s==='.voice-product'?group:canvas,documentElement:{}},
+  getComputedStyle:()=>({getPropertyValue:()=>'mint'}),
+  matchMedia:q=>({matches:q.includes('max-width'),addEventListener(){}}),
+  MutationObserver:class{observe(){}},performance:{now:()=>0},
+  IntersectionObserver:class{constructor(fn){observe=fn}observe(){}},
+  cancelAnimationFrame:k=>frames.delete(k),requestAnimationFrame:fn=>{frames.set(fn,fn);return fn}
+ };
+ runInNewContext(readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8'),scope);
+ assert.ok(scope.bend(0).every((n,i)=>Math.abs(n-scope.bend(2*Math.PI)[i])<1e-9));
+ assert.notDeepEqual(scope.bend(0),scope.bend(0,[[0,0,0,0]]));
+ const send=(target,intersectionRatio)=>observe([{target,intersectionRatio}]);
+ send(canvas,1);
+ assert.equal(frames.size,1);
+ send(group,.8);
+ assert.equal(frames.size,0);
+ send(group,.17);
+ assert.equal(frames.size,0);
+ send(group,0);
+ const [first]=frames.keys();
+ assert.ok(first);
+ send(canvas,.9);
+ assert.ok(frames.has(first));
+});
