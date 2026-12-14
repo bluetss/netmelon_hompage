@@ -131,12 +131,27 @@ test('returning from a sticky card replays both animations',()=>{
  assert.ok(frames.has(first));
 });
 
-test('one coastline and two distinct island markers on the Korea-centred globe',()=>{
+test('one coastline and three distinct island markers on the Korea-centred globe',()=>{
  const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
  const {coast,points}=runInNewContext(source.slice(source.indexOf('const coastline='),source.indexOf('// 말:'))+'({coast:coastline,points:islands})');
  assert.ok(coast.startsWith('M') && coast.endsWith('Z'));
- assert.equal(points.length,2);
- const [[x,y],[u,v]]=points;
+ assert.equal(points.length,3);
+ const [[x,y],[u,v],[m,n]]=points;
+ assert.ok(m<600 && n>620);
  assert.ok(x>600 && y<540 && v>y && u-x>18);
  assert.doesNotMatch(source,/masks|p\.korea/);
+});
+
+test('wave points leave the globe but stay inside the artwork at both sizes',()=>{
+ const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ const wave=runInNewContext('const tau=Math.PI*2;'+source.slice(source.indexOf('function wave('),source.indexOf('function weave('))+'wave');
+ for(const n of [11664,30976]){
+  let outside=0;
+  for(let i=0;i<n;i++){
+   const [x,y,alpha]=wave(i,n);
+   assert.ok(x>=0 && x<=1200 && y>=0 && y<=1080 && alpha>=0 && alpha<=1);
+   if(alpha>0 && Math.hypot(x-600,y-540)>435)outside++;
+  }
+  assert.ok(outside>n*.03);
+ }
 });

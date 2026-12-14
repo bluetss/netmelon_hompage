@@ -75,7 +75,7 @@ const coastline=
 'M535,962 545,962 547,964Z'+
 'M562,963 565,963 564,966 576,968 576,970 581,971 580,973 559,973 545,971 542,969 523,965 535,965 538,967 551,968 563,967 561,966 563,965Z'+
 'M511,964 520,965 513,966Z';
-const islands=[[663.92, 507.48],[684.7, 513.6]];
+const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
 // 말: centre lines for ㅁ, ㅏ and the final ㄹ.
 const paths=[
  [258,200,652,200],[610,200,610,500],[652,500,258,500],[300,500,300,200],
@@ -105,7 +105,7 @@ function rind(x,y){
 function particle(i,n){
  const t=i/n,a=i*2.39996323,r=Math.sqrt(t);
  const x=r*Math.cos(a),y=r*Math.sin(a),z=Math.sqrt(1-t);
- const globe=[600+435*x,540+435*y,.035+.055*(1-z)];
+ const globe=wave(i,n);
  const net=rind(x/(1+z)*1.65,y/(1+z)*1.65);
  const light=.55+.35*z-.23*(x+y);
  const melon=[600+385*x*(1+.035*y),608+392*y+14*Math.exp(-38*x*x)*Math.max(0,-y),net?.96:.12+.34*light];
@@ -121,44 +121,67 @@ function particle(i,n){
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;
+// Warp a lattice of particles into wave fronts on a sphere. The outer
+// strands leave its surface, disappearing behind the far hemisphere.
+function wave(i,n){
+ const rows=Math.sqrt(n)/2;
+ const u=((i%(4*rows))+.5)/(4*rows);
+ const v=(Math.floor(i/(4*rows))+.5)/rows;
+ const a=tau*u;
+ if(v<.22){
+  const k=v/.22-.5;
+  const r=491+92*k*Math.sin(2*a+.8)+28*Math.cos(3*a);
+  const x=r*Math.cos(a),y=168*Math.sin(a)+92*Math.sin(2*a+.5)+k*205;
+  const X=.876*x+.482*y,Y=.876*y-.482*x;
+  const hidden=Math.sin(a)<0 && X*X+Y*Y<435*435;
+  return [600+X,540+Y,hidden?0:.63+.32*Math.cos(a*2+k*4)];
+ }
+ const phi=Math.PI*((v-.22)/.78-.5);
+ const x=Math.cos(a)*Math.cos(phi),y=Math.sin(phi),z=Math.sin(a)*Math.cos(phi);
+ const twist=.65*Math.sin(3*y+1.4*x)+.3*z;
+ const X=x*Math.cos(twist)-y*Math.sin(twist);
+ const Y=x*Math.sin(twist)+y*Math.cos(twist);
+ return [600+435*X,540+435*Y,z<0?.07:.16+.36*(1-z)];
+}
+function weave(){
+ const path=new Path2D();
+ for(let j=-85;j<=85;j++){
+  const v=j/85;
+  for(let k=-65;k<=65;k++){
+   const u=k/65;
+   const y=v+.13*Math.sin(4*u+3*v)+.07*Math.cos(6*u-4*v);
+   const x=u+.12*Math.cos(y*4);
+   path[k===-65?'moveTo':'lineTo'](600+540*x,540+565*y);
+  }
+ }
+ return path;
+}
+const threads=shore?weave():null;
 function globeLayer(alpha){
  if(!shore || alpha<=0)return;
  const [ink,light]=palette;
  ctx.save();
- ctx.beginPath();
- ctx.arc(600,540,435,0,tau);
- ctx.clip();
- const ocean=ctx.createRadialGradient(458,340,35,600,540,435);
- ocean.addColorStop(0,'transparent');
- ocean.addColorStop(1,ink);
- ctx.globalAlpha=.28*alpha;
- ctx.fillStyle=ocean;
- ctx.fillRect(165,105,870,870);
- const earth=ctx.createLinearGradient(390,105,810,975);
- earth.addColorStop(0,light);
- earth.addColorStop(.52,ink);
- earth.addColorStop(1,light);
- ctx.fillStyle=earth;
- ctx.globalAlpha=.86*alpha;
- ctx.fill(shore,'evenodd');
- ctx.lineWidth=1.8;
- ctx.strokeStyle=ink;
- ctx.stroke(shore);
+ ctx.clip(shore,'evenodd');
+ const glint=ctx.createLinearGradient(250,190,865,900);
+ glint.addColorStop(0,ink);
+ glint.addColorStop(.36,light);
+ glint.addColorStop(.65,ink);
+ glint.addColorStop(1,light);
+ ctx.globalAlpha=.91*alpha;
+ ctx.strokeStyle=glint;
+ ctx.lineWidth=compact.matches?4.1:3.25;
+ ctx.stroke(threads);
  ctx.restore();
  ctx.save();
  ctx.globalAlpha=alpha;
- ctx.strokeStyle=ink;
- ctx.lineWidth=2;
- ctx.beginPath();
- ctx.arc(600,540,435,0,tau);
- ctx.stroke();
  for(const [x,y] of islands){
   ctx.beginPath();
-  ctx.arc(x,y,compact.matches?7.8:6,0,tau);
+  ctx.arc(x,y,compact.matches?7.6:6,0,tau);
+  ctx.strokeStyle=getComputedStyle(canvas).getPropertyValue('--npq-color-surface');
+  ctx.lineWidth=4;
+  ctx.stroke();
   ctx.fillStyle=light;
   ctx.fill();
-  ctx.strokeStyle=ink;
-  ctx.stroke();
  }
  ctx.restore();
 }
