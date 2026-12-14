@@ -26,22 +26,40 @@ try {
  await run('Network.enable');
  await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
  await run('Emulation.setDeviceMetricsOverride',{width:913,height:800,deviceScaleFactor:1,mobile:false});
- for(const fail of [false,true]){
+ for(const width of [390,768,913,1440]) for(const fail of [false,true]){
+  await run('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
   let timer;
   const paused=new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(Error('Career data gate timeout')),15000);events.set('Fetch.requestPaused',m=>{clearTimeout(timer);resolve(m.params.requestId)})});
   await run('Fetch.enable',{patterns:[{urlPattern:'*127.0.0.1:4174/data/careers.ko.json',requestStage:'Request'}]});
   await navigate('http://127.0.0.1:4174/careers');
   const requestId=await paused;
-  const initial=await evaluate(`(()=>{const list=document.querySelector('#list-view');return {spinner:!!document.querySelector('.careers-loading,.careers-loading-spinner'),listVisible:!list.hidden&&getComputedStyle(list).display!=='none',busy:list.getAttribute('aria-busy'),headline:!!document.querySelector('#hero-headline').textContent.trim(),countHidden:document.querySelector('.job-count').hidden,skeletonRows:document.querySelectorAll('#careers-skeleton .job-skeleton').length,skeletonVisible:!!document.querySelector('#careers-skeleton').getClientRects().length,decorative:document.querySelector('#careers-skeleton').getAttribute('aria-hidden')==='true',animation:getComputedStyle(document.querySelector('.skeleton-line'),'::after').animationName}})()`);
-  if(initial.spinner||!initial.listVisible||initial.busy!=='true'||!initial.headline||!initial.countHidden||initial.skeletonRows!==3||!initial.skeletonVisible||!initial.decorative||initial.animation!=='company-skeleton-shimmer')throw Error('Initial career shell/unknown-count regression');
+  const initial=await evaluate(`(()=>{const list=document.querySelector('#list-view');return {spinner:!!document.querySelector('.careers-loading,.careers-loading-spinner'),listVisible:!list.hidden&&getComputedStyle(list).display!=='none',busy:list.getAttribute('aria-busy'),headline:!!document.querySelector('#hero-headline').textContent.trim(),countHidden:document.querySelector('.job-count').hidden,skeletonRows:document.querySelectorAll('#careers-skeleton .job-skeleton').length,skeletonVisible:!!document.querySelector('#careers-skeleton .job-row')?.getClientRects().length,decorative:document.querySelector('#careers-skeleton').getAttribute('aria-hidden')==='true',animation:getComputedStyle(document.querySelector('.job-skeleton .job-title'),'::after').animationName}})()`);
+  if(initial.spinner||!initial.listVisible||initial.busy!=='true'||!initial.headline||!initial.countHidden||initial.skeletonRows!==JSON.parse(await readFile('data/careers.ko.json','utf8')).jobs.length||!initial.skeletonVisible||!initial.decorative||initial.animation!=='company-skeleton-shimmer')throw Error('Initial career shell/unknown-count regression');
   await run('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  if(await evaluate("getComputedStyle(document.querySelector('.skeleton-line'),'::after').animationName")!=='none')throw Error('Reduced motion skeleton regression');
+  if(await evaluate("getComputedStyle(document.querySelector('.job-skeleton .job-title'),'::after').animationName")!=='none')throw Error('Reduced motion skeleton regression');
   await run('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await evaluate('document.fonts.ready');
+  const geometryExpression = `(()=>[...document.querySelectorAll('#job-list .job-row')].map(row=>[row,...row.querySelectorAll('.job-title,.job-mission,.job-tech-tag,.meta-chip,.job-arrow')].map(n=>{const r=n.getBoundingClientRect();return {className:n.className.replace(' job-skeleton',''),x:r.x,y:r.y,width:r.width,height:r.height}})))()`;
+  const before = await evaluate(geometryExpression);
+  if(!fail && [390,1440].includes(width))await writeFile('/tmp/company-careers-loading-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
   await run(fail?'Fetch.failRequest':'Fetch.continueRequest',fail?{requestId,errorReason:'Failed'}:{requestId});
   await evaluate(`new Promise((resolve,reject)=>{const list=document.querySelector('#list-view');if(list.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Career completion timeout'))},10000);const o=new MutationObserver(()=>{if(list.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(list,{attributes:true,attributeFilter:['aria-busy']})})`);
-  const result=await evaluate(`({busy:document.querySelector('#list-view').getAttribute('aria-busy'),countHidden:document.querySelector('.job-count').hidden,filtersHidden:document.querySelector('.filters').hidden,skeletonHidden:document.querySelector('#careers-skeleton').hidden,error:document.querySelector('#hero-headline').textContent.includes('불러오지 못')})`);
+  const result=await evaluate(`({busy:document.querySelector('#list-view').getAttribute('aria-busy'),countHidden:document.querySelector('.job-count').hidden,filtersHidden:document.querySelector('.filters').hidden,skeletonHidden:!document.querySelector('#careers-skeleton'),error:document.querySelector('#hero-headline').textContent.includes('불러오지 못')})`);
   if(!result.skeletonHidden||result.busy!=='false'||result.countHidden!==fail||result.filtersHidden!==fail||result.error!==fail)throw Error('Career completion/error state regression');
-  probes.push({scenario:fail?'failed-data':'delayed-data',initial,result});
+  let geometry = null;
+  if (!fail) {
+    const after = await evaluate(geometryExpression);
+    if([390,1440].includes(width))await writeFile('/tmp/company-careers-loaded-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    const differences = [];
+    if (before.length !== after.length) differences.push('row count');
+    before.forEach((row,i)=>row.forEach((box,j)=>{
+      const next=after[i]?.[j];
+      if(!next || ['x','y','width','height'].some(key=>Math.abs(box[key]-next[key])>1)) differences.push({row:i,element:j,before:box,after:next});
+    }));
+    geometry={rows:before.length,elements:before.reduce((n,row)=>n+row.length,0),differences};
+    if(differences.length)throw Error('Loading/content geometry mismatch '+width+' '+JSON.stringify(differences.slice(0,3)));
+  }
+  probes.push({scenario:fail?'failed-data':'delayed-data',width,initial,result,geometry});
   await run('Fetch.disable');events.delete('Fetch.requestPaused');
  }
  await writeFile('/tmp/company-careers-skeleton-local.json',JSON.stringify(probes,null,2)+'\n');console.log(JSON.stringify(probes));
@@ -49,7 +67,7 @@ try {
  await navigate('http://127.0.0.1:4174/careers');
  await evaluate(`new Promise((resolve,reject)=>{const n=document.querySelector('#list-view');if(n.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Completion timeout'))},10000);const o=new MutationObserver(()=>{if(n.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(n,{attributes:true})})`);
  await evaluate(`(()=>{const search=document.querySelector('#search-input');search.value='NPQ_NO_MATCH_20261214';search.dispatchEvent(new Event('input',{bubbles:true}))})()`);
- const empty=await evaluate(`({ok:!document.querySelector('#empty-state').hidden&&document.querySelector('#list-view').getAttribute('aria-busy')==='false'&&document.querySelector('#careers-skeleton').hidden})`);
+ const empty=await evaluate(`({ok:!document.querySelector('#empty-state').hidden&&document.querySelector('#list-view').getAttribute('aria-busy')==='false'&&!document.querySelector('#careers-skeleton')})`);
  if(!empty.ok)throw Error('Actual filtered empty state regression');probes.push({scenario:'filtered-empty',...empty});
  await writeFile('/tmp/company-careers-skeleton-local.json',JSON.stringify(probes,null,2)+'\n');
  const styles=[];
@@ -66,4 +84,4 @@ try {
   }
  }
  await writeFile('/tmp/company-research-careers-rhythm-local.json',JSON.stringify(styles,null,2)+'\n');console.log(JSON.stringify(styles));
-}finally{await run('Fetch.disable');await run('Network.setBlockedURLs',{urls:[]});await run('Emulation.setEmulatedMedia',{features:[]});await run('Emulation.clearDeviceMetricsOverride');ws.close()}
+}finally{await run('Fetch.disable');await run('Network.setBlockedURLs',{urls:[]});await run('Emulation.setEmulatedMedia',{features:[]});await run('Emulation.clearDeviceMetricsOverride');await run('Page.navigate',{url:'https://company-dev.netmelonai.com/'});ws.close()}

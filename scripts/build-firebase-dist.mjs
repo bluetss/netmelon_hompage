@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
-import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements } from './company-layout.mjs';
+import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
 import {companyStagingRobots} from './company-staging-robots.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -233,7 +233,15 @@ for (const relativePath of htmlFiles) {
   }
   const contract=contracts.pages.get(relativePath);
   if(!contract&&!/^(google|naver)[\w-]+\.html$/.test(relativePath))throw Error(`Page contract missing: ${relativePath}`);
-  const page = composeCompanyPage(await readFile(target, 'utf8'), relativePath, publishedFiles, contract);
+  let pageSource = await readFile(target, 'utf8');
+  if (relativePath === 'careers.html') {
+    // Build-owned public snapshot supplies geometry, never a successful live result.
+    const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data/careers.ko.json'), 'utf8'));
+    const fields = ['id','slug','status','title','mission','team','employmentType','techStack','requiredStack','toolStack','preferredStack','experienceTags','technicalChallenges'];
+    const seed = serializeLayoutSeed({...snapshot,jobs:(snapshot.jobs || []).map(job => Object.fromEntries(fields.filter(key => key in job).map(key => [key,job[key]])))});
+    pageSource = pageSource.replace('</head>', `<script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
+  }
+  const page = composeCompanyPage(pageSource, relativePath, publishedFiles, contract);
   await writeFile(target, page.html, 'utf8');
   layoutPages.push({...page, html: undefined, contract});
 }

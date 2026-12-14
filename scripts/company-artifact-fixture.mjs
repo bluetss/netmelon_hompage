@@ -14,13 +14,20 @@ export function artifactPath(url,root=path.resolve('dist')) {
 export async function installArtifactFixture(run,events) {
   const root=path.resolve('dist');
   await run('Network.enable');
-  await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
-  const receipt={kind:'local-build-network-fixture',origin:'https://company-dev.netmelonai.com',requests:0,limit:2500,failures:[]};
+  await run('Network.setBlockedURLs',{urls:['https://company-dev.netmelonai.com/cdn-cgi/rum*','*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
+  const receipt={kind:'local-build-network-fixture',origin:'https://company-dev.netmelonai.com',requests:0,limit:2500,blockedTelemetry:0,failures:[]};
   const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.ttf':'font/ttf'};
   events.set('Fetch.requestPaused',message=>{
     const {requestId,request}=message.params;
     void(async()=>{
-      if(!['GET','HEAD'].includes(request.method))throw Error('Fixture blocks method '+request.method);
+      // Fetch interception can observe an already queued CDN beacon before
+      // Network.setBlockedURLs. Block this exact telemetry path without sending it.
+      if(request.method==='POST' && new URL(request.url).pathname==='/cdn-cgi/rum') {
+        receipt.blockedTelemetry++;
+        await run('Fetch.failRequest',{requestId,errorReason:'BlockedByClient'});
+        return;
+      }
+      if(!['GET','HEAD'].includes(request.method))throw Error('Fixture blocks method '+request.method+' '+new URL(request.url).pathname);
       if(++receipt.requests>receipt.limit)throw Error('Artifact fixture request bound exceeded');
       let file=artifactPath(request.url,root),status=200;
       try {

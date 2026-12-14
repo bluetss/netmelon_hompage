@@ -68,3 +68,11 @@ test('JSON document roles survive runtime replacement without changing publisher
   assert.match(compiled,/<h2 id="article-1" data-company-component="item-title">/);
   assert.match(compiled,/<h3 data-company-component="item-title">/);
 });
+
+test('inert layout seed preserves publisher text without creating executable markup',async()=>{
+  const {serializeLayoutSeed}=await import('./company-layout.mjs');
+  const value={title:'</script><script>alert(1)</script>',mission:'a < b & c',locale:'한국어'};
+  const encoded=serializeLayoutSeed(value);
+  assert.ok(!encoded.includes('<'));
+  assert.deepEqual(JSON.parse(encoded),value);
+});

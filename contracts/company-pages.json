@@ -9,7 +9,10 @@
     "action-group",
     "content-item",
     "item-list",
-    "data-table"
+    "data-table",
+    "intro",
+    "eyebrow",
+    "lead"
   ],
   "pages": [
     {

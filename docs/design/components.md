@@ -6,6 +6,9 @@
 | --- | --- | --- |
 | section-title | 동급 페이지·절 제목 | headline-large, 좁은 폭 headline-small |
 | item-title | 값·논문·공고·폼 내부 제목 | title-large, h2/h3와 무관 |
+| intro | 페이지 도입부 묶음 | 기존 정렬·배치 유지 |
+| eyebrow | 짧은 분류·도입 라벨 | label-large, on-primary-container |
+| lead | 제목 아래 도입 설명 | body-large, muted, 최대 65ch |
 | body | 설명·목록 본문 | body-large |
 | meta | 연도·짧은 분류 | body-small |
 | action-group | 액션 묶음 | flex wrap, 48px 최소 버튼, 기존 primary/secondary |
@@ -21,10 +24,18 @@
 
 | 상태 | 채용 | 빌드 시 제공되는 콘텐츠 |
 | --- | --- | --- |
-| loading | 목록 영역만 장식용 skeleton 3개, aria-busy true; 실제 개수로 해석하지 않음 | 없음 |
+| loading | 실제 job-list 안에서 동일 createJobRow 렌더러로 빌드 공개 스냅샷을 마스킹; aria-busy true, inert/aria-hidden, 필터는 동일 위치에 inert 상태로 표시하고 개수 영역 공간 유지; 실제 최신 개수로 해석하지 않음 | 없음 |
 | success | 실제 목록·개수 표시, skeleton 제거 | 즉시 본문 |
 | empty | 실제 데이터 로드 후 필터 결과 0건 | 원본의 실제 빈 상태 |
 | error | 오류 안내, skeleton·미확인 개수 숨김; 0건으로 위장하지 않음 | 빌드 실패를 배포하지 않음 |
 | cancelled | 페이지를 떠나면 해당 문서 수명 종료; 재진입은 새 단발 로드 | 취소할 네트워크 동작 없음 |
 
 `npm run check:layout && npm run catalog:company` 이후 `/__design/ko`, `/__design/en`에서 실제 CSS와 상태 예시를 확인한다. 전시장은 로컬 검증 산출물이고 Hosting 빌드에 포함되지 않는다. fixture는 실제 채용 데이터·성공 결과가 아니다.
+
+## 2026-12-14 시각 공통화
+
+레이아웃과 카드 전환, 문구, 목적지와 입력 계약은 유지한다. 공통 카드의 약한 민트 기하학 배경, 제목의 균형 줄바꿈, 설명의 읽기 폭, label/lead 역할 및 버튼·목록 hover/focus/pressed를 공통 소스로 관리한다. 역할은 HTML 생성 계약에 포함한다. App 생성 CSS를 편집하지 않고 company 의미 별칭을 소비한다.
+
+채용 대기는 별도 목록이나 막대 전용 DOM이 아니다. 빌드 시 이미 공개되는 careers.ko.json을 seed로 넣고 실제 createJobRow와 동일한 공개/미리보기 순서를 사용한다. 글자를 transparent 처리해 실제 제목·설명·태그의 줄바꿈과 공간을 유지한다. 최신 CMS 내용이 스냅샷과 달라진 경우 콘텐츠 길이·개수 변경 자체는 가능하며 이를 동일 크기로 보장하지 않는다. 응답 후 정상 데이터만 성공으로 표시하고 실패·빈 결과를 구분한다. 영문 채용은 기존 빌드 시 제공 구조를 유지해 불필요한 대기 상태를 만들지 않는다.
+
+검증: 지연/실패 응답, reduced motion, 실제 필터 빈 결과, 390/768/913/1440px에서 동일 데이터의 전체 row 및 title/mission/tag/meta/arrow 좌표를 1px 허용오차로 비교한다. 최신 원격 CMS 동등성이나 live 배포 검증과 구분한다.
