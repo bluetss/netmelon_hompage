@@ -1,4 +1,4 @@
-import {gallery} from './company-screen-gallery.mjs';
+import {screenshots,demos} from './company-screen-gallery.mjs';
 // Two responses with the same syllable envelope and a slight phase shift.
 // Decorative only. No microphone, playback controls or sampled voice data.
 function voice(width, count, height) {
@@ -18,7 +18,7 @@ function voice(width, count, height) {
  return `<svg viewBox="0 0 ${width} ${height}" fill="none" stroke-linecap="round" stroke-width="${width/count*.53}">${tracks}</svg>`;
 }
 
-function homeDirection(html,screen){
+function homeDirection(html,screen,lang){
  const art=`<div class="voice" aria-hidden="true">
   ${voice(1080,123,340)}${voice(360,61,216)}
   <span lang="ko">말</span><span lang="en">Aa</span><span lang="ja">あ</span>
@@ -26,19 +26,20 @@ function homeDirection(html,screen){
  const lead=/(<p class="overview-copy"[^>]*>[\s\S]*?<\/p>)/;
  const actions=/(<div class="product-entry-buttons"[^>]*>[\s\S]*?<\/div>\s*<\/div>)/;
  if(!lead.test(html)||!actions.test(html))throw Error('Expected home introduction and app actions');
- return html.replace(lead,'$1'+art).replace(actions,
-  '$1<figure class="voice-product"><div aria-hidden="true">'+voice(720,81,360)+'</div>'+screen+'</figure>');
+ const product='/__design/direction/'+lang+'-product-refined';
+ return html.replace(/href="(?:\/en)?\/products\/naepopquiz"/g,'href="'+product+'"').replace(lead,'$1'+art).replace(actions,
+  '$1<figure class="voice-product">'+screen+'</figure>');
 }
 
 export function directionArtwork(html,name,lang){
  if(name==='company')return html;
+ if(name==='home')return homeDirection(html,screenshots(lang),lang);
  const script='<script defer src="/__design/direction/gallery.js"></script>';
  const page=html.replace('</head>',script+'</head>');
- if(name==='home')return homeDirection(page,gallery(lang,'feed'));
  let i=0;
  const result=page.replace(/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/g,()=>{
-  const active=i++===0?'shadow':'studio';
-  return '<div class="product-card-media direction-product-media">'+gallery(lang,active)+'</div>';
+  const keys=i++===0?['feed','shadow']:['studio','agent'];
+  return '<div class="product-card-media direction-product-media">'+demos(lang,keys)+'</div>';
  });
  if(i!==2)throw Error('Product artwork did not bind both cards');
  return result;

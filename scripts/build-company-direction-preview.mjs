@@ -1,4 +1,4 @@
-import {screens,clips} from './company-screen-gallery.mjs';
+import {screens} from './company-screen-gallery.mjs';
 // Explicit local review artifact only; never add to the Hosting build pipeline.
 import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
 import {directionArtwork} from './company-direction-art.mjs';
@@ -8,7 +8,7 @@ const media='docs/design/previews/media/ko';
 await mkdir(out+'/media/ko',{recursive:true});
 await copyFile('docs/design/previews/gallery.js',out+'/gallery.js');
 for(const key of Object.keys(screens)){
- for(const ext of clips.has(key)?['webp','mp4']:['webp']){
+ for(const ext of ['webp','mp4']){
   await copyFile(media+'/'+key+'.'+ext,out+'/media/ko/'+key+'.'+ext);
  }
 }

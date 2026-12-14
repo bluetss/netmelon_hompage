@@ -1,46 +1,42 @@
-for(const gallery of document.querySelectorAll('.app-gallery')){
- function restore(frame){
-  frame.querySelector('video')?.remove();
-  frame.querySelector('img').hidden=false;
-  const play=frame.querySelector('.play-scene');
-  if(play)play.hidden=false;
- }
- gallery.addEventListener('click',event=>{
-  const play=event.target.closest('[data-clip]');
-  if(play){
-   const frame=play.closest('[data-frame]');
-   const poster=frame.querySelector('img');
-   const video=document.createElement('video');
-   video.controls=video.playsInline=video.muted=true;
-   video.preload='none';
-   video.poster=poster.src;
-   video.setAttribute('aria-label',poster.alt);
-   video.src=play.dataset.clip;
-   poster.hidden=play.hidden=true;
-   poster.after(video);
-   video.addEventListener('ended',()=>{restore(frame);play.focus({preventScroll:true})});
-   video.play().catch(()=>{
-    if(!video.isConnected)return;
-    restore(frame);
-    play.textContent=document.documentElement.lang.startsWith('ko')?'영상 다시 시도':'Retry video';
-   });
-   return;
-  }
-  const button=event.target.closest('[data-scene]');
-  if(!button||button.getAttribute('aria-pressed')==='true')return;
-  for(const item of gallery.querySelectorAll('[data-scene]')){
-   item.setAttribute('aria-pressed',String(button===item));
-  }
-  for(const frame of gallery.querySelectorAll('[data-frame]')){
-   frame.hidden=frame.dataset.frame!==button.dataset.scene;
-   if(frame.hidden)restore(frame);
-   else {
-    const img=frame.querySelector('img');
-    if(img.dataset.poster){
-     img.src=img.dataset.poster;
-     delete img.dataset.poster;
-    }
-   }
-  }
+// One silent sequence per visible card. Without JS, the posters remain visible.
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const pairs=[...document.querySelectorAll('.demo-pair')];
+const visible=new Set();
+const failed=new WeakSet();
+let current=null;
+function update(){
+ const pair=pairs.filter(item=>visible.has(item)).at(-1);
+ const next=pair&&!motion.matches&&!document.hidden
+  ? [...pair.querySelectorAll('video')].find(v=>!v.ended&&!failed.has(v))
+  : null;
+ if(current===next)return;
+ current?.pause();
+ current=next;
+ if(!next)return;
+ next.muted=true;
+ if(!next.hasAttribute('src'))next.src=next.dataset.src;
+ next.play().catch(error=>{
+  if(current!==next||error.name==='AbortError')return;
+  failed.add(next);
+  next.removeAttribute('src');
+  next.load();
+  update();
  });
 }
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.intersectionRatio>=.45)visible.add(entry.target);
+  else visible.delete(entry.target);
+ }
+ update();
+},{threshold:[0,.45]});
+for(const pair of pairs){
+ for(const video of pair.querySelectorAll('video')){
+  video.addEventListener('playing',()=>video.setAttribute('data-playing',''));
+  video.addEventListener('pause',()=>video.removeAttribute('data-playing'));
+  video.addEventListener('ended',update);
+ }
+ observer.observe(pair);
+}
+motion.addEventListener('change',update);
+document.addEventListener('visibilitychange',update);
