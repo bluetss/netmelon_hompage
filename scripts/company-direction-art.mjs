@@ -1,4 +1,4 @@
-import {screenshots,demos} from './company-screen-gallery.mjs';
+import {screenshots,demo,featureCard} from './company-screen-gallery.mjs';
 // Two responses with the same syllable envelope and a slight phase shift.
 // Decorative only. No microphone, playback controls or sampled voice data.
 function voice(width, count, height) {
@@ -36,11 +36,16 @@ export function directionArtwork(html,name,lang){
  if(name==='home')return homeDirection(html,screenshots(lang),lang);
  const script='<script defer src="/__design/direction/gallery.js"></script>';
  const page=html.replace('</head>',script+'</head>');
- let i=0;
- const result=page.replace(/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/g,()=>{
-  const keys=i++===0?['feed','shadow']:['studio','agent'];
-  return '<div class="product-card-media direction-product-media">'+demos(lang,keys)+'</div>';
- });
- if(i!==2)throw Error('Product artwork did not bind both cards');
+ const slot=/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/;
+ let result=page;
+ for(const [id,key,after] of [['app','shadow','feed'],['studio','studio','agent']]){
+  const start=result.indexOf('id="naepopquiz-'+id+'"');
+  const tag=id==='app'?'</article>':'</section>';
+  const end=result.indexOf(tag,start);
+  const card=result.slice(start,end);
+  if(start<0||end<0||!slot.test(card))throw Error('Product media slot missing: '+id);
+  result=result.slice(0,start)+card.replace(slot,demo(lang,key))+tag+
+   featureCard(lang,after)+result.slice(end+tag.length);
+ }
  return result;
 }

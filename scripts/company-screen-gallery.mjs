@@ -11,9 +11,29 @@ export function screenshots(lang){
   `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
  ).join('');
 }
-export function demos(lang,keys){
- const videos=keys.map(key=>
-  `<video muted playsinline preload="none" width="432" height="936" poster="${base+key}.webp" data-src="${base+key}.mp4" aria-label="${screens[key][Number(lang==='en')]}"></video>`
- ).join('');
- return '<div class="demo-pair">'+videos+'</div>';
+export function demo(lang,key){
+ const label=screens[key][Number(lang==='en')];
+ return `<div class="product-card-media direction-product-media"><div class="product-demo"><video muted playsinline preload="none" width="432" height="936" poster="${base+key}.webp" data-src="${base+key}.mp4" aria-label="${label}"></video></div></div>`;
+}
+const copy={
+ feed:{
+  ko:['SNS처럼, 훈련 콘텐츠를 바로 발견하세요','홈피드를 둘러보다 마음에 드는 대화를 고르세요. 듣고 따라 말하는 훈련을 바로 시작할 수 있어요.'],
+  en:['Discover new ways to practice in your feed','Scroll through conversations, pick one that interests you and start shadowing right away.']
+ },
+ agent:{
+  ko:['훈련 에이전트와 함께 훈련 계획을 세워보세요','어떤 상황에서 무슨 말을 하고 싶은지 알려주세요. 내 목표에 맞는 대화를 준비하고, 훈련 진행 상황을 확인할 수 있어요.'],
+  en:['Plan your practice with the training agent','Describe the situation and what you want to say. Prepare a conversation for your goal and track your progress.']
+ }
+};
+export function featureCard(lang,key){
+ const [heading,description]=copy[key][lang];
+ return `<section class="story-section product-overview stack-card" id="naepopquiz-${key}" aria-labelledby="${key}-heading" data-company-card data-company-component="content-item">
+  <div class="story-content product-card-content">
+   <div class="product-card-copy">
+    <h2 id="${key}-heading" data-company-component="section-title">${heading}</h2>
+    <p data-company-component="body">${description}</p>
+   </div>
+   ${demo(lang,key)}
+  </div>
+ </section>`;
 }
