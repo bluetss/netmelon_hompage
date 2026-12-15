@@ -17,7 +17,7 @@ export async function installArtifactFixture(run,events,{researchResponse,histor
   await run('Network.enable');
   await run('Network.setBlockedURLs',{urls:['https://company-dev.netmelonai.com/cdn-cgi/rum*','*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
   const receipt={kind:'local-build-network-fixture',origin:'https://company-dev.netmelonai.com',requests:0,limit:2500,blockedTelemetry:0,failures:[]};
-  const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.ttf':'font/ttf'};
+  const types={'.mp4':'video/mp4','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.ttf':'font/ttf'};
   events.set('Fetch.requestPaused',message=>{
     const {requestId,request}=message.params;
     void(async()=>{

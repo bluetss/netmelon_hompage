@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {technologies} from './company-technologies.mjs';
 import {addHeaderInstall} from './product-entry-actions.mjs';
 import {prepareDesign,composeDesign} from './company-staging-design.mjs';
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
@@ -262,7 +263,7 @@ for (const relativePath of htmlFiles) {
     const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data/careers.ko.json'), 'utf8'));
     const fields = ['id','slug','status','title','mission','team','employmentType','techStack','requiredStack','toolStack','preferredStack','experienceTags','technicalChallenges'];
     const seed = serializeLayoutSeed({...snapshot,jobs:(snapshot.jobs || []).map(job => Object.fromEntries(fields.filter(key => key in job).map(key => [key,job[key]])))});
-    pageSource = pageSource.replace('</head>', `<script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
+    pageSource = pageSource.replace('</head>', `<script type="application/json" id="company-technology">${JSON.stringify(technologies("ko"))}</script><script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
   }
   const page = composeCompanyPage(pageSource, relativePath, publishedFiles, contract);
   if (contract?.pageType==='company') {
@@ -293,6 +294,7 @@ await writeFile(
 
 if (!comparison) await prepareDesign(ROOT,DIST);
 const assetOptimization = await optimizeSiteAssets(DIST, htmlFiles);
+await copyFile('images/language-flags/LICENSE.txt');
 // Hosting serves the root 404 for every unknown path. Reuse the already optimized
 // English shell in place, preserving the missing URL and its real HTTP 404 status.
 const englishError = await readFile(path.join(DIST, 'en/404.html'), 'utf8');

@@ -1,8 +1,10 @@
+import {languageList} from './company-languages.mjs';
 // The captured app language is Korean for both site locales.
 export const screens = {
  feed:['홈피드','Home feed'],
  shadow:['쉐도잉','Shadowing'],
  studio:['스튜디오','Studio'],
+ languages:['언어 선택','Language selection'],
  agent:['훈련 에이전트','Training agent']
 };
 const base='/__design/direction/media/ko/';
@@ -10,7 +12,7 @@ function deviceFrame(key,media){
  return `<span class="device-frame" data-screen="${key}"><span class="device-rim">${media}</span></span>`;
 }
 export function screenshots(lang){
- return Object.entries(screens).map(([key,labels])=>deviceFrame(key,
+ return Object.entries(screens).filter(([key])=>key!=='languages').map(([key,labels])=>deviceFrame(key,
   `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
  )).join('');
 }
@@ -20,6 +22,10 @@ export function demo(lang,key){
  return `<div class="product-card-media direction-product-media"><div class="product-demo">${deviceFrame(key,video)}</div></div>`;
 }
 const copy={
+ languages:{
+  ko:['어떤 언어로 말해 볼까요?','훈련 언어를 고르고 문장의 뜻은 익숙한 언어로 확인하세요.'],
+  en:['Choose your languages','Choose a language to practice and another for translations.']
+ },
  feed:{
   ko:['SNS처럼, 훈련 콘텐츠를 바로 발견하세요','홈피드를 둘러보다 마음에 드는 대화를 고르세요. 듣고 따라 말하는 훈련을 바로 시작할 수 있어요.'],
   en:['Discover new ways to practice in your feed','Scroll through conversations, pick one that interests you and start shadowing right away.']
@@ -36,6 +42,7 @@ export function featureCard(lang,key){
    <div class="product-card-copy">
     <h2 id="${key}-heading" data-company-component="section-title">${heading}</h2>
     <p data-company-component="body">${description}</p>
+    ${key==='languages'?languageList(lang):''}
    </div>
    ${demo(lang,key)}
   </div>

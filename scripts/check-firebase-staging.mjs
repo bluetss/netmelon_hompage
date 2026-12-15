@@ -131,10 +131,10 @@ for(const prefix of ['', 'en/']) {
   const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
   assert(product.includes('<main data-product-study="a" '), 'Missing fixed product presentation');
-  assert((product.match(/<video muted playsinline/g)||[]).length===4, 'Expected four inline product demos');
+  assert((product.match(/<video muted playsinline/g)||[]).length===5, 'Expected five inline product demos');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
-  for(const key of ['feed','shadow','studio','agent']) {
-    assert(home.includes('data-screen="'+key+'"'), 'Missing home screenshot: '+key);
+  for(const key of ['feed','shadow','studio','agent','languages']) {
+    if(key!=='languages')assert(home.includes('data-screen="'+key+'"'), 'Missing home screenshot: '+key);
     for(const ext of ['webp','mp4']){
       const media='media/ko/'+key+'.'+ext;
       assert(files.includes(media) && product.includes('/'+media), 'Missing product media: '+media);

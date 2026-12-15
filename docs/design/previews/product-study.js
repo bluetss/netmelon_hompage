@@ -5,6 +5,7 @@
   const list = variant === 'c';
   const track = document.createElement('div');
   track.className = 'demo-track';
+  track.style.setProperty('--demo-travel',String(cards.length-1));
   const stage = document.createElement('div');
   stage.className = 'demo-stage';
   const text = document.createElement('div');

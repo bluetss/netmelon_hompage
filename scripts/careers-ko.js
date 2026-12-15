@@ -86,50 +86,7 @@
         .map((item) => String(item || "").trim().match(/^Primary\s*·\s*([a-z0-9]+(?:-[a-z0-9]+)*)\b/)?.[1] || "")
         .filter(Boolean);
 
-      const DEFAULT_TECHNOLOGY = [
-        {
-          category: "Mobile App",
-          description: "내팝퀴즈 앱과 쉐도잉 훈련 경험을 구현합니다.",
-          items: ["Flutter", "Dart", "Swift", "Kotlin"],
-          order: 1,
-        },
-        {
-          category: "Web Studio",
-          description: "콘텐츠 제작과 운영을 위한 내부 웹 도구를 관리합니다.",
-          items: ["React", "TypeScript", "Vite", "Firebase"],
-          order: 2,
-        },
-        {
-          category: "Backend",
-          description: "콘텐츠 생성, 퀴즈 생성, 인증 연동, API 요청 처리를 담당합니다.",
-          items: ["Python", "Flask", "REST API"],
-          order: 3,
-        },
-        {
-          category: "Data",
-          description: "단어, 뜻, 문장, 대화, 사용자 훈련 데이터를 구조화합니다.",
-          items: ["PostgreSQL", "Cloud SQL", "Firestore"],
-          order: 4,
-        },
-        {
-          category: "Cloud & Storage",
-          description: "앱과 콘텐츠 운영에 필요한 클라우드, 저장소, 배포 흐름을 관리합니다.",
-          items: ["Google Cloud Run", "Firebase Storage", "Docker"],
-          order: 5,
-        },
-        {
-          category: "AI & Content",
-          description: "고품질 대화 콘텐츠 생성과 검수 흐름을 제품에 연결합니다.",
-          items: ["OpenAI API", "LLM", "Google ML Kit"],
-          order: 6,
-        },
-        {
-          category: "Quality & Operations",
-          description: "앱 안정성, 배포, 오류 추적, 협업 흐름을 관리합니다.",
-          items: ["Firebase Crashlytics", "Firebase Analytics", "GitHub", "Figma"],
-          order: 7,
-        },
-      ];
+      const DEFAULT_TECHNOLOGY = JSON.parse(document.getElementById('company-technology')?.textContent || '[]');
 
       const renderListItems = (el, items) => {
         el.innerHTML = "";
@@ -247,7 +204,9 @@
       };
 
       const renderTechnologyGroups = (groups) => {
-        const normalized = normalizeTechStackGroups(groups);
+        const published = normalizeTechStackGroups(groups);
+        const normalized = [...published, ...DEFAULT_TECHNOLOGY.filter(area =>
+          !published.some(group => group.category === area.category))];
         if (!technologySection || !technologyGrid) return;
 
         technologyGrid.innerHTML = "";

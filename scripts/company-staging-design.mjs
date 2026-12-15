@@ -33,7 +33,7 @@ export function composeDesign(page) {
   if(page.route===prefix+'products/naepopquiz.html'){
     page.html=directionArtwork(page.html,'product',lang)
       .replace('<main ', '<main data-product-study="a" ');
-    page.cards+=2;
+    page.cards+=3;
   }
   if(page.html.includes('id="app-install-dialog"'))
     page.html=page.html.replace('</head>','<script type="module" src="/scripts/install-sheet.mjs"></script></head>');

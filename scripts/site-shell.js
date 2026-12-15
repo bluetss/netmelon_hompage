@@ -113,3 +113,16 @@
     }
   });
 })();
+
+// Bind on the document so a sticky product chapter can move its controls.
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.language-open'))return;
+  const dialog=document.getElementById('language-options');
+  if(!dialog)return;
+  document.body.append(dialog);
+  for(const image of dialog.querySelectorAll('img[data-src]')){
+    image.src=image.dataset.src;
+    delete image.dataset.src;
+  }
+  dialog.showModal();
+});
