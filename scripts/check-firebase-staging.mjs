@@ -133,12 +133,8 @@ for(const prefix of ['', 'en/']) {
   assert(product.includes('<main data-product-study="a" '), 'Missing fixed product presentation');
   assert((product.match(/<video muted playsinline/g)||[]).length===5, 'Expected five inline product demos');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
-  const covers=[...product.matchAll(/class="record-sleeve [^"]+"><img src="\/([^"]+)"/g)].map(m=>m[1]);
-  const art=covers[0];
-  assert(covers.length===4 && new Set(covers).size===1 && files.includes(art) && !home.includes('/'+art),'Opening product artwork');
-  const sheet=await readFile(path.join(DIST,art));
-  assert(sheet.equals(await readFile(path.join(DIST,'media/ko/places.webp'))),'Unexpected cover sheet');
-  assert(sheet.length<300000,'Product artwork exceeds budget');
+  assert(product.includes('class="playback-art"') && !product.includes('record-sleeve') &&
+    !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');
   for(const key of ['feed','shadow','studio','agent','languages']) {
     if(key!=='languages')assert(home.includes('data-screen="'+key+'"'), 'Missing home screenshot: '+key);
     for(const ext of ['webp','mp4']){

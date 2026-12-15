@@ -16,39 +16,47 @@
   const opening = videos[0];
   const canvas = device.querySelector('.playback-art canvas');
   const ctx = canvas?.getContext('2d');
-  // Same tapered speech fibres and golden-angle sampling as particles.js.
-  // Each side carries a travelling pulse, with depth shown by opacity and size.
+  // Home speech fibres, with four beats per bar and an outgoing accent.
   let lastPaint = 0;
+  let palette;
+  function refreshPalette() {
+    if (!ctx) return;
+    const style = getComputedStyle(canvas);
+    palette = ['--particle-body','--particle-edge'].map(key=>style.getPropertyValue(key).trim());
+    drawVoice(lastPaint);
+  }
   function drawVoice(seconds) {
     if (!ctx) return;
     lastPaint = seconds;
     ctx.setTransform(2,0,0,2,0,0);
-    ctx.clearRect(0,0,610,180);
+    ctx.clearRect(0,0,610,220);
+    const beat = seconds*108/60;
+    const tau = 2*Math.PI;
     for (const side of [-1,1]) {
-      const origin = side<0 ? 0 : 610;
-      const colour = ctx.createLinearGradient(origin,0,origin-side*185,0);
-      colour.addColorStop(0,'#3989ef');
-      colour.addColorStop(.52,'#0cbaaf');
-      colour.addColorStop(1,'#39ddc3');
-      ctx.fillStyle = colour;
       const count = 1800;
       for (let i=0;i<count;i++) {
         const u = i/(count-1);
-        const phase = Math.PI*2*u;
+        const phase = tau*u;
         const strand = (i%41)/40-.5;
-        const angle = i*2.39996323 + seconds*1.8;
+        const angle = i*2.39996323 + beat*1.2;
+        const time = beat-u*.72;
+        const accent = (.5+.5*Math.cos(tau*time))**4;
+        const pulse = accent*(.72+.28*Math.cos(tau*time/4));
         const envelope = Math.sin(Math.PI*u)**.85;
-        const wave = phase*1.32 + side*seconds*2.7 + strand*.92;
+        const wave = phase*1.32 - beat*Math.PI/2 + strand*.92 + side*.24;
         const light = .5+.5*Math.cos(wave+strand*5+angle);
-        const x = origin-side*(235*u+4*envelope*Math.cos(angle));
-        const y = 90+envelope*(43*Math.sin(wave)+33*strand+10*Math.sin(angle));
-        const radius = .55+light*.96;
-        ctx.globalAlpha = (.35+.63*light)*envelope;
+        const x = 305+side*(70+235*u+4*envelope*Math.cos(angle));
+        const y = 110+envelope*((44+26*pulse)*Math.sin(wave)+
+          8*Math.sin(2*wave)+strand*(32+10*pulse)+9*Math.sin(angle));
+        const radius = .55+light*.96+.23*pulse;
+        ctx.globalAlpha = (.44+.52*light)*(1-u**5);
+        ctx.fillStyle = palette[Number(light>.86)];
         ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
       }
     }
   }
-  drawVoice(0);
+  refreshPalette();
+  new MutationObserver(refreshPalette).observe(document.documentElement,{attributeFilter:['data-theme']});
   let frame;
   function paintFrame(_, {mediaTime}) {
     frame = undefined;

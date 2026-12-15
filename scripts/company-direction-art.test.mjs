@@ -20,7 +20,7 @@ for(const lang of ['ko','en']){
   const result=directionArtwork(cards,'product',lang);
   assert.equal(result.match(/class="playback-art"/g).length,1);
   assert.equal(result.match(/<canvas /g).length,1);
-  assert.deepEqual([...result.matchAll(/class="record-sleeve (\w+)"/g)].map(m=>m[1]),['coffee','rail','ferry','interview']);
+  assert.doesNotMatch(result,/record-sleeve|places\.webp/);
   assert.ok(result.indexOf('class="playback-art"')<result.indexOf('data-screen="shadow"'));
   assert.equal(result.match(/class="product-demo"/g).length,5);
   assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);

@@ -16,14 +16,9 @@ export function screenshots(lang){
   `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
  )).join('');
 }
-// One image sheet for both locales. The waves illustrate speech, not microphone input.
+// Silent visualisation driven by the opening video.
 function playbackArt(){
- const cover=(place)=>`<span class="record-sleeve ${place}"><img src="${base}places.webp" width="768" height="768" alt="" decoding="async"></span>`;
- return `<div class="playback-art" aria-hidden="true">
-  <canvas width="1220" height="360"></canvas>
-  <span class="record-pair morning">${cover('coffee')}${cover('rail')}</span>
-  <span class="record-pair evening">${cover('ferry')}${cover('interview')}</span>
- </div>`;
+ return '<div class="playback-art" aria-hidden="true"><canvas width="1220" height="440"></canvas></div>';
 }
 export function demo(lang,key){
  const label=screens[key][Number(lang==='en')];
