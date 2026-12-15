@@ -154,3 +154,46 @@ html:has(#language-options[open]) {overflow:hidden}
  .training-languages .language-regions img {width:15px;height:11px}
  .training-languages .language-regions img+img {margin-inline-start:-5px}
 }
+
+/* The phone is shared across steps. Keep the artwork out of layout. */
+.playback-art {display:none}
+.demo-stage[data-company-step="0"] .product-demo {position:relative}
+.demo-stage[data-company-step="0"] .playback-art {
+ display:block;position:absolute;pointer-events:none;color:var(--npq-color-primary);
+ width:min(214%,44vw,620px);height:auto;max-width:none;left:50%;top:50%;
+ transform:translate(-50%,-50%)
+}
+@media(max-width:700px){
+ .demo-stage[data-company-step="0"] .playback-art {width:min(218%,91vw)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .playback-art .playback-cover {animation:cover-arrive .72s cubic-bezier(.2,.85,.25,1.24) both}
+ .playback-art .voyage {animation-delay:.16s;--arrival:-50px}
+ .playback-art .beat-bar {
+  transform-origin:center;transform-box:fill-box;
+  animation:playback-beat .64s ease-in-out calc(var(--beat)*60ms) 6
+ }
+ @keyframes cover-arrive {
+  from {opacity:0;transform:translateX(var(--arrival,50px)) scale(.76)}
+  to {opacity:1;transform:none}
+ }
+ @keyframes playback-beat {
+  0%,100% {transform:scaleY(1)}
+  30% {transform:scaleY(1.45)}
+  65% {transform:scaleY(.52)}
+ }
+}
+@media(min-width:701px) and (max-aspect-ratio:5/4){
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .product-demo {
+  width:min(29vw,34svh,330px)
+ }
+}
+@media(max-width:700px) and (max-height:760px){
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .product-card-copy:not(.selected) {display:none}
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .demo-text h1 {
+  font-size:clamp(22px,6.7vw,32px)
+ }
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .product-card-copy {
+  gap:var(--company-space-sm)
+ }
+}

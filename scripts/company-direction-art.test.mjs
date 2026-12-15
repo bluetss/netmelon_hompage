@@ -18,11 +18,13 @@ for(const lang of ['ko','en']){
  });
  test(lang+' product has five individual demos without tabs or eager video sources',()=>{
   const result=directionArtwork(cards,'product',lang);
+  assert.equal(result.match(/class="playback-art"/g).length,1);
+  assert.ok(result.indexOf('class="playback-art"')<result.indexOf('data-screen="shadow"'));
   assert.equal(result.match(/class="product-demo"/g).length,5);
   assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
   assert.equal(result.match(/<video muted playsinline preload="none"/g).length,5);
   assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
-  assert.ok(result.includes(lang==='ko'?'음악을 듣듯':'listen to music'));
+  assert.ok(result.includes(lang==='ko'?'한 번의 재생으로':'Press play once'));
   assert.ok(result.includes(lang==='ko'?'자동 재생':'autoplay'));
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
   assert.equal(result.match(/<tr data-voice=/g).length,76);
