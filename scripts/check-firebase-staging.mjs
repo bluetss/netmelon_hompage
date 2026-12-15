@@ -64,6 +64,14 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
     // HTML serialized inside a script is not an additional rendered control.
     const markup = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     const header = markup.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] || '';
+    assert((markup.match(/id="app-install-dialog"/g)||[]).length===1, relativePath+' requires one installation dialog');
+    if(markup.includes('data-company-type="company"')) {
+      assert((markup.match(/class="company-message"/g)||[]).length===4,relativePath+' requires four label/title pairs');
+    }
+    const moving = /^(en\/)?(index|products\/naepopquiz)\.html$/.test(relativePath);
+    if (!moving) {
+      assert(header.includes('class="install-origin"') && header.includes('product-install-action') && !header.includes('download-menu'), relativePath+' must use the shared install button');
+    }
     assert(!header.includes('data-theme-open'), `${relativePath} appearance must not be in the header.`);
     assert((markup.match(/data-theme-open/g) || []).length === 1, `${relativePath} must have one footer appearance control.`);
     assert(/<nav class="footer-links"[^>]*>[\s\S]*?data-theme-open[\s\S]*?<\/nav>/.test(markup), `${relativePath} appearance must share the footer utility links.`);
