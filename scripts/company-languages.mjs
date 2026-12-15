@@ -102,6 +102,5 @@ export function languageList(lang){
  <button type="button" class="language-open" aria-haspopup="dialog" aria-controls="language-options">${ko?'뜻을 제공하는 언어 보기':'View meaning languages'}</button>
  <dialog id="language-options" aria-labelledby="language-title">
  <form method="dialog"><h3 id="language-title">${ko?'뜻을 제공하는 언어':'Meaning languages'}</h3><button autofocus>${ko?'닫기':'Close'}</button></form>
- <p>${ko?'콘텐츠마다 뜻을 제공하는 언어가 다릅니다. 기본 음성은 기기에 설치된 언어에 따라 달라집니다.':'Available meaning languages vary by content. Basic Voice depends on the languages installed on your device.'}</p>
  <ul>${sorted.map(code=>row(code,true)).join('')}</ul></dialog>`;
 }
