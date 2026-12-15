@@ -11,7 +11,7 @@
   "problems": [
     {
       "problemId": "paid-learner-growth",
-      "title": "첫 유료 학습자 집단이 내팝퀴즈를 발견하고, 첫 발화를 완료하고, 다시 훈련하게 만드는 반복 가능한 경로는 무엇일까요?",
+      "title": "첫 유료 사용자들이 내팝퀴즈를 발견하고 처음 말해 본 뒤 다시 훈련하러 오도록 하려면 어떻게 해야 할까요?",
       "summary": "한 고객군의 유입부터 첫 가치 경험, 재사용과 결제까지 검증하는 시장 문제.",
       "category": "Now · Market Validation",
       "status": "open",
@@ -56,16 +56,16 @@
     },
     {
       "problemId": "learning-content-lead",
-      "title": "선택한 실제 상황에서 연습한 표현을 단서 없이 꺼내고 변형해 말하게 하려면 학습과 콘텐츠를 어떻게 설계해야 할까요?",
-      "summary": "모방을 실제 상황의 인출과 변형 발화로 연결하는 학습·회화 콘텐츠 문제.",
+      "title": "실제 상황에서 훈련한 표현을 단서 없이 떠올리고 바꿔 말할 수 있도록 훈련 과정과 콘텐츠를 어떻게 설계해야 할까요?",
+      "summary": "따라 말한 표현을 실제 대화에서 응용할 수 있도록 회화 훈련 콘텐츠를 설계하는 문제.",
       "category": "Now · Learning & Content",
       "status": "open",
-      "whyItMatters": "자연스러운 콘텐츠를 소비하는 것만으로는 실제 상황에서 말할 수 있게 됐는지 알 수 없으므로 학습 순서와 전이 평가가 필요합니다.",
+      "whyItMatters": "자연스러운 콘텐츠를 소비하는 것만으로는 실제 상황에서 말할 수 있게 됐는지 알 수 없으므로 훈련 순서와 전이 평가가 필요합니다.",
       "currentEvidence": [
-        "쉐도잉, 회상 연습과 상황 변형 훈련 기능은 있지만 특정 anchor cohort의 실제 전이 성과는 아직 확정되지 않았습니다."
+        "쉐도잉, 회상 훈련과 상황 변형 훈련 기능은 있지만 특정 anchor cohort의 실제 전이 성과는 아직 확정되지 않았습니다."
       ],
       "unknowns": [
-        "어떤 학습자와 상황을 먼저 선택하고 모방에서 즉답·변형 발화로 언제, 어떤 난이도로 전환해야 할까요?"
+        "어떤 사용자와 상황을 먼저 선택하고 모방에서 즉답·변형 발화로 언제, 어떤 난이도로 전환해야 할까요?"
       ],
       "constraints": [
         "모든 상황에 대한 효과나 쉐도잉 자체의 보편적 효과를 주장하지 않고 대상과 평가 범위를 먼저 고정합니다."
@@ -74,21 +74,21 @@
         "영어교육, 응용언어학, 학습과학과 회화 콘텐츠 설계 경험"
       ],
       "successCriteria": [
-        "첫 학습자군과 3개 이하의 목표 상황을 정합니다.",
+        "첫 훈련 참여자 그룹과 3개 이하의 목표 상황을 정합니다.",
         "사전 합의한 평가에서 단서 없는 인출과 변형 발화의 개선 여부를 확인합니다."
       ],
       "currentAttempts": [
         "쉐도잉, 회상, 상황 변형을 하나의 훈련 흐름으로 연결하고 콘텐츠·평가 계약을 구축하고 있습니다."
       ],
       "whatWeProvide": [
-        "실제 앱 훈련 흐름, 합의된 비식별 학습 결과, 콘텐츠 제작 도구와 빠른 실험 환경을 제공합니다."
+        "실제 앱 훈련 흐름, 합의된 비식별 훈련 결과, 콘텐츠 제작 도구와 빠른 실험 환경을 제공합니다."
       ],
       "collaborationType": "research",
       "estimatedCommitment": "초기 2~4주 평가 설계와 콘텐츠 검토 프로젝트 후 지속 ownership 필요성을 판단합니다.",
       "compensationType": "paid",
       "compensationDescription": "전문 검토와 산출물은 범위·일정·보상을 사전에 합의한 유급 협업으로 진행합니다.",
       "intellectualPropertyPolicy": "기존 교육 방법론과 자료의 권리는 참여자에게 남고, 공동 산출물의 사용 범위는 작업 전에 합의합니다.",
-      "eligibility": "학위나 직함만이 아니라 실제 학습자, 평가, 회화 콘텐츠를 다룬 증거를 봅니다.",
+      "eligibility": "학위나 직함만이 아니라 실제 사용자를 대상으로 훈련을 평가하고 회화 콘텐츠를 제작한 경험을 봅니다.",
       "contactOwner": "Netmelon Product",
       "slug": "learning-content-lead",
       "neededExpertise": [
@@ -101,22 +101,22 @@
     },
     {
       "problemId": "creator-supply",
-      "title": "어떤 creator가 어떤 회화 콘텐츠를 지속적으로 공급하고, 그 참여가 학습자 사용과 정당한 보상으로 이어질까요?",
-      "summary": "Creator 제휴와 회사 주도 포맷 제작을 함께 검증하고, 콘텐츠 공급을 학습자 사용과 보상으로 연결하는 문제.",
+      "title": "어떤 creator가 어떤 회화 콘텐츠를 지속적으로 공급하고, 그 참여가 사용자의 반복 훈련과 정당한 보상으로 이어질까요?",
+      "summary": "Creator 제휴와 회사 주도 포맷 제작을 함께 검증하고, 콘텐츠 공급을 사용자의 반복 훈련과 보상으로 연결하는 문제.",
       "category": "Next · Creator Supply",
       "status": "exploring",
-      "whyItMatters": "Creator marketplace를 가정하기 전에 실제로 반복 제작할 사람, 학습자가 원하는 콘텐츠와 지속 가능한 보상 경로를 확인해야 합니다.",
+      "whyItMatters": "Creator marketplace를 가정하기 전에 실제로 반복 제작할 사람, 사용자가 원하는 콘텐츠와 지속 가능한 보상 경로를 확인해야 합니다.",
       "currentEvidence": [
-        "Studio 제작과 creator 표시·구독 기반은 있지만, creator 제휴 또는 회사가 PD·출연자·교육 전문가를 결합하는 제작 방식의 반복성과 학습자 구매는 아직 시장에서 검증되지 않았습니다."
+        "Studio 제작과 creator 표시·구독 기반은 있지만, creator 제휴 또는 회사가 PD·출연자·교육 전문가를 결합하는 제작 방식의 반복성과 사용자의 구매는 아직 시장에서 검증되지 않았습니다."
       ],
       "unknowns": [
-        "기존 creator 제휴와 회사 주도 포맷 제작 중 어떤 방식이 반복 공급과 학습자 선택을 만들며, 출연료·성과보상·공동 IP를 어떻게 조합해야 할까요?"
+        "기존 creator 제휴와 회사 주도 포맷 제작 중 어떤 방식이 반복 공급과 사용자의 선택을 만들며, 출연료·성과보상·공동 IP를 어떻게 조합해야 할까요?"
       ],
       "constraints": [
         "무료 콘텐츠·관계 확보를 성공으로 보지 않고 권리, 품질, 반복 공급과 보상을 함께 검증합니다."
       ],
       "desiredContributions": [
-        "출연자 발굴, 반복 가능한 프로그램 포맷, 영상 제작과 학습·구매 전환을 함께 책임진 콘텐츠 PD 경험"
+        "출연자 발굴, 반복 가능한 프로그램 포맷, 영상 제작과 훈련·구매 전환을 함께 책임진 콘텐츠 PD 경험"
       ],
       "successCriteria": [
         "PD·출연자·교육 검수 역할과 첫 콘텐츠 포맷을 확정합니다.",
@@ -138,7 +138,7 @@
       "contactOwner": "Netmelon Content Studio",
       "slug": "creator-supply",
       "neededExpertise": [
-        "출연자 발굴, 반복 가능한 프로그램 포맷, 영상 제작과 학습·구매 전환을 함께 책임진 콘텐츠 PD 경험"
+        "출연자 발굴, 반복 가능한 프로그램 포맷, 영상 제작과 훈련·구매 전환을 함께 책임진 콘텐츠 PD 경험"
       ],
       "sortOrder": 3,
       "videos": [],
@@ -147,11 +147,11 @@
     },
     {
       "problemId": "content-rights",
-      "title": "AI 시대의 학습 콘텐츠는 출처와 권리를 어떻게 확인하고, 공개·신고·이의제기 과정까지 책임 있게 운영해야 할까요?",
+      "title": "AI 시대의 훈련 콘텐츠는 출처와 권리를 어떻게 확인하고, 공개·신고·이의제기 과정까지 책임 있게 운영해야 할까요?",
       "summary": "원본, 생성, 수정, 공개와 분쟁 처리까지 이어지는 콘텐츠 권리·신뢰 문제.",
       "category": "Now · Rights & Trust",
       "status": "open",
-      "whyItMatters": "개인 학습과 공개 배포의 권리는 다르며 잘못된 공개는 창작자, 사용자와 회사에 회복하기 어려운 피해를 줄 수 있습니다.",
+      "whyItMatters": "개인 훈련과 공개 배포의 권리는 다르며 잘못된 공개는 창작자, 사용자와 회사에 회복하기 어려운 피해를 줄 수 있습니다.",
       "currentEvidence": [
         "출처와 변경 이력을 보존하는 내부 계약과 UGC·법적 문서 기반은 있으나 실제 사례에 대한 독립 법률 판단을 대체하지 않습니다."
       ],
@@ -192,8 +192,8 @@
     },
     {
       "problemId": "ai-business-model",
-      "title": "학습자가 반복해서 지불하는 핵심 가치 단위와 이를 지속 가능하게 제공하는 AI 원가·가격 구조는 무엇일까요?",
-      "summary": "학습자 가치, AI 변동비, 가격과 gross margin을 함께 검증하는 사업모델 문제.",
+      "title": "사용자가 반복해서 지불하는 핵심 가치 단위와 이를 지속 가능하게 제공하는 AI 원가·가격 구조는 무엇일까요?",
+      "summary": "사용자가 얻는 가치, AI 변동비, 가격과 gross margin을 함께 검증하는 사업모델 문제.",
       "category": "Next · AI Product Economics",
       "status": "exploring",
       "whyItMatters": "가치 단위와 단위 경제성이 확인돼야 구독, 생성 크레딧과 이후의 creator 보상 구조를 무리 없이 확장할 수 있습니다.",
@@ -201,10 +201,10 @@
         "AI 단계별 비용과 사용량을 통제하는 기술 기반은 있지만 고객의 반복 지불 의사와 상품별 단위 경제성은 출시 데이터로 검증해야 합니다."
       ],
       "unknowns": [
-        "어떤 학습 결과에 사용자가 반복 지불하며 품질, 제공량, 가격과 변동비를 어떤 단위로 묶어야 할까요?"
+        "어떤 훈련 결과에 사용자가 반복 지불하며 품질, 제공량, 가격과 변동비를 어떤 단위로 묶어야 할까요?"
       ],
       "constraints": [
-        "검증되지 않은 creator marketplace를 먼저 가정하거나 학습 품질을 낮춰 margin을 맞추지 않습니다."
+        "검증되지 않은 creator marketplace를 먼저 가정하거나 훈련 품질을 낮춰 margin을 맞추지 않습니다."
       ],
       "desiredContributions": [
         "AI 제품의 packaging, pricing, subscription retention과 unit economics를 실제 매출로 운영한 경험"
@@ -237,7 +237,7 @@
     },
     {
       "problemId": "first-speech-product-research",
-      "title": "처음 사용하는 학습자가 설명 없이 가치 있는 첫 발화에 도달하지 못하는 지점을 어떻게 관찰하고 제거할까요?",
+      "title": "처음 온 사용자가 별도 설명 없이 말하기 훈련을 시작할 수 있도록 어디에서 막히는지 어떻게 찾고 개선할까요?",
       "summary": "고완성도 UI보다 먼저 실제 사용자의 첫 발화 경로를 관찰하고 검증하는 제품 연구 문제.",
       "category": "Next · Product Research",
       "status": "exploring",
@@ -327,32 +327,32 @@
     },
     {
       "problemId": "adaptive-shadowing-stream",
-      "title": "충분한 학습 증거가 생긴 뒤, 단순 규칙보다 나은 다음 쉐도잉 선택을 어떻게 검증할까요?",
+      "title": "훈련 기록이 충분히 쌓인 뒤, 단순 규칙보다 나은 다음 쉐도잉 선택을 어떻게 검증할까요?",
       "summary": "데이터 readiness를 먼저 확인하는 개인별 훈련 큐 연구 문제.",
       "category": "Research · Personalization",
       "status": "exploring",
-      "whyItMatters": "개인화는 학습에 도움이 될 수 있지만 데이터가 부족한 단계의 복잡한 추천은 검증되지 않은 비용과 편향만 늘릴 수 있습니다.",
+      "whyItMatters": "개인화는 훈련에 도움이 될 수 있지만 데이터가 부족한 단계의 복잡한 추천은 검증되지 않은 비용과 편향만 늘릴 수 있습니다.",
       "currentEvidence": [
-        "학습 attempt, 숙련도, 복습 시점과 추천 기반은 있으나 개인화가 단순 queue보다 낫다는 production 증거는 아직 부족합니다."
+        "훈련 시도 기록, 숙련도, 복습 시점과 추천 기반은 있으나 개인화가 단순 queue보다 낫다는 production 증거는 아직 부족합니다."
       ],
       "unknowns": [
-        "어떤 데이터 readiness 이후 어떤 학습 outcome으로 규칙 기반 queue와 개인화를 비교해야 할까요?"
+        "훈련 기록이 얼마나 쌓였을 때 어떤 훈련 성과를 기준으로 규칙 기반 추천과 개인화 추천을 비교해야 할까요?"
       ],
       "constraints": [
         "체류 시간만을 목표로 삼지 않고 데이터가 부족하면 결정론적 규칙 기반 queue를 유지합니다."
       ],
       "desiredContributions": [
-        "추천 시스템, 학습 데이터 모델링, causal evaluation과 cold-start 운영 경험"
+        "추천 시스템, 훈련 데이터 모델링, causal evaluation과 cold-start 운영 경험"
       ],
       "successCriteria": [
         "최소 사용자·attempt·retention 데이터 readiness gate를 사전에 정합니다.",
-        "같은 guardrail에서 단순 기준선 대비 학습 outcome 개선을 확인합니다."
+        "같은 guardrail에서 단순 기준선 대비 훈련 성과 개선을 확인합니다."
       ],
       "currentAttempts": [
         "숙련도, 간격 반복과 deterministic recommendation queue의 계약을 구축하고 있습니다."
       ],
       "whatWeProvide": [
-        "합의된 비식별 학습 기록, offline evaluation 환경과 deterministic baseline을 제공합니다."
+        "합의된 비식별 훈련 기록, offline evaluation 환경과 deterministic baseline을 제공합니다."
       ],
       "collaborationType": "research",
       "estimatedCommitment": "데이터 readiness gate 통과 전에는 자문만 진행하고 통과 후 bounded evaluation을 엽니다.",
@@ -363,7 +363,7 @@
       "contactOwner": "Netmelon Learning Platform",
       "slug": "adaptive-shadowing-stream",
       "neededExpertise": [
-        "추천 시스템, 학습 데이터 모델링, causal evaluation과 cold-start 운영 경험"
+        "추천 시스템, 훈련 데이터 모델링, causal evaluation과 cold-start 운영 경험"
       ],
       "sortOrder": 8,
       "videos": [],
@@ -372,7 +372,7 @@
     },
     {
       "problemId": "llm-content-engineering",
-      "title": "언어 학습 품질을 유지하면서 LLM 호출·재생성·검토 비용을 줄였다는 것을 어떤 독립 평가로 증명할까요?",
+      "title": "말하기 훈련의 품질을 유지하면서 LLM 호출·재생성·검토 비용을 줄였다는 것을 어떤 독립 평가로 증명할까요?",
       "summary": "새 구현 인력보다 독립적인 품질·원가 검증을 우선하는 LLM 연구 문제.",
       "category": "Research · LLM Quality & Efficiency",
       "status": "exploring",
@@ -420,7 +420,7 @@
   "publishedAt": "2026-09-16T00:00:00+09:00",
   "schemaId": "npq.company_open_problems.v1",
   "siteId": "company",
-  "sourceVersionId": "homepage_canonical_open_problems_9_20260916",
-  "versionLabel": "homepage-canonical-9-2026.09.16",
-  "sourceHash": "d2b62ff9ae77b0339f3c11ee03beb31fa7586ed34d1bdb4a95f46083d775dc1f"
+  "sourceVersionId": "homepage_training_terminology_20261215",
+  "versionLabel": "homepage-training-2026.12.15",
+  "sourceHash": "01121727201385404e92da6146447bca818800482fb8623a165b915094c893a6"
 }
