@@ -13,6 +13,12 @@
   const device = cards[0].querySelector('.product-demo');
   const rim = device.querySelector('.device-rim');
   const videos = cards.map(card => card.querySelector('video'));
+  const opening = videos[0];
+  // Only run the illustration while the existing opening film plays.
+  opening.addEventListener('playing',()=>stage.classList.add('played-intro','playing-intro'));
+  for(const type of ['pause','waiting','ended']){
+    opening.addEventListener(type,()=>stage.classList.remove('playing-intro'));
+  }
   const copies = cards.map(card => card.querySelector('.product-card-copy'));
   const anchors = [];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

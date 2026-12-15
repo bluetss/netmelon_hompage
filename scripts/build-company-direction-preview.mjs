@@ -9,6 +9,7 @@ await mkdir(out,{recursive:true});
 await cp('images/language-flags',out+'/flags',{recursive:true});
 const media='docs/design/previews/media/ko';
 await mkdir(out+'/media/ko',{recursive:true});
+await copyFile(media+'/places.webp',out+'/media/ko/places.webp');
 await copyFile('docs/design/previews/gallery.js',out+'/gallery.js');
 for(const key of Object.keys(screens)){
  for(const ext of ['webp','mp4']){

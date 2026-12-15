@@ -9,6 +9,7 @@ export async function prepareDesign(root,dist) {
   const source=join(root,'docs/design/previews');
   const media=join(dist,'media/ko');
   await mkdir(media,{recursive:true});
+  await copyFile(join(source,'media/ko/places.webp'),join(media,'places.webp'));
   for(const key of Object.keys(screens)) for(const ext of ['webp','mp4']) {
     const file=key+'.'+ext;
     await copyFile(join(source,'media/ko',file),join(media,file));

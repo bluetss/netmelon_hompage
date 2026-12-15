@@ -16,36 +16,28 @@ export function screenshots(lang){
   `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
  )).join('');
 }
-// Decorative album covers for the first step of the shared phone stage.
+// One image sheet for both locales. The waves illustrate speech, not microphone input.
 function playbackArt(){
- const bars=Array.from({length:61},(_,i)=>{
-  const h=Math.round(6+Math.abs(Math.sin(i*.72))*(36+31*Math.cos(i*.34)));
-  return `<rect class="beat-bar" x="${i*10+2}" y="${-h/2}" width="5" height="${h}" rx="2.5" style="--beat:${i%9}"/>`;
- }).join('');
- return `<svg class="playback-art" aria-hidden="true" focusable="false" viewBox="0 0 610 440">
-  <g transform="translate(0 220)" fill="currentColor">${bars}</g>
-  <g transform="translate(34 48) rotate(-12 70 70)">
-   <g class="playback-cover">
-    <rect width="140" height="140" rx="24" fill="#ffb761"/>
-    <circle cx="68" cy="73" r="54" fill="#ff805b"/>
-    <path d="M87 60h13a15 15 0 0 1 0 30H87" fill="none" stroke="#fff4dc" stroke-width="8"/>
-    <path d="M31 54h64v22a32 32 0 0 1-64 0Z" fill="#fff4dc"/>
-    <ellipse cx="63" cy="55" rx="32" ry="8" fill="#703c36"/>
-    <path d="M56 43c-11-10 9-12 0-23m16 24c-10-9 7-12 1-19" fill="none" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/>
-    <rect x="21" y="107" width="88" height="6" rx="3" fill="#703c36"/>
+ const cover=(place)=>`<span class="record-sleeve ${place}"><img src="${base}places.webp" width="768" height="768" alt="" decoding="async"></span>`;
+ return `<div class="playback-art" aria-hidden="true">
+  <svg viewBox="0 0 610 180" focusable="false">
+   <defs>
+    <linearGradient id="voice-spectrum">
+     <stop stop-color="#4289ed"/><stop offset=".24" stop-color="currentColor"/>
+     <stop offset=".7" stop-color="#3288ed"/><stop offset="1" stop-color="currentColor"/>
+    </linearGradient>
+    <path id="voice-line" d="M0 90 C20 90 29 66 41 90 S60 132 75 90 S94 6 108 90 S131 165 147 90 S169 37 193 90 S234 90 306 90 S397 120 421 90 S446 31 463 90 S490 182 510 90 S535 14 552 90 S579 90 610 90"/>
+   </defs>
+   <g fill="none" stroke="url(#voice-spectrum)" stroke-linecap="round">
+    <use href="#voice-line" class="echo" stroke-width="10"/>
+    <use href="#voice-line" class="ripple" stroke-width="2"/>
+    <use href="#voice-line" class="signal" stroke-width="4"/>
+    <use href="#voice-line" class="spark" stroke-width="5" stroke-dasharray="1 13"/>
    </g>
-  </g>
-  <g transform="translate(439 257) rotate(11 70 70)">
-   <g class="playback-cover voyage">
-    <rect width="140" height="140" rx="24" fill="#7a8cf6"/>
-    <circle cx="97" cy="40" r="19" fill="#ffe58a"/>
-    <path d="M0 86Q29 71 65 86T140 85V116Q140 140 116 140H24Q0 140 0 116Z" fill="#124e66"/>
-    <path d="M20 90h96l-19 18H39ZM62 22v61H21Z" fill="#fff8e7"/>
-    <path d="M69 37v46h33Z" fill="#54edce"/>
-    <path d="M19 115q14-7 26 0t25 0 25 0 26 0" fill="none" stroke="#54edce" stroke-width="5" stroke-linecap="round"/>
-   </g>
-  </g>
- </svg>`;
+  </svg>
+  <span class="record-pair morning">${cover('coffee')}${cover('rail')}</span>
+  <span class="record-pair evening">${cover('coast')}${cover('tokyo')}</span>
+ </div>`;
 }
 export function demo(lang,key){
  const label=screens[key][Number(lang==='en')];
