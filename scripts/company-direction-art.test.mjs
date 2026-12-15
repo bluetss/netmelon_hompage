@@ -39,9 +39,10 @@ test('each study replaces the waveform while preserving the four screens and act
    assert.ok(page.includes('data-study="'+id+'"'));
    assert.doesNotMatch(page,/voice-track|<video|setInterval/);
    assert.equal(page.match(/<img /g).length,4);
-   assert.equal(page.match(/<a href=/g).length,2);
+   assert.equal(page.match(/<a href=/g).length,id==='b'?1:2);
+   assert.ok(page.includes('href="/install"'));
    assert.equal(page.includes('particles.js'),id==='b');
-   assert.ok(page.includes(lang+'-product-refined'));
+   assert.equal(page.includes(lang+'-product-refined'),id!=='b');
   }
  }
 });

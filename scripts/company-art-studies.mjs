@@ -35,6 +35,10 @@ export function studyPage(html,variant){
  const art=variant==='a'?impression():variant==='b'
   ?'<canvas width="1200" height="1080"></canvas>':edition();
  const script=variant==='b'?'<script defer src="/__design/direction/particles.js"></script>':'';
+ if(variant==='b'){
+  html=html.replace(/(<div class="product-entry-buttons"[^>]*>)([\s\S]*?)(<\/div>)/,
+   (_,open,links,close)=>open+links.replace(/<a [^>]*href="\/__design\/direction\/(?:ko|en)-product-refined"[^>]*>[^<]*<\/a>/,'')+close);
+ }
  return html.replace('<main ', '<main data-study="'+variant+'" ')
   .replace('</head>',script+'</head>')
   .replace(/<div class="voice" aria-hidden="true">[\s\S]*?<\/div>/,
