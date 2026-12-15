@@ -115,6 +115,20 @@
 })();
 
 // One request per explicit opening. Keep the last complete rendering offline.
+function filterLanguages(dialog) {
+  const query=dialog.querySelector('input').value.trim().normalize('NFC').toLowerCase();
+  let count=0;
+  for(const row of dialog.querySelectorAll('tbody tr')){
+    row.hidden=row.dataset.excluded==='true'||!row.dataset.search.normalize('NFC').toLowerCase().includes(query);
+    if(!row.hidden)count++;
+  }
+  dialog.querySelector('[role=status]').hidden=count>0;
+  dialog.querySelector('.language-scroll').scrollTop=0;
+}
+document.addEventListener('input',event=>{
+  if(event.target.matches('#language-options input'))filterLanguages(event.target.closest('dialog'));
+});
+
 const voiceLoads = new WeakMap();
 async function refreshVoiceList(dialog) {
   if (voiceLoads.has(dialog)) return;
@@ -130,16 +144,20 @@ async function refreshVoiceList(dialog) {
     if (![meaningSample,basicPlayback,advancedPlayback].every(Array.isArray) ||
         !meaningSample.length || !basicPlayback.every(c => meaningSample.includes(c)) ||
         !advancedPlayback.every(c => basicPlayback.includes(c))) return;
-    const rows = [...dialog.querySelectorAll('li[data-voice]')];
+    const rows = [...dialog.querySelectorAll('tr[data-voice]')];
     if (!rows.some(row => meaningSample.includes(row.dataset.voice))) return;
     for (const row of rows) {
       const code = row.dataset.voice;
-      const ko = row.lang === 'ko';
-      row.hidden = !meaningSample.includes(code);
-      row.querySelector('small').textContent = advancedPlayback.includes(code)
-        ? (ko?'뜻 · 기본 음성 · 고급 음성':'Meaning · Basic Voice · Premium Voice') : basicPlayback.includes(code)
-        ? (ko?'뜻 · 기본 음성':'Meaning · Basic Voice') : (ko?'뜻':'Meaning');
+      const ko = dialog.lang==='ko';
+      const features=[meaningSample,basicPlayback,advancedPlayback].map(list=>list.includes(code));
+      row.dataset.excluded=String(!features[0]&&row.cells[1].textContent!=='✓');
+      features.forEach((yes,index)=>{
+        const cell=row.cells[index+2];
+        cell.textContent=yes?'✓':'—';
+        cell.setAttribute('aria-label',yes?(ko?'지원':'Supported'):(ko?'미지원':'Unavailable'));
+      });
     }
+    filterLanguages(dialog);
   } catch {
     // The bundled evidence remains available when offline.
   } finally {
@@ -154,10 +172,8 @@ document.addEventListener('click',event=>{
   const dialog=document.getElementById('language-options');
   if(!dialog)return;
   document.body.append(dialog);
-  for(const image of dialog.querySelectorAll('img[data-src]')){
-    image.src=image.dataset.src;
-    delete image.dataset.src;
-  }
+  dialog.querySelector('input').value='';
+  filterLanguages(dialog);
   dialog.showModal();
   void refreshVoiceList(dialog);
 });

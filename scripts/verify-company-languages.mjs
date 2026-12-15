@@ -58,30 +58,28 @@ try{
     });
    }
    if(v.videoWidth!==432||v.videoHeight!==936)throw Error('video size');
+   if(q('.training-languages img')||d.querySelector('img')||document.querySelectorAll('.training-languages li').length!==4)throw Error('language badges');
    b.click();
-   if(!${live}){
-    const hidden=d.querySelector('[data-voice="th"]');
-    if(!hidden.hidden)await new Promise((resolve,reject)=>{
-      const obs=new MutationObserver(()=>{if(hidden.hidden){obs.disconnect();clearTimeout(timer);resolve()}});
-      const timer=setTimeout(()=>{obs.disconnect();reject(Error('Policy not applied'))},9000);
-      obs.observe(hidden,{attributes:true});
-    });
-    if(hidden.getClientRects().length||!['뜻 · 기본 음성','Meaning · Basic Voice'].includes(d.querySelector('[data-voice="ko"] small').textContent))throw Error('Published policy mismatch');
-   }
-   if(!['뜻을 제공하는 언어','Meaning languages'].includes(d.querySelector('h3').textContent))throw Error('meaning heading');
-   const rows=[...d.querySelectorAll('li small')];
-   const labels=d.lang==='en'||document.documentElement.lang.startsWith('en')
-     ? ['Meaning','Meaning · Basic Voice','Meaning · Basic Voice · Premium Voice']
-     : ['뜻','뜻 · 기본 음성','뜻 · 기본 음성 · 고급 음성'];
-   if(d.querySelector('p')||rows.some(row=>!labels.includes(row.textContent)))throw Error('Unexpected language guidance');
-   const coverage=labels.map(label=>rows.filter(row=>row.textContent===label).length);
-   const voice=pattern=>rows.find(s=>pattern.test(s.closest('li').querySelector('.voice-name').textContent))?.textContent;
-   if(rows.length!==76||!['뜻 · 기본 음성','Meaning · Basic Voice'].includes(voice(/필리핀어|Filipino/))||!['뜻 · 기본 음성 · 고급 음성','Meaning · Basic Voice · Premium Voice'].includes(voice(/영어|^English$/)))throw Error('voice coverage');
-   await Promise.all([...d.querySelectorAll('img'),...document.querySelectorAll('.training-languages img')].map(i=>i.decode()));
-   if(!d.open||d.querySelectorAll('li').length!==76||d.scrollWidth>d.clientWidth+1)throw Error('dialog');
+   const rows=[...d.querySelectorAll('tbody tr')];
+   const flags=code=>[...d.querySelector('[data-voice="'+code+'"]').cells].slice(1).map(c=>c.textContent).join('');
+   if(!${live}&&flags('th')!=='✓———') await new Promise((resolve,reject)=>{
+     const obs=new MutationObserver(()=>{if(flags('th')==='✓———'){obs.disconnect();clearTimeout(timer);resolve()}});
+     const timer=setTimeout(()=>{obs.disconnect();reject(Error('Policy not applied'))},9000);
+     obs.observe(d.querySelector('tbody'),{subtree:true,childList:true});
+   });
+   if(!${live}&&(flags('ko')!=='✓✓✓—'||flags('th')!=='✓———'))throw Error('policy');
+   if(rows.length!==76||flags('fil')!=='—✓✓—'||flags('en')!=='✓✓✓✓'||rows.filter(row=>row.cells[1].textContent==='✓').length!==4)throw Error('coverage');
+   const input=d.querySelector('input');
+   const filter=value=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));return rows.filter(r=>!r.hidden)};
+   if(filter('Filipino')[0]?.dataset.voice!=='fil'||filter('ZZZ000').length||d.querySelector('[role=status]').hidden||filter('').length!==76)throw Error('search');
+   const scroll=d.querySelector('.language-scroll');
+   if(!d.open||d.scrollWidth>d.clientWidth+1||scroll.scrollWidth>scroll.clientWidth+1)throw Error('overflow');
+   await Promise.all(d.getAnimations().map(animation=>animation.finished));
+   const shape=d.getBoundingClientRect();
+   if(innerWidth<=1024&&Math.abs(shape.bottom-innerHeight)>2||innerWidth>1024&&Math.abs(shape.x+shape.width/2-innerWidth/2)>2)throw Error('layout');
    d.querySelector('button').click();
    if(d.open)throw Error('close');
-   return {width:innerWidth,coverage,video:v.readyState,flags:document.querySelectorAll('.training-languages img,#language-options img').length};
+   return {width:innerWidth,rows:rows.length,video:v.readyState,train:4};
   })()`);
   console.log(result);
   if(width===390||width===1440){

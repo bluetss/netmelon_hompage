@@ -23,8 +23,8 @@ export function demo(lang,key){
 }
 const copy={
  languages:{
-  ko:['어떤 언어로 말해 볼까요?','훈련 언어를 고르고 문장의 뜻은 익숙한 언어로 확인하세요.'],
-  en:['Choose your languages','Choose a language to practice and another for translations.']
+  ko:['원하는 언어로 말하고,<br>익숙한 언어로 이해하세요.','영어로 말하기를 훈련하면서 한국어로 문장의 뜻을 확인할 수 있습니다.'],
+  en:['Speak in one language.<br>Understand in another.','Practice speaking English while reading what each sentence means in Korean.']
  },
  feed:{
   ko:['SNS처럼, 훈련 콘텐츠를 바로 발견하세요','홈피드를 둘러보다 마음에 드는 대화를 고르세요. 듣고 따라 말하는 훈련을 바로 시작할 수 있어요.'],
