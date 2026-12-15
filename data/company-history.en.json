@@ -1,0 +1,33 @@
+{
+  "locale": "en",
+  "events": [
+    {
+      "id": "event-2021-0",
+      "year": "2021",
+      "month": "",
+      "text": "Netmelon founded",
+      "visible": true
+    },
+    {
+      "id": "event-2025-0",
+      "year": "2025",
+      "month": "",
+      "text": "Naepopquiz app launched",
+      "visible": true
+    },
+    {
+      "id": "event-2026-0",
+      "year": "2026",
+      "month": "",
+      "text": "Naepopquiz paid subscription transition",
+      "visible": true
+    },
+    {
+      "id": "event-2026-1",
+      "year": "2026",
+      "month": "",
+      "text": "Naepopquiz Studio launched",
+      "visible": true
+    }
+  ]
+}

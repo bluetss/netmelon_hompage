@@ -79,7 +79,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -194,6 +194,9 @@ await cp(path.join(ROOT, "styles"), path.join(DIST, "styles"), { recursive: true
 await mkdir(path.join(DIST, "scripts"), { recursive: true });
 for (const script of runtimeScripts) await copyFile(path.join("scripts", script));
 await copyFile(path.join("data", "careers.ko.json"));
+if (process.argv.includes('--local-history')) {
+  for (const locale of ['ko','en']) await copyFile('data/company-history.'+locale+'.json');
+}
 
 await writeFile(
   path.join(DIST, "scripts", "runtime-config.js"),
@@ -231,6 +234,9 @@ for (const relativePath of htmlFiles) {
   const html = await readFile(path.join(DIST, relativePath), "utf8");
   if (html.includes('id="ir-request-form"') || html.includes('class="problem-application-form"')) {
     await injectRuntimeConfig(relativePath);
+  }
+  if (['company.html','en/company.html'].includes(relativePath)) {
+    await writeFile(path.join(DIST, relativePath), html.replace('</body>', '<script type="module" src="/scripts/history-runtime.mjs"></script></body>'));
   }
   if(['research.html','en/research.html'].includes(relativePath)) {
     const researchTarget=path.join(DIST,relativePath);
