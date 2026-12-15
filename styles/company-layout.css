@@ -388,3 +388,31 @@
     transition: background-color var(--company-motion-fast) var(--company-motion-easing);
   }
 }
+
+/* A route wrapper keeps list/detail visibility separate from card positioning. */
+[data-company-page] .careers-main #list-view:not([hidden]) { display: contents; }
+[data-company-page] .careers-main #list-view[hidden] { display: none; }
+[data-company-page] .career-guide .list-info,
+[data-company-page] .technology-section .technology-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 var(--company-space-lg);
+  margin: 0;
+}
+[data-company-page] .career-guide .list-info[hidden] { display: none; }
+[data-company-page] .technology-section .technology-header {
+  display: block;
+  max-width: var(--company-copy-width);
+  margin: 0 0 var(--company-space-lg);
+}
+[data-company-page] .technology-section .technology-header p { margin: 0; }
+[data-company-page] .technology-section .tech-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--company-space-xs);
+  margin-top: var(--company-space-sm);
+}
+@media(max-width:767px){
+  [data-company-page] .career-guide .list-info,
+  [data-company-page] .technology-section .technology-grid { grid-template-columns: minmax(0,1fr); }
+}

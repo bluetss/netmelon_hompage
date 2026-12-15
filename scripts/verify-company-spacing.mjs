@@ -123,8 +123,12 @@ try {
   }
   const cards=await evaluate(`(()=>{const visible=n=>!!n.getClientRects().length;return [...document.querySelectorAll('[data-company-card]')].filter(visible).map((card,index)=>{const c=card.getBoundingClientRect(),s=getComputedStyle(card),h=[...card.querySelectorAll('h1,h2')].find(visible);if(!h)return {index,missingHeading:true};const r=h.getBoundingClientRect();const p=h.nextElementSibling;const eyebrow=h.previousElementSibling;const first=eyebrow&&visible(eyebrow)&&eyebrow.matches('[data-company-component="eyebrow"]')?eyebrow:h;const lead=p?.matches('p')&&visible(p)&&!p.matches('[data-company-component="eyebrow"]')?p:null;return {index,font:getComputedStyle(h).fontSize,inset:parseFloat(s.paddingTop),height:c.height,centerY:(r.top+r.bottom)/2-c.top,className:card.className,title:h.textContent.trim().replace(/\s+/g,' ').slice(0,70),titleY:r.top-c.top,titleX:r.left-c.left,firstY:first.getBoundingClientRect().top-c.top,gutter:parseFloat(s.paddingLeft),eyebrowGap:first!==h?r.top-first.getBoundingClientRect().bottom:null,leadGap:lead?lead.getBoundingClientRect().top-r.bottom:null,align:getComputedStyle(h).textAlign,overflow:document.documentElement.scrollWidth>innerWidth+1}})})()`);
   if(route!=='products/naepopquiz'&&!cards.length)failures.push({route,width,locale,missingCards:true});
+  if(route==='careers' && cards.length!==3)failures.push({route,width,locale,expectedCareerCards:3});
+  if(route==='creators' && !locale && await evaluate("document.querySelector('main').textContent.includes('학습')"))
+    failures.push({route,width,locale,legacyCreatorCopy:true});
   for(const card of cards){
    const errors=[];
+   if((route==='research'||route==='careers')&&card.font!==cards[0].font)errors.push('inconsistent section title');
    if(card.missingHeading||card.overflow)errors.push('missing heading/overflow');
    const story=route===''||route==='company';
    if(story){
