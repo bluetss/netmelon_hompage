@@ -305,6 +305,7 @@
 [data-company-page] [data-company-layout] .company-row-main { min-width: 0; grid-column: 1 / -1; }
 [data-company-page] [data-company-layout] .company-row-title {
   margin: 0; max-width: 60ch; color: var(--company-ink);
+  word-break: keep-all; overflow-wrap: break-word; hyphens: none;
   font-size: var(--npq-type-title-large-font-size); line-height: var(--npq-type-title-large-line-height);
   font-weight: var(--npq-type-title-large-font-weight); letter-spacing: var(--npq-type-title-large-letter-spacing);
 }

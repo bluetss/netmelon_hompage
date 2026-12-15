@@ -14,7 +14,7 @@
 }
 [data-company-page] main[data-study] .hero-motto #home-hero-lines {
  grid-column:1;grid-row:1;align-self:end;max-width:100%;
- margin:0;text-align:start;font-size:clamp(30px,4.1vw,84px);
+ margin:0;text-align:start;font-size:var(--company-display);
  line-height:1.18;letter-spacing:-.045em;word-break:keep-all;
 }
 [data-study] .hero-line {display:block}
@@ -216,3 +216,12 @@
   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
   background:var(--npq-color-primary);transform:scale(var(--install-scale));
  }
+
+@media(min-width:900px){
+ [data-company-page] main[data-study="b"] #app-preview .shell {
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--company-space-lg)
+ }
+ [data-company-page] main[data-study="b"] #app-preview .hero-motto-copy {
+  width:100%;min-width:0;min-height:0;padding:0
+ }
+}
