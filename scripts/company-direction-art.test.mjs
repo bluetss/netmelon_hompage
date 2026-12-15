@@ -23,7 +23,8 @@ for(const lang of ['ko','en']){
   assert.equal(result.match(/<video muted playsinline preload="none"/g).length,5);
   assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
-  assert.equal(result.match(/<li lang=/g).length,80);
+  assert.equal(result.match(/<tr data-voice=/g).length,76);
+  assert.equal(result.match(/<li>/g).length,4);
   assert.doesNotMatch(result,/role="tab"| controls=| src="[^"]+\.mp4"/);
  });
 }
@@ -247,19 +248,16 @@ test('compact comparison frames use a sheet without guessing a store',()=>{
   assert.equal(sheetMode({userAgent:'Android'},true),'android');
 });
 
-import {regions,training,languageCount,options} from './company-languages.mjs';
+import {training,languageCount,options} from './company-languages.mjs';
 import {technologies} from './company-technologies.mjs';
-test('speech targets and translation variants have local country examples',()=>{
- assert.deepEqual(training,['en','ko','ja','th']);
+test('speech targets are independent of countries',()=>{
+ assert.deepEqual(training,['ko','en','ja','th']);
  assert.equal(languageCount,75);
  assert.equal(options,76);
- assert.equal(regions.en,'us+gb');
- assert.ok(regions['zh-Hans'] && regions['zh-Hant']);
- for(const code of new Set(Object.values(regions).flatMap(s=>s.split('+')))){
-  const svg=readFileSync(new URL('../images/language-flags/'+code+'.svg',import.meta.url),'utf8');
-  assert.match(svg,/<svg /);
-  assert.doesNotMatch(svg,/<script|<foreignObject|onload=/i);
- }
+ const product=directionArtwork(cards,'product','ko');
+ assert.doesNotMatch(product,/language-flags|미국|어떤 언어로 말해/);
+ assert.match(product,/<li>한국어<\/li><li>영어<\/li><li>일본어<\/li><li>태국어<\/li>/);
+ assert.equal((product.match(/data-voice="zh"/g)||[]).length,2);
 });
 test('careers share verified technology tags across languages',()=>{
  const tags=lang=>technologies(lang).flatMap(x=>x.items);
@@ -272,9 +270,12 @@ test('careers share verified technology tags across languages',()=>{
 
 test('voice evidence is scoped to the translation list and excludes experimental advanced packs',()=>{
  const product=directionArtwork(cards,'product','ko');
- const entries=[...product.matchAll(/<li lang="ko" data-voice="[^"]+">.*?<small>(.*?)<\/small><\/li>/g)];
+ const rows=[...product.matchAll(/<tr data-voice="([^"]+)".*?<\/tr>/g)];
+ const entries=rows.map(([html])=>[...html.matchAll(/<td [^>]+>(.)<\/td>/g)].map(m=>m[1]).join(''));
  assert.equal(entries.length,76);
- assert.equal(entries.filter(([,status])=>status==='뜻 · 기본 음성 · 고급 음성').length,31);
- assert.equal(entries.filter(([,status])=>status==='뜻').length,8);
- assert.match(entries.find(([html])=>html.includes('필리핀어'))[0],/<small>뜻 · 기본 음성<\/small>/);
+ assert.equal(entries.filter(flags=>flags[0]==='✓').length,4);
+ assert.equal(entries.filter(flags=>flags[3]==='✓').length,31);
+ assert.equal(entries.filter(flags=>flags[2]==='—').length,8);
+ assert.equal(entries[rows.findIndex(([,code])=>code==='fil')],'—✓✓—');
+ assert.equal(entries[3],'✓✓✓—');
 });
