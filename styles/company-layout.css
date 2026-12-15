@@ -1,5 +1,7 @@
 /* Shared company composition. Values inherit the NPQ typography and colour source. */
 :root {
+  --company-card-base: var(--npq-color-surface);
+  --company-card-alternate: color-mix(in srgb, var(--npq-color-primary) 6%, var(--company-card-base));
   --company-primary-action-foreground: var(--npq-color-on-primary);
   --company-space-xs: 8px;
   --company-space-sm: 16px;
@@ -28,7 +30,7 @@
   width: 100%; max-width: none;
   min-height: calc(100svh - var(--company-header-height, var(--header-offset)));
   margin: 0; padding: var(--company-space-md) max(var(--company-gutter), calc((100% - var(--company-content-width)) / 2)) var(--company-space-xl);
-  overflow: visible; background: var(--npq-color-surface-bright);
+  overflow: visible; background: var(--company-card-base);
   border-radius: var(--npq-radius-card) var(--npq-radius-card) 0 0;
   border: 0; border-top: 1px solid var(--npq-color-outline-variant); box-shadow: none;
   scroll-margin-top: var(--company-header-height, var(--header-offset));
@@ -372,4 +374,17 @@
 @media(prefers-reduced-motion:reduce) {
   [data-company-page] .company-stack-ready [data-company-card] { position: relative; top: auto; margin-bottom: 0; }
   [data-company-page] [data-company-layout]::after { height: 0; }
+}
+
+
+[data-company-page] [data-company-layout] [data-company-tone] {
+  background: var(--company-card-base);
+}
+[data-company-page] [data-company-layout] [data-company-tone="alternate"] {
+  background: var(--company-card-alternate);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-company-step] {
+    transition: background-color var(--company-motion-fast) var(--company-motion-easing);
+  }
 }

@@ -1,6 +1,6 @@
 /* These rules are included only in the three review documents. */
 [data-company-page] main[data-study] .hero-motto {
- background:var(--npq-color-surface);overflow:clip;
+ overflow:clip;
  --field:min(82svh,58vw);
 }
 [data-company-page] main[data-study] .hero-motto .shell {
@@ -30,7 +30,7 @@
 .study-art :is(svg,canvas){display:block;width:100%;height:auto}
 [data-company-page] main[data-study="a"] .study-art svg {transform:scale(1.16) translateX(3%)}
 [data-company-page] main[data-study="b"] .hero-motto {
- background:var(--npq-color-surface);color:var(--npq-color-on-surface);
+ color:var(--npq-color-on-surface);
  --particle-body:#00564B;
  --particle-edge:#00BFA5;
 }
@@ -69,8 +69,6 @@
 [data-study] [data-screen="feed"] {grid-column:16/49;z-index:2;--shift:55%}
 [data-study] [data-screen="shadow"] {grid-column:35/75;z-index:3}
 [data-study] [data-screen="studio"] {grid-column:68/101;z-index:1;--shift:-82%}
-[data-company-page] main[data-study="b"] .home-product-intro {background:color-mix(in srgb,var(--npq-color-primary) 6%,var(--npq-color-surface))}
-[data-company-page] main[data-study="c"] .home-product-intro {background:var(--npq-color-surface)}
 @media(max-width:899px){
  [data-company-page] main[data-study] .hero-motto .hero-motto-copy {
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
