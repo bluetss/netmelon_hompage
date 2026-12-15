@@ -24,6 +24,7 @@ const sheetVersion=createHash('sha256').update(sheet).digest('hex').slice(0,12);
 await writeFile(out+'/install-sheet.js',sheet);
 await copyFile('images/shared-icons/npq-brand.80fa4bff6cc8b32c.svg',out+'/npq-brand.svg');
 const index=await readFile('dist/index.html','utf8');
+if(index.includes('data-study="b"'))throw Error("Build the local comparison base with node scripts/build-firebase-dist.mjs --local-comparison first");
 const sheets=index.match(/<link rel="stylesheet"[^>]+>/g).join('');
 let appearance;
 for(const tag of index.matchAll(/<script\b[^>]*src="(\/assets\/[^"]+)"[^>]*><\/script>/g)){

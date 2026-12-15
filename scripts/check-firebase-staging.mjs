@@ -116,3 +116,18 @@ for (const name of files.filter(name => name.endsWith('.html'))) {
   assert((html.match(/rel="stylesheet"/g) || []).length <= 1, `${name} must request at most one stylesheet.`);
 }
 console.log(`Firebase company staging artifact is valid (${files.length} files).`);
+
+assert(!files.some(name=>name.startsWith('__design/')), 'Local comparison pages cannot ship.');
+for(const prefix of ['', 'en/']) {
+  const home = await readFile(path.join(DIST, prefix+'index.html'), 'utf8');
+  const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
+  assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
+  assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
+  for(const key of ['feed','shadow','studio','agent']) {
+    assert(home.includes('data-screen="'+key+'"'), 'Missing home screenshot: '+key);
+    for(const ext of ['webp','mp4']){
+      const media='media/ko/'+key+'.'+ext;
+      assert(files.includes(media) && product.includes('/'+media), 'Missing product media: '+media);
+    }
+  }
+}
