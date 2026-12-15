@@ -1,4 +1,3 @@
-import {languageList} from './company-languages.mjs';
 // The captured app language is Korean for both site locales.
 export const screens = {
  feed:['홈피드','Home feed'],
@@ -50,7 +49,6 @@ export function featureCard(lang,key){
    <div class="product-card-copy">
     <h2 id="${key}-heading" data-company-component="section-title">${heading}</h2>
     <p data-company-component="body">${description}</p>
-    ${key==='languages'?languageList(lang):''}
    </div>
    ${demo(lang,key)}
   </div>

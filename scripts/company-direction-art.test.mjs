@@ -29,8 +29,8 @@ for(const lang of ['ko','en']){
   assert.ok(result.includes(lang==='ko'?'한 번의 재생으로':'Press play once'));
   assert.ok(result.includes(lang==='ko'?'자동 재생':'autoplay'));
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
-  assert.equal(result.match(/<tr data-voice=/g).length,76);
-  assert.equal(result.match(/<li>/g).length,4);
+  assert.match(result,/id="languages-heading"/);
+  assert.doesNotMatch(result,/language-summary|training-languages|language-open|language-options|data-voice=/);
   assert.doesNotMatch(result,/role="tab"| controls=| src="[^"]+\.mp4"/);
  });
 }
@@ -254,13 +254,13 @@ test('compact comparison frames use a sheet without guessing a store',()=>{
   assert.equal(sheetMode({userAgent:'Android'},true),'android');
 });
 
-import {regions,training,languageCount,options} from './company-languages.mjs';
+import {languageList,regions,training,languageCount,options} from './company-languages.mjs';
 import {technologies} from './company-technologies.mjs';
 test('speech targets are independent of countries',()=>{
  assert.deepEqual(training,['ko','en','ja','th']);
  assert.equal(languageCount,75);
  assert.equal(options,76);
- const product=directionArtwork(cards,'product','ko');
+ const product=languageList('ko');
  const chips=product.match(/<ul class="training-languages">(.*?)<\/ul>/)[1];
  assert.equal(chips.replace(/<[^>]+>/g,''),'한국어영어일본어태국어');
  assert.match(chips,/us\.svg.*gb\.svg/);
@@ -281,7 +281,7 @@ test('careers share verified technology tags across languages',()=>{
 });
 
 test('voice evidence is scoped to the translation list and excludes experimental advanced packs',()=>{
- const product=directionArtwork(cards,'product','ko');
+ const product=languageList('ko');
  const rows=[...product.matchAll(/<tr data-voice="([^"]+)".*?<\/tr>/g)];
  const entries=rows.map(([html])=>[...html.matchAll(/<td [^>]+>(.)<\/td>/g)].map(m=>m[1]).join(''));
  assert.equal(entries.length,76);
