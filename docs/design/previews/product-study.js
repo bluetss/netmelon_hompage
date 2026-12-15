@@ -13,21 +13,30 @@
   const device = cards[0].querySelector('.product-demo');
   const rim = device.querySelector('.device-rim');
   const videos = cards.map(card => card.querySelector('video'));
-  const opening = videos[0];
   const canvas = device.querySelector('.playback-art canvas');
   const ctx = canvas?.getContext('2d');
   // One continuous sheet crosses the stage, independent of the phone bounds.
   const art = canvas.parentElement;
   let lastPaint = 0;
-  let palette;
+  let ink;
+  let columns;
   let compact;
   function refreshPalette() {
     const style = getComputedStyle(canvas);
-    palette = ['--particle-body','--particle-edge'].map(key=>style.getPropertyValue(key).trim());
+    if (!ctx || !columns) return;
+    const palette = ['--particle-body','--particle-edge'].map(key=>style.getPropertyValue(key).trim());
+    ink=ctx.createLinearGradient(0,0,canvas.width,0);
+    ink.addColorStop(0,palette[1]);
+    ink.addColorStop(.28,palette[0]);
+    ink.addColorStop(.56,palette[1]);
+    ink.addColorStop(.84,palette[0]);
+    ink.addColorStop(1,palette[1]);
+    ctx.strokeStyle=ink;
+    ctx.fillStyle=ink;
     drawVoice(lastPaint);
   }
   function drawVoice(seconds) {
-    if (!ctx || !palette || stage.dataset.companyStep!=='0') return;
+    if (!ctx || !ink || stage.dataset.companyStep!=='0') return;
     lastPaint = seconds;
     const w=canvas.width, h=canvas.height;
     ctx.clearRect(0,0,w,h);
@@ -36,37 +45,28 @@
     const drift=beat*tau/16;
     const pulse=(.5+.5*Math.cos(beat*tau))**3;
     const layers=compact?36:56;
-    const samples=compact?96:180;
-    const ink=ctx.createLinearGradient(0,0,w,0);
-    ink.addColorStop(0,palette[1]);
-    ink.addColorStop(.28,palette[0]);
-    ink.addColorStop(.56,palette[1]);
-    ink.addColorStop(.84,palette[0]);
-    ink.addColorStop(1,palette[1]);
-    ctx.strokeStyle=ink;
-    ctx.fillStyle=ink;
+    for (const column of columns) {
+      const {phase,base}=column;
+      column.width=.04*Math.cos(phase*2+drift);
+      column.centre=base+(compact
+        ? .116*Math.sin(phase*.88+drift*.6)
+        : .105*Math.sin(phase*1.47+drift*.65));
+    }
     // Project a twisted ribbon. Adjacent fibres meet at the folds.
     for(let j=0;j<layers;j++){
       const v=j/(layers-1);
       const z=2*v-1;
       const shine=.5+.5*Math.cos(8*v-drift*2);
+      const size=(.65+shine*1.25)*Math.min(1.6,w/850+.45);
+      ctx.globalAlpha=.35+.5*shine;
       ctx.beginPath();
-      for(let i=0;i<=samples;i++){
-        const u=i/samples;
-        const phase=tau*u;
+      for(let i=0;i<columns.length;i++){
+        const {phase,x,centre,width}=columns[i];
         const fold=phase*1.34-drift+z*.72;
-        const width=(.15+.018*pulse)*Math.sin(fold)+.04*Math.cos(phase*2+drift);
-        const centre=compact
-          ? .69+.116*Math.sin(phase*.88+drift*.6)
-          : .49+.29*Math.tanh((u-.395)*6)+.105*Math.sin(phase*1.47+drift*.65);
-        const y=h*(centre+width*z+.044*Math.sin(phase*2.3+v*3-drift*1.5));
-        const x=w*u;
+        const spread=(.15+.018*pulse)*Math.sin(fold)+width;
+        const y=h*(centre+spread*z+.044*Math.sin(phase*2.3+v*3-drift*1.5));
         ctx.lineTo(x,y);
-        if((i+3*j)%5===0){
-          const size=(.65+shine*1.25)*Math.min(1.6,w/850+.45);
-          ctx.globalAlpha=.35+.5*shine;
-          ctx.fillRect(x,y,size,size);
-        }
+        if((i+3*j)%5===0) ctx.fillRect(x,y,size,size);
       }
       ctx.lineWidth=Math.max(.75,w/1600)*(.75+shine*.65);
       ctx.globalAlpha=.12+.27*shine;
@@ -81,29 +81,32 @@
     canvas.width=Math.round(width*scale);
     canvas.height=Math.round(height*scale);
     compact=matchMedia('(max-width:700px)').matches;
+    const samples=compact?96:180;
+    columns=Array.from({length:samples+1},(_,i)=>{
+      const u=i/samples;
+      return {x:canvas.width*u,phase:2*Math.PI*u,
+        base:compact ? .69 : .49+.29*Math.tanh((u-.395)*6)};
+    });
     refreshPalette();
   }).observe(art);
   new MutationObserver(refreshPalette).observe(document.documentElement,{attributeFilter:['data-theme']});
-  let frame;
-  function paintFrame(_, {mediaTime}) {
-    frame = undefined;
-    if (index!==0 || opening.paused || motion.matches || document.hidden) return;
-    drawVoice(mediaTime);
-    frame = opening.requestVideoFrameCallback(paintFrame);
+  // The silent film can pause or end independently of the display clock.
+  let frame=null;
+  let previousTime=null;
+  function paintFrame(now) {
+    const elapsed=previousTime===null ? 0 : Math.min(now-previousTime,50);
+    previousTime=now;
+    drawVoice(lastPaint+elapsed/1000);
+    frame=requestAnimationFrame(paintFrame);
   }
-  opening.addEventListener('playing',()=>{
-    if (frame===undefined) frame = opening.requestVideoFrameCallback?.(paintFrame);
-  });
-  // Some background renderers defer frame callbacks while media time advances.
-  opening.addEventListener('timeupdate',()=>{
-    if (index!==0 || motion.matches || opening.paused || document.hidden) return;
-    if (Math.abs(opening.currentTime-lastPaint)>.18) drawVoice(opening.currentTime);
-  });
-  for(const type of ['pause','waiting','ended']){
-    opening.addEventListener(type,()=>{
-      if (frame!==undefined) opening.cancelVideoFrameCallback(frame);
-      frame = undefined;
-    });
+  function syncWave(active) {
+    if (active && ctx) {
+      if (frame===null) frame=requestAnimationFrame(paintFrame);
+    } else if (frame!==null) {
+      cancelAnimationFrame(frame);
+      frame=null;
+      previousTime=null;
+    }
   }
   const copies = cards.map(card => card.querySelector('.product-card-copy'));
   const anchors = [];
@@ -113,6 +116,7 @@
   let current;
   function playback() {
     const next = visible && !document.hidden && !motion.matches ? videos[index] : null;
+    syncWave(next===videos[0]);
     if (current === next) return;
     current?.pause();
     current = next;

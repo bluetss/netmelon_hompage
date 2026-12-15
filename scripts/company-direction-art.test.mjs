@@ -291,3 +291,34 @@ test('voice evidence is scoped to the translation list and excludes experimental
  assert.equal(entries[rows.findIndex(([,code])=>code==='fil')],'—✓✓—');
  assert.equal(entries[3],'✓✓✓—');
 });
+
+test('opening wave follows display time and resumes without a hidden-time jump',()=>{
+ const code=readFileSync(new URL('../docs/design/previews/product-study.js',import.meta.url),'utf8');
+ const clock=code.slice(code.indexOf('let frame=null;'),code.indexOf('const copies ='));
+ for(const hz of [60,120]){
+  let time=0,id=0;
+  const pending=new Map();
+  const sync=runInNewContext(clock+'\nsyncWave',{
+   ctx:{},get lastPaint(){return time;},drawVoice(t){time=t;},
+   requestAnimationFrame(fn){pending.set(++id,fn);return id;},
+   cancelAnimationFrame(handle){pending.delete(handle);}
+  });
+  function tick(now){
+   assert.equal(pending.size,1);
+   const [key,fn]=pending.entries().next().value;
+   pending.delete(key);
+   fn(now);
+  }
+  sync(true);
+  sync(true);
+  for(let i=0;i<=hz;i++)tick(i*1000/hz);
+  assert.ok(Math.abs(time-1)<1e-8);
+  sync(false);
+  assert.equal(pending.size,0);
+  sync(true);
+  tick(10000);
+  assert.ok(Math.abs(time-1)<1e-8);
+  tick(10000+1000/hz);
+  assert.ok(Math.abs(time-1-1/hz)<1e-8);
+ }
+});
