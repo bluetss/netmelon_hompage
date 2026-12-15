@@ -40,33 +40,40 @@
     lastPaint = seconds;
     const w=canvas.width, h=canvas.height;
     ctx.clearRect(0,0,w,h);
-    const tau=2*Math.PI;
-    const beat=seconds*108/60;
-    const drift=beat*tau/16;
-    const pulse=(.5+.5*Math.cos(beat*tau))**3;
+    // Keep the broad silhouette stable. All ripples travel left to right
+    // at one speed, with a slight lag across the depth of the sheet.
+    const travel=seconds/13;
     const layers=compact?36:56;
+    const samples=columns.length-1;
     for (const column of columns) {
       const {phase,base}=column;
-      column.width=.04*Math.cos(phase*2+drift);
-      column.centre=base+(compact
-        ? .116*Math.sin(phase*.88+drift*.6)
-        : .105*Math.sin(phase*1.47+drift*.65));
+      const flow=phase-2*Math.PI*travel;
+      column.centre=base+.038*Math.sin(1.32*flow)+.009*Math.sin(2.64*flow+.6);
+      column.twist=phase*1.34+.23*Math.sin(1.32*flow-.7);
+      column.ripple=2.1*flow;
     }
-    // Project a twisted ribbon. Adjacent fibres meet at the folds.
     for(let j=0;j<layers;j++){
       const v=j/(layers-1);
       const z=2*v-1;
-      const shine=.5+.5*Math.cos(8*v-drift*2);
+      const shine=.5+.5*Math.cos(8*v-1.2);
       const size=(.65+shine*1.25)*Math.min(1.6,w/850+.45);
       ctx.globalAlpha=.35+.5*shine;
       ctx.beginPath();
-      for(let i=0;i<columns.length;i++){
-        const {phase,x,centre,width}=columns[i];
-        const fold=phase*1.34-drift+z*.72;
-        const spread=(.15+.018*pulse)*Math.sin(fold)+width;
-        const y=h*(centre+spread*z+.044*Math.sin(phase*2.3+v*3-drift*1.5));
+      // Slide the highlights along each fibre instead of pulsing in place.
+      const offset=(travel*samples+j*2.381966)%5;
+      let nextDot=offset;
+      let previousY;
+      for(let i=0;i<=samples;i++){
+        const {x,centre,twist,ripple}=columns[i];
+        const spread=.135*Math.sin(twist+z*.62);
+        const y=h*(centre+spread*z+.022*Math.sin(ripple-v*1.8));
         ctx.lineTo(x,y);
-        if((i+3*j)%5===0) ctx.fillRect(x,y,size,size);
+        if(i>0 && i>=nextDot){
+          const t=nextDot-i+1;
+          ctx.fillRect(w*nextDot/samples,previousY+(y-previousY)*t,size,size);
+          nextDot+=5;
+        }
+        previousY=y;
       }
       ctx.lineWidth=Math.max(.75,w/1600)*(.75+shine*.65);
       ctx.globalAlpha=.12+.27*shine;
@@ -85,7 +92,8 @@
     columns=Array.from({length:samples+1},(_,i)=>{
       const u=i/samples;
       return {x:canvas.width*u,phase:2*Math.PI*u,
-        base:compact ? .69 : .49+.29*Math.tanh((u-.395)*6)};
+        base:compact ? .69+.07*Math.sin(2*Math.PI*u)
+          : .49+.275*Math.tanh((u-.395)*6)+.07*Math.sin(2*Math.PI*1.47*u)};
     });
     refreshPalette();
   }).observe(art);
