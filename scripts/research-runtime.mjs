@@ -16,8 +16,7 @@ if(main){
    if(data.locale!==language||data.lifecycleStatus!=='published'||!/^[a-f0-9]{64}$/.test(data.sourceHash||''))throw Error('Published research mismatch');
    if(!main.isConnected)return;
    if(data.sourceHash!==main.dataset.researchHash){
-    const existing=main.querySelector('[data-app-homepage-link]');const appOrigin=new URL(existing?.href||'https://naepopquiz.com/').origin;
-    main.innerHTML=renderResearch(data,appOrigin);main.dataset.researchHash=data.sourceHash;
+    main.innerHTML=renderResearch(data);main.dataset.researchHash=data.sourceHash;
     main.dispatchEvent(new CustomEvent('company:content-updated',{bubbles:true}));
    }
    main.dataset.researchVersion=data.sourceVersionId;

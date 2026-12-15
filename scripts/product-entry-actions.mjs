@@ -22,7 +22,6 @@ export function productEntryActions(file, html) {
     const install=group.match(/<a class="story-link product-install-action"[\s\S]*?<\/a>/)[0];
     html=html.replace(/(<article class="story-section home-product-intro[\s\S]*?<p id="home-app-copy">.*?<\/p>)\s*(<a class="story-link"[^>]*>.*?<\/a>)/, '$1<div class="product-entry-buttons">'+install+'$2</div>');
   }
-  if(file.endsWith('research.html')) html=html.replace(/(<section class="research-actions"[^>]*><h2>.*?<\/h2>)[\s\S]*?<\/section>/, '$1'+group+'</section>');
   return html.includes('product-install-action') ? addDialog(html,en) : html;
 }
 

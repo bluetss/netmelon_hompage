@@ -63,6 +63,43 @@
   // Career view switches and selected creator sections change the readable card height.
   if('MutationObserver' in window)new MutationObserver(update).observe(stack,{subtree:true,attributes:true,attributeFilter:['hidden']});
   document.fonts?.ready.then(update);
+  // Keep one install link, including when a CMS refresh replaces its dock.
+  const slot=header?.querySelector('.install-origin');
+  const link=slot?.querySelector('.product-install-action');
+  if(link && stack.querySelector('[data-install-dock]')) {
+    const footer=document.querySelector('.site-footer');
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let animation;
+    function syncInstall() {
+      const dock=stack.querySelector('[data-install-dock]');
+      const section=dock?.closest('.demo-track,[data-company-card]');
+      const bounds=section?.getBoundingClientRect();
+      const atFooter=footer && footer.getBoundingClientRect().top < innerHeight-Math.min(64,footer.offsetHeight/2);
+      const inView=bounds && bounds.top<=innerHeight*.5 && bounds.bottom>header.getBoundingClientRect().bottom;
+      const target=scrollY>0 && inView && !atFooter ? dock : slot;
+      if (link.parentElement === target) return;
+      const from = (link.isConnected ? link : slot).getBoundingClientRect();
+      const focused = link === document.activeElement;
+      animation?.cancel();
+      target.append(link);
+      if (focused) link.focus({preventScroll:true});
+      if (motion.matches || !link.animate) return;
+      const to = link.getBoundingClientRect();
+      const x = from.left + from.width/2 - to.left - to.width/2;
+      const y = from.top - to.top;
+      if (!to.width || Math.abs(y)>innerHeight) return;
+      animation = link.animate([
+        {transform:'translate('+x+'px,'+y+'px) scaleX('+from.width/to.width+')'},
+        {transform:'translate('+x/2+'px,'+y/2+'px) scale(.24)',color:'transparent'},
+        {transform:'none'}
+      ],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+    window.addEventListener('scroll',syncInstall,{passive:true});
+    window.addEventListener('resize',syncInstall);
+    window.addEventListener('pageshow',syncInstall);
+    stack.addEventListener('company:content-updated',syncInstall);
+    syncInstall();
+  }
   const homeInstall=stack.querySelector('.home-product-intro .product-install-action');
   if(homeInstall) {
     const updateHeaderDownload=()=>{
