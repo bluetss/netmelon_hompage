@@ -213,3 +213,22 @@
     .install-dialog[data-sheet][open]::backdrop {opacity:0}
   }
 }
+
+/* Keep the QR and destinations on the same axis in the desktop dialog. */
+.install-dialog:not([data-sheet])[open] {
+  display:flex; flex-direction:column; align-items:center;
+  width:min(480px,calc(100% - 32px)); gap:var(--company-space-md);
+  padding:var(--company-space-lg) var(--company-space-md);
+}
+.install-dialog:not([data-sheet]) .install-dialog-heading {
+  justify-content:center; text-align:center; margin:0; padding-inline:36px;
+}
+.install-dialog:not([data-sheet]) .install-dialog-back {
+  position:absolute; top:12px; right:12px; width:44px; height:44px;
+  min-width:0; font-size:0; padding:0; border:none; background:transparent; color:inherit;
+}
+.install-dialog:not([data-sheet]) .install-dialog-back::after {content:"×" / "";font:400 26px/1 sans-serif}
+.install-dialog:not([data-sheet]) .product-install-qr {margin:0; flex:none}
+.install-dialog:not([data-sheet]) .product-entry-buttons {
+  order:1; justify-content:center; flex-wrap:wrap; margin:0;
+}
