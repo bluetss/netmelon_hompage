@@ -19,24 +19,48 @@ const coastline=
 const islands=[[663.92, 507.48],[684.7, 513.6],[566.42, 622.93]];
 // Particle forms: a speaking mouth, the App mark and the globe.
 function angles(i,n){
- return [i/n,i*2.39996323];
+ const split=lipCount(n);
+ // Both lips start at the left midpoint and travel around opposite sides.
+ if(i<split){
+  const u=(i%(split/2))/split;
+  const along=(1.875+(i<split/2?u:-u))%1;
+  return [signalStart*along,i*2.39996323];
+ }
+ return [signalStart+(1-signalStart)*(i-split)/(n-split),i*2.39996323];
 }
-// Paired ribbons taper into shared corners. The upper lip has a double arch.
+// Turn the nearer corner towards the viewer and foreshorten the far cheek.
 function mouth(i,n){
- const rows=Math.sqrt(n)/2;
+ const rows=Math.round(Math.sqrt(n)/2);
  const upper=i<n/2;
- const x=2*Math.floor((i%(n/2))/rows)/(2*rows-1)-1;
- const b=(i%rows)/(rows-1);
- const taper=Math.pow(Math.max(0,1-x*x),1.35);
- const peak=Math.exp(-(((Math.abs(x)-.29)/.215)**2));
- const centre=540+23*x+14*Math.sin(4*x);
- const inner=upper?-taper*(59+17*peak):taper*82;
- const outer=upper?-taper*(157+92*peak):taper*(229+19*Math.cos(4*x));
- const twist=Math.sin(Math.PI*b)*taper;
- const shine=.5+.5*Math.cos(5*b+4*x+(upper?0:2));
- return [600+440*x+twist*58*Math.sin(4*x+2*b),
-         centre+inner+(outer-inner)*b+twist*21*Math.sin(6*x+4*b),
-         .39+.56*shine,shine];
+ const index=i%(n/2);
+ const u=index/(n/2-1);
+ const x=2*u-1;
+ const b=(index%rows)/(rows-1);
+ const taper=Math.sin(Math.PI*u)**.92;
+ const bow=Math.exp(-(((Math.abs(x)-.33)/.23)**2));
+ const centre=540+45*(1-u)-23*Math.sin(5*u);
+ const inner=upper?-taper*(66+17*bow):taper*106;
+ const outer=upper?-taper*(166+83*bow):taper*(231+26*Math.cos(4*x));
+ const depth=Math.sin(Math.PI*b)*taper;
+ const shine=.5+.5*Math.cos(4.7*b+3*x+(upper?0:2));
+ return [114+586*u+101*taper+depth*(upper?49:30),
+         centre+(inner+(outer-inner)*b)*(1+.21*x)+depth*22*Math.sin(5*x+4*b),
+         .35+.61*shine,shine];
+}
+// Keep the sound fibres paired with the same particles in the app waveform.
+const signalStart=.77;
+function lipCount(n){return 2*Math.ceil(n*signalStart/2)}
+function utterance(i,n){
+ const split=lipCount(n);
+ if(i<split)return mouth(i,split);
+ const u=(i-split)/(n-split-1);
+ const strand=(i%41)/40-.5;
+ const envelope=Math.sin(Math.PI*u)**.85;
+ const phase=2*Math.PI*u;
+ const light=.5+.5*Math.cos(phase+strand*5);
+ return [700+412*u,
+         540-23*Math.sin(5)*(1-u)-77*u+envelope*(128*Math.sin(phase*1.32-2.63+strand*.92)+67*strand),
+         (.44+.52*light)*(1-u**5),light];
 }
 // Interpolate between the two rounded contours of npq-brand.80fa4bff6cc8b32c.svg.
 function rim(t,a){
@@ -60,8 +84,8 @@ const signal=[
  [574,610,650,610,638,446,742,446]
 ];
 function appMark(t,a){
- if(t<.77)return rim(t/.77,a);
- const f=(t-.77)/.23*3,s=f%1,r=1-s;
+ if(t<signalStart)return rim(t/signalStart,a);
+ const f=(t-signalStart)/(1-signalStart)*3,s=f%1,r=1-s;
  const [x,y,h,k,m,n,u,v]=signal[Math.floor(f)];
  const X=r*r*r*x+3*s*r*r*h+3*s*s*r*m+s*s*s*u;
  const Y=r*r*r*y+3*s*r*r*k+3*s*s*r*n+s*s*s*v;
@@ -92,7 +116,7 @@ function wave(i,n){
 }
 function particle(i,n){
  const [a,b]=angles(i,n);
- return [wave(i,n),appMark(a,b),mouth(i,n)];
+ return [wave(i,n),appMark(a,b),utterance(i,n)];
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;

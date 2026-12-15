@@ -211,3 +211,17 @@ test('the upper and lower lip meet at both corners and separate in the middle',(
   assert.ok(mouth(3*n/4,n)[1]-mouth(n/4,n)[1]>100);
  }
 });
+
+test('the voice starts at the far lip corner and follows the app signal',()=>{
+ const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ const {angles,lipCount,utterance,signalStart}=runInNewContext(source.slice(source.indexOf('function angles('),source.indexOf('// Interpolate between'))+'({angles,lipCount,utterance,signalStart})');
+ for(const n of [11664,30976]){
+  const split=lipCount(n);
+  const [x,y]=utterance(split,n);
+  for(const i of [split/2-1,split-1]){
+   const [u,v]=utterance(i,n);
+   assert.ok(Math.hypot(x-u,y-v)<1);
+  }
+  for(let i=0;i<n;i++)assert.equal(angles(i,n)[0]>=signalStart,i>=split);
+ }
+});
