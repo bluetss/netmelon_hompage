@@ -92,9 +92,9 @@ export function languageList(lang){
  };
  const sorted=Object.keys(regions).sort((a,b)=>names.of(a).localeCompare(names.of(b),lang));
  return `<ul class="training-languages">${training.map(code=>row(code,false)).join('')}</ul>
- <button type="button" class="language-open" aria-haspopup="dialog" aria-controls="language-options">${ko?'번역 언어 '+languageCount+'개 보기':'View '+languageCount+' translation languages'}</button>
+ <button type="button" class="language-open" aria-haspopup="dialog" aria-controls="language-options">${ko?'번역 언어 설정 보기':'View translation settings'}</button>
  <dialog id="language-options" aria-labelledby="language-title">
- <form method="dialog"><h3 id="language-title">${ko?'번역 언어':'Translation languages'}</h3><button autofocus>${ko?'닫기':'Close'}</button></form>
- <p>${ko?'중국어 간체와 번체를 포함해 '+options+'가지 중 선택할 수 있어요. 콘텐츠마다 제공되는 번역이 다릅니다. 국기는 사용 국가와 지역의 예시입니다.':'Choose from '+options+' options including Simplified and Traditional Chinese. Translations vary by content. Flags show example countries and regions.'}</p>
+ <form method="dialog"><h3 id="language-title">${ko?'번역 언어 설정':'Translation settings'}</h3><button autofocus>${ko?'닫기':'Close'}</button></form>
+ <p>${ko?'훈련할 때 읽고 싶은 번역 언어를 고르세요. 콘텐츠마다 제공되는 번역이 다르며, 언어를 고르는 것만으로 새 번역이 만들어지지는 않습니다. 국기는 사용 국가와 지역의 예시입니다.':'Choose your preferred translation language. Availability varies by content. Selecting a language does not create a new translation. Flags show example countries and regions.'}</p>
  <ul>${sorted.map(code=>row(code,true)).join('')}</ul></dialog>`;
 }

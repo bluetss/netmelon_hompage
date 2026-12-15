@@ -264,7 +264,8 @@ test('speech targets and translation variants have local country examples',()=>{
 test('careers share verified technology tags across languages',()=>{
  const tags=lang=>technologies(lang).flatMap(x=>x.items);
  assert.deepEqual(tags('ko'),tags('en'));
- for(const name of ['Flutter Web','sherpa-onnx','Rust','WebAssembly','SmolVLM','Firestore']){
+ assert.doesNotMatch(tags('ko').join(' '),/just_audio|audio_service|sherpa-onnx|SmolVLM|Kokoro|Supertonic/);
+ for(const name of ['Flutter Web','ONNX Runtime','Rust','WebAssembly','Multimodal AI','Firestore']){
   assert.ok(tags('ko').includes(name));
  }
 });

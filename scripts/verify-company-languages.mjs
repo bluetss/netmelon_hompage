@@ -70,12 +70,12 @@ try{
       const obs=new MutationObserver(()=>{if(section.getClientRects().length&&section.querySelector('.technology-card')){obs.disconnect();resolve()}});
       obs.observe(section,{attributes:true,childList:true,subtree:true});setTimeout(()=>{obs.disconnect();resolve()},6000);
     });
-    return [section.getClientRects().length,section.querySelectorAll('.technology-card').length,section.innerText.includes('sherpa-onnx'),section.innerText.includes('Flutter Web')];
+    return [section.getClientRects().length,section.querySelectorAll('.technology-card').length,section.innerText.includes('ONNX Runtime') && !/just_audio|audio_service/.test(section.innerText),section.innerText.includes('Flutter Web')];
    })()`);
    console.log(tech);
    if(!tech[0]||tech[1]<8||!tech[2]||!tech[3])throw Error('technology');
    await navigate(prefix+'creators');
-   if(!await evaluate("document.querySelector('#content').textContent.includes('76')"))throw Error('creator languages');
+   if(!await evaluate("(()=>{const t=document.querySelector('#content').textContent;return !t.includes('76') && /공개하기 전에|Before publishing/.test(t)})()"))throw Error('creator languages');
   }
  }
 }finally{
