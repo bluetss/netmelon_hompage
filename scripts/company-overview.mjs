@@ -55,7 +55,7 @@ export function overview(file, html, identity) {
     html = html.replace(/<th scope="col">(?:구현 상태|Implementation|Implementation status|Status)<\/th>/g, '')
       .replace(/<td class="research-implementation-state">[\s\S]*?<\/td>/g, '')
       .replace(/<p class="research-checklist-legend">.*?<\/p>/g, '');
-    if (!html.includes('research-actions')) html=html.replace('</main>', '<section class="research-actions" aria-label="'+t('내팝퀴즈 시작하기','Try Naepopquiz')+'"><h2>'+t('직접 말하기 훈련을 시작해 보세요.','Put speaking training into practice.')+'</h2><a class="story-link" href="/install">'+t('앱 설치','Get the app')+'</a><a class="story-link" data-app-homepage-link href="https://naepopquiz.com/">'+t('웹 둘러보기','Explore the web app')+'</a></section></main>');
+    if (!html.includes('research-actions')) html=html.replace('</main>', '<section class="research-actions" aria-label="'+t('내팝퀴즈 시작하기','Try Naepopquiz')+'"><h2>'+t('직접 말하기 훈련을 시작해 보세요.','Put speaking training into practice.')+'</h2><div data-install-dock></div></section></main>');
   }
   return html;
 }

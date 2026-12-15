@@ -7,6 +7,9 @@ import {elements,composeCompanyPage} from './company-layout.mjs';
 const all=node=>[node,...node.children.flatMap(all)];
 for(const locale of ['ko','en'])test('research '+locale+' retains all papers, conclusions and application links from the data source',async()=>{
  const data=JSON.parse(await readFile('data/company-research.'+locale+'.json','utf8'));const html=renderResearch(data);const nodes=all(elements(html));
+ const actions=nodes.find(node=>node.attrs?.class==='research-actions');
+ assert.equal(all(actions).filter(node=>'data-install-dock' in (node.attrs||{})).length,1);
+ assert.equal(all(actions).filter(node=>node.tag==='a').length,0);
  assert.equal(data.categories.length,8);assert.equal(nodes.filter(n=>n.attrs?.['data-research-paper']).length,59);
  assert.equal(nodes.filter(n=>n.attrs?.['data-company-card']!==undefined).length,10);
  assert.equal(nodes.filter(n=>n.tag==='tr').length,67);

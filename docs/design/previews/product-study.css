@@ -79,7 +79,7 @@ main[data-product-study] .product-card-copy {display:grid;justify-items:start;ga
 [data-company-page] main[data-product-study="a"] .demo-column .product-entry-buttons {
  display:flex;align-items:center;min-height:46px;justify-content:start;margin:0
 }
-[data-company-page] .demo-column a.demo-install[data-company-action] {
+[data-company-page] [data-install-dock] a.product-install-action[data-company-action] {
  position:relative;display:inline-flex;align-items:center;justify-content:center;
  flex:none;width:164px;min-width:0;height:46px;min-height:46px;margin:0;padding:0;border:0;
  border-radius:999px;white-space:nowrap;text-decoration:none;z-index:3;

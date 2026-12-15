@@ -138,9 +138,14 @@
 .research-checklist-table tbody th { color: var(--npq-color-on-surface-variant); }
 .research-actions { margin-top: 48px; padding-block: 32px; border-top: 1px solid var(--npq-color-outline-variant); }
 .research-actions h2 { font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); }
-.research-actions .story-link { margin: 8px 12px 0 0; }
 @media(max-width:767px) {
   .research-main { padding-block: 32px 48px; }
   .research-checklist-table :is(th,td) { padding: 12px 8px; }
-  .research-actions .story-link { display: flex; justify-content: center; margin-right: 0; }
+}
+
+.research-actions [data-install-dock] {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: var(--company-space-lg);
 }
