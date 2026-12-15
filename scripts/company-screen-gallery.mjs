@@ -1,7 +1,7 @@
 import {languageList} from './company-languages.mjs';
 // The captured app language is Korean for both site locales.
 export const screens = {
- feed:['홈피드','Home feed'],
+ feed:['홈피드에서 고른 대화와 이어지는 훈련','From the home feed to continuous practice'],
  shadow:['쉐도잉','Shadowing'],
  studio:['스튜디오','Studio'],
  languages:['언어 선택','Language selection'],
@@ -21,17 +21,21 @@ export function demo(lang,key){
  const video=`<video muted playsinline preload="none" width="432" height="936" poster="${base+key}.webp" data-src="${base+key}.mp4" aria-label="${label}"></video>`;
  return `<div class="product-card-media direction-product-media"><div class="product-demo">${deviceFrame(key,video)}</div></div>`;
 }
-const copy={
+export const copy={
  languages:{
-  ko:['원하는 언어로 말하고,<br>익숙한 언어로 이해하세요.','영어로 말하기를 훈련하면서 한국어로 문장의 뜻을 확인할 수 있습니다.'],
+  ko:['어떤 언어로 말해볼까요?','영어로 말하기를 훈련하면서 한국어로 문장의 뜻을 확인할 수 있습니다.'],
   en:['Speak in one language.<br>Understand in another.','Practice speaking English while reading what each sentence means in Korean.']
  },
  feed:{
-  ko:['SNS처럼, 훈련 콘텐츠를 바로 발견하세요','홈피드를 둘러보다 마음에 드는 대화를 고르세요. 듣고 따라 말하는 훈련을 바로 시작할 수 있어요.'],
-  en:['Discover new ways to practice in your feed','Scroll through conversations, pick one that interests you and start shadowing right away.']
+  ko:['음악을 듣듯,<br>외국어를 말하세요.','취향과 훈련 기록에 맞는 콘텐츠를 추천합니다. 자동 재생을 켜면 다음 대화가 끊김 없이 이어집니다. 재생 버튼을 한 번만 누르고 듣고 따라 말해 보세요.'],
+  en:['Speak a new language<br>like you listen to music.','Get recommendations based on your interests and practice history. Turn on autoplay and press play once. Listen and speak along as one conversation flows into the next.']
+ },
+ shadow:{
+  ko:['듣고, 따라 말하고,<br>내 것으로.','한 문장씩 듣고 목소리의 리듬에 맞춰 따라 말하세요. 입에 익을 때까지 원하는 문장을 반복할 수 있어요.'],
+  en:['Listen, speak along,<br>make it yours.','Follow the rhythm of each sentence as you speak along. Repeat any line until it feels natural.']
  },
  agent:{
-  ko:['훈련 에이전트와 함께 훈련 계획을 세워보세요','어떤 상황에서 무슨 말을 하고 싶은지 알려주세요. 내 목표에 맞는 대화를 준비하고, 훈련 진행 상황을 확인할 수 있어요.'],
+  ko:['나만의 훈련 에이전트','어떤 상황에서 무슨 말을 하고 싶은지 알려주세요. 목표에 맞는 훈련 계획을 세우고, 진행 상황을 확인할 수 있어요.'],
   en:['Plan your practice with the training agent','Describe the situation and what you want to say. Prepare a conversation for your goal and track your progress.']
  }
 };

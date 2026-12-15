@@ -4,7 +4,7 @@ import {directionArtwork} from './company-direction-art.mjs';
 
 const home='<p class="overview-copy">Netmelon</p><section><div><div class="product-entry-buttons"><a href="/install">Install</a><a href="/products/naepopquiz">App</a></div></div></section>';
 const slot='<div class="product-card-media"></div>';
-const cards='<head></head><article id="naepopquiz-app">'+slot+'</article><section id="naepopquiz-studio">'+slot+'</section>';
+const cards='<head></head><article id="naepopquiz-app"><h1 id="home-app-title">App</h1><p id="home-app-copy">Body</p>'+slot+'</article><section id="naepopquiz-studio">'+slot+'</section>';
 for(const lang of ['ko','en']){
  test(lang+' home separates the corporate hero and four stills',()=>{
   const [hero,app]=directionArtwork(home,'home',lang).split('<section>');
@@ -19,9 +19,11 @@ for(const lang of ['ko','en']){
  test(lang+' product has five individual demos without tabs or eager video sources',()=>{
   const result=directionArtwork(cards,'product',lang);
   assert.equal(result.match(/class="product-demo"/g).length,5);
-  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
+  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['feed','shadow','studio','agent','languages']);
   assert.equal(result.match(/<video muted playsinline preload="none"/g).length,5);
-  assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
+  assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['feed','shadow','studio','agent','languages']);
+  assert.ok(result.includes(lang==='ko'?'음악을 듣듯':'listen to music'));
+  assert.ok(result.includes(lang==='ko'?'자동 재생':'autoplay'));
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
   assert.equal(result.match(/<tr data-voice=/g).length,76);
   assert.equal(result.match(/<li>/g).length,4);

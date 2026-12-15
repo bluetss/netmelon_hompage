@@ -1,4 +1,4 @@
-import {screenshots,demo,featureCard} from './company-screen-gallery.mjs';
+import {screenshots,demo,featureCard,copy} from './company-screen-gallery.mjs';
 // Two responses with the same syllable envelope and a slight phase shift.
 // Decorative only. No microphone, playback controls or sampled voice data.
 function voice(width, count, height) {
@@ -38,11 +38,16 @@ export function directionArtwork(html,name,lang){
  const page=html.replace('</head>',script+'</head>');
  const slot=/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/;
  let result=page;
- for(const [id,key,after] of [['app','shadow','feed'],['studio','studio','agent']]){
+ for(const [id,key,after] of [['app','feed','shadow'],['studio','studio','agent']]){
   const start=result.indexOf('id="naepopquiz-'+id+'"');
   const tag=id==='app'?'</article>':'</section>';
   const end=result.indexOf(tag,start);
-  const card=result.slice(start,end);
+  let card=result.slice(start,end);
+  if(id==='app'){
+   const [title,body]=copy.feed[lang];
+   card=card.replace(/(<h1 [^>]*id="home-app-title"[^>]*>)[\s\S]*?<\/h1>/,'$1'+title+'</h1>')
+    .replace(/(<p [^>]*id="home-app-copy"[^>]*>)[\s\S]*?<\/p>/,'$1'+body+'</p>');
+  }
   if(start<0||end<0||!slot.test(card))throw Error('Product media slot missing: '+id);
   result=result.slice(0,start)+card.replace(slot,demo(lang,key))+tag+
    featureCard(lang,after)+(after==='agent'?featureCard(lang,'languages'):'')+result.slice(end+tag.length);
