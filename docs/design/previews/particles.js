@@ -120,36 +120,44 @@ function particle(i,n){
 }
 let palette;
 const shore=typeof Path2D==='function'?new Path2D(coastline):null;
-function weave(){
- const path=new Path2D();
- for(let j=-85;j<=85;j++){
-  const v=j/85;
-  for(let k=-65;k<=65;k++){
-   const u=k/65;
-   const y=v+.14*Math.sin(4*u+3*v)+.09*Math.cos(6*u-4*v)+.045*Math.sin(9*u+6*v);
-   const x=u+.16*Math.cos(y*4+u);
-   path[k===-65?'moveTo':'lineTo'](600+540*x,540+565*y);
+function mapPoint(x,y){
+ return [600+(x-600)*1.15,540+(y-540)*1.15];
+}
+// Seeded samples stay fixed when scrolling back or switching palettes.
+function scatter(small){
+ const paths=Array.from({length:4},()=>new Path2D());
+ let seed=157;
+ function random(){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+  return seed/4294967296;
+ }
+ const spacing=small?5.7:4.2;
+ for(let y=360;y<640;y+=spacing){
+  for(let x=490;x<710;x+=spacing){
+   const u=x+spacing*random(),v=y+spacing*random();
+   if(!ctx.isPointInPath(shore,u,v,'evenodd'))continue;
+   const [cx,cy]=mapPoint(u,v);
+   const angle=random()*tau;
+   const drift=42*random()**5;
+   const px=cx+drift*Math.cos(angle),py=cy+drift*Math.sin(angle);
+   const path=paths[drift>18?0:drift>6?1:random()<.32?2:3];
+   const radius=spacing*(.32+.21*random());
+   path.moveTo(px+radius,py);
+   path.arc(px,py,radius,0,tau);
   }
  }
- return path;
+ return paths;
 }
-const threads=shore?weave():null;
+let dust;
 function globeLayer(alpha){
- if(!shore || alpha<=0)return;
- const [ink,light]=palette;
+ if(!dust || alpha<=0)return;
  ctx.save();
- ctx.clip(shore,'evenodd');
- const glint=ctx.createRadialGradient(600,540,38,600,540,356);
- glint.addColorStop(0,ink);
- glint.addColorStop(.36,light);
- glint.addColorStop(.65,ink);
- glint.addColorStop(1,"transparent");
- ctx.globalAlpha=.42*alpha;
- ctx.strokeStyle=glint;
- ctx.lineWidth=compact.matches?3.7:3.1;
- ctx.stroke(threads);
+ dust.forEach((path,i)=>{
+  ctx.fillStyle=palette[i===2?1:0];
+  ctx.globalAlpha=alpha*[.27,.52,.9,.89][i];
+  ctx.fill(path);
+ });
  ctx.restore();
-
 }
 // Quadratic arc with a perpendicular offset. Endpoints remain exact.
 function arcCoordinate(start,end,across,t){
@@ -177,10 +185,12 @@ function render(){
  const colors=['--particle-body','--particle-edge'].map(key=>style.getPropertyValue(key).trim());
  palette=colors;
  if(cloud.length!==n){
+  if(shore)dust=scatter(compact.matches);
   cloud=Array.from({length:n},(_,i)=>particle(i,n));
   // Move ordinary particles to island positions without changing their style.
   const placed=new Set();
-  for(const [x,y] of islands){
+  for(const island of islands){
+   const [x,y]=mapPoint(...island);
    let nearest,dist=Infinity;
    for(const [p] of cloud){
     if(p[2]<.14 || placed.has(p))continue;

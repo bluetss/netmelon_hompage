@@ -189,7 +189,8 @@ test('islands replace ordinary particles with unchanged brightness and radius',(
    matchMedia:()=>({matches,addEventListener(){}}),
    MutationObserver:class{observe(){}}};
   const {cloud,islands,wave}=runInNewContext(source+'\n;({cloud,islands,wave})',scope);
-  for(const [x,y] of islands){
+  for(const [u,v] of islands){
+   const x=600+(u-600)*1.15,y=540+(v-540)*1.15;
    const i=cloud.findIndex(p=>p[0][0]===x && p[0][1]===y);
    assert.ok(i>=0);
    const original=wave(i,cloud.length);
