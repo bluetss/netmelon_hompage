@@ -9,13 +9,15 @@ function setup(dialog) {
   const heading = dialog.querySelector('.install-dialog-heading');
   const title = heading.querySelector('h2');
   const compact = matchMedia('(max-width: 899px)');
-  const original = title.textContent;
   const ko = document.documentElement.lang.startsWith('ko');
   const icon = new Image(64, 45);
   icon.alt = '';
   const subtitle = document.createElement('span');
   subtitle.textContent = ko ? '말하기 훈련 앱' : 'Speaking training app';
   const back = heading.querySelector('button');
+  icon.src = '/__design/direction/npq-brand.svg';
+  title.replaceChildren(icon, ko ? '내팝퀴즈' : 'Naepopquiz', subtitle);
+  back.setAttribute('aria-label', ko ? '닫기' : 'Close');
   let drag;
   function reset() {
     drag = null;
@@ -25,16 +27,8 @@ function setup(dialog) {
   function update() {
     reset();
     const mode = sheetMode(navigator, compact.matches);
-    if (!mode) {
-      delete dialog.dataset.sheet;
-      title.textContent = original;
-      back.removeAttribute('aria-label');
-      return;
-    }
-    if (!icon.src) icon.src = '/__design/direction/npq-brand.svg';
-    dialog.dataset.sheet = mode;
-    title.replaceChildren(icon, ko ? '내팝퀴즈' : 'Naepopquiz', subtitle);
-    back.setAttribute('aria-label', ko ? '닫기' : 'Close');
+    if (mode) dialog.dataset.sheet = mode;
+    else delete dialog.dataset.sheet;
   }
   update();
   compact.addEventListener('change', update);

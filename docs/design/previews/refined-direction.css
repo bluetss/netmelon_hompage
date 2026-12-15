@@ -170,7 +170,20 @@
  [data-company-page] :is(.site-header,.product-entry-buttons) [data-company-action]:active {scale:.97}
 }
 
-/* Mobile installation uses the existing dialog and its original destinations. */
+/* Shared install content, with a QR between the heading and actions on desktop. */
+dialog.install-dialog .install-dialog-heading {
+  display:block; position:relative; text-align:center;
+}
+.install-dialog:not([data-sheet])[open] {
+  display:flex; flex-direction:column; width:min(480px,calc(100% - 32px));
+  gap:var(--company-space-md); padding:var(--company-space-lg) var(--company-space-md);
+}
+.install-dialog:not([data-sheet]) .install-dialog-heading {margin:0}
+.install-dialog:not([data-sheet]) .install-dialog-back {top:-20px}
+.install-dialog:not([data-sheet]) .product-install-qr {margin:0 auto; flex:none}
+.install-dialog:not([data-sheet]) .product-entry-buttons {order:1; margin:0}
+.install-dialog:not([data-sheet]) > * {flex-shrink:0}
+
 .install-dialog[data-sheet] {
   box-sizing:border-box; inset:auto 0 0; margin:0 auto; width:100%; max-width:none;
   max-height:94dvh; border:0; border-radius:var(--company-space-md) var(--company-space-md) 0 0;
@@ -181,22 +194,22 @@
 }
 .install-dialog[data-sheet][open] {transform:translateY(var(--drag,0px))}
 .install-dialog[data-sheet] .install-dialog-heading {
-  display:block; position:relative; text-align:center; padding-top:12px;
+  padding-top:12px;
   touch-action:none; user-select:none;
 }
 .install-dialog[data-sheet] .install-dialog-heading::before {
   content:""; display:block; width:38px; height:4px; border-radius:4px;
   margin:0 auto var(--company-space-sm); background:currentColor; opacity:.22;
 }
-.install-dialog[data-sheet] h2 img {display:block;margin:0 auto 12px;pointer-events:none}
-.install-dialog[data-sheet] h2 span {display:block;font-size:1rem;line-height:1.5;font-weight:400;color:var(--company-muted)}
-.install-dialog[data-sheet] .install-dialog-back {
+dialog.install-dialog h2 img {display:block;margin:0 auto 12px;pointer-events:none}
+dialog.install-dialog h2 span {display:block;font-size:1rem;line-height:1.5;font-weight:400;color:var(--company-muted)}
+dialog.install-dialog .install-dialog-back {
   position:absolute; right:-8px; top:8px; font-size:0; padding:0; width:44px; height:44px;
   min-width:0; border:none; background:transparent; color:inherit;
 }
-.install-dialog[data-sheet] .install-dialog-back::after {content:"×";font:400 26px/1 sans-serif}
-.install-dialog[data-sheet] .product-entry-buttons {display:grid;grid-template-columns:1fr;gap:12px;margin:auto;max-width:440px}
-.install-dialog[data-sheet] .product-entry-buttons a {width:100%; box-sizing:border-box; min-height:48px}
+dialog.install-dialog .install-dialog-back::after {content:"×" / "";font:400 26px/1 sans-serif}
+dialog.install-dialog .product-entry-buttons {display:grid;grid-template-columns:1fr;gap:12px;margin:auto;width:100%;max-width:440px}
+dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%; box-sizing:border-box; min-height:48px}
 .install-dialog[data-sheet] .product-install-qr,
 .install-dialog[data-sheet="ios"] a[href*="play.google.com"],
 .install-dialog[data-sheet="android"] a[href*="apple.co"] {display:none!important}
@@ -212,23 +225,4 @@
     .install-dialog[data-sheet][open] {transform:translateY(100%)}
     .install-dialog[data-sheet][open]::backdrop {opacity:0}
   }
-}
-
-/* Keep the QR and destinations on the same axis in the desktop dialog. */
-.install-dialog:not([data-sheet])[open] {
-  display:flex; flex-direction:column; align-items:center;
-  width:min(480px,calc(100% - 32px)); gap:var(--company-space-md);
-  padding:var(--company-space-lg) var(--company-space-md);
-}
-.install-dialog:not([data-sheet]) .install-dialog-heading {
-  justify-content:center; text-align:center; margin:0; padding-inline:36px;
-}
-.install-dialog:not([data-sheet]) .install-dialog-back {
-  position:absolute; top:12px; right:12px; width:44px; height:44px;
-  min-width:0; font-size:0; padding:0; border:none; background:transparent; color:inherit;
-}
-.install-dialog:not([data-sheet]) .install-dialog-back::after {content:"×" / "";font:400 26px/1 sans-serif}
-.install-dialog:not([data-sheet]) .product-install-qr {margin:0; flex:none}
-.install-dialog:not([data-sheet]) .product-entry-buttons {
-  order:1; justify-content:center; flex-wrap:wrap; margin:0;
 }
