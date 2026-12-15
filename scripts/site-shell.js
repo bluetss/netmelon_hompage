@@ -171,7 +171,7 @@ document.addEventListener('click',event=>{
   if(!event.target.closest('.language-open'))return;
   const dialog=document.getElementById('language-options');
   if(!dialog)return;
-  document.body.append(dialog);
+  if(dialog.open)return;
   dialog.querySelector('input').value='';
   filterLanguages(dialog);
   for(const image of dialog.querySelectorAll('img[data-src]')){
@@ -179,5 +179,6 @@ document.addEventListener('click',event=>{
     delete image.dataset.src;
   }
   dialog.showModal();
+  dialog.querySelector('.language-scroll').scrollTop=0;
   void refreshVoiceList(dialog);
 });

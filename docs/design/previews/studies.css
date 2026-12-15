@@ -31,10 +31,12 @@
 [data-company-page] main[data-study="a"] .study-art svg {transform:scale(1.16) translateX(3%)}
 [data-company-page] main[data-study="b"] .hero-motto {
  color:var(--npq-color-on-surface);
+}
+[data-company-page] :is(main[data-study="b"] .hero-motto,.playback-art) {
  --particle-body:#00564B;
  --particle-edge:#00BFA5;
 }
-:root[data-theme="dark"] main[data-study="b"] .hero-motto {
+:root[data-theme="dark"] :is(main[data-study="b"] .hero-motto,.playback-art) {
  --particle-body:#00BFA5;
  --particle-edge:#E6EEFA;
 }
@@ -164,9 +166,9 @@
   width:min(100%,48svh);padding:0;
  }
  [data-company-page] main[data-study="b"] #app-preview .product-entry-buttons {
-  grid-area:4/1;justify-self:center;width:100%;max-width:360px;
-  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
-  gap:var(--company-space-xs);margin:clamp(20px,4svh,40px) auto 0;
+  grid-area:4/1;justify-self:start;width:100%;max-width:360px;
+  display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;
+  gap:var(--company-space-xs);margin:clamp(20px,4svh,40px) 0 0;
  }
  [data-company-page] main[data-study="b"] #app-preview .product-entry-buttons a[data-company-action] {
   flex:0 1 auto;min-height:46px;min-width:0;
@@ -216,8 +218,22 @@
  }
 
 @media(min-width:900px){
+ [data-company-page] main[data-study="b"] #app-preview {
+  padding-inline:0
+ }
+ [data-company-page] main[data-study="b"] :is(#company .hero-motto-copy,#app-preview .shell) {
+  min-height:calc(100svh - 10rem)
+ }
  [data-company-page] main[data-study="b"] #app-preview .shell {
-  grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--company-space-lg)
+  width:100%;max-width:none;padding-inline:0 clamp(24px,7vw,144px);
+  grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:var(--company-space-lg);
+  align-content:center
+ }
+ [data-company-page] main[data-study="b"] #app-preview :is(h2,#home-app-copy,.product-entry-buttons) {
+  margin-inline:0;text-align:start;justify-content:flex-start
+ }
+ [data-company-page] main[data-study="b"] #app-preview .voice-product {
+  width:min(calc(100% - 6vw),85svh);padding-block:0;justify-self:center
  }
  [data-company-page] main[data-study="b"] #app-preview .hero-motto-copy {
   width:100%;min-width:0;min-height:0;padding:0

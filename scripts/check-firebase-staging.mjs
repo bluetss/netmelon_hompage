@@ -133,6 +133,8 @@ for(const prefix of ['', 'en/']) {
   assert(product.includes('<main data-product-study="a" '), 'Missing fixed product presentation');
   assert((product.match(/<video muted playsinline/g)||[]).length===5, 'Expected five inline product demos');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
+  assert(product.includes('class="playback-art"') && !product.includes('record-sleeve') &&
+    !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');
   for(const key of ['feed','shadow','studio','agent','languages']) {
     if(key!=='languages')assert(home.includes('data-screen="'+key+'"'), 'Missing home screenshot: '+key);
     for(const ext of ['webp','mp4']){

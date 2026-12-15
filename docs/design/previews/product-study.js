@@ -12,7 +12,94 @@
   text.className = 'demo-text';
   const device = cards[0].querySelector('.product-demo');
   const rim = device.querySelector('.device-rim');
+  const languageCard = main.querySelector('#naepopquiz-languages');
+  const languages = languageCard.querySelector('.language-open');
+  const wave = languageCard.querySelector('.flag-wave');
+  document.body.append(languageCard.querySelector('#language-options'));
+  stage.append(wave);
   const videos = cards.map(card => card.querySelector('video'));
+  const canvas = device.querySelector('.playback-art canvas');
+  const ctx = canvas?.getContext('2d');
+  // One continuous sheet crosses the stage, independent of the phone bounds.
+  const art = canvas.parentElement;
+  let lastPaint = 0;
+  let ink;
+  let columns;
+  // Stretch one continuous opacity profile over the curve. No dot or line pattern.
+  const profile=document.createElement('canvas');
+  profile.width=1;
+  profile.height=256;
+  const brush=profile.getContext('2d');
+  const fade=brush.createLinearGradient(0,0,0,256);
+  for(const [at,alpha] of [[0,0],[.22,.04],[.42,.16],[.52,.34],[.6,.24],[.78,.08],[1,0]]){
+    fade.addColorStop(at,'rgba(0,0,0,'+alpha+')');
+  }
+  brush.fillStyle=fade;
+  brush.fillRect(0,0,1,256);
+  function refreshPalette() {
+    const style = getComputedStyle(canvas);
+    if (!ctx || !columns) return;
+    const palette = ['--particle-body','--particle-edge'].map(key=>style.getPropertyValue(key).trim());
+    ink=ctx.createLinearGradient(0,0,canvas.width,0);
+    ink.addColorStop(0,palette[1]);
+    ink.addColorStop(.28,palette[0]);
+    ink.addColorStop(.56,palette[1]);
+    ink.addColorStop(.84,palette[0]);
+    ink.addColorStop(1,palette[1]);
+    ctx.fillStyle=ink;
+    drawVoice(lastPaint);
+  }
+  function drawVoice(seconds) {
+    if (!ctx || !ink || stage.dataset.companyStep!=='0') return;
+    lastPaint = seconds;
+    const w=canvas.width, h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const travel=2*Math.PI*seconds/16;
+    for(let x=0;x<w;x++){
+      const {phase,base}=columns[x];
+      const flow=phase-travel;
+      const centre=base+.038*Math.sin(1.32*flow)+.009*Math.sin(2.64*flow+.6);
+      const depth=.39+.11*Math.sin(phase*1.34+.23*Math.sin(flow));
+      ctx.drawImage(profile,x,h*(centre-depth/2),1,h*depth);
+    }
+    ctx.globalCompositeOperation='source-in';
+    ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='source-over';
+  }
+  new ResizeObserver(([entry])=>{
+    const {width,height}=entry.contentRect;
+    if(!width || !height)return;
+    // Soft transitions only need a small backing surface, even on high-DPI screens.
+    canvas.width=Math.min(640,Math.ceil(width));
+    canvas.height=Math.min(480,Math.ceil(height));
+    const compact=matchMedia('(max-width:700px)').matches;
+    columns=Array.from({length:canvas.width},(_,i)=>{
+      const u=i/(canvas.width-1);
+      return {phase:2*Math.PI*u,
+        base:compact ? .69+.07*Math.sin(2*Math.PI*u)
+          : .49+.275*Math.tanh((u-.395)*6)+.07*Math.sin(2*Math.PI*1.47*u)};
+    });
+    refreshPalette();
+  }).observe(art);
+  new MutationObserver(refreshPalette).observe(document.documentElement,{attributeFilter:['data-theme']});
+  // The silent film can pause or end independently of the display clock.
+  let frame=null;
+  let previousTime=null;
+  function paintFrame(now) {
+    const elapsed=previousTime===null ? 0 : Math.min(now-previousTime,50);
+    previousTime=now;
+    drawVoice(lastPaint+elapsed/1000);
+    frame=requestAnimationFrame(paintFrame);
+  }
+  function syncWave(active) {
+    if (active && ctx) {
+      if (frame===null) frame=requestAnimationFrame(paintFrame);
+    } else if (frame!==null) {
+      cancelAnimationFrame(frame);
+      frame=null;
+      previousTime=null;
+    }
+  }
   const copies = cards.map(card => card.querySelector('.product-card-copy'));
   const anchors = [];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,6 +108,7 @@
   let current;
   function playback() {
     const next = visible && !document.hidden && !motion.matches ? videos[index] : null;
+    syncWave(next===videos[0]);
     if (current === next) return;
     current?.pause();
     current = next;
@@ -36,6 +124,15 @@
   function select(active) {
     if (active === index) return;
     index = active;
+    const supports = cards[active]===languageCard;
+    languages.hidden = !supports;
+    wave.hidden = !supports;
+    if (supports) {
+      for (const img of wave.querySelectorAll('[data-src]')) {
+        img.src=img.dataset.src;
+        delete img.dataset.src;
+      }
+    }
     stage.dataset.companyStep = String(active);
     main.dispatchEvent(new Event('company:step-changed'));
     copies.forEach((copy,i) => {
@@ -72,6 +169,7 @@
     slot.append(link);
     link.classList.add('demo-install');
     dock.setAttribute('data-install-dock','');
+    dock.append(languages);
   }
   function update() {
     const offset = top() - track.getBoundingClientRect().top;
@@ -104,7 +202,7 @@
     rim.append(videos[i]);
     card.remove();
   });
-  stage.append(device,text);
+  stage.append(art,device,text);
   track.append(stage);
   if (variant === 'a') connectInstall();
   main.dispatchEvent(new Event('company:content-updated'));

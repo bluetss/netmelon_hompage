@@ -92,12 +92,12 @@ export function languageList(lang){
    const codes=regions[tag].split('+');
    const images=codes.slice(0,compact?2:codes.length).map(code=>{
      const name=countries.of(code.toUpperCase());
-     return `<img ${compact?'src':'data-src'}="/images/language-flags/${code}.svg" width="18" height="14" alt="${name}" title="${name}">`;
+     return `<img data-src="/images/language-flags/${code}.svg" width="18" height="14" alt="${name}" title="${name}">`;
    });
    return `<span class="language-regions">${images.join('')}</span>`;
  }
  const title=ko?'언어별 지원 기능':'Language support';
- const search=ko?'언어 검색':'Search languages';
+ const search=ko?'언어 또는 국가 검색':'Search languages or countries';
  const headings=ko?['언어','말하기 훈련','뜻','기본 음성','고급 음성']:['Language','Speaking practice','Meaning','Basic Voice','Premium Voice'];
  const sorted=[...training,...choices.filter(code=>!training.includes(code))
    .sort((a,b)=>names.of(a).localeCompare(names.of(b),lang))];
@@ -110,11 +110,13 @@ export function languageList(lang){
    const cells=flags.map(yes=>`<td aria-label="${yes?(ko?'지원':'Supported'):(ko?'미지원':'Unavailable')}">${yes?'✓':'—'}</td>`).join('');
    return `<tr data-voice="${code}" data-search="${name} ${native} ${tag} ${regions[tag].split('+').map(code=>countries.of(code.toUpperCase())).join(' ')}"><th scope="row">${name}${regionMarks(tag)}</th>${cells}</tr>`;
  }
- return `<div class="language-summary"><strong>${ko?'말하기 훈련 언어':'Speaking practice languages'}</strong>
- <ul class="training-languages">${training.map(code=>`<li>${regionMarks(code,true)}${names.of(code)}</li>`).join('')}</ul></div>
- <button type="button" class="language-open" aria-haspopup="dialog" aria-controls="language-options">${ko?'언어별 지원 기능 보기':'View language support'}</button>
+ return `<button type="button" class="language-open" hidden aria-haspopup="dialog" aria-controls="language-options">
+ <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+ ${ko?'지원 언어':'Languages'}</button>
  <dialog id="language-options" lang="${lang}" aria-labelledby="language-title">
  <form method="dialog"><h3 id="language-title">${title}</h3><button aria-label="${ko?'닫기':'Close'}">×</button></form>
+ <div class="language-summary"><strong>${ko?'말하기 훈련 언어':'Speaking practice languages'}</strong>
+ <ul class="training-languages">${training.map(code=>`<li>${regionMarks(code,true)}${names.of(code)}</li>`).join('')}</ul></div>
  <input type="search" autocomplete="off" aria-label="${search}" placeholder="${search}">
  <div class="language-scroll"><table aria-labelledby="language-title">
  <thead><tr>${headings.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>

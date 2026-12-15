@@ -41,12 +41,28 @@ try{
   await navigate(prefix+'products/naepopquiz');
   const result=await evaluate(`(async()=>{
    const q=s=>document.querySelector(s);
+   if(innerWidth<=700){
+    const stage=q('.demo-stage'),frame=stage.querySelector('.device-frame');
+    const sizes=[...document.querySelectorAll('.demo-anchor')].map((anchor,i)=>{
+     anchor.scrollIntoView({behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+     if(+stage.dataset.companyStep!==i)throw Error('Expected product step '+i);
+     if(q('.language-open').hidden!==(i!==4)||q('.flag-wave').hidden!==(i!==4))throw Error('Wrong language step');
+     const box=frame.getBoundingClientRect(),video=q('video.selected').getBoundingClientRect();
+     if(!video.width||!video.height)throw Error('Missing mobile demo');
+     return [box.width,box.height,box.top-stage.getBoundingClientRect().top,video.width,video.height].map(Math.round).join(',');
+    });
+    if(sizes.length!==5||new Set(sizes).size!==1)throw Error('Inconsistent mobile demos '+sizes.join(' / '));
+   }
    q('#naepopquiz-languages').scrollIntoView({behavior:'instant'});
    dispatchEvent(new Event('scroll'));
    await new Promise(r=>setTimeout(r,550));
-   const v=q('video.selected'),b=q('.language-open'),d=q('#language-options');
-   const rect=b.getBoundingClientRect();
-   if(!v.dataset.src.endsWith('/languages.mp4')||b.closest('[inert]')||rect.top<0||rect.bottom>innerHeight)throw Error('language step '+rect.top);
+   const v=q('video.selected'),heading=q('#languages-heading');
+   const b=q('[data-install-dock] .language-open'),d=q('#language-options');
+   if(!b||!b.offsetWidth||!d||q('.demo-text .language-summary'))throw Error('language controls');
+   if(!q('[data-install-dock] .product-install-action')||q('.flag-wave').hidden)throw Error('missing language step');
+   await Promise.all([...document.querySelectorAll('.flag-wave img')].map(img=>img.decode()));
+   if(!v.dataset.src.endsWith('/languages.mp4')||!heading||heading.closest('[inert]'))throw Error('language step');
    // A background tab can suspend autoplay. Check decoding independently.
    if(v.readyState<2){
     await new Promise((resolve,reject)=>{
@@ -58,8 +74,8 @@ try{
     });
    }
    if(v.videoWidth!==432||v.videoHeight!==936)throw Error('video size');
-   if(!q('.training-languages img')||!d.querySelector('img')||document.querySelectorAll('.training-languages li').length!==4)throw Error('language badges');
    b.click();
+   if(d.querySelectorAll('.training-languages li').length!==4)throw Error('training list');
    const rows=[...d.querySelectorAll('tbody tr')];
    await Promise.all([...d.querySelectorAll('img'),...document.querySelectorAll('.training-languages img')].map(i=>i.decode()));
    if(rows.some(row=>!row.querySelector('img[alt]'))||d.querySelectorAll('[data-voice="en"] img').length<2)throw Error('region examples');

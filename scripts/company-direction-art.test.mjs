@@ -4,7 +4,7 @@ import {directionArtwork} from './company-direction-art.mjs';
 
 const home='<p class="overview-copy">Netmelon</p><section><div><div class="product-entry-buttons"><a href="/install">Install</a><a href="/products/naepopquiz">App</a></div></div></section>';
 const slot='<div class="product-card-media"></div>';
-const cards='<head></head><article id="naepopquiz-app">'+slot+'</article><section id="naepopquiz-studio">'+slot+'</section>';
+const cards='<head></head><article id="naepopquiz-app"><h1 id="home-app-title">App</h1><p id="home-app-copy">Body</p>'+slot+'</article><section id="naepopquiz-studio">'+slot+'</section>';
 for(const lang of ['ko','en']){
  test(lang+' home separates the corporate hero and four stills',()=>{
   const [hero,app]=directionArtwork(home,'home',lang).split('<section>');
@@ -18,13 +18,23 @@ for(const lang of ['ko','en']){
  });
  test(lang+' product has five individual demos without tabs or eager video sources',()=>{
   const result=directionArtwork(cards,'product',lang);
+  assert.equal(result.match(/class="playback-art"/g).length,1);
+  assert.equal(result.match(/<canvas /g).length,1);
+  assert.doesNotMatch(result,/record-sleeve|places\.webp/);
+  assert.ok(result.indexOf('class="playback-art"')<result.indexOf('data-screen="shadow"'));
   assert.equal(result.match(/class="product-demo"/g).length,5);
   assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
   assert.equal(result.match(/<video muted playsinline preload="none"/g).length,5);
   assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
+  assert.ok(result.includes(lang==='ko'?'한 번의 재생으로':'Press play once'));
+  assert.ok(result.includes(lang==='ko'?'자동 재생':'autoplay'));
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
+  assert.match(result,/id="languages-heading"/);
+  assert.equal(result.match(/class="language-open" hidden/g).length,1);
+  assert.equal(result.match(/class="flag-wave"/g).length,1);
+  assert.match(result,/<dialog id="language-options"[^]*class="training-languages"/);
   assert.equal(result.match(/<tr data-voice=/g).length,76);
-  assert.equal(result.match(/<li>/g).length,4);
+  assert.ok(result.indexOf('class="language-open"')>result.indexOf('data-screen="languages"'));
   assert.doesNotMatch(result,/role="tab"| controls=| src="[^"]+\.mp4"/);
  });
 }
@@ -248,13 +258,13 @@ test('compact comparison frames use a sheet without guessing a store',()=>{
   assert.equal(sheetMode({userAgent:'Android'},true),'android');
 });
 
-import {regions,training,languageCount,options} from './company-languages.mjs';
+import {languageList,regions,training,languageCount,options} from './company-languages.mjs';
 import {technologies} from './company-technologies.mjs';
 test('speech targets are independent of countries',()=>{
  assert.deepEqual(training,['ko','en','ja','th']);
  assert.equal(languageCount,75);
  assert.equal(options,76);
- const product=directionArtwork(cards,'product','ko');
+ const product=languageList('ko');
  const chips=product.match(/<ul class="training-languages">(.*?)<\/ul>/)[1];
  assert.equal(chips.replace(/<[^>]+>/g,''),'한국어영어일본어태국어');
  assert.match(chips,/us\.svg.*gb\.svg/);
@@ -275,7 +285,7 @@ test('careers share verified technology tags across languages',()=>{
 });
 
 test('voice evidence is scoped to the translation list and excludes experimental advanced packs',()=>{
- const product=directionArtwork(cards,'product','ko');
+ const product=languageList('ko');
  const rows=[...product.matchAll(/<tr data-voice="([^"]+)".*?<\/tr>/g)];
  const entries=rows.map(([html])=>[...html.matchAll(/<td [^>]+>(.)<\/td>/g)].map(m=>m[1]).join(''));
  assert.equal(entries.length,76);
@@ -284,4 +294,35 @@ test('voice evidence is scoped to the translation list and excludes experimental
  assert.equal(entries.filter(flags=>flags[2]==='—').length,8);
  assert.equal(entries[rows.findIndex(([,code])=>code==='fil')],'—✓✓—');
  assert.equal(entries[3],'✓✓✓—');
+});
+
+test('opening wave follows display time and resumes without a hidden-time jump',()=>{
+ const code=readFileSync(new URL('../docs/design/previews/product-study.js',import.meta.url),'utf8');
+ const clock=code.slice(code.indexOf('let frame=null;'),code.indexOf('const copies ='));
+ for(const hz of [60,120]){
+  let time=0,id=0;
+  const pending=new Map();
+  const sync=runInNewContext(clock+'\nsyncWave',{
+   ctx:{},get lastPaint(){return time;},drawVoice(t){time=t;},
+   requestAnimationFrame(fn){pending.set(++id,fn);return id;},
+   cancelAnimationFrame(handle){pending.delete(handle);}
+  });
+  function tick(now){
+   assert.equal(pending.size,1);
+   const [key,fn]=pending.entries().next().value;
+   pending.delete(key);
+   fn(now);
+  }
+  sync(true);
+  sync(true);
+  for(let i=0;i<=hz;i++)tick(i*1000/hz);
+  assert.ok(Math.abs(time-1)<1e-8);
+  sync(false);
+  assert.equal(pending.size,0);
+  sync(true);
+  tick(10000);
+  assert.ok(Math.abs(time-1)<1e-8);
+  tick(10000+1000/hz);
+  assert.ok(Math.abs(time-1-1/hz)<1e-8);
+ }
 });
