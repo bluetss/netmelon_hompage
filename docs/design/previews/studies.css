@@ -154,7 +154,7 @@
  [data-company-page] main[data-study="b"] :is(#company,#app-preview) .hero-motto-copy {display:contents}
  [data-company-page] main[data-study="b"] :is(#company,#app-preview) :is(#home-hero-lines,h2) {
   grid-area:1/1;align-self:start;margin:0;padding:0;width:100%;max-width:var(--intro-title-width,none);
-  font-size:clamp(25px,8.25vw,52px);font-weight:700;letter-spacing:-.045em;
+  font-size:var(--company-display);font-weight:700;letter-spacing:-.045em;
   line-height:1.18;text-align:start;text-wrap:balance;word-break:keep-all;
  }
  [data-company-page] main[data-study="b"] :is(#company,#app-preview) :is(.overview-copy,#home-app-copy) {

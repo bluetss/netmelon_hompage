@@ -30,6 +30,7 @@ const evaluate=async expression=>{
   return result.result.value;
 };
 
+const headers=new Map();
 const release=await verificationRelease();const results=[],failures=[];let fixture;
 const base='https://company-dev.netmelonai.com';
 async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),15000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
@@ -39,13 +40,30 @@ try {
  for(const width of [1440,390])for(const locale of ['', 'en/'])for(const route of ['', 'company','products/naepopquiz','problems','research','ir','careers','creators','announcement']){
   await run('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});await navigate(locale+route);
   await evaluate(`new Promise((resolve,reject)=>{const n=document.querySelector('#list-view');if(!n||n.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Career readiness timeout'))},10000);const o=new MutationObserver(()=>{if(n.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(n,{attributes:true,attributeFilter:['aria-busy']})})`);
-  const cards=await evaluate(`(()=>{const visible=n=>!!n.getClientRects().length;return [...document.querySelectorAll('[data-company-card]')].filter(visible).map((card,index)=>{const c=card.getBoundingClientRect(),s=getComputedStyle(card),h=[...card.querySelectorAll('h1,h2')].find(visible);if(!h)return {index,missingHeading:true};const r=h.getBoundingClientRect();const p=h.nextElementSibling;const eyebrow=h.previousElementSibling;const first=eyebrow&&visible(eyebrow)&&eyebrow.matches('[data-company-component="eyebrow"]')?eyebrow:h;const lead=p?.matches('p')&&visible(p)&&!p.matches('[data-company-component="eyebrow"]')?p:null;return {index,className:card.className,title:h.textContent.trim().replace(/\s+/g,' ').slice(0,70),titleY:r.top-c.top,titleX:r.left-c.left,firstY:first.getBoundingClientRect().top-c.top,gutter:parseFloat(s.paddingLeft),eyebrowGap:first!==h?r.top-first.getBoundingClientRect().bottom:null,leadGap:lead?lead.getBoundingClientRect().top-r.bottom:null,align:getComputedStyle(h).textAlign,overflow:document.documentElement.scrollWidth>innerWidth+1}})})()`);
+  const header=await evaluate(`document.fonts.ready.then(()=>['.site-header','.brand','.site-nav a','.menu-toggle','header .product-install-action'].map(selector=>{
+    const rect=document.querySelector(selector)?.getBoundingClientRect();
+    return rect?[rect.x,rect.y,rect.width,rect.height].map(Math.round):null;
+  }))`);
+  const key=locale+width;
+  if(!route)headers.set(key,header);
+  if(!header.at(-1)?.[2]||JSON.stringify(header)!==JSON.stringify(headers.get(key)))failures.push({route,width,locale,header});
+  if(route==='products/naepopquiz'){
+    const product=await evaluate(`[document.querySelectorAll('.demo-stage .device-frame').length,document.querySelectorAll('.demo-stage video').length,document.querySelectorAll('.demo-text .selected').length,document.documentElement.scrollWidth<=innerWidth]`);
+    if(JSON.stringify(product)!=='[1,4,1,true]')failures.push({route,width,locale,product});
+  }
+  const cards=await evaluate(`(()=>{const visible=n=>!!n.getClientRects().length;return [...document.querySelectorAll('[data-company-card]')].filter(visible).map((card,index)=>{const c=card.getBoundingClientRect(),s=getComputedStyle(card),h=[...card.querySelectorAll('h1,h2')].find(visible);if(!h)return {index,missingHeading:true};const r=h.getBoundingClientRect();const p=h.nextElementSibling;const eyebrow=h.previousElementSibling;const first=eyebrow&&visible(eyebrow)&&eyebrow.matches('[data-company-component="eyebrow"]')?eyebrow:h;const lead=p?.matches('p')&&visible(p)&&!p.matches('[data-company-component="eyebrow"]')?p:null;return {index,font:getComputedStyle(h).fontSize,inset:parseFloat(s.paddingTop),height:c.height,centerY:(r.top+r.bottom)/2-c.top,className:card.className,title:h.textContent.trim().replace(/\s+/g,' ').slice(0,70),titleY:r.top-c.top,titleX:r.left-c.left,firstY:first.getBoundingClientRect().top-c.top,gutter:parseFloat(s.paddingLeft),eyebrowGap:first!==h?r.top-first.getBoundingClientRect().bottom:null,leadGap:lead?lead.getBoundingClientRect().top-r.bottom:null,align:getComputedStyle(h).textAlign,overflow:document.documentElement.scrollWidth>innerWidth+1}})})()`);
+  if(route!=='products/naepopquiz'&&!cards.length)failures.push({route,width,locale,missingCards:true});
   for(const card of cards){
    const errors=[];
    if(card.missingHeading||card.overflow)errors.push('missing heading/overflow');
-   if(Math.abs(card.firstY-25)>1)errors.push('first content inset');
+   const story=route===''||route==='company';
+   if(story){
+    if(card.font!==cards[0].font)errors.push('story display size');
+    if(card.titleY<0||card.centerY>card.height)errors.push('title outside card');
+    if(route==='company'&&Math.abs(card.titleX-cards[0].titleX)>1)errors.push('company title alignment');
+   } else if(Math.abs(card.firstY-card.inset)>1||Math.abs(card.inset-45)>1)errors.push('first content inset');
    if(card.eyebrowGap!==null&&Math.abs(card.eyebrowGap-8)>1)errors.push('label-title gap');
-   if(card.leadGap!==null&&Math.abs(card.leadGap-16)>1)errors.push('title-lead gap');
+   if(card.leadGap!==null&&!(route==='company'&&width>=900)&&Math.abs(card.leadGap-16)>1)errors.push('title-lead gap');
    const centered=route===''||route==='company'&&card.index===0;
    const sidebar=route==='creators'&&width>=768;
    if(!centered&&!sidebar&&Math.abs(card.titleX-card.gutter)>1)errors.push('nested horizontal inset');

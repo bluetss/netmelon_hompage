@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {addHeaderInstall} from './product-entry-actions.mjs';
 import {prepareDesign,composeDesign} from './company-staging-design.mjs';
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
@@ -145,6 +146,12 @@ async function listHtmlFiles(directory = DIST, prefix = "") {
 async function injectPublicLinks(relativePath) {
   const target = path.join(DIST, relativePath);
   let html = await readFile(target, "utf8");
+  if (relativePath==='en/company-privacy.html') {
+    const header=/<header class="site-header"[\s\S]*?<\/header>/;
+    const language=html.match(/<a class="lang-link"[^>]+>[^<]+<\/a>/)[0];
+    html=html.replace(header,englishShell.match(header)[0].replace(/<a class="lang-link"[^>]+>[^<]+<\/a>/,language));
+  }
+  html = addHeaderInstall(relativePath,html);
   if (html.includes('class="site-header"')) {
     const themeHash = createHash('sha256').update(await readFile(path.join(ROOT, 'scripts/theme.js'))).digest('hex').slice(0, 16);
     if (!html.includes('src="/scripts/theme.js')) html = html.replace('<head>', `<head>\n  <script src="/scripts/theme.js?v=${themeHash}"></script>`);
@@ -253,6 +260,10 @@ for (const relativePath of htmlFiles) {
     pageSource = pageSource.replace('</head>', `<script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
   }
   const page = composeCompanyPage(pageSource, relativePath, publishedFiles, contract);
+  if (contract?.pageType==='company') {
+    page.html=page.html.replace(/(<p class="story-kicker"[^>]*>[^<]*<\/p>\s*<h2 class="story-title"[^>]*>[\s\S]*?<\/h2>)/g,
+      '<div class="company-message">$1</div>');
+  }
   if (!comparison) composeDesign(page);
   await writeFile(target, page.html, 'utf8');
   layoutPages.push({...page, html: undefined, contract});
