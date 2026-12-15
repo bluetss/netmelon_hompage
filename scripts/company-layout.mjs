@@ -1,3 +1,4 @@
+import {careerCards} from './career-cards.mjs';
 import {componentRole} from './company-contracts.mjs';
 /** Build-time composition. Keep source text, form bindings and raw scripts intact. */
 const VOID = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
@@ -72,6 +73,10 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
   if (!html.includes('class="site-header"')) throw Error(`Company shell missing: ${route}`);
   if (html.includes('data-company-layout')) throw Error(`Layout composed twice: ${route}`);
   html = canonicalizeLocalLinks(html, route, publishedFiles);
+  if(route==='careers.html'||route==='en/careers.html'){
+    const list=descendants(elements(html)).find(node=>node.attrs.id==='list-view');
+    if(list)html=careerCards(html,list,route.startsWith('en/'));
+  }
   const tree = elements(html);
   const all = descendants(tree);
   const main = all.find(n => n.tag === 'main');
@@ -89,7 +94,7 @@ export function composeCompanyPage(html, route, publishedFiles, contract) {
   let cards = [];
   // Only transparent page containers are expanded; nested articles and forms stay intact.
   const select = parent => parent.children.flatMap(n =>
-    has(n, 'story-scroll') || has(n, 'ir-flow') ? select(n) : [n]);
+    has(n, 'story-scroll') || has(n, 'ir-flow') || n.attrs.id==='list-view' ? select(n) : [n]);
   const children = select(main).filter(n => !['script', 'style'].includes(n.tag) && !has(n, 'story-end-spacer'));
   const whole = contract ? contract.outerLayout === 'document-card' : has(main, 'creator-page') || has(main, 'legal-page') || has(main, 'install-page') ||
     children.some(n => !['section', 'article', 'header', 'div'].includes(n.tag));

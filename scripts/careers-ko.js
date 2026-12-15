@@ -107,7 +107,7 @@
         },
         {
           category: "Data",
-          description: "단어, 뜻, 문장, 대화, 사용자 학습 데이터를 구조화합니다.",
+          description: "단어, 뜻, 문장, 대화, 사용자 훈련 데이터를 구조화합니다.",
           items: ["PostgreSQL", "Cloud SQL", "Firestore"],
           order: 4,
         },

@@ -136,8 +136,6 @@
 .research-checklist-table :is(th,td) { padding: 16px; border-color: var(--npq-color-outline-variant); }
 .research-checklist-table thead th { background: var(--npq-color-surface-container); }
 .research-checklist-table tbody th { color: var(--npq-color-on-surface-variant); }
-.research-actions { margin-top: 48px; padding-block: 32px; border-top: 1px solid var(--npq-color-outline-variant); }
-.research-actions h2 { font-size: var(--npq-type-headline-small-font-size); line-height: var(--npq-type-headline-small-line-height); }
 @media(max-width:767px) {
   .research-main { padding-block: 32px 48px; }
   .research-checklist-table :is(th,td) { padding: 12px 8px; }

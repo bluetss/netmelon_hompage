@@ -291,7 +291,7 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
 [data-company-page] main[data-company-layout]:not(:is([data-company-type="home"],[data-company-type="product"],[data-company-type="company"])) [data-company-card] {
  padding-block:var(--company-card-inset);text-align:start
 }
-[data-company-page] main[data-company-layout]:not(:is([data-company-type="home"],[data-company-type="product"],[data-company-type="company"])) [data-company-card] :is(h1,.research-section>h2,.problems-section-head h2,.ir-title)[data-company-component="section-title"] {
+[data-company-page] main[data-company-layout]:not(:is([data-company-type="home"],[data-company-type="product"],[data-company-type="company"])) [data-company-card] :is(h1,.research-section>h2,.problems-section-head h2,.ir-title,.technology-header>h2,[data-company-card]>h2)[data-company-component="section-title"] {
  font-size:var(--company-card-title);font-weight:700;line-height:1.18;letter-spacing:-.045em;
  text-align:start;text-wrap:balance;word-break:keep-all;overflow-wrap:normal;hyphens:none
 }
