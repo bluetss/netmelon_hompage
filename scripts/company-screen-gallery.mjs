@@ -1,3 +1,4 @@
+import {languageList,regions,training} from './company-languages.mjs';
 // The captured app language is Korean for both site locales.
 export const screens = {
  feed:['홈피드','Home feed'],
@@ -42,6 +43,17 @@ export const copy={
   en:['Plan your practice with the training agent','Describe the situation and what you want to say. Prepare a conversation for your goal and track your progress.']
  }
 };
+// Two arcs of representative regions. Keep artwork independent of support counts.
+function flagWave(){
+ const lanes=[['fr','ko','es','en','de','ar','it'],['hi','pt','th','vi','ja','id','zh-Hant']];
+ const flags=lanes.map((lane,row)=>lane.map((tag,i)=>{
+  const code=regions[tag].split('+')[0];
+  const x=5+15*i;
+  const y=row ? 82+9*Math.sin(.94*i-1) : 16+9*Math.cos(i*.96);
+  return `<img data-src="/images/language-flags/${code}.svg" alt="" class="${training.includes(tag)?'target':'region'}" style="--x:${x}%;--y:${y.toFixed(2)}%;--tilt:${Math.round(10*Math.cos(i*2+row))}deg;--lag:-${i+row*2}s">`;
+ }).join('')).join('');
+ return `<div class="flag-wave" aria-hidden="true">${flags}</div>`;
+}
 export function featureCard(lang,key){
  const [heading,description]=copy[key][lang];
  return `<section class="story-section product-overview stack-card" id="naepopquiz-${key}" aria-labelledby="${key}-heading" data-company-card data-company-component="content-item">
@@ -52,5 +64,6 @@ export function featureCard(lang,key){
    </div>
    ${demo(lang,key)}
   </div>
+   ${key==='languages'?flagWave()+languageList(lang):''}
  </section>`;
 }

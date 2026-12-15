@@ -12,6 +12,11 @@
   text.className = 'demo-text';
   const device = cards[0].querySelector('.product-demo');
   const rim = device.querySelector('.device-rim');
+  const languageCard = main.querySelector('#naepopquiz-languages');
+  const languages = languageCard.querySelector('.language-open');
+  const wave = languageCard.querySelector('.flag-wave');
+  document.body.append(languageCard.querySelector('#language-options'));
+  stage.append(wave);
   const videos = cards.map(card => card.querySelector('video'));
   const canvas = device.querySelector('.playback-art canvas');
   const ctx = canvas?.getContext('2d');
@@ -119,6 +124,15 @@
   function select(active) {
     if (active === index) return;
     index = active;
+    const supports = cards[active]===languageCard;
+    languages.hidden = !supports;
+    wave.hidden = !supports;
+    if (supports) {
+      for (const img of wave.querySelectorAll('[data-src]')) {
+        img.src=img.dataset.src;
+        delete img.dataset.src;
+      }
+    }
     stage.dataset.companyStep = String(active);
     main.dispatchEvent(new Event('company:step-changed'));
     copies.forEach((copy,i) => {
@@ -155,6 +169,7 @@
     slot.append(link);
     link.classList.add('demo-install');
     dock.setAttribute('data-install-dock','');
+    dock.append(languages);
   }
   function update() {
     const offset = top() - track.getBoundingClientRect().top;

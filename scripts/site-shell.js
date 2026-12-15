@@ -113,3 +113,72 @@
     }
   });
 })();
+
+// One request per explicit opening. Keep the last complete rendering offline.
+function filterLanguages(dialog) {
+  const query=dialog.querySelector('input').value.trim().normalize('NFC').toLowerCase();
+  let count=0;
+  for(const row of dialog.querySelectorAll('tbody tr')){
+    row.hidden=row.dataset.excluded==='true'||!row.dataset.search.normalize('NFC').toLowerCase().includes(query);
+    if(!row.hidden)count++;
+  }
+  dialog.querySelector('[role=status]').hidden=count>0;
+  dialog.querySelector('.language-scroll').scrollTop=0;
+}
+document.addEventListener('input',event=>{
+  if(event.target.matches('#language-options input'))filterLanguages(event.target.closest('dialog'));
+});
+
+const voiceLoads = new WeakMap();
+async function refreshVoiceList(dialog) {
+  if (voiceLoads.has(dialog)) return;
+  const controller = new AbortController();
+  voiceLoads.set(dialog, controller);
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch('/web-cms/public/voice-policy', {
+      credentials:'omit', signal:controller.signal, headers:{Accept:'application/json'}
+    });
+    if (!response.ok) return;
+    const {meaningSample, basicPlayback, advancedPlayback} = await response.json();
+    if (![meaningSample,basicPlayback,advancedPlayback].every(Array.isArray) ||
+        !meaningSample.length || !basicPlayback.every(c => meaningSample.includes(c)) ||
+        !advancedPlayback.every(c => basicPlayback.includes(c))) return;
+    const rows = [...dialog.querySelectorAll('tr[data-voice]')];
+    if (!rows.some(row => meaningSample.includes(row.dataset.voice))) return;
+    for (const row of rows) {
+      const code = row.dataset.voice;
+      const ko = dialog.lang==='ko';
+      const features=[meaningSample,basicPlayback,advancedPlayback].map(list=>list.includes(code));
+      row.dataset.excluded=String(!features[0]&&row.cells[1].textContent!=='✓');
+      features.forEach((yes,index)=>{
+        const cell=row.cells[index+2];
+        cell.textContent=yes?'✓':'—';
+        cell.setAttribute('aria-label',yes?(ko?'지원':'Supported'):(ko?'미지원':'Unavailable'));
+      });
+    }
+    filterLanguages(dialog);
+  } catch {
+    // The bundled evidence remains available when offline.
+  } finally {
+    clearTimeout(timer);
+    voiceLoads.delete(dialog);
+  }
+}
+
+// Bind on the document so a sticky product chapter can move its controls.
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.language-open'))return;
+  const dialog=document.getElementById('language-options');
+  if(!dialog)return;
+  if(dialog.open)return;
+  dialog.querySelector('input').value='';
+  filterLanguages(dialog);
+  for(const image of dialog.querySelectorAll('img[data-src]')){
+    image.src=image.dataset.src;
+    delete image.dataset.src;
+  }
+  dialog.showModal();
+  dialog.querySelector('.language-scroll').scrollTop=0;
+  void refreshVoiceList(dialog);
+});

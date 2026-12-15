@@ -30,7 +30,11 @@ for(const lang of ['ko','en']){
   assert.ok(result.includes(lang==='ko'?'자동 재생':'autoplay'));
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
   assert.match(result,/id="languages-heading"/);
-  assert.doesNotMatch(result,/language-summary|training-languages|language-open|language-options|data-voice=/);
+  assert.equal(result.match(/class="language-open" hidden/g).length,1);
+  assert.equal(result.match(/class="flag-wave"/g).length,1);
+  assert.match(result,/<dialog id="language-options"[^]*class="training-languages"/);
+  assert.equal(result.match(/<tr data-voice=/g).length,76);
+  assert.ok(result.indexOf('class="language-open"')>result.indexOf('data-screen="languages"'));
   assert.doesNotMatch(result,/role="tab"| controls=| src="[^"]+\.mp4"/);
  });
 }

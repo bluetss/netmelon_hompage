@@ -29,7 +29,11 @@ const evaluate=async expression=>{
 const base='https://company-dev.netmelonai.com';
 async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),60000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
 const live=process.argv.includes('--live');
-const fixture=live?null:await installArtifactFixture(run,events);
+const fixture=live?null:await installArtifactFixture(run,events,{voiceResponse:seed=>({
+ ...seed,meaningSample:seed.meaningSample.filter(c=>c!=='th'),
+ basicPlayback:seed.basicPlayback.filter(c=>c!=='th'),
+ advancedPlayback:seed.advancedPlayback.filter(c=>c!=='ko')
+})});
 try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const [prefix,width,height] of [['',390,844],['en/',1440,900],['',820,1180],['en/',320,640]]){
@@ -43,6 +47,7 @@ try{
      anchor.scrollIntoView({behavior:'instant'});
      dispatchEvent(new Event('scroll'));
      if(+stage.dataset.companyStep!==i)throw Error('Expected product step '+i);
+     if(q('.language-open').hidden!==(i!==4)||q('.flag-wave').hidden!==(i!==4))throw Error('Wrong language step');
      const box=frame.getBoundingClientRect(),video=q('video.selected').getBoundingClientRect();
      if(!video.width||!video.height)throw Error('Missing mobile demo');
      return [box.width,box.height,box.top-stage.getBoundingClientRect().top,video.width,video.height].map(Math.round).join(',');
@@ -53,7 +58,10 @@ try{
    dispatchEvent(new Event('scroll'));
    await new Promise(r=>setTimeout(r,550));
    const v=q('video.selected'),heading=q('#languages-heading');
-   if(q('.training-languages,.language-summary,.language-open,#language-options'))throw Error('Unexpected language controls');
+   const b=q('[data-install-dock] .language-open'),d=q('#language-options');
+   if(!b||!b.offsetWidth||!d||q('.demo-text .language-summary'))throw Error('language controls');
+   if(!q('[data-install-dock] .product-install-action')||q('.flag-wave').hidden)throw Error('missing language step');
+   await Promise.all([...document.querySelectorAll('.flag-wave img')].map(img=>img.decode()));
    if(!v.dataset.src.endsWith('/languages.mp4')||!heading||heading.closest('[inert]'))throw Error('language step');
    // A background tab can suspend autoplay. Check decoding independently.
    if(v.readyState<2){
@@ -66,7 +74,30 @@ try{
     });
    }
    if(v.videoWidth!==432||v.videoHeight!==936)throw Error('video size');
-   return {width:innerWidth,video:v.readyState,heading:heading.textContent};
+   b.click();
+   if(d.querySelectorAll('.training-languages li').length!==4)throw Error('training list');
+   const rows=[...d.querySelectorAll('tbody tr')];
+   await Promise.all([...d.querySelectorAll('img'),...document.querySelectorAll('.training-languages img')].map(i=>i.decode()));
+   if(rows.some(row=>!row.querySelector('img[alt]'))||d.querySelectorAll('[data-voice="en"] img').length<2)throw Error('region examples');
+   const flags=code=>[...d.querySelector('[data-voice="'+code+'"]').cells].slice(1).map(c=>c.textContent).join('');
+   if(!${live}&&flags('th')!=='✓———') await new Promise((resolve,reject)=>{
+     const obs=new MutationObserver(()=>{if(flags('th')==='✓———'){obs.disconnect();clearTimeout(timer);resolve()}});
+     const timer=setTimeout(()=>{obs.disconnect();reject(Error('Policy not applied'))},9000);
+     obs.observe(d.querySelector('tbody'),{subtree:true,childList:true});
+   });
+   if(!${live}&&(flags('ko')!=='✓✓✓—'||flags('th')!=='✓———'))throw Error('policy');
+   if(rows.length!==76||flags('fil')!=='—✓✓—'||flags('en')!=='✓✓✓✓'||rows.filter(row=>row.cells[1].textContent==='✓').length!==4)throw Error('coverage');
+   const input=d.querySelector('input');
+   const filter=value=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));return rows.filter(r=>!r.hidden)};
+   if(!filter(d.lang==='ko'?'미국':'United States').some(row=>row.dataset.voice==='en')||filter('Filipino')[0]?.dataset.voice!=='fil'||filter('ZZZ000').length||d.querySelector('[role=status]').hidden||filter('').length!==76)throw Error('search');
+   const scroll=d.querySelector('.language-scroll');
+   if(!d.open||d.scrollWidth>d.clientWidth+1||scroll.scrollWidth>scroll.clientWidth+1)throw Error('overflow');
+   await Promise.all(d.getAnimations().map(animation=>animation.finished));
+   const shape=d.getBoundingClientRect();
+   if(innerWidth<=1024&&Math.abs(shape.bottom-innerHeight)>2||innerWidth>1024&&Math.abs(shape.x+shape.width/2-innerWidth/2)>2)throw Error('layout');
+   d.querySelector('button').click();
+   if(d.open)throw Error('close');
+   return {width:innerWidth,rows:rows.length,video:v.readyState,train:4};
   })()`);
   console.log(result);
   if(width===390||width===1440){

@@ -128,7 +128,7 @@
       const from = (link.isConnected ? link : slot).getBoundingClientRect();
       const focused = link === document.activeElement;
       animation?.cancel();
-      target.append(link);
+      target.insertBefore(link,target.querySelector(".language-open"));
       if (focused) link.focus({preventScroll:true});
       if (motion.matches || !link.animate) return;
       const to = link.getBoundingClientRect();
