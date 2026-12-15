@@ -41,6 +41,18 @@ try{
   await navigate(prefix+'products/naepopquiz');
   const result=await evaluate(`(async()=>{
    const q=s=>document.querySelector(s);
+   if(innerWidth<=700){
+    const stage=q('.demo-stage'),frame=stage.querySelector('.device-frame');
+    const sizes=[...document.querySelectorAll('.demo-anchor')].map((anchor,i)=>{
+     anchor.scrollIntoView({behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+     if(+stage.dataset.companyStep!==i)throw Error('Expected product step '+i);
+     const box=frame.getBoundingClientRect(),video=q('video.selected').getBoundingClientRect();
+     if(!video.width||!video.height)throw Error('Missing mobile demo');
+     return [box.width,box.height,box.top-stage.getBoundingClientRect().top,video.width,video.height].map(Math.round).join(',');
+    });
+    if(sizes.length!==5||new Set(sizes).size!==1)throw Error('Inconsistent mobile demos '+sizes.join(' / '));
+   }
    q('#naepopquiz-languages').scrollIntoView({behavior:'instant'});
    dispatchEvent(new Event('scroll'));
    await new Promise(r=>setTimeout(r,550));
