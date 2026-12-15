@@ -30,6 +30,32 @@ const evaluate=async expression=>{
   return result.result.value;
 };
 
+const typography=process.argv.includes('--typography');
+// A heading can fit its box while a word breaks across two lines.
+function inspectHeadings(){
+  const issues=[];
+  for(const heading of document.querySelectorAll('main h1, main h2, main .company-row-title')){
+    if(!heading.getClientRects().length)continue;
+    if(heading.scrollWidth>heading.clientWidth+1 && heading.clientWidth)issues.push('heading overflow');
+    const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+    const range=document.createRange();
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      for(const match of node.data.matchAll(/[A-Za-z]{3,}/g)){
+        range.setStart(node,match.index);
+        range.setEnd(node,match.index+match[0].length);
+        const rows=new Set([...range.getClientRects()].filter(r=>r.width).map(r=>Math.round(r.top)));
+        if(rows.size>1)issues.push('split word '+match[0]);
+      }
+    }
+  }
+  const statement=document.querySelector('#company-freedom-statement');
+  if(statement){
+    const size=node=>parseFloat(getComputedStyle(node).fontSize);
+    if(size(statement)>44 || size(statement.nextElementSibling)<17)issues.push('statement hierarchy');
+  }
+  return issues;
+}
 const headers=new Map();
 const release=await verificationRelease();const results=[],failures=[];let fixture;
 const base='https://company-dev.netmelonai.com';
@@ -37,9 +63,11 @@ async function navigate(route){const loaded=new Promise((resolve,reject)=>{const
 try {
  if(process.env.COMPANY_VERIFY_ARTIFACT==='1')fixture=await installArtifactFixture(run,events);
  await run('Network.enable');await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*','https://company-dev.netmelonai.com/cdn-cgi/rum*']});
- for(const width of [1440,390])for(const locale of ['', 'en/'])for(const route of ['', 'company','products/naepopquiz','problems','research','ir','careers','creators','announcement']){
+ for(const width of (typography?[320,390,768,899,900,1200,1201,1440,1920,2560]:[1440,390]))for(const locale of ['', 'en/'])for(const route of ['', 'company','products/naepopquiz','problems','research','ir','careers','creators','announcement']){
   await run('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});await navigate(locale+route);
   await evaluate(`new Promise((resolve,reject)=>{const n=document.querySelector('#list-view');if(!n||n.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Career readiness timeout'))},10000);const o=new MutationObserver(()=>{if(n.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(n,{attributes:true,attributeFilter:['aria-busy']})})`);
+  const issues=await evaluate('('+inspectHeadings.toString()+')()');
+  if(issues.length)failures.push({route:locale+route,width,issues});
   const header=await evaluate(`document.fonts.ready.then(()=>['.site-header','.brand','.site-nav a','.menu-toggle','header .product-install-action'].map(selector=>{
     const rect=document.querySelector(selector)?.getBoundingClientRect();
     return rect?[rect.x,rect.y,rect.width,rect.height].map(Math.round):null;
@@ -70,7 +98,7 @@ try {
    if(errors.length)failures.push({route:locale+route,width,...card,errors});
   }
   results.push({route:locale+route,width,cards});
-  if(!locale&&['company','problems','ir','creators','announcement'].includes(route))await writeFile('/tmp/company-spacing-'+(process.env.COMPANY_VERIFY_LIVE==='1'?'live':'artifact')+'-'+route+'-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  if(!typography&&!locale&&['company','problems','ir','creators','announcement'].includes(route))await writeFile('/tmp/company-spacing-'+(process.env.COMPANY_VERIFY_LIVE==='1'?'live':'artifact')+'-'+route+'-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
  }
 }finally{
  if(fixture)await fixture.complete();await run('Network.setBlockedURLs',{urls:[]});await run('Emulation.clearDeviceMetricsOverride');await run('Page.navigate',{url:base+'/'});ws.close();

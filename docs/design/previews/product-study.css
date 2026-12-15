@@ -6,8 +6,8 @@ main[data-product-study] {
 }
 main[data-product-study] .product-card-copy {display:grid;justify-items:start;gap:var(--company-space-md);align-content:center;min-width:0}
 [data-company-page] main[data-product-study] .product-card-copy :is(h1,h2) {
- margin:0;max-width:16em;font:inherit;font-size:clamp(32px,3.8vw,72px);font-weight:700;
- letter-spacing:-.045em;line-height:1.18;text-align:start;text-wrap:balance;word-break:keep-all;color:inherit
+ margin:0;max-width:16em;font:inherit;font-size:var(--company-display);font-weight:700;
+ letter-spacing:-.045em;line-height:1.18;text-align:start;text-wrap:balance;overflow-wrap:normal;hyphens:none;word-break:keep-all;color:inherit
 }
 [data-company-page] main[data-product-study] .product-card-copy p {
  margin:0;max-width:42ch;font-size:var(--npq-type-body-large-font-size);line-height:1.65;
@@ -63,7 +63,6 @@ main[data-product-study] .product-card-copy {display:grid;justify-items:start;ga
  .demo-text {order:-1}
  .demo-stage .product-demo {width:min(100%,22svh,245px)}
  [data-product-study="c"] .demo-stage .product-demo {width:min(100%,18svh,210px)}
- [data-company-page] main[data-product-study] .product-card-copy :is(h1,h2) {font-size:clamp(25px,8.25vw,46px)}
  [data-company-page] main[data-product-study="c"] .demo-text :is(h1,h2) {font-size:clamp(17px,4.8vw,22px)}
  [data-product-study="c"] .demo-text {gap:0}
  main[data-product-study] .product-card-copy {gap:var(--company-space-sm)}
