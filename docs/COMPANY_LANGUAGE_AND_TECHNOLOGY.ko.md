@@ -7,3 +7,9 @@
 - scripts/company-languages.mjs의 regions는 언어별 사용 지역 예시다. flag-icons 7.8.0의 4x3 SVG를 사용하며 MIT 고지는 images/language-flags/LICENSE.txt에 보존한다. 언어가 추가될 때 지역과 파일을 함께 확인한다.
 - 채용 기술 목록은 scripts/company-technologies.mjs에서 두 언어로 제공한다. 앱 pubspec.yaml, native/npq_kokoro, lib/features/shadowing/domain/training_voice.dart, lib/features/studio/services/android_smolvlm_scene_description_provider.dart, 웹 studio/package.json, 서버 functions/requirements.txt와 utils/word_db.py, utils/training_shared_wire_cache.py를 기준으로 확인한다. 관리자에 게시한 기술 분야를 우선하고 없는 분야만 보완한다.
 - 관리 Chrome에서 scripts/verify-company-languages.mjs로 제품 마지막 카드, 번역 언어 목록 열기와 닫기, SVG 디코딩, 채용 기술과 크리에이터 안내를 검증한다. --live는 회사 스테이징 전용이다.
+
+## 공개 문구 기준
+
+훈련 화면의 번역 언어는 선호 설정이다. 서버의 account_language_preferences.py가 수락하는 76가지 설정과 앱 learning_line.dart의 supportTranslation이 실제로 반환하는 문장 번역을 구분한다. 댓글 번역은 별도 52가지 설정(중국어 두 표기 포함)이다. 설정 개수를 번역 제공 언어 수로 광고하지 않는다. 공개 기술 태그에는 주요 언어·프레임워크·엔진·인프라와 개발 도구를 표시하고 개별 Flutter 패키지와 모델명은 생략한다.
+
+훈련 화면에서 기존 번역이 없는 경우 learning_support_panel.dart의 생성 버튼은 별도 요청으로 동작한다. v3/materials/resolve와 v3/content/quote는 LOCALIZED_SCHEMA로 support_locale을 사용한다. 76개 설정 코드가 해당 함수의 형식 검사를 통과했으며 생성·게시 성공 검증과는 구분한다. content_assembly/support_runtime.py의 quote는 기본 en·ko를 유료 생성에서 제외한다. 나머지는 프리미엄 권한, 사용량, 원문과 게시 상태 등에 따라 달라진다.

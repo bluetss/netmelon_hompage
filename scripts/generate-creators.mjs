@@ -1,4 +1,3 @@
-import {languageCount,options} from './company-languages.mjs';
 import {overview} from './company-overview.mjs';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -54,7 +53,7 @@ ${header}
 <section class="creator-section"><h1>${d.title}</h1><p>${d.intro}</p><p><a class="creator-button primary" href="https://naepopquiz.com/studio">${t.start}</a></p></section>
 <section class="creator-section" id="content"><h2>${d.sections[0]}</h2>
 <p>${locale==='ko'?'내팝퀴즈 앱이나 웹 스튜디오에서 영어·한국어·일본어·태국어 중 훈련 언어를 고르세요. 영어 대본이라면 미국식과 영국식 중 발음을 고를 수 있습니다.':'In the app or Web Studio, create content in English, Korean, Japanese or Thai. Choose US or UK pronunciation for English.'}</p>
-<p>${locale==='ko'?'구독자는 앱과 웹에서 공유한 콘텐츠를 열고 따라 말할 수 있습니다. 영어로 훈련하면서 한국어로 뜻을 보는 식으로 번역 언어를 따로 고릅니다. 중국어 간체와 번체를 포함해 '+languageCount+'개 언어, '+options+'가지 선택지가 있으며 제공되는 번역은 콘텐츠마다 다릅니다.':'Subscribers can open a shared link in the app or on the web and shadow each line. They can practice English with Korean notes, for example. The picker lists '+languageCount+' languages with '+options+' options including Simplified and Traditional Chinese. Available translations depend on the content.'}</p>${features(t.cards)}</section>
+<p>${locale==='ko'?'구독자는 앱과 웹에서 공유한 콘텐츠를 열고 따라 말할 수 있습니다. 영어로 훈련하면서 한국어로 뜻을 보는 식으로 번역 언어를 따로 고릅니다. 공개하기 전에 구독자에게 필요한 언어로 문장의 뜻이 표시되는지 확인하세요.':'Subscribers can open a shared link in the app or on the web and shadow each line. They can practice English with Korean notes, for example. Before publishing, check that translations are available in the language your audience needs.'}</p>${features(t.cards)}</section>
 <section class="creator-section" id="challenges"><h2>${d.sections[1]}</h2><p>${t.challengeLead}</p>${features(t.challengeCards)}</section>
 <section class="creator-section" id="announcements"><h2>${d.sections[2]}</h2><p>${t.marketingLead}</p><p>${t.marketingDetail}</p><p class="creator-example">${d.example}</p></section>
 <section class="creator-section" id="management"><h2>${d.sections[3]}</h2>${features(t.manageCards)}<p>${t.transferNote}</p></section>
