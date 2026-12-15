@@ -249,7 +249,7 @@ function connectInstall(){
  slot.className='install-origin';
  const header=menu.closest('header');
  link.classList.add('home-install');
- const single=matchMedia('(max-width:899px)');
+ menu.replaceWith(slot);
  function place(parent){
   if(link.parentElement===parent)return;
   const focused=document.activeElement===link;
@@ -257,16 +257,10 @@ function connectInstall(){
   if(focused)link.focus({preventScroll:true});
  }
  function syncInstall(){
-  if(!single.matches){
-   place(dock);
-   if(slot.isConnected)slot.replaceWith(menu);
-   return;
-  }
-  if(menu.isConnected)menu.replaceWith(slot);
   const top=header.getBoundingClientRect().bottom;
   const span=Math.max(1,window.innerHeight-top);
   const arrival=(window.innerHeight-card.getBoundingClientRect().top)/span;
-  const t=Math.max(0,Math.min(1,(arrival-.35)/.65));
+  const t=window.scrollY<=0?0:Math.max(0,Math.min(1,(arrival-.35)/.65));
   if(t===0 || t===1 || motion.matches){
    place(t<.5?slot:dock);
    return;
@@ -277,7 +271,8 @@ function connectInstall(){
   const land=ease(Math.max(0,(t-.76)/.24));
   const travel=ease(Math.max(0,Math.min(1,(t-.2)/.56)));
   const width=from.width+(44-from.width)*leave+(Math.min(164,to.width)-44)*land;
-  const start=from.left+from.width/2,end=to.left+to.width/2;
+  const start=from.left+from.width/2;
+  const end=to.left+(getComputedStyle(dock).justifyContent==='center'?to.width/2:Math.min(164,to.width)/2);
   const rail=document.documentElement.clientWidth-22;
   const x=start+(rail-start)*leave+(end-rail)*land;
   const y=from.top+(top-from.top)*leave+(Math.min(window.innerHeight-52,to.top)-top)*travel;

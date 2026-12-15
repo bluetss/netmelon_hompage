@@ -45,7 +45,7 @@ function previewLinks(html){
   const prefix=lang==='en'?'/en':'';
   for(const [name,path] of pages){
    const route=name==='home'?prefix||'/':prefix+'/'+path.slice(0,-5);
-   header=header.replaceAll('href="'+route+'"','href="/__design/direction/'+lang+'-'+name+'-'+(name==='home'?'b':'refined')+'"');
+   header=header.replaceAll('href="'+route+'"','href="/__design/direction/'+lang+'-'+name+'-'+(name==='home'?'b':name==='product'?'a':'refined')+'"');
   }
   }
   return header;
