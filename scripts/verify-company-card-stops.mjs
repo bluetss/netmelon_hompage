@@ -34,7 +34,7 @@ try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const [width,height] of [[320,640],[1440,900],[390,844],[820,1180]]){
   await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
-  for(const path of width===320?['company']:['company','problems','research','careers','creators','ir','announcement']){
+  for(const path of width===320?['','company']:['','company','problems','research','careers','creators','ir','announcement']){
     await navigate(path);
     const info=await evaluate(`(async()=>{
       await new Promise(r=>setTimeout(r,140));
@@ -58,6 +58,21 @@ try{
       if(c.offsetHeight>room+2){
         await move(c.offsetHeight);
         check(Math.abs(c.getBoundingClientRect().bottom-innerHeight)<=2,'bottom '+[scrollY,c.getBoundingClientRect().bottom,c.style.getPropertyValue('--stack-top'),c.previousElementSibling?.getBoundingClientRect().top,getComputedStyle(c).top]);
+      }
+      const preview=document.querySelector('#app-preview');
+      if(preview){
+        await move(scrollY+preview.getBoundingClientRect().top-header+40);
+        const button=preview.querySelector('.home-install');
+        const copy=preview.querySelector('.hero-motto-copy').getBoundingClientRect();
+        const center=copy.width ? copy.left+copy.width/2 : document.documentElement.clientWidth/2;
+        const box=button?.getBoundingClientRect();
+        check(box?.width>0&&Math.abs(box.left+box.width/2-center)<=1,'install alignment');
+      }
+      for(const row of document.querySelectorAll('.company-content-row')){
+        const title=row.querySelector('.company-row-main')?.getBoundingClientRect();
+        const meta=row.querySelector('.company-row-meta')?.getBoundingClientRect();
+        if(!title?.width||!meta?.width)continue;
+        check(title.right<=meta.left+1||title.bottom<=meta.top+1||meta.bottom<=title.top+1,'metadata overlaps text');
       }
       if(document.querySelector('.creator-layout')){
         check(cards.length===(innerWidth<768?8:1),'creator count');
