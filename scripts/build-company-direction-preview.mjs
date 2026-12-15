@@ -19,6 +19,10 @@ const particles=await readFile('docs/design/previews/particles.js');
 const version=createHash('sha256').update(particles).digest('hex').slice(0,12);
 await writeFile(out+'/particles.js',particles);
 const css=await readFile('docs/design/previews/refined-direction.css','utf8');
+const sheet=await readFile('docs/design/previews/install-sheet.mjs');
+const sheetVersion=createHash('sha256').update(sheet).digest('hex').slice(0,12);
+await writeFile(out+'/install-sheet.js',sheet);
+await copyFile('images/shared-icons/npq-brand.80fa4bff6cc8b32c.svg',out+'/npq-brand.svg');
 const index=await readFile('dist/index.html','utf8');
 const sheets=index.match(/<link rel="stylesheet"[^>]+>/g).join('');
 let appearance;
@@ -51,6 +55,7 @@ for(const locale of ['', 'en/'])for(const [name,path] of pages){
    if(name==='home'||name==='product')page=directionArtwork(page,name,lang);
    page=previewLinks(page);
    page=page.replace('</head>','<style>'+css+'</style></head>');
+   if(page.includes('app-install-dialog')) page=page.replace('</head>', '<script type="module" src="/__design/direction/install-sheet.js?v='+sheetVersion+'"></script></head>');
    if(name==='home')for(const id of studies){
     const study=studyPage(page,id).replace("particles.js", "particles.js?v="+version).replace('</head>','<style>'+artCSS+'</style></head>');
     await writeFile(out+'/'+lang+'-home-'+id+'.html',study);

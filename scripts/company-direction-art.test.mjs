@@ -226,3 +226,15 @@ test('the voice starts at the far lip corner and follows the app signal',()=>{
   for(let i=0;i<n;i++)assert.equal(angles(i,n)[0]>=signalStart,i>=split);
  }
 });
+
+import {sheetMode} from '../docs/design/previews/install-sheet.mjs';
+test('install sheet selects phone store and preserves tablet and desktop dialog',()=>{
+  const mode = (userAgent,width) => sheetMode({userAgent},width<=640,width<=960);
+  assert.equal(mode('iPhone',844),'ios');
+  assert.equal(mode('Android Mobile',390),'android');
+  assert.equal(mode('Android',600),undefined);
+  assert.equal(mode('iPad',600),undefined);
+  assert.equal(sheetMode({platform:'MacIntel',maxTouchPoints:5},true,true),undefined);
+  assert.equal(mode('Chrome',390),'other');
+  assert.equal(mode('Chrome',1440),undefined);
+});

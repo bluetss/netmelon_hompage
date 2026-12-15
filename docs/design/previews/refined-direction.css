@@ -169,3 +169,47 @@
  }
  [data-company-page] :is(.site-header,.product-entry-buttons) [data-company-action]:active {scale:.97}
 }
+
+/* Mobile installation uses the existing dialog and its original destinations. */
+.install-dialog[data-sheet] {
+  box-sizing:border-box; inset:auto 0 0; margin:0 auto; width:100%; max-width:none;
+  max-height:94dvh; border:0; border-radius:var(--company-space-md) var(--company-space-md) 0 0;
+  padding:0 max(var(--company-space-md),env(safe-area-inset-right))
+    calc(var(--company-space-md) + env(safe-area-inset-bottom))
+    max(var(--company-space-md),env(safe-area-inset-left));
+  overscroll-behavior:contain; transform:translateY(100%);
+}
+.install-dialog[data-sheet][open] {transform:translateY(var(--drag,0px))}
+.install-dialog[data-sheet] .install-dialog-heading {
+  display:block; position:relative; text-align:center; padding-top:12px;
+  touch-action:none; user-select:none;
+}
+.install-dialog[data-sheet] .install-dialog-heading::before {
+  content:""; display:block; width:38px; height:4px; border-radius:4px;
+  margin:0 auto var(--company-space-sm); background:currentColor; opacity:.22;
+}
+.install-dialog[data-sheet] h2 img {display:block;margin:0 auto 12px;pointer-events:none}
+.install-dialog[data-sheet] h2 span {display:block;font-size:1rem;line-height:1.5;font-weight:400;color:var(--company-muted)}
+.install-dialog[data-sheet] .install-dialog-back {
+  position:absolute; right:-8px; top:8px; font-size:0; padding:0; width:44px; height:44px;
+  min-width:0; border:none; background:transparent; color:inherit;
+}
+.install-dialog[data-sheet] .install-dialog-back::after {content:"×";font:400 26px/1 sans-serif}
+.install-dialog[data-sheet] .product-entry-buttons {display:grid;grid-template-columns:1fr;gap:12px;margin:auto;max-width:440px}
+.install-dialog[data-sheet] .product-entry-buttons a {width:100%; box-sizing:border-box; min-height:48px}
+.install-dialog[data-sheet] .product-install-qr,
+.install-dialog[data-sheet="ios"] a[href*="play.google.com"],
+.install-dialog[data-sheet="android"] a[href*="apple.co"] {display:none!important}
+@media (prefers-reduced-motion:no-preference) {
+  .install-dialog[data-sheet]:not([data-dragging]) {
+    transition:transform .3s cubic-bezier(.22,.8,.24,1), display .3s allow-discrete, overlay .3s allow-discrete;
+  }
+  .install-dialog[data-sheet]::backdrop {
+    opacity:0; transition:opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete;
+  }
+  .install-dialog[data-sheet][open]::backdrop {opacity:1}
+  @starting-style {
+    .install-dialog[data-sheet][open] {transform:translateY(100%)}
+    .install-dialog[data-sheet][open]::backdrop {opacity:0}
+  }
+}
