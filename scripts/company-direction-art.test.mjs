@@ -228,13 +228,14 @@ test('the voice starts at the far lip corner and follows the app signal',()=>{
 });
 
 import {sheetMode} from '../docs/design/previews/install-sheet.mjs';
-test('install sheet selects phone store and preserves tablet and desktop dialog',()=>{
-  const mode = (userAgent,width) => sheetMode({userAgent},width<=640,width<=960);
-  assert.equal(mode('iPhone',844),'ios');
-  assert.equal(mode('Android Mobile',390),'android');
-  assert.equal(mode('Android',600),undefined);
-  assert.equal(mode('iPad',600),undefined);
-  assert.equal(sheetMode({platform:'MacIntel',maxTouchPoints:5},true,true),undefined);
-  assert.equal(mode('Chrome',390),'other');
-  assert.equal(mode('Chrome',1440),undefined);
+test('install sheet follows the phone or tablet OS regardless of viewport width',()=>{
+  for (const userAgent of ['iPhone','iPad']) assert.equal(sheetMode({userAgent}),'ios');
+  assert.equal(sheetMode({platform:'MacIntel',maxTouchPoints:5}),'ios');
+  for (const userAgent of ['Android Mobile','Android']) assert.equal(sheetMode({userAgent}),'android');
+  assert.equal(sheetMode({userAgentData:{platform:'Android'}}),'android');
+});
+test('desktop including touch laptops retains the QR dialog',()=>{
+  assert.equal(sheetMode({platform:'MacIntel',maxTouchPoints:0}),undefined);
+  assert.equal(sheetMode({platform:'Win32',maxTouchPoints:10}),undefined);
+  assert.equal(sheetMode({userAgent:'Chrome'}),undefined);
 });

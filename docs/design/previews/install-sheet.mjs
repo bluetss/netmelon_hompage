@@ -1,16 +1,14 @@
-export function sheetMode({userAgent,platform,maxTouchPoints}, narrow, compact) {
-  if (/iPad/i.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)) return;
-  if (/iPhone|iPod/i.test(userAgent)) return compact ? 'ios' : undefined;
-  if (/Android/i.test(userAgent)) return compact && /Mobile/i.test(userAgent) ? 'android' : undefined;
-  return narrow ? 'other' : undefined;
+export function sheetMode({userAgent,platform,maxTouchPoints,userAgentData}) {
+  // iPadOS can request the desktop site and identify itself as a Mac.
+  if (/iPad|iPhone|iPod/i.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)) return 'ios';
+  if (/Android/i.test(userAgent) || userAgentData?.platform === 'Android') return 'android';
 }
 
 function setup(dialog) {
-  const narrow = matchMedia('(max-width: 640px)');
-  const compact = matchMedia('(max-width: 960px)');
   const heading = dialog.querySelector('.install-dialog-heading');
   const title = heading.querySelector('h2');
-  const original = title.textContent;
+  const mode = sheetMode(navigator);
+  if (!mode) return;
   const ko = document.documentElement.lang.startsWith('ko');
   const icon = new Image(64, 45);
   icon.alt = '';
@@ -24,21 +22,9 @@ function setup(dialog) {
     dialog.style.removeProperty('--drag');
     delete dialog.dataset.dragging;
   }
-  function update() {
-    reset();
-    const mode = sheetMode(navigator, narrow.matches, compact.matches);
-    if (mode) {
-      dialog.dataset.sheet = mode;
-      title.replaceChildren(icon, ko ? '내팝퀴즈' : 'Naepopquiz', subtitle);
-      back.setAttribute('aria-label', ko ? '닫기' : 'Close');
-    } else {
-      delete dialog.dataset.sheet;
-      title.textContent = original;
-      back.removeAttribute('aria-label');
-    }
-  }
-  update();
-  for (const query of [narrow, compact]) query.addEventListener('change', update);
+  dialog.dataset.sheet = mode;
+  title.replaceChildren(icon, ko ? '내팝퀴즈' : 'Naepopquiz', subtitle);
+  back.setAttribute('aria-label', ko ? '닫기' : 'Close');
   heading.addEventListener('pointerdown', event => {
     if (!dialog.dataset.sheet || !event.isPrimary || event.button || back.contains(event.target)) return;
     drag = {id:event.pointerId, y:event.clientY};
