@@ -12,7 +12,7 @@ export function artifactPath(url,root=path.resolve('dist')) {
   if(result!==root&&!result.startsWith(root+path.sep))throw Error('Fixture path escapes artifact');
   return result;
 }
-export async function installArtifactFixture(run,events,{researchResponse,historyResponse}={}) {
+export async function installArtifactFixture(run,events,{researchResponse,historyResponse,voiceResponse}={}) {
   const root=path.resolve('dist');
   await run('Network.enable');
   await run('Network.setBlockedURLs',{urls:['https://company-dev.netmelonai.com/cdn-cgi/rum*','*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
@@ -26,6 +26,13 @@ export async function installArtifactFixture(run,events,{researchResponse,histor
       if(request.method==='POST' && new URL(request.url).pathname==='/cdn-cgi/rum') {
         receipt.blockedTelemetry++;
         await run('Fetch.failRequest',{requestId,errorReason:'BlockedByClient'});
+        return;
+      }
+      if(request.method==='GET' && new URL(request.url).pathname==='/web-cms/public/voice-policy') {
+        const seed=JSON.parse(await readFile(path.resolve('data/voice-schedule.json'),'utf8'));
+        seed.advancedPlayback=seed.advancedPlayback.filter(c=>!seed.androidDebugOnly.includes(c));
+        const body=Buffer.from(JSON.stringify(voiceResponse ? voiceResponse(seed) : seed)).toString('base64');
+        await run('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body});
         return;
       }
       if(request.method==='GET' && new URL(request.url).pathname==='/web-cms/public/company-history') {

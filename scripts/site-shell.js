@@ -114,6 +114,40 @@
   });
 })();
 
+// One request per explicit opening. Keep the last complete rendering offline.
+const voiceLoads = new WeakMap();
+async function refreshVoiceList(dialog) {
+  if (voiceLoads.has(dialog)) return;
+  const controller = new AbortController();
+  voiceLoads.set(dialog, controller);
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch('/web-cms/public/voice-policy', {
+      credentials:'omit', signal:controller.signal, headers:{Accept:'application/json'}
+    });
+    if (!response.ok) return;
+    const {meaningSample, basicPlayback, advancedPlayback} = await response.json();
+    if (![meaningSample,basicPlayback,advancedPlayback].every(Array.isArray) ||
+        !meaningSample.length || !basicPlayback.every(c => meaningSample.includes(c)) ||
+        !advancedPlayback.every(c => basicPlayback.includes(c))) return;
+    const rows = [...dialog.querySelectorAll('li[data-voice]')];
+    if (!rows.some(row => meaningSample.includes(row.dataset.voice))) return;
+    for (const row of rows) {
+      const code = row.dataset.voice;
+      const ko = row.lang === 'ko';
+      row.hidden = !meaningSample.includes(code);
+      row.querySelector('small').textContent = advancedPlayback.includes(code)
+        ? (ko?'기본 · 고급':'Basic · Advanced') : basicPlayback.includes(code)
+        ? (ko?'기본':'Basic') : (ko?'확인된 음성 없음':'No verified voice');
+    }
+  } catch {
+    // The bundled evidence remains available when offline.
+  } finally {
+    clearTimeout(timer);
+    voiceLoads.delete(dialog);
+  }
+}
+
 // Bind on the document so a sticky product chapter can move its controls.
 document.addEventListener('click',event=>{
   if(!event.target.closest('.language-open'))return;
@@ -125,4 +159,5 @@ document.addEventListener('click',event=>{
     delete image.dataset.src;
   }
   dialog.showModal();
+  void refreshVoiceList(dialog);
 });

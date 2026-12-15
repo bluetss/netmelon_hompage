@@ -29,7 +29,11 @@ const evaluate=async expression=>{
 const base='https://company-dev.netmelonai.com';
 async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),60000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
 const live=process.argv.includes('--live');
-const fixture=live?null:await installArtifactFixture(run,events);
+const fixture=live?null:await installArtifactFixture(run,events,{voiceResponse:seed=>({
+ ...seed,meaningSample:seed.meaningSample.filter(c=>c!=='th'),
+ basicPlayback:seed.basicPlayback.filter(c=>c!=='th'),
+ advancedPlayback:seed.advancedPlayback.filter(c=>c!=='ko')
+})});
 try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const [prefix,width,height] of [['',390,844],['en/',1440,900],['',820,1180],['en/',320,640]]){
@@ -55,6 +59,15 @@ try{
    }
    if(v.videoWidth!==432||v.videoHeight!==936)throw Error('video size');
    b.click();
+   if(!${live}){
+    const hidden=d.querySelector('[data-voice="th"]');
+    if(!hidden.hidden)await new Promise((resolve,reject)=>{
+      const obs=new MutationObserver(()=>{if(hidden.hidden){obs.disconnect();clearTimeout(timer);resolve()}});
+      const timer=setTimeout(()=>{obs.disconnect();reject(Error('Policy not applied'))},9000);
+      obs.observe(hidden,{attributes:true});
+    });
+    if(hidden.getClientRects().length||!['기본','Basic'].includes(d.querySelector('[data-voice="ko"] small').textContent))throw Error('Published policy mismatch');
+   }
    const rows=[...d.querySelectorAll('li small')];
    const voice=pattern=>rows.find(s=>pattern.test(s.closest('li').querySelector('.voice-name').textContent))?.textContent;
    if(rows.length!==76||!['기본','Basic'].includes(voice(/필리핀어|Filipino/))||!['기본 · 고급','Basic · Advanced'].includes(voice(/영어|^English$/)))throw Error('voice coverage');

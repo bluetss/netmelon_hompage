@@ -95,7 +95,7 @@ export function languageList(lang){
   const advanced=policy.advancedPlayback.includes(language) && !policy.androidDebugOnly.includes(language);
   const status=advanced?(ko?'기본 · 고급':'Basic · Advanced'):
     basic?(ko?'기본':'Basic'):(ko?'확인된 음성 없음':'No verified voice');
-  return `<li lang="${lang}"><span class="voice-name">${icons}<span>${names.of(code)}</span></span>${defer?'<small>'+status+'</small>':''}</li>`;
+  return `<li lang="${lang}" data-voice="${language}"><span class="voice-name">${icons}<span>${names.of(code)}</span></span>${defer?'<small>'+status+'</small>':''}</li>`;
  };
  const sorted=[...policy.translationPreferences].sort((a,b)=>names.of(a).localeCompare(names.of(b),lang));
  return `<ul class="training-languages">${training.map(code=>row(code,false)).join('')}</ul>
