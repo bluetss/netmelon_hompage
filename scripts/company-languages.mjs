@@ -113,10 +113,12 @@ export function languageList(lang){
  return `<button type="button" class="language-open" hidden aria-haspopup="dialog" aria-controls="language-options">
  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
  ${ko?'지원 언어':'Languages'}</button>
- <dialog id="language-options" lang="${lang}" aria-labelledby="language-title">
- <form method="dialog"><h3 id="language-title">${title}</h3><button aria-label="${ko?'닫기':'Close'}">×</button></form>
- <div class="language-summary"><strong>${ko?'말하기 훈련 언어':'Speaking practice languages'}</strong>
- <ul class="training-languages">${training.map(code=>`<li>${regionMarks(code,true)}${names.of(code)}</li>`).join('')}</ul></div>
+ <dialog id="language-options" lang="${lang}" aria-label="${ko?'지원 언어':'Languages'}">
+ <form method="dialog"><h3>${ko?'말하기 훈련 언어':'Speaking practice languages'}</h3><button aria-label="${ko?'닫기':'Close'}">×</button></form>
+ <div class="language-summary">
+ <ul class="training-languages">${training.map(code=>`<li>${regionMarks(code,true)}${names.of(code)}</li>`).join('')}</ul>
+ <p>${ko?'말하기 훈련을 지원하는 언어는 계속 추가될 예정입니다.':'More languages will be added for speaking practice.'}</p></div>
+ <h3 id="language-title">${title}</h3>
  <input type="search" autocomplete="off" aria-label="${search}" placeholder="${search}">
  <div class="language-scroll"><table aria-labelledby="language-title">
  <thead><tr>${headings.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>

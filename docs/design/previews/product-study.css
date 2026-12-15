@@ -155,11 +155,14 @@ main[data-product-study] .product-card-copy {display:grid;justify-items:start;ga
  width:min(164px,calc(50% - 4px));min-width:0;font-size:var(--npq-type-body-medium-font-size)
 }
 [data-install-dock] .language-open:not([hidden]):hover {background:color-mix(in srgb,currentColor 8%,transparent)}
-.language-summary {margin-bottom:var(--company-space-sm)}
-.language-summary {display:grid;gap:var(--company-space-sm);font-size:var(--npq-type-body-medium-font-size)}
-.language-summary strong {font-size:var(--npq-type-body-small-font-size);color:var(--company-muted)}
+.language-summary {
+ display:grid;gap:var(--company-space-sm);font-size:var(--npq-type-body-medium-font-size);
+ padding-bottom:var(--company-space-md);border-bottom:1px solid var(--rule);margin-bottom:var(--company-space-md)
+}
+.language-summary p {margin:0;color:var(--company-muted);line-height:1.45;text-wrap:pretty}
+#language-options #language-title {margin-bottom:var(--company-space-sm);font-size:var(--npq-type-title-medium-font-size,16px)}
 .training-languages {display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.training-languages li {padding:5px 11px;border-radius:99px;background:color-mix(in srgb,currentColor 6%,transparent);font-weight:600}
+.training-languages li {padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--npq-color-primary) 14%,transparent);font-weight:600}
 .language-open:hover,#language-options button:hover {background:color-mix(in srgb,currentColor 7%,transparent)}
 html:has(#language-options[open]) {overflow:hidden}
 #language-options {
@@ -168,7 +171,10 @@ html:has(#language-options[open]) {overflow:hidden}
  margin:auto;border:none;border-radius:var(--company-space-md);padding:0 var(--company-space-lg) var(--company-space-md);
  background:var(--company-card-base,var(--npq-color-surface));color:var(--npq-color-on-surface)
 }
-#language-options[open] {display:flex;flex-direction:column}
+#language-options[open] {display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+#language-options[open] > * {flex-shrink:0}
+#language-options[open] .language-scroll {flex:1 1 auto;min-height:140px}
+#language-options[open] form {position:sticky;top:0;z-index:1;background:inherit}
 #language-options::backdrop {background:rgb(0 0 0/.46)}
 #language-options form {display:flex;align-items:center;justify-content:space-between;padding:var(--company-space-sm) 0}
 #language-options h3 {margin:0;font-size:var(--npq-type-title-large-font-size,22px)}
@@ -187,6 +193,7 @@ html:has(#language-options[open]) {overflow:hidden}
  #language-options::before {content:"";width:36px;min-height:4px;margin:10px auto 0;background:var(--rule);border-radius:4px}
 }
 @media(max-width:540px) {
+ .language-summary {padding-bottom:var(--company-space-sm);margin-bottom:var(--company-space-sm)}
  .language-scroll table {font-size:var(--npq-type-body-small-font-size)}
  .language-scroll thead {font-size:12px}
  .language-scroll th:first-child {width:27%}
@@ -213,32 +220,24 @@ html:has(#language-options[open]) {overflow:hidden}
 /* Two bands of flags drift along the edges, away from the copy. */
 .demo-stage:has(> .flag-wave:not([hidden])) {isolation:isolate}
 .flag-wave {
- pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden;
+ container-type:size;pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden;
  background:radial-gradient(ellipse at 18% 45%,color-mix(in srgb,var(--npq-color-primary) 12%,transparent),transparent 60%)
 }
 .flag-wave img {
- position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;rotate:var(--tilt);
+ position:absolute;left:0;top:0;translate:-50% -50%;transform:translateX(-100vw);
  width:clamp(40px,5.5vw,102px);aspect-ratio:3/2;object-fit:cover;
  border-radius:12%;box-shadow:0 6px 20px #102c4921;opacity:.48
 }
 .flag-wave img.target {width:clamp(55px,7vw,128px);opacity:.92}
 @media(prefers-reduced-motion:no-preference){
  .flag-wave:not([hidden]) {animation:flag-entry .7s ease-out both}
- .flag-wave img {animation:flag-drift 12s ease-in-out var(--lag) infinite}
  @keyframes flag-entry {from {opacity:0;scale:.95}to {opacity:1;scale:1}}
- @keyframes flag-drift {
-  0%,100% {transform:translate(-12%,-14%) rotate(-3deg)}
-  50% {transform:translate(12%,14%) rotate(3deg)}
- }
 }
 @media(min-width:701px){
  .flag-wave {mask-image:radial-gradient(ellipse 43% 45% at 74% 49%,transparent 48%,#000 90%)}
 }
 @media(max-width:700px){
- .flag-wave img {left:calc(11% + var(--tilt-offset,0%));top:calc(38% + var(--x)*.48);width:9vw}
- .flag-wave img:nth-child(n+8) {left:calc(89% - var(--tilt-offset,0%))}
- .flag-wave img:nth-child(3n) {--tilt-offset:4%}
- .flag-wave img:nth-child(3n+1) {--tilt-offset:-3%}
- .flag-wave img.target {width:12vw}
- .flag-wave img:nth-child(1),.flag-wave img:nth-child(8) {display:none}
+ .flag-wave {mask-image:linear-gradient(transparent 34%,#000 44%,#000 82%,transparent 91%)}
+ .flag-wave img {width:min(9vw,6dvh)}
+ .flag-wave img.target {width:min(12vw,8dvh)}
 }
