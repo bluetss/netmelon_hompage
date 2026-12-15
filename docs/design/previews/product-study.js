@@ -61,7 +61,7 @@
     const menu = header.querySelector('.download-menu');
     const dock = link.parentElement;
     const slot = document.createElement('span');
-    slot.className = 'demo-install-slot';
+    slot.className = 'install-origin';
     const column = document.createElement('div');
     column.className = 'demo-column';
     stage.append(column);
@@ -73,7 +73,7 @@
     let animation;
     function sync() {
       const remaining = track.getBoundingClientRect().bottom;
-      const target = remaining < innerHeight - Math.min(64,footer.offsetHeight / 2) ? slot : dock;
+      const target = scrollY <= 0 || remaining < innerHeight - Math.min(64,footer.offsetHeight / 2) ? slot : dock;
       if (link.parentElement === target) return;
       const from = link.getBoundingClientRect();
       const focused = link === document.activeElement;
