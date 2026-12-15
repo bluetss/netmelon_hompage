@@ -239,3 +239,8 @@ test('desktop including touch laptops retains the QR dialog',()=>{
   assert.equal(sheetMode({platform:'Win32',maxTouchPoints:10}),undefined);
   assert.equal(sheetMode({userAgent:'Chrome'}),undefined);
 });
+test('compact comparison frames use a sheet without guessing a store',()=>{
+  assert.equal(sheetMode({userAgent:'Windows'},true),'other');
+  assert.equal(sheetMode({userAgent:'iPad'},true),'ios');
+  assert.equal(sheetMode({userAgent:'Android'},true),'android');
+});
