@@ -131,7 +131,7 @@
 [data-company-page] .site-header :is(.lang-link,.menu-toggle) {background:transparent}
 [data-company-page] .site-header {background:var(--npq-color-surface)}
 @media(min-width:900px){
- :is(#naepopquiz-shadow,#naepopquiz-agent) .direction-product-media {order:-1}
+ :is(#naepopquiz-feed,#naepopquiz-agent) .direction-product-media {order:-1}
 }
 @media(max-width:899px){
  .product-demo {width:min(100%,23svh,280px)}

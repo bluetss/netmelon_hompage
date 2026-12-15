@@ -38,13 +38,13 @@ export function directionArtwork(html,name,lang){
  const page=html.replace('</head>',script+'</head>');
  const slot=/<div class="product-card-media">(?:<figure[\s\S]*?<\/figure>)?<\/div>/;
  let result=page;
- for(const [id,key,after] of [['app','feed','shadow'],['studio','studio','agent']]){
+ for(const [id,key,after] of [['app','shadow','feed'],['studio','studio','agent']]){
   const start=result.indexOf('id="naepopquiz-'+id+'"');
   const tag=id==='app'?'</article>':'</section>';
   const end=result.indexOf(tag,start);
   let card=result.slice(start,end);
   if(id==='app'){
-   const [title,body]=copy.feed[lang];
+   const [title,body]=copy.shadow[lang];
    card=card.replace(/(<h1 [^>]*id="home-app-title"[^>]*>)[\s\S]*?<\/h1>/,'$1'+title+'</h1>')
     .replace(/(<p [^>]*id="home-app-copy"[^>]*>)[\s\S]*?<\/p>/,'$1'+body+'</p>');
   }

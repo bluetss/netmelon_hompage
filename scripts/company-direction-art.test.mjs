@@ -19,9 +19,9 @@ for(const lang of ['ko','en']){
  test(lang+' product has five individual demos without tabs or eager video sources',()=>{
   const result=directionArtwork(cards,'product',lang);
   assert.equal(result.match(/class="product-demo"/g).length,5);
-  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['feed','shadow','studio','agent','languages']);
+  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
   assert.equal(result.match(/<video muted playsinline preload="none"/g).length,5);
-  assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['feed','shadow','studio','agent','languages']);
+  assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
   assert.ok(result.includes(lang==='ko'?'음악을 듣듯':'listen to music'));
   assert.ok(result.includes(lang==='ko'?'자동 재생':'autoplay'));
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
