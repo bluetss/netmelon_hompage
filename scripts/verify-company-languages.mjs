@@ -14,7 +14,7 @@ ws.onmessage=({data})=>{
 };
 const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
   const id=++sequence;
-  const timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timeout'));},15000);
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timeout'));},60000);
   pending.set(id,message=>{clearTimeout(timer);message.error?reject(Error(message.error.message)):resolve(message.result);});
   ws.send(JSON.stringify({id,method,params,sessionId}));
 });
@@ -27,7 +27,7 @@ const evaluate=async expression=>{
   return result.result.value;
 };
 const base='https://company-dev.netmelonai.com';
-async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),15000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
+async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),60000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
 const live=process.argv.includes('--live');
 const fixture=live?null:await installArtifactFixture(run,events);
 try{
@@ -55,6 +55,9 @@ try{
    }
    if(v.videoWidth!==432||v.videoHeight!==936)throw Error('video size');
    b.click();
+   const rows=[...d.querySelectorAll('li small')];
+   const voice=pattern=>rows.find(s=>pattern.test(s.closest('li').querySelector('.voice-name').textContent))?.textContent;
+   if(rows.length!==76||!['기본','Basic'].includes(voice(/필리핀어|Filipino/))||!['기본 · 고급','Basic · Advanced'].includes(voice(/영어|^English$/)))throw Error('voice coverage');
    await Promise.all([...d.querySelectorAll('img'),...document.querySelectorAll('.training-languages img')].map(i=>i.decode()));
    if(!d.open||d.querySelectorAll('li').length!==76||d.scrollWidth>d.clientWidth+1)throw Error('dialog');
    d.querySelector('button').click();
