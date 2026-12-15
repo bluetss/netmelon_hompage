@@ -48,13 +48,54 @@
     playback();
   }
   const header = document.querySelector('.site-header');
+  const footer = document.querySelector('.site-footer');
   const top = () => header.getBoundingClientRect().height;
   function seek(i) {
     const y = anchors[i].getBoundingClientRect().top + scrollY - top();
     window.scrollTo({top:y,behavior:'instant'});
     select(i);
   }
+  let syncInstall;
+  function connectInstall() {
+    const link = text.querySelector('.product-install-action');
+    const menu = header.querySelector('.download-menu');
+    const dock = link.parentElement;
+    const slot = document.createElement('span');
+    slot.className = 'demo-install-slot';
+    const column = document.createElement('div');
+    column.className = 'demo-column';
+    stage.append(column);
+    column.append(text,dock);
+    text.querySelectorAll('.product-entry-buttons').forEach(group=>group.remove());
+    menu.replaceWith(slot);
+    slot.append(link);
+    link.classList.add('demo-install');
+    let animation;
+    function sync() {
+      const remaining = track.getBoundingClientRect().bottom;
+      const target = remaining < innerHeight - Math.min(64,footer.offsetHeight / 2) ? slot : dock;
+      if (link.parentElement === target) return;
+      const from = link.getBoundingClientRect();
+      const focused = link === document.activeElement;
+      animation?.cancel();
+      target.append(link);
+      if (focused) link.focus({preventScroll:true});
+      if (motion.matches || !link.animate) return;
+      const to = link.getBoundingClientRect();
+      const x = from.left + from.width/2 - to.left - to.width/2;
+      const y = from.top - to.top;
+      if (!to.width || Math.abs(y)>innerHeight) return;
+      animation = link.animate([
+        {transform:'translate('+x+'px,'+y+'px) scaleX('+from.width/to.width+')'},
+        {transform:'translate('+x/2+'px,'+y/2+'px) scale(.24)',color:'transparent'},
+        {transform:'none'}
+      ],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+    syncInstall = sync;
+    sync();
+  }
   function update() {
+    syncInstall?.();
     const offset = top() - track.getBoundingClientRect().top;
     const step = anchors[1].offsetTop;
     if (step) select(Math.max(0,Math.min(cards.length-1,Math.round(offset/step))));
@@ -87,6 +128,7 @@
   });
   stage.append(device,text);
   track.append(stage);
+  if (variant === 'a') connectInstall();
   main.dispatchEvent(new Event('company:content-updated'));
   select(0);
   new IntersectionObserver(([entry])=>{
