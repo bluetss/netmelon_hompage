@@ -31,15 +31,16 @@ async function navigate(route){const loaded=new Promise((resolve,reject)=>{const
 let mode, reads=0;
 const fixture=await installArtifactFixture(run,events,{historyResponse(seed){
   reads++;
+  if(mode==="missing")return {status:404};
   if(mode==="retry" && reads===1)return {};
   if(mode==="long")seed.events=Array.from({length:20},(_,i)=>({...seed.events[0],id:"sample-"+i,year:String(2000+i),month:"5",text:"<b>Example</b>"}));
   return seed;
 }});
 try {
   await run("Emulation.setFocusEmulationEnabled",{enabled:true});
-  for(const width of [320,768,1440])for(const route of ["company","en/company"]){
+  for(const width of [320,768,1024,1440])for(const route of ["company","en/company"]){
     reads=0;
-    mode=width===320?"retry":width===768?"long":"seed";
+    mode=width===320?"retry":width===768?"long":width===1024?"missing":"seed";
     await run("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
     await navigate(route);
     const result=await evaluate(`new Promise((resolve,reject)=>{
@@ -52,7 +53,7 @@ try {
         if(!items.length)return;
         clearTimeout(timer);
         const first=list.firstElementChild,last=items[items.length-1];
-        resolve({events:items.length,years:list.children.length,overflow:document.documentElement.scrollWidth>innerWidth+1,
+        resolve({source:list.dataset.source,events:items.length,years:list.children.length,overflow:document.documentElement.scrollWidth>innerWidth+1,
           clipped:last.getBoundingClientRect().bottom>list.closest("#history").getBoundingClientRect().bottom+1,
           boxed:getComputedStyle(first).borderRadius!=="0px",unsafe:!!list.querySelector("b"),
           columns:getComputedStyle(first).gridTemplateColumns});
@@ -62,7 +63,7 @@ try {
       inspect();
     })`);
     console.log(width,route,mode,reads,result);
-    if(reads!==(mode==="retry"?2:1)||result.events!==(mode==="long"?20:4)||result.years!==(mode==="long"?20:3)||result.clipped||result.boxed||result.unsafe||result.overflow)process.exitCode=1;
+    if(result.source!==(mode==="missing"?"previous-public":"cms")||reads!==(mode==="retry"?2:1)||result.events!==(mode==="long"?20:4)||result.years!==(mode==="long"?20:3)||result.clipped||result.boxed||result.unsafe||result.overflow)process.exitCode=1;
   }
   if(fixture.receipt.failures.length)throw Error(JSON.stringify(fixture.receipt.failures));
 }finally{

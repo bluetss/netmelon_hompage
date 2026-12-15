@@ -33,6 +33,9 @@ export async function installArtifactFixture(run,events,{researchResponse,histor
         if(!['ko','en'].includes(locale)) throw Error('History fixture locale mismatch');
         const seed=JSON.parse(await readFile(path.resolve("data/company-history."+locale+".json"),"utf8"));
         const data=historyResponse ? historyResponse(seed) : seed;
+        if(data?.status===404){
+          await run('Fetch.fulfillRequest',{requestId,responseCode:404,body:''});return;
+        }
         const body=Buffer.from(JSON.stringify(data)).toString("base64");
         await run('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body});
         return;

@@ -4,6 +4,7 @@ import {prepareDesign,composeDesign} from './company-staging-design.mjs';
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
+import {groupEvents} from './history-runtime.mjs';
 import {generateResearch} from './company-research.mjs';
 import {companyStagingRobots} from './company-staging-robots.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -194,9 +195,7 @@ await cp(path.join(ROOT, "styles"), path.join(DIST, "styles"), { recursive: true
 await mkdir(path.join(DIST, "scripts"), { recursive: true });
 for (const script of runtimeScripts) await copyFile(path.join("scripts", script));
 await copyFile(path.join("data", "careers.ko.json"));
-if (process.argv.includes('--local-history')) {
-  for (const locale of ['ko','en']) await copyFile('data/company-history.'+locale+'.json');
-}
+
 
 await writeFile(
   path.join(DIST, "scripts", "runtime-config.js"),
@@ -271,6 +270,15 @@ for (const relativePath of htmlFiles) {
       '<div class="company-message">$1</div>');
   }
   if (!comparison) composeDesign(page);
+  if (['company.html','en/company.html'].includes(relativePath)) {
+    const lang = relativePath.startsWith('en/') ? 'en' : 'ko';
+    const prior = await readJson('data/company-history.'+lang+'.json');
+    const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    const rows = groupEvents(prior,lang).map(([year,events],i) =>
+      '<li style="--history-delay:'+Math.min(i,5)*80+'ms"><time class="year">'+year+'</time><div class="history-events">'+
+      events.map(e=>'<p>'+escape(e.text)+'</p>').join('')+'</div></li>').join('');
+    page.html = page.html.replace('</body>',()=>'<template id="prior-history">'+rows+'</template></body>');
+  }
   await writeFile(target, page.html, 'utf8');
   layoutPages.push({...page, html: undefined, contract});
 }

@@ -26,9 +26,16 @@ function mount(list) {
     try {
       const sample = ['localhost','127.0.0.1'].includes(location.hostname) &&
         new URLSearchParams(location.search).get('preview') === 'history';
-      const response = await fetch(sample ? '/data/company-history.'+locale+'.json' :
-        '/web-cms/public/company-history?locale='+locale,
+      const response = sample ? null : await fetch('/web-cms/public/company-history?locale='+locale,
         {credentials:'omit', signal:AbortSignal.timeout(10000)});
+      // Before the server rollout only, reuse the previously published markup.
+      if (sample || response.status === 404) {
+        const prior = document.querySelector('#prior-history');
+        if (!prior?.content.querySelector('li')) throw Error('No prior public history');
+        list.replaceChildren(prior.content.cloneNode(true));
+        list.dataset.source = sample ? 'sample' : 'previous-public';
+        return;
+      }
       if (!response.ok) throw Error('History HTTP '+response.status);
       const snapshot = await response.json();
       const groups = groupEvents(snapshot, locale);
@@ -51,6 +58,7 @@ function mount(list) {
         return row;
       });
       list.replaceChildren(...rows);
+      list.dataset.source = 'cms';
       list.dataset.version = snapshot.sourceVersionId || '';
     } catch (error) {
       console.warn('Company history',error);
