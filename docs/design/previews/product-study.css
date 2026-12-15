@@ -166,11 +166,7 @@ html:has(#language-options[open]) {overflow:hidden}
 @media(max-width:700px){
  .demo-stage[data-company-step="0"] .playback-art {width:min(218%,91vw)}
 }
-.playback-art svg {position:absolute;width:100%;top:50%;transform:translateY(-50%);overflow:visible}
-.playback-art use {transform-origin:50% 50%}
-.playback-art .echo {opacity:.14;transform:scaleY(-.82)}
-.playback-art .ripple {opacity:.54;transform:scaleY(-.6)}
-.playback-art .spark {opacity:.55;transform:scaleY(1.32)}
+.playback-art canvas {position:absolute;width:100%;top:50%;transform:translateY(-50%);overflow:visible}
 .record-pair {
  position:absolute;width:26%;aspect-ratio:1;isolation:isolate;
  filter:drop-shadow(0 8px 12px #0c203328)
@@ -186,9 +182,9 @@ html:has(#language-options[open]) {overflow:hidden}
  border-radius:0;display:block
 }
 .coffee img {left:0;top:0}
-.tokyo img {right:0;top:0}
+.interview img {right:0;top:0}
 .rail img {left:0;bottom:0}
-.coast img {right:0;bottom:0}
+.ferry img {right:0;bottom:0}
 .record-sleeve + .record-sleeve {opacity:0}
 @media(prefers-color-scheme:dark){
  .record-pair {filter:drop-shadow(0 8px 18px #0006)}
@@ -197,13 +193,10 @@ html:has(#language-options[open]) {overflow:hidden}
  .playback-art .record-pair {animation:cover-arrive .8s cubic-bezier(.16,1,.3,1) both}
  .playback-art .evening {animation-delay:.14s}
  .playback-art .record-sleeve + .record-sleeve {animation:cover-change 1s 2.8s both}
- .playback-art .evening .tokyo {animation-delay:3.65s}
- .playback-art svg {animation:wave-open 1.25s cubic-bezier(.16,1,.3,1) both}
- .playback-art .signal {animation:voice-pulse 1.38s ease-in-out 5}
- .playback-art .ripple {animation:voice-pulse 1.72s ease-in-out reverse 4;--scale:-.75}
- .playback-art .spark {animation:voice-flow 6.9s linear both}
- .demo-stage:not(.played-intro) .playback-art :is(svg,use,.record-pair,.record-sleeve) {animation:none}
- .demo-stage:not(.playing-intro) .playback-art :is(svg,use,.record-pair,.record-sleeve) {animation-play-state:paused}
+ .playback-art .evening .interview {animation-delay:3.65s}
+ .playback-art canvas {animation:wave-open 1.25s cubic-bezier(.16,1,.3,1) both}
+ .demo-stage:not(.played-intro) .playback-art :is(canvas,.record-pair,.record-sleeve) {animation:none}
+ .demo-stage:not(.playing-intro) .playback-art :is(canvas,.record-pair,.record-sleeve) {animation-play-state:paused}
  @keyframes cover-arrive {
   from {opacity:0;translate:var(--from) 0;scale:.85}
   to {opacity:1;translate:0 0;scale:1}
@@ -213,12 +206,7 @@ html:has(#language-options[open]) {overflow:hidden}
   to {opacity:1;transform:none}
  }
  @keyframes wave-open {from {clip-path:inset(0 50%)} to {clip-path:inset(0)}}
- @keyframes voice-pulse {
-  0%,100% {transform:scaleY(var(--scale,1))}
-  32% {transform:scaleY(calc(var(--scale,1)*.46))}
-  67% {transform:scaleY(calc(var(--scale,1)*1.12))}
- }
- @keyframes voice-flow {from {stroke-dashoffset:182} to {stroke-dashoffset:0}}
+
 }
 @media(min-width:701px) and (max-aspect-ratio:5/4){
  [data-product-study="a"] .demo-stage[data-company-step="0"] .product-demo {

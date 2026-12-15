@@ -20,23 +20,9 @@ export function screenshots(lang){
 function playbackArt(){
  const cover=(place)=>`<span class="record-sleeve ${place}"><img src="${base}places.webp" width="768" height="768" alt="" decoding="async"></span>`;
  return `<div class="playback-art" aria-hidden="true">
-  <svg viewBox="0 0 610 180" focusable="false">
-   <defs>
-    <linearGradient id="voice-spectrum">
-     <stop stop-color="#4289ed"/><stop offset=".24" stop-color="currentColor"/>
-     <stop offset=".7" stop-color="#3288ed"/><stop offset="1" stop-color="currentColor"/>
-    </linearGradient>
-    <path id="voice-line" d="M0 90 C20 90 29 66 41 90 S60 132 75 90 S94 6 108 90 S131 165 147 90 S169 37 193 90 S234 90 306 90 S397 120 421 90 S446 31 463 90 S490 182 510 90 S535 14 552 90 S579 90 610 90"/>
-   </defs>
-   <g fill="none" stroke="url(#voice-spectrum)" stroke-linecap="round">
-    <use href="#voice-line" class="echo" stroke-width="10"/>
-    <use href="#voice-line" class="ripple" stroke-width="2"/>
-    <use href="#voice-line" class="signal" stroke-width="4"/>
-    <use href="#voice-line" class="spark" stroke-width="5" stroke-dasharray="1 13"/>
-   </g>
-  </svg>
+  <canvas width="1220" height="360"></canvas>
   <span class="record-pair morning">${cover('coffee')}${cover('rail')}</span>
-  <span class="record-pair evening">${cover('coast')}${cover('tokyo')}</span>
+  <span class="record-pair evening">${cover('ferry')}${cover('interview')}</span>
  </div>`;
 }
 export function demo(lang,key){

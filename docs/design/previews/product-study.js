@@ -14,10 +14,63 @@
   const rim = device.querySelector('.device-rim');
   const videos = cards.map(card => card.querySelector('video'));
   const opening = videos[0];
-  // Only run the illustration while the existing opening film plays.
-  opening.addEventListener('playing',()=>stage.classList.add('played-intro','playing-intro'));
+  const canvas = device.querySelector('.playback-art canvas');
+  const ctx = canvas?.getContext('2d');
+  // Same tapered speech fibres and golden-angle sampling as particles.js.
+  // Each side carries a travelling pulse, with depth shown by opacity and size.
+  let lastPaint = 0;
+  function drawVoice(seconds) {
+    if (!ctx) return;
+    lastPaint = seconds;
+    ctx.setTransform(2,0,0,2,0,0);
+    ctx.clearRect(0,0,610,180);
+    for (const side of [-1,1]) {
+      const origin = side<0 ? 0 : 610;
+      const colour = ctx.createLinearGradient(origin,0,origin-side*185,0);
+      colour.addColorStop(0,'#3989ef');
+      colour.addColorStop(.52,'#0cbaaf');
+      colour.addColorStop(1,'#39ddc3');
+      ctx.fillStyle = colour;
+      const count = 1800;
+      for (let i=0;i<count;i++) {
+        const u = i/(count-1);
+        const phase = Math.PI*2*u;
+        const strand = (i%41)/40-.5;
+        const angle = i*2.39996323 + seconds*1.8;
+        const envelope = Math.sin(Math.PI*u)**.85;
+        const wave = phase*1.32 + side*seconds*2.7 + strand*.92;
+        const light = .5+.5*Math.cos(wave+strand*5+angle);
+        const x = origin-side*(235*u+4*envelope*Math.cos(angle));
+        const y = 90+envelope*(43*Math.sin(wave)+33*strand+10*Math.sin(angle));
+        const radius = .55+light*.96;
+        ctx.globalAlpha = (.35+.63*light)*envelope;
+        ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+      }
+    }
+  }
+  drawVoice(0);
+  let frame;
+  function paintFrame(_, {mediaTime}) {
+    frame = undefined;
+    if (index!==0 || opening.paused || motion.matches || document.hidden) return;
+    drawVoice(mediaTime);
+    frame = opening.requestVideoFrameCallback(paintFrame);
+  }
+  opening.addEventListener('playing',()=>{
+    stage.classList.add('played-intro','playing-intro');
+    if (frame===undefined) frame = opening.requestVideoFrameCallback?.(paintFrame);
+  });
+  // Some background renderers defer frame callbacks while media time advances.
+  opening.addEventListener('timeupdate',()=>{
+    if (index!==0 || motion.matches || opening.paused || document.hidden) return;
+    if (Math.abs(opening.currentTime-lastPaint)>.18) drawVoice(opening.currentTime);
+  });
   for(const type of ['pause','waiting','ended']){
-    opening.addEventListener(type,()=>stage.classList.remove('playing-intro'));
+    opening.addEventListener(type,()=>{
+      stage.classList.remove('playing-intro');
+      if (frame!==undefined) opening.cancelVideoFrameCallback(frame);
+      frame = undefined;
+    });
   }
   const copies = cards.map(card => card.querySelector('.product-card-copy'));
   const anchors = [];
