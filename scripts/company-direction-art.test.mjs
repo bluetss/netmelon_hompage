@@ -16,14 +16,15 @@ for(const lang of ['ko','en']){
   assert.ok(app.includes('href="/install"'));
   assert.ok(app.includes(lang+'-product-refined'));
  });
- test(lang+' product has four individual demos without tabs or eager video sources',()=>{
+ test(lang+' product has five individual demos without tabs or eager video sources',()=>{
   const result=directionArtwork(cards,'product',lang);
-  assert.equal(result.match(/class="product-demo"/g).length,4);
-  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent']);
-  assert.equal(result.match(/<video muted playsinline preload="none"/g).length,4);
-  assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent']);
+  assert.equal(result.match(/class="product-demo"/g).length,5);
+  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
+  assert.equal(result.match(/<video muted playsinline preload="none"/g).length,5);
+  assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent','languages']);
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));
-  assert.doesNotMatch(result,/<button| controls| src="[^"]+\.mp4"/);
+  assert.equal(result.match(/<li lang=/g).length,80);
+  assert.doesNotMatch(result,/role="tab"| controls=| src="[^"]+\.mp4"/);
  });
 }
 test('missing media slot fails the build and company page stays unchanged',()=>{
@@ -244,4 +245,26 @@ test('compact comparison frames use a sheet without guessing a store',()=>{
   assert.equal(sheetMode({userAgent:'Windows'},true),'other');
   assert.equal(sheetMode({userAgent:'iPad'},true),'ios');
   assert.equal(sheetMode({userAgent:'Android'},true),'android');
+});
+
+import {regions,training,languageCount,options} from './company-languages.mjs';
+import {technologies} from './company-technologies.mjs';
+test('speech targets and translation variants have local country examples',()=>{
+ assert.deepEqual(training,['en','ko','ja','th']);
+ assert.equal(languageCount,75);
+ assert.equal(options,76);
+ assert.equal(regions.en,'us+gb');
+ assert.ok(regions['zh-Hans'] && regions['zh-Hant']);
+ for(const code of new Set(Object.values(regions).flatMap(s=>s.split('+')))){
+  const svg=readFileSync(new URL('../images/language-flags/'+code+'.svg',import.meta.url),'utf8');
+  assert.match(svg,/<svg /);
+  assert.doesNotMatch(svg,/<script|<foreignObject|onload=/i);
+ }
+});
+test('careers share verified technology tags across languages',()=>{
+ const tags=lang=>technologies(lang).flatMap(x=>x.items);
+ assert.deepEqual(tags('ko'),tags('en'));
+ for(const name of ['Flutter Web','sherpa-onnx','Rust','WebAssembly','SmolVLM','Firestore']){
+  assert.ok(tags('ko').includes(name));
+ }
 });

@@ -45,7 +45,7 @@ export function directionArtwork(html,name,lang){
   const card=result.slice(start,end);
   if(start<0||end<0||!slot.test(card))throw Error('Product media slot missing: '+id);
   result=result.slice(0,start)+card.replace(slot,demo(lang,key))+tag+
-   featureCard(lang,after)+result.slice(end+tag.length);
+   featureCard(lang,after)+(after==='agent'?featureCard(lang,'languages'):'')+result.slice(end+tag.length);
  }
  return result;
 }

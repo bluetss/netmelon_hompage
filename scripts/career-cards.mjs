@@ -1,3 +1,4 @@
+import {technologies} from './company-technologies.mjs';
 // The list route owns all three panels. Hiding it must also hide guidance and technology.
 const englishInfo = [
   ['Who we look for', [
@@ -14,16 +15,6 @@ const englishInfo = [
     'We aim to make this a defining experience in your career.'
   ]]
 ];
-const englishTechnology = [
-  ['Mobile App','Build Naepopquiz and its shadowing experience.','Flutter, Dart, Swift, Kotlin'],
-  ['Web Studio','Build tools for creating and managing training content.','React, TypeScript, Vite, Firebase'],
-  ['Backend','Handle content and quiz creation, authentication and API requests.','Python, Flask, REST API'],
-  ['Data','Organize words, meanings, sentences, conversations and training records.','PostgreSQL, Cloud SQL, Firestore'],
-  ['Cloud &amp; Storage','Manage infrastructure, storage and deployment.','Google Cloud Run, Firebase Storage, Docker'],
-  ['AI &amp; Content','Integrate dialogue creation and editorial review into the product.','OpenAI API, LLM, Google ML Kit'],
-  ['Quality &amp; Operations','Support stability, releases, error tracking and collaboration.','Firebase Crashlytics, Firebase Analytics, GitHub, Figma']
-];
-
 export function careerCards(html, list, en) {
   const shell=list.children[0];
   const info=shell.children.filter(node=>node.attrs.class==='list-info');
@@ -36,7 +27,7 @@ export function careerCards(html, list, en) {
   ).join('')+'</section>':'';
   const technology=tech?html.slice(tech.start,tech.end):
     '<section class="technology-section" id="technology-section"><div class="technology-header"><h2>Technology at Netmelon</h2><p>Mobile, web, data, cloud and AI teams work together to build tools for speaking training.</p></div><div class="technology-grid">'+
-    englishTechnology.map(([name,summary,tags])=>'<article class="technology-card"><h3>'+name+'</h3><p>'+summary+'</p><div class="tech-tag-list">'+tags.split(', ').map(tag=>'<span class="tech-tag">'+tag+'</span>').join('')+'</div></article>').join('')+'</div></section>';
+    technologies("en").map(({category:name,description:summary,items:tags})=>'<article class="technology-card"><h3>'+name+'</h3><p>'+summary+'</p><div class="tech-tag-list">'+tags.map(tag=>'<span class="tech-tag">'+tag+'</span>').join('')+'</div></article>').join('')+'</div></section>';
   return html.slice(0,list.openEnd)+
     '<section class="career-openings"><div class="shell">'+positions+'</div></section>'+
     '<section class="career-guide"><h2>'+(en?'Hiring guide':'채용 안내')+'</h2>'+criteria+guide+'</section>'+

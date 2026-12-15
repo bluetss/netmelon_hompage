@@ -2,10 +2,11 @@ import {createHash} from 'node:crypto';
 import {studies,studyPage} from './company-art-studies.mjs';
 import {screens} from './company-screen-gallery.mjs';
 // Explicit local review artifact only; never add to the Hosting build pipeline.
-import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
 import {directionArtwork} from './company-direction-art.mjs';
 const out='dist/__design/direction';
 await mkdir(out,{recursive:true});
+await cp('images/language-flags',out+'/flags',{recursive:true});
 const media='docs/design/previews/media/ko';
 await mkdir(out+'/media/ko',{recursive:true});
 await copyFile('docs/design/previews/gallery.js',out+'/gallery.js');
@@ -57,7 +58,7 @@ for(const locale of ['', 'en/'])for(const [name,path] of pages){
  for(const variant of ['current','refined']){
   let page=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
   if(variant==='refined'){
-   if(name==='home'||name==='product')page=directionArtwork(page,name,lang);
+   if(name==='home'||name==='product')page=directionArtwork(page,name,lang).replaceAll('/images/language-flags/',out.slice(4)+'/flags/');
    page=previewLinks(page);
    page=page.replace('</head>','<style>'+css+'</style></head>');
    if(page.includes('app-install-dialog')) page=page.replace('</head>', '<script type="module" src="/__design/direction/install-sheet.js?v='+sheetVersion+'"></script></head>');
