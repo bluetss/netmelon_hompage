@@ -105,9 +105,51 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = -1;
   let visible = false;
+  // Space each lane by one flag per interval. The rest of the cycle is offstage.
+  const narrow = matchMedia('(max-width:700px)');
+  const flights = [];
+  function buildFlights() {
+    const mobile = narrow.matches;
+    const slots = 8;
+    for (const lane of [0,1]) {
+      const images = wave.querySelectorAll('[data-lane="'+lane+'"]');
+      const interval = lane ? 4100 : 3500;
+      const frames = Array.from({length:49},(_,i)=>{
+        const t=i/48;
+        const u=lane ? 1-t : t;
+        const bend=Math.cos(2*Math.PI*u);
+        const x=mobile ? (lane ? 89 : 11)+3*bend : -10+120*u;
+        const y=mobile ? -12+124*u : (lane ? 82 : 16)+(lane ? -9 : 9)*bend;
+        return {offset:t*slots/images.length,transform:`translate(${x}cqw,${y}cqh) rotate(${8*Math.sin(2*Math.PI*u)}deg)`};
+      });
+      frames.push({...frames.at(-1),offset:1});
+      images.forEach((img,i)=>{
+        const flight=img.animate(frames,{duration:images.length*interval,iterations:Infinity});
+        flight.pause();
+        // Start the four speaking languages beside the phone, inside the mask.
+        const start = mobile ? (lane ? 1 : 2.5) : .5;
+        flight.currentTime=(i+start)*interval;
+        flights.push(flight);
+      });
+    }
+  }
+  function syncFlags() {
+    if (!wave.hidden && !flights.length) buildFlights();
+    const moving = !wave.hidden && visible && !document.hidden && !motion.matches;
+    for (const flight of flights) {
+      if (moving) flight.play();
+      else flight.pause();
+    }
+  }
+  narrow.addEventListener('change',()=>{
+    for (const flight of flights) flight.cancel();
+    flights.length=0;
+    syncFlags();
+  });
   let current;
   function playback() {
     const next = visible && !document.hidden && !motion.matches ? videos[index] : null;
+    syncFlags();
     syncWave(next===videos[0]);
     if (current === next) return;
     current?.pause();

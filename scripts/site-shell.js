@@ -179,6 +179,7 @@ document.addEventListener('click',event=>{
     delete image.dataset.src;
   }
   dialog.showModal();
+  dialog.scrollTop=0;
   dialog.querySelector('.language-scroll').scrollTop=0;
   void refreshVoiceList(dialog);
 });

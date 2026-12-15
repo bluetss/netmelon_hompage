@@ -62,6 +62,21 @@ try{
    if(!b||!b.offsetWidth||!d||q('.demo-text .language-summary'))throw Error('language controls');
    if(!q('[data-install-dock] .product-install-action')||q('.flag-wave').hidden)throw Error('missing language step');
    await Promise.all([...document.querySelectorAll('.flag-wave img')].map(img=>img.decode()));
+   const flagsInWave=[...document.querySelectorAll('.flag-wave img')];
+   const regionFiles=new Set([...d.querySelectorAll('tbody img')].map(img=>img.dataset.src||img.getAttribute('src')));
+   if(flagsInWave.length!==regionFiles.size||flagsInWave.some(img=>!regionFiles.delete(img.getAttribute('src'))))throw Error('flag coverage');
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const flights=flagsInWave.map(img=>img.getAnimations()[0]);
+     if(flights.some(f=>!f||f.playState!=='running'))throw Error('flag motion');
+     const rect=q('.flag-wave').getBoundingClientRect();
+     const inside=()=>flagsInWave.filter(img=>{
+       const box=img.getBoundingClientRect();
+       return box.left>rect.left&&box.right<rect.right&&box.top>rect.top&&box.bottom<rect.bottom;
+     });
+     const before=inside();
+     for(const f of flights)f.currentTime+=35000;
+     if(!before.length||inside().every(img=>before.includes(img)))throw Error('flag rotation');
+   }
    if(!v.dataset.src.endsWith('/languages.mp4')||!heading||heading.closest('[inert]'))throw Error('language step');
    // A background tab can suspend autoplay. Check decoding independently.
    if(v.readyState<2){

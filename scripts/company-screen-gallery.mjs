@@ -45,13 +45,12 @@ export const copy={
 };
 // Two arcs of representative regions. Keep artwork independent of support counts.
 function flagWave(){
- const lanes=[['fr','ko','es','en','de','ar','it'],['hi','pt','th','vi','ja','id','zh-Hant']];
- const flags=lanes.map((lane,row)=>lane.map((tag,i)=>{
-  const code=regions[tag].split('+')[0];
-  const x=5+15*i;
-  const y=row ? 82+9*Math.sin(.94*i-1) : 16+9*Math.cos(i*.96);
-  return `<img data-src="/images/language-flags/${code}.svg" alt="" class="${training.includes(tag)?'target':'region'}" style="--x:${x}%;--y:${y.toFixed(2)}%;--tilt:${Math.round(10*Math.cos(i*2+row))}deg;--lag:-${i+row*2}s">`;
- }).join('')).join('');
+ const primary=training.map(tag=>regions[tag].split('+')[0]);
+ const codes=new Set(['fr','in',primary[0],primary[2],'es','br',primary[1],primary[3],
+   ...Object.values(regions).flatMap(value=>value.split('+'))]);
+ const flags=[...codes].map((code,i)=>
+   `<img data-src="/images/language-flags/${code}.svg" alt="" class="${primary.includes(code)?'target':'region'}" data-lane="${i%2}">`
+ ).join('');
  return `<div class="flag-wave" aria-hidden="true">${flags}</div>`;
 }
 export function featureCard(lang,key){

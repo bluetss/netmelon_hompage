@@ -32,6 +32,11 @@ for(const lang of ['ko','en']){
   assert.match(result,/id="languages-heading"/);
   assert.equal(result.match(/class="language-open" hidden/g).length,1);
   assert.equal(result.match(/class="flag-wave"/g).length,1);
+  const wave=result.split('class="flag-wave"')[1].split('</div>')[0];
+  const flags=[...wave.matchAll(/language-flags\/(\w+)\.svg/g)].map(m=>m[1]);
+  assert.deepEqual(flags.sort(),[...new Set(Object.values(regions).flatMap(s=>s.split('+')))].sort());
+  assert.equal(wave.match(/class="target"/g).length,training.length);
+  assert.match(result,lang==='ko'?/말하기 훈련을 지원하는 언어는 계속 추가될 예정입니다/:/More languages will be added/);
   assert.match(result,/<dialog id="language-options"[^]*class="training-languages"/);
   assert.equal(result.match(/<tr data-voice=/g).length,76);
   assert.ok(result.indexOf('class="language-open"')>result.indexOf('data-screen="languages"'));
