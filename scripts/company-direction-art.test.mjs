@@ -199,3 +199,15 @@ test('islands replace ordinary particles with unchanged brightness and radius',(
   }
  }
 });
+
+test('the upper and lower lip meet at both corners and separate in the middle',()=>{
+ const source=readFileSync(new URL('../docs/design/previews/particles.js',import.meta.url),'utf8');
+ const mouth=runInNewContext(source.slice(source.indexOf('function mouth('),source.indexOf('// Interpolate between'))+'mouth');
+ for(const n of [11664,30976]){
+  for(const i of [0,n/2-1]){
+   const [x,y]=mouth(i,n),[u,v]=mouth(i+n/2,n);
+   assert.ok(Math.hypot(x-u,y-v)<1);
+  }
+  assert.ok(mouth(3*n/4,n)[1]-mouth(n/4,n)[1]>100);
+ }
+});

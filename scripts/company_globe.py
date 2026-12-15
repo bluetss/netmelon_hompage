@@ -1,5 +1,5 @@
 """Bake a perspective coastline from Natural Earth 1:50m GeoJSON.
-Usage: python3 scripts/company_globe.py ne_50m_land.geojson
+Usage: python3 scripts/company_globe.py ne_50m_admin_0_countries.geojson
 Source: https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
 """
 import bisect
@@ -58,7 +58,11 @@ def simplify(points):
 
 
 # Trace the edges separating sea and land, then simplify once at build time.
-land = scan(json.loads(Path(sys.argv[1]).read_text())['features'])
+features = json.loads(Path(sys.argv[1]).read_text())['features']
+peninsula = [f for f in features if f['properties']['ADM0_A3'] in ('KOR','PRK')]
+if len(peninsula) != 2:
+    raise ValueError('Both Korean Peninsula geometries are required')
+land = scan(peninsula)
 edges = {}
 previous = [False]*(2*R+1)
 for y in range(-R,R+1):
