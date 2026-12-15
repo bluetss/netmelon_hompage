@@ -174,6 +174,10 @@ document.addEventListener('click',event=>{
   document.body.append(dialog);
   dialog.querySelector('input').value='';
   filterLanguages(dialog);
+  for(const image of dialog.querySelectorAll('img[data-src]')){
+    image.src=image.dataset.src;
+    delete image.dataset.src;
+  }
   dialog.showModal();
   void refreshVoiceList(dialog);
 });

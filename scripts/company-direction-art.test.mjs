@@ -248,15 +248,21 @@ test('compact comparison frames use a sheet without guessing a store',()=>{
   assert.equal(sheetMode({userAgent:'Android'},true),'android');
 });
 
-import {training,languageCount,options} from './company-languages.mjs';
+import {regions,training,languageCount,options} from './company-languages.mjs';
 import {technologies} from './company-technologies.mjs';
 test('speech targets are independent of countries',()=>{
  assert.deepEqual(training,['ko','en','ja','th']);
  assert.equal(languageCount,75);
  assert.equal(options,76);
  const product=directionArtwork(cards,'product','ko');
- assert.doesNotMatch(product,/language-flags|미국|어떤 언어로 말해/);
- assert.match(product,/<li>한국어<\/li><li>영어<\/li><li>일본어<\/li><li>태국어<\/li>/);
+ const chips=product.match(/<ul class="training-languages">(.*?)<\/ul>/)[1];
+ assert.equal(chips.replace(/<[^>]+>/g,''),'한국어영어일본어태국어');
+ assert.match(chips,/us\.svg.*gb\.svg/);
+ for(const code of new Set(Object.values(regions).flatMap(s=>s.split('+')))){
+   const svg=readFileSync(new URL('../images/language-flags/'+code+'.svg',import.meta.url),'utf8');
+   assert.match(svg,/<svg /);
+   assert.doesNotMatch(svg,/<script|<foreignObject|onload=/i);
+ }
  assert.equal((product.match(/data-voice="zh"/g)||[]).length,2);
 });
 test('careers share verified technology tags across languages',()=>{

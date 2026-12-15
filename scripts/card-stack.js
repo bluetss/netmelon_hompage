@@ -1,7 +1,33 @@
 (() => {
   const stack=document.querySelector('[data-company-layout]');
   if(!stack)return;
-  let cards=[...stack.querySelectorAll('[data-company-card]')];
+  const guide=stack.querySelector('.creator-layout');
+  const compactGuide=matchMedia('(max-width:767px)');
+  function collectCards(){
+    if(guide){
+      guide.parentElement.toggleAttribute('data-company-card',!compactGuide.matches);
+      guide.querySelectorAll('.creator-section').forEach(section=>
+        section.toggleAttribute('data-company-card',compactGuide.matches));
+    }
+    return [...stack.querySelectorAll('[data-company-card]')];
+  }
+  let cards=collectCards();
+  // A tall card initially pins below the header. Only after the entry hold
+  // do we move its top up far enough to read the bottom before the next card.
+  const readingStages=new Map();
+  const staged=['problem-list','editorial-list','careers','creator-guide','form'].includes(stack.dataset.companyType)
+    || !!stack.querySelector('.announcement-layout');
+  function positionStages(){
+    const offsets=[];
+    readingStages.forEach(({anchor,top,hold,bottom},card)=>{
+      const offset=Math.min(top, Math.max(bottom,anchor.getBoundingClientRect().top+hold));
+      offsets.push([card,offset+'px']);
+    });
+    for(const [card,value] of offsets){
+      if(card.style.getPropertyValue('--stack-top')!==value)card.style.setProperty('--stack-top',value);
+    }
+  }
+  if(staged)window.addEventListener('scroll',positionStages,{passive:true});
   const header=document.querySelector('.site-header');
   document.addEventListener('keydown',event=>{
     if(event.key==='Tab')document.body.classList.add('company-keyboard-navigation');
@@ -44,19 +70,40 @@
         frame.style.setProperty('--product-frame-width',(width+horizontal)+'px');
       });
     }
+    const room=Math.max(0,innerHeight-top);
+    for(const [card,stage] of readingStages){
+      if(!visible.includes(card)||card.offsetHeight<=room+1||stage.anchor.nextElementSibling!==card){
+        stage.anchor.remove();
+        readingStages.delete(card);
+      }
+    }
     visible.forEach((card,index)=>{
       applySurface(card,index);
-      card.style.setProperty('--stack-top', Math.min(top, innerHeight-card.offsetHeight)+'px');
-      card.style.setProperty('--stack-hold', index < visible.length-1 ? Math.max(0,innerHeight-top)+'px' : '0px');
+      const bottom=Math.min(top,innerHeight-card.offsetHeight);
+      const hold=staged && card.offsetHeight>room+1 ? room : 0;
+      if(hold){
+        let anchor=readingStages.get(card)?.anchor;
+        if(!anchor){
+          anchor=document.createElement('span');
+          anchor.setAttribute('aria-hidden','true');
+          anchor.style.cssText='position:absolute;width:0;height:0;pointer-events:none';
+          card.before(anchor);
+        }
+        readingStages.set(card,{anchor,top,hold,bottom});
+      }else card.style.setProperty('--stack-top',bottom+'px');
+      card.style.setProperty('--stack-hold',(index<visible.length-1 ? room+hold : 0)+'px');
       card.style.zIndex=String(index+1);
     });
-    stack.style.setProperty('--company-final-hold',visible.length ? Math.max(0,innerHeight-top)+'px' : '0px');
+    stack.style.setProperty('--company-final-hold',visible.length ? (room+(readingStages.get(visible.at(-1))?.hold||0))+'px' : '0px');
     stack.classList.add('company-stack-ready');
+    positionStages();
   }
   const sizeObserver='ResizeObserver' in window?new ResizeObserver(update):null;
   function observeCards(){sizeObserver?.disconnect();cards.forEach(card=>sizeObserver?.observe(card));if(header)sizeObserver?.observe(header);}
   observeCards();
-  stack.addEventListener('company:content-updated',()=>{cards=[...stack.querySelectorAll('[data-company-card]')];observeCards();update();});
+  function refreshCards(){cards=collectCards();observeCards();update();}
+  if(guide)compactGuide.addEventListener('change',refreshCards);
+  stack.addEventListener('company:content-updated',refreshCards);
   window.addEventListener('resize',update);
   window.addEventListener('pageshow',update);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
