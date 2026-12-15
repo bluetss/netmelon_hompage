@@ -6,6 +6,17 @@
   document.addEventListener('keydown',event=>{
     if(event.key==='Tab')document.body.classList.add('company-keyboard-navigation');
   },true);
+  // Shared by stacked pages and a single stage displaying successive steps.
+  function applySurface(card,index) {
+    const tone=index%2===0?'base':'alternate';
+    if(card.dataset.companyTone!==tone)card.dataset.companyTone=tone;
+  }
+  function updateStep(){
+    const stage=stack.querySelector('[data-company-step]');
+    if(stage)applySurface(stage,Number(stage.dataset.companyStep));
+  }
+  stack.addEventListener('company:step-changed',updateStep);
+  updateStep();
   function update() {
     const top=header?.getBoundingClientRect().height || 76;
     // Keep measurement separate from the token used to size the header itself.
@@ -34,6 +45,7 @@
       });
     }
     visible.forEach((card,index)=>{
+      applySurface(card,index);
       card.style.setProperty('--stack-top', Math.min(top, innerHeight-card.offsetHeight)+'px');
       card.style.setProperty('--stack-hold', index < visible.length-1 ? Math.max(0,innerHeight-top)+'px' : '0px');
       card.style.zIndex=String(index+1);

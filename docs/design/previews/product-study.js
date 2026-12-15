@@ -35,6 +35,8 @@
   function select(active) {
     if (active === index) return;
     index = active;
+    stage.dataset.companyStep = String(active);
+    main.dispatchEvent(new Event('company:step-changed'));
     copies.forEach((copy,i) => {
       const on = active === i;
       copy.classList.toggle('selected',on);

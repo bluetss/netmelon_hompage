@@ -30,6 +30,45 @@ const evaluate=async expression=>{
   return result.result.value;
 };
 
+async function checkSurfaces() {
+  const errors=[];
+  const root=document.documentElement;
+  const initial=root.dataset.theme;
+  const stage=document.querySelector('.demo-stage');
+  const cards=[...document.querySelectorAll('[data-company-card]')].filter(el=>el.getClientRects().length&&!el.hidden);
+  const probe=document.createElement('div');
+  document.body.append(probe);
+  try {
+    for(const theme of ['light','dark']){
+      root.dataset.theme=theme;
+      const colors=['base','alternate'].map(tone=>{
+        probe.style.backgroundColor='var(--company-card-'+tone+')';
+        return getComputedStyle(probe).backgroundColor;
+      });
+      if(colors[0]===colors[1])errors.push('missing palette '+theme);
+      function check(el,i){
+        const css=getComputedStyle(el);
+        if(css.backgroundColor!==colors[i%2]||css.backgroundImage!=='none')
+          errors.push([theme,i,el.id,css.backgroundColor,colors[i%2]]);
+      }
+      cards.forEach(check);
+      if(stage){
+        const anchors=document.querySelectorAll('.demo-anchor');
+        if(anchors.length!==4)errors.push('product chapters');
+        for(const i of [0,1,2,3,2,1,0]){
+          anchors[i].scrollIntoView({behavior:'instant',block:'start'});
+          window.dispatchEvent(new Event('scroll'));
+          if(Number(stage.dataset.companyStep)!==i)errors.push('product step '+i+' got '+stage.dataset.companyStep);
+          check(stage,i);
+        }
+      }
+    }
+  } finally {
+    probe.remove();
+    root.dataset.theme=initial;
+  }
+  return errors;
+}
 const typography=process.argv.includes('--typography');
 // A heading can fit its box while a word breaks across two lines.
 function inspectHeadings(){
@@ -61,11 +100,14 @@ const release=await verificationRelease();const results=[],failures=[];let fixtu
 const base='https://company-dev.netmelonai.com';
 async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),15000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
 try {
+ await run('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  if(process.env.COMPANY_VERIFY_ARTIFACT==='1')fixture=await installArtifactFixture(run,events);
  await run('Network.enable');await run('Network.setBlockedURLs',{urls:['*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*','https://company-dev.netmelonai.com/cdn-cgi/rum*']});
  for(const width of (typography?[320,390,768,899,900,1200,1201,1440,1920,2560]:[1440,390]))for(const locale of ['', 'en/'])for(const route of ['', 'company','products/naepopquiz','problems','research','ir','careers','creators','announcement']){
   await run('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});await navigate(locale+route);
   await evaluate(`new Promise((resolve,reject)=>{const n=document.querySelector('#list-view');if(!n||n.getAttribute('aria-busy')!=='true'){resolve();return}const t=setTimeout(()=>{o.disconnect();reject(Error('Career readiness timeout'))},10000);const o=new MutationObserver(()=>{if(n.getAttribute('aria-busy')!=='true'){clearTimeout(t);o.disconnect();resolve()}});o.observe(n,{attributes:true,attributeFilter:['aria-busy']})})`);
+  const surfaces=await evaluate('('+checkSurfaces.toString()+')()');
+  if(surfaces.length)failures.push({route:locale+route,width,surfaces});
   const issues=await evaluate('('+inspectHeadings.toString()+')()');
   if(issues.length)failures.push({route:locale+route,width,issues});
   const header=await evaluate(`document.fonts.ready.then(()=>['.site-header','.brand','.site-nav a','.menu-toggle','header .product-install-action'].map(selector=>{
@@ -101,6 +143,7 @@ try {
   if(!typography&&!locale&&['company','problems','ir','creators','announcement'].includes(route))await writeFile('/tmp/company-spacing-'+(process.env.COMPANY_VERIFY_LIVE==='1'?'live':'artifact')+'-'+route+'-'+width+'.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
  }
 }finally{
+ await run('Emulation.setEmulatedMedia',{features:[]});
  if(fixture)await fixture.complete();await run('Network.setBlockedURLs',{urls:[]});await run('Emulation.clearDeviceMetricsOverride');await run('Page.navigate',{url:base+'/'});ws.close();
 }
 if(fixture?.receipt.failures.length)failures.push({fixtureErrors:fixture.receipt.failures});

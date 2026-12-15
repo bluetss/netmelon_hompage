@@ -2,7 +2,7 @@ main[data-product-study] {
  --room:calc(100svh - var(--company-header-height,76px));
  --step:max(var(--room),440px);
  --pad:max(var(--company-gutter),calc((100% - var(--company-content-width))/2));
- background:var(--npq-color-surface-bright);
+ background:var(--company-card-base);
 }
 main[data-product-study] .product-card-copy {display:grid;justify-items:start;gap:var(--company-space-md);align-content:center;min-width:0}
 [data-company-page] main[data-product-study] .product-card-copy :is(h1,h2) {

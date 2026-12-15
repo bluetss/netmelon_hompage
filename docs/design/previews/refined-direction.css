@@ -39,9 +39,6 @@
  --voice-mint:#00bfa5;
  --voice-wash:color-mix(in srgb,var(--voice-mint) 10%,transparent);
 }
-[data-company-page] [data-company-type="home"] .hero-motto {
- background:radial-gradient(ellipse 62% 42% at 52% 70%,var(--voice-wash),transparent),var(--npq-color-surface);
-}
 [data-company-page] [data-company-type="home"] .hero-motto .hero-motto-copy {
  width:100%;max-width:none;padding-top:clamp(var(--company-space-lg),9svh,100px);
 }
@@ -61,9 +58,6 @@
 .voice span:nth-of-type(1){left:9%;top:16%}
 .voice span:nth-of-type(2){left:23%;bottom:5%}
 .voice span:nth-of-type(3){right:12%;bottom:12%}
-[data-company-page] [data-company-type="home"] .home-product-intro {
- background:linear-gradient(120deg,var(--voice-wash),transparent 80%),var(--npq-color-surface);
-}
 @media(max-width:600px){
  .voice svg:first-child {display:none}
  .voice svg+svg {display:block}
@@ -136,12 +130,6 @@
 }
 [data-company-page] .site-header :is(.lang-link,.menu-toggle) {background:transparent}
 [data-company-page] .site-header {background:var(--npq-color-surface)}
-[data-company-page] [data-company-type="product"] [data-company-card] {
- background:var(--npq-color-surface);
-}
-[data-company-page] [data-company-type="product"] :is(#naepopquiz-feed,#naepopquiz-agent) {
- background:color-mix(in srgb,var(--npq-color-primary) 6%,var(--npq-color-surface));
-}
 @media(min-width:900px){
  :is(#naepopquiz-feed,#naepopquiz-agent) .direction-product-media {order:-1}
 }
@@ -277,10 +265,7 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
 }
 [data-company-page] main[data-company-type="company"] [data-company-card] {
  display:grid;align-content:center;justify-items:stretch;
- padding-block:var(--company-card-inset);background:var(--npq-color-surface);text-align:start
-}
-[data-company-page] main[data-company-type="company"] :is(#team-mission,#core-values) {
- background:color-mix(in srgb,var(--npq-color-primary) 6%,var(--npq-color-surface))
+ padding-block:var(--company-card-inset);text-align:start
 }
 [data-company-page] main[data-company-type="company"] [data-company-card] :is(.hero-motto-copy,.story-content) {
  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -304,7 +289,7 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
 [data-company-page] main[data-company-type="company"] .company-core-value-card :is(h3,p) {grid-column:2;margin:0}
 [data-company-page] main[data-company-type="company"] .company-core-value-card p {margin-top:var(--company-space-xs)}
 [data-company-page] main[data-company-layout]:not(:is([data-company-type="home"],[data-company-type="product"],[data-company-type="company"])) [data-company-card] {
- padding-block:var(--company-card-inset);background:var(--npq-color-surface);text-align:start
+ padding-block:var(--company-card-inset);text-align:start
 }
 [data-company-page] main[data-company-layout]:not(:is([data-company-type="home"],[data-company-type="product"],[data-company-type="company"])) [data-company-card] :is(h1,.research-section>h2,.problems-section-head h2,.ir-title)[data-company-component="section-title"] {
  font-size:var(--company-card-title);font-weight:700;line-height:1.18;letter-spacing:-.045em;
