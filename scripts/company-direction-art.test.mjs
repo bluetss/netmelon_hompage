@@ -19,6 +19,7 @@ for(const lang of ['ko','en']){
  test(lang+' product has four individual demos without tabs or eager video sources',()=>{
   const result=directionArtwork(cards,'product',lang);
   assert.equal(result.match(/class="product-demo"/g).length,4);
+  assert.deepEqual([...result.matchAll(/class="device-frame" data-screen="(\w+)"><span class="device-rim"><video/g)].map(m=>m[1]),['shadow','feed','studio','agent']);
   assert.equal(result.match(/<video muted playsinline preload="none"/g).length,4);
   assert.deepEqual([...result.matchAll(/data-src=".*?\/(\w+)\.mp4"/g)].map(m=>m[1]),['shadow','feed','studio','agent']);
   assert.ok(result.includes(lang==='ko'?'훈련 계획':'Plan your practice'));

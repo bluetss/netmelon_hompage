@@ -6,14 +6,18 @@ export const screens = {
  agent:['훈련 에이전트','Training agent']
 };
 const base='/__design/direction/media/ko/';
+function deviceFrame(key,media){
+ return `<span class="device-frame" data-screen="${key}"><span class="device-rim">${media}</span></span>`;
+}
 export function screenshots(lang){
- return Object.entries(screens).map(([key,labels])=>
-  `<span class="device-frame" data-screen="${key}"><span class="device-rim"><img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}"></span></span>`
- ).join('');
+ return Object.entries(screens).map(([key,labels])=>deviceFrame(key,
+  `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
+ )).join('');
 }
 export function demo(lang,key){
  const label=screens[key][Number(lang==='en')];
- return `<div class="product-card-media direction-product-media"><div class="product-demo"><video muted playsinline preload="none" width="432" height="936" poster="${base+key}.webp" data-src="${base+key}.mp4" aria-label="${label}"></video></div></div>`;
+ const video=`<video muted playsinline preload="none" width="432" height="936" poster="${base+key}.webp" data-src="${base+key}.mp4" aria-label="${label}"></video>`;
+ return `<div class="product-card-media direction-product-media"><div class="product-demo">${deviceFrame(key,video)}</div></div>`;
 }
 const copy={
  feed:{
