@@ -119,3 +119,7 @@ html:has(#language-options[open]) {overflow:hidden}
 #language-options h3 {margin:0}
 #language-options p {margin:0 0 var(--company-space-md);color:var(--company-muted)}
 #language-options ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+
+.voice-name {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#language-options li {display:grid;align-content:start;gap:4px}
+#language-options small {color:var(--company-muted);font-size:var(--npq-type-body-small-font-size)}
