@@ -13,3 +13,9 @@
 - 이번 변경은 회사 홈페이지 전용이다. App·서버·로그인 동작 검증을 대체하거나 새로 수행하지 않았다.
 
 배포 전 로컬 산출물 검사이며 공용 staging 반영 및 실제 배포 화면 검증은 포함하지 않는다. 스크린샷 시각 판정도 포함하지 않는다. 별도 배포 요청 시 회사 홈페이지 `integration/company-homepage-preview` 경로로 통합·게시하고 serving SHA를 확인한다. 운영 main은 변경하지 않는다.
+
+## 2026-12-15 통합 배포 후 확인
+
+사용자 배포 완료 통보 후 동일 관리 Windows Chrome 창에서 실제 `https://company-dev.netmelonai.com/`를 확인했다. release manifest의 sourceCommit은 `76e18f87cfe8b46cd3619c9e2a3ec7544ee0e65e`, sourceDirty는 false이며 수정 커밋 `315afae9f67a89c22ab10dc7ab08621a038bc80d`의 포함을 Git ancestry로 확인했다.
+
+한영 8개 경로 × 390/768/1440px 총 48조건에서 대표 제목, 중복 영문 라벨 제거, 가로 넘침 없음, 카드 구성 존재를 실제 배포 DOM으로 재확인했다. 실패 0건. 로컬 응답 대체나 Firebase 네트워크 차단 없이 수행했다. 결과는 `/tmp/company-heading-live-results.json`, 동일 실행 71880 exit 0, 관리 browserId `343aa1a1-0fa6-4982-a5bf-3e71f5d4781c`를 유지했다. 스크린샷 시각 판정·연속 resize 카드 멈춤 위치·접수 저장 검증은 이 결과에 포함하지 않는다. 이전 로컬 검증 한계는 그대로 보존한다.

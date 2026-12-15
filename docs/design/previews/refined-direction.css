@@ -1,0 +1,228 @@
+/* Review proposal only. Existing App tokens, content, actions and card stack. */
+[data-company-page] [data-company-card] .direction-product-media{position:relative;display:block;max-width:540px;min-width:0}
+[data-company-page] [data-company-card] #home-hero-lines {
+ font-size:var(--npq-type-display-large-font-size);
+ line-height:var(--npq-type-display-large-line-height);
+ letter-spacing:var(--npq-type-display-large-letter-spacing);
+ font-weight:var(--npq-type-display-large-font-weight);
+ max-width:18ch;margin-inline:auto;text-wrap:balance;
+}
+[data-company-page] [data-company-card] .hero-motto-copy > .overview-copy {
+ max-width:48ch;color:var(--npq-color-on-surface-variant);
+}
+[data-company-page] [data-company-card] .hero-motto-copy > * + * {margin-top:var(--company-space-lg)}
+[data-company-page] [data-company-card] .product-card-content {
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:var(--company-space-xl);align-items:center;
+}
+[data-company-page] [data-company-card] .product-card-copy > :is(h1,h2) {
+ font-size:var(--npq-type-headline-large-font-size);
+ line-height:var(--npq-type-headline-large-line-height);
+ font-weight:var(--npq-type-title-large-font-weight);
+ max-width:22ch;word-break:keep-all;text-wrap:balance;
+}
+[data-company-page] [data-company-card] .product-card-copy > p {max-width:36ch;word-break:keep-all;text-wrap:pretty}
+[data-company-page] [data-company-card] .product-card-copy > .product-entry-buttons {margin-top:var(--company-space-lg)}
+[data-company-page] .product-card-media .app-shot {--product-frame-width:100%;max-width:400px}
+[data-company-page] .product-card-media .app-shot img {--product-image-width:100%;width:100%;height:auto}
+@media(max-width:899px){
+ [data-company-page] [data-company-card] .direction-product-media{width:100%;max-width:420px;margin-inline:auto}
+ [data-company-page] [data-company-card] #home-hero-lines{font-size:var(--npq-type-headline-large-font-size);line-height:var(--npq-type-headline-large-line-height);letter-spacing:var(--npq-type-headline-large-letter-spacing)}
+ [data-company-page] [data-company-card] .product-card-content{grid-template-columns:minmax(0,1fr);gap:var(--company-space-lg)}
+ [data-company-page] [data-company-card] .product-card-copy > :is(h1,h2){max-width:none}
+ [data-company-page] .product-card-media .app-shot{max-width:320px}
+}
+
+/* Broad typography and two voices on one continuous light surface. */
+[data-company-type="home"] {
+ --voice-ink:#00564b;
+ --voice-mint:#00bfa5;
+ --voice-wash:color-mix(in srgb,var(--voice-mint) 10%,transparent);
+}
+[data-company-page] [data-company-type="home"] .hero-motto {
+ background:radial-gradient(ellipse 62% 42% at 52% 70%,var(--voice-wash),transparent),var(--npq-color-surface);
+}
+[data-company-page] [data-company-type="home"] .hero-motto .hero-motto-copy {
+ width:100%;max-width:none;padding-top:clamp(var(--company-space-lg),9svh,100px);
+}
+.voice {
+ position:relative;width:min(100%,1100px,132svh);margin-inline:auto;
+ color:var(--voice-ink);
+}
+.voice svg,.voice-product svg {display:block;width:100%;overflow:visible}
+.voice svg+svg {display:none}
+.voice-track {stroke:var(--voice-ink)}
+.voice-track+path {stroke:var(--voice-mint);opacity:.82}
+.voice span {
+ position:absolute;font-size:var(--npq-type-headline-large-font-size);
+ font-weight:var(--npq-type-title-large-font-weight);
+ line-height:1;
+}
+.voice span:nth-of-type(1){left:9%;top:16%}
+.voice span:nth-of-type(2){left:23%;bottom:5%}
+.voice span:nth-of-type(3){right:12%;bottom:12%}
+[data-company-page] [data-company-type="home"] .home-product-intro {
+ background:linear-gradient(120deg,var(--voice-wash),transparent 80%),var(--npq-color-surface);
+}
+@media(max-width:600px){
+ .voice svg:first-child {display:none}
+ .voice svg+svg {display:block}
+ .voice span {font-size:var(--npq-type-title-large-font-size)}
+ .voice span:nth-of-type(1){top:10%}
+ .voice span:nth-of-type(3){bottom:7%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .voice .voice-track {transform-origin:center;animation:voice-in .68s ease-out backwards}
+ .voice .voice-track+path {animation-delay:.18s}
+ @keyframes voice-in {from{transform:scaleY(.75);opacity:.76}}
+}
+[data-company-page] [data-company-type="home"] .home-product-intro .shell {
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+ gap:var(--company-space-xl);
+}
+.voice-product,.product-demo {
+ display:grid;align-items:center;
+ gap:clamp(var(--company-space-sm),2vw,var(--company-space-xl));
+ margin:0 auto;
+}
+.voice-product {
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ width:min(100%,108svh,1080px);
+}
+.product-demo {
+ grid-template-columns:minmax(0,1fr);
+ width:min(100%,32svh,334px);
+}
+.voice-product img,.product-demo video {
+ display:block;width:100%;height:auto;aspect-ratio:6/13;
+ border-radius:var(--npq-radius-card);
+ box-shadow:0 12px 32px color-mix(in srgb,var(--npq-color-on-surface) 11%,transparent);
+ background:var(--npq-color-surface);
+}
+@media(max-width:700px) {
+ .voice-product {grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,440px)}
+ .voice-product,.product-demo {gap:var(--company-space-md)}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .product-demo video {transition:box-shadow .35s ease}
+ .product-demo video[data-playing] {box-shadow:0 12px 36px color-mix(in srgb,#00564b 22%,transparent)}
+}
+[data-company-page] [data-company-card] .product-card-content {
+ display:grid;width:100%;min-width:0;grid-template-areas:none;
+}
+[data-company-page] [data-company-card] .product-card-content > * {
+ width:100%;min-width:0;grid-area:auto;
+}
+.product-demo video,.voice-product img {min-width:0;max-width:100%}
+[data-company-page] .site-header,
+[data-company-page] .site-header :is(.shell,.lang-link,.menu-toggle),
+[data-company-page] [data-company-layout] [data-company-card] {
+ border:0;border-radius:0;box-shadow:none;
+}
+[data-company-page] .site-header :is(.lang-link,.menu-toggle) {background:transparent}
+[data-company-page] .site-header {background:var(--npq-color-surface)}
+[data-company-page] [data-company-type="product"] [data-company-card] {
+ background:var(--npq-color-surface);
+}
+[data-company-page] [data-company-type="product"] :is(#naepopquiz-feed,#naepopquiz-agent) {
+ background:color-mix(in srgb,var(--npq-color-primary) 6%,var(--npq-color-surface));
+}
+@media(min-width:900px){
+ :is(#naepopquiz-feed,#naepopquiz-agent) .direction-product-media {order:-1}
+}
+@media(max-width:899px){
+ .product-demo {width:min(100%,23svh,280px)}
+}
+
+/* Keep navigation quiet and give the two actions distinct weights. */
+[data-company-page] .site-header :is(.site-nav a,.lang-link) {
+ font-weight:500;letter-spacing:-.015em;
+}
+[data-company-page] .site-header .site-nav a[aria-current="page"] {
+ color:var(--npq-color-on-surface);font-weight:700;
+ text-decoration:underline;text-decoration-color:var(--company-accent);
+ text-underline-offset:.48em;text-decoration-thickness:2px;
+}
+[data-company-page] .site-header .menu-toggle {border-radius:50%}
+[data-company-page] :is(.site-header,.product-entry-buttons,[data-company-component="action-group"]) [data-company-action] {
+ min-height:44px;padding-inline:var(--company-space-sm);
+ border:0;border-radius:999px;box-shadow:none;font-weight:600;letter-spacing:-.015em;
+}
+[data-company-page] [data-company-layout] [data-company-action="secondary"] {
+ background:color-mix(in srgb,var(--npq-color-on-surface) 7%,transparent);
+ color:var(--npq-color-on-surface);
+}
+@media(hover:hover) {
+ [data-company-page] .site-header :is(.site-nav a,.lang-link):hover {
+  color:var(--company-accent);
+ }
+ [data-company-page] [data-company-layout] [data-company-action="secondary"]:hover {
+  background:color-mix(in srgb,var(--npq-color-on-surface) 12%,transparent);
+ }
+ [data-company-page] .product-entry-buttons [data-company-action="primary"]:hover {
+  box-shadow:0 5px 16px color-mix(in srgb,var(--npq-color-primary) 22%,transparent);
+ }
+}
+@media(prefers-reduced-motion:no-preference) {
+ [data-company-page] :is(.site-header,.product-entry-buttons) :is(a,button) {
+  transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,scale .18s ease;
+ }
+ [data-company-page] :is(.site-header,.product-entry-buttons) [data-company-action]:active {scale:.97}
+}
+
+/* Shared install content, with a QR between the heading and actions on desktop. */
+dialog.install-dialog .install-dialog-heading {
+  display:block; position:relative; text-align:center;
+}
+.install-dialog:not([data-sheet])[open] {
+  display:flex; flex-direction:column; width:min(480px,calc(100% - 32px));
+  gap:var(--company-space-md); padding:var(--company-space-lg) var(--company-space-md);
+}
+.install-dialog:not([data-sheet]) .install-dialog-heading {margin:0}
+.install-dialog:not([data-sheet]) .install-dialog-back {top:-20px}
+.install-dialog:not([data-sheet]) .product-install-qr {margin:0 auto; flex:none}
+.install-dialog:not([data-sheet]) .product-entry-buttons {order:1; margin:0}
+.install-dialog:not([data-sheet]) > * {flex-shrink:0}
+
+.install-dialog[data-sheet] {
+  box-sizing:border-box; inset:auto 0 0; margin:0 auto; width:100%; max-width:none;
+  max-height:94dvh; border:0; border-radius:var(--company-space-md) var(--company-space-md) 0 0;
+  padding:0 max(var(--company-space-md),env(safe-area-inset-right))
+    calc(var(--company-space-md) + env(safe-area-inset-bottom))
+    max(var(--company-space-md),env(safe-area-inset-left));
+  overscroll-behavior:contain; transform:translateY(100%);
+}
+.install-dialog[data-sheet][open] {transform:translateY(var(--drag,0px))}
+.install-dialog[data-sheet] .install-dialog-heading {
+  padding-top:12px;
+  touch-action:none; user-select:none;
+}
+.install-dialog[data-sheet] .install-dialog-heading::before {
+  content:""; display:block; width:38px; height:4px; border-radius:4px;
+  margin:0 auto var(--company-space-sm); background:currentColor; opacity:.22;
+}
+dialog.install-dialog h2 img {display:block;margin:0 auto 12px;pointer-events:none}
+dialog.install-dialog h2 span {display:block;font-size:1rem;line-height:1.5;font-weight:400;color:var(--company-muted)}
+dialog.install-dialog .install-dialog-back {
+  position:absolute; right:-8px; top:8px; font-size:0; padding:0; width:44px; height:44px;
+  min-width:0; border:none; background:transparent; color:inherit;
+}
+dialog.install-dialog .install-dialog-back::after {content:"×" / "";font:400 26px/1 sans-serif}
+dialog.install-dialog .product-entry-buttons {display:grid;grid-template-columns:1fr;gap:12px;margin:auto;width:100%;max-width:440px}
+dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%; box-sizing:border-box; min-height:48px}
+.install-dialog[data-sheet] .product-install-qr,
+.install-dialog[data-sheet="ios"] a[href*="play.google.com"],
+.install-dialog[data-sheet="android"] a[href*="apple.co"] {display:none!important}
+@media (prefers-reduced-motion:no-preference) {
+  .install-dialog[data-sheet]:not([data-dragging]) {
+    transition:transform .3s cubic-bezier(.22,.8,.24,1), display .3s allow-discrete, overlay .3s allow-discrete;
+  }
+  .install-dialog[data-sheet]::backdrop {
+    opacity:0; transition:opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete;
+  }
+  .install-dialog[data-sheet][open]::backdrop {opacity:1}
+  @starting-style {
+    .install-dialog[data-sheet][open] {transform:translateY(100%)}
+    .install-dialog[data-sheet][open]::backdrop {opacity:0}
+  }
+}

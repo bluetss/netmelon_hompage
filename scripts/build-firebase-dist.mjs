@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {prepareDesign,composeDesign} from './company-staging-design.mjs';
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
@@ -16,6 +17,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
+const comparison = process.argv.includes('--local-comparison');
 const environment = String(process.env.COMPANY_SITE_ENV || "staging").trim();
 const rawApiBase = String(process.env.COMPANY_PUBLIC_INTAKE_API_BASE || "").trim();
 const apiBase = rawApiBase.replace(/\/+$/, "");
@@ -251,6 +253,7 @@ for (const relativePath of htmlFiles) {
     pageSource = pageSource.replace('</head>', `<script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
   }
   const page = composeCompanyPage(pageSource, relativePath, publishedFiles, contract);
+  if (!comparison) composeDesign(page);
   await writeFile(target, page.html, 'utf8');
   layoutPages.push({...page, html: undefined, contract});
 }
@@ -263,6 +266,7 @@ await writeFile(
   "utf8",
 );
 
+if (!comparison) await prepareDesign(ROOT,DIST);
 const assetOptimization = await optimizeSiteAssets(DIST, htmlFiles);
 // Hosting serves the root 404 for every unknown path. Reuse the already optimized
 // English shell in place, preserving the missing URL and its real HTTP 404 status.
