@@ -20,7 +20,17 @@
   let lastPaint = 0;
   let ink;
   let columns;
-  let compact;
+  // Stretch one continuous opacity profile over the curve. No dot or line pattern.
+  const profile=document.createElement('canvas');
+  profile.width=1;
+  profile.height=256;
+  const brush=profile.getContext('2d');
+  const fade=brush.createLinearGradient(0,0,0,256);
+  for(const [at,alpha] of [[0,0],[.22,.04],[.42,.16],[.52,.34],[.6,.24],[.78,.08],[1,0]]){
+    fade.addColorStop(at,'rgba(0,0,0,'+alpha+')');
+  }
+  brush.fillStyle=fade;
+  brush.fillRect(0,0,1,256);
   function refreshPalette() {
     const style = getComputedStyle(canvas);
     if (!ctx || !columns) return;
@@ -31,7 +41,6 @@
     ink.addColorStop(.56,palette[1]);
     ink.addColorStop(.84,palette[0]);
     ink.addColorStop(1,palette[1]);
-    ctx.strokeStyle=ink;
     ctx.fillStyle=ink;
     drawVoice(lastPaint);
   }
@@ -40,58 +49,28 @@
     lastPaint = seconds;
     const w=canvas.width, h=canvas.height;
     ctx.clearRect(0,0,w,h);
-    // Keep the broad silhouette stable. All ripples travel left to right
-    // at one speed, with a slight lag across the depth of the sheet.
-    const travel=seconds/13;
-    const layers=compact?36:56;
-    const samples=columns.length-1;
-    for (const column of columns) {
-      const {phase,base}=column;
-      const flow=phase-2*Math.PI*travel;
-      column.centre=base+.038*Math.sin(1.32*flow)+.009*Math.sin(2.64*flow+.6);
-      column.twist=phase*1.34+.23*Math.sin(1.32*flow-.7);
-      column.ripple=2.1*flow;
+    const travel=2*Math.PI*seconds/16;
+    for(let x=0;x<w;x++){
+      const {phase,base}=columns[x];
+      const flow=phase-travel;
+      const centre=base+.038*Math.sin(1.32*flow)+.009*Math.sin(2.64*flow+.6);
+      const depth=.39+.11*Math.sin(phase*1.34+.23*Math.sin(flow));
+      ctx.drawImage(profile,x,h*(centre-depth/2),1,h*depth);
     }
-    for(let j=0;j<layers;j++){
-      const v=j/(layers-1);
-      const z=2*v-1;
-      const shine=.5+.5*Math.cos(8*v-1.2);
-      const size=(.65+shine*1.25)*Math.min(1.6,w/850+.45);
-      ctx.globalAlpha=.35+.5*shine;
-      ctx.beginPath();
-      // Slide the highlights along each fibre instead of pulsing in place.
-      const offset=(travel*samples+j*2.381966)%5;
-      let nextDot=offset;
-      let previousY;
-      for(let i=0;i<=samples;i++){
-        const {x,centre,twist,ripple}=columns[i];
-        const spread=.135*Math.sin(twist+z*.62);
-        const y=h*(centre+spread*z+.022*Math.sin(ripple-v*1.8));
-        ctx.lineTo(x,y);
-        if(i>0 && i>=nextDot){
-          const t=nextDot-i+1;
-          ctx.fillRect(w*nextDot/samples,previousY+(y-previousY)*t,size,size);
-          nextDot+=5;
-        }
-        previousY=y;
-      }
-      ctx.lineWidth=Math.max(.75,w/1600)*(.75+shine*.65);
-      ctx.globalAlpha=.12+.27*shine;
-      ctx.stroke();
-    }
-    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='source-in';
+    ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='source-over';
   }
   new ResizeObserver(([entry])=>{
     const {width,height}=entry.contentRect;
     if(!width || !height)return;
-    const scale=Math.min(devicePixelRatio,2,2200/width,2000/height);
-    canvas.width=Math.round(width*scale);
-    canvas.height=Math.round(height*scale);
-    compact=matchMedia('(max-width:700px)').matches;
-    const samples=compact?96:180;
-    columns=Array.from({length:samples+1},(_,i)=>{
-      const u=i/samples;
-      return {x:canvas.width*u,phase:2*Math.PI*u,
+    // Soft transitions only need a small backing surface, even on high-DPI screens.
+    canvas.width=Math.min(640,Math.ceil(width));
+    canvas.height=Math.min(480,Math.ceil(height));
+    const compact=matchMedia('(max-width:700px)').matches;
+    columns=Array.from({length:canvas.width},(_,i)=>{
+      const u=i/(canvas.width-1);
+      return {phase:2*Math.PI*u,
         base:compact ? .69+.07*Math.sin(2*Math.PI*u)
           : .49+.275*Math.tanh((u-.395)*6)+.07*Math.sin(2*Math.PI*1.47*u)};
     });
