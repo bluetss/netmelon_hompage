@@ -497,44 +497,51 @@ img {
 }
 
 .company-history-list {
-  width: min(720px, 100%);
-  margin: 18px 0 0;
+  margin: 0;
   padding: 0;
-  display: grid;
-  gap: 12px;
   list-style: none;
+  width: 100%;
 }
-
 .company-history-list li {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  padding: 16px 18px;
-  border: 1px solid var(--npq-color-outline-variant);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--npq-color-surface-bright) 84%, transparent);
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--company-space-sm);
+  padding-block: var(--company-space-md);
 }
-
+.company-history-list li + li {
+  border-top: 1px solid var(--npq-color-outline-variant);
+}
 .company-history-list .year {
-  color: var(--npq-color-on-surface-variant);
-  font-size: var(--npq-type-reading-compact-font-size);
-  font-weight: var(--npq-weight-extra-bold);
-  letter-spacing: var(--npq-type-reading-compact-letter-spacing);
-  line-height: var(--npq-type-reading-compact-line-height);
+  font-size: var(--npq-type-headline-large-font-size);
+  font-weight: var(--npq-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
 }
-
 .company-history-list .history-events {
   display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+  gap: var(--company-space-xs);
 }
-
 .company-history-list p {
   margin: 0;
-  color: var(--npq-color-on-surface);
-  line-height: 1.6;
+  font-size: var(--npq-type-title-large-font-size);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.company-history-list time:not(.year) {
+  margin-inline-end: var(--company-space-xs);
+  color: var(--company-muted);
+  font-size: var(--npq-type-body-large-font-size);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company-history-list.is-visible li {
+    animation: history-enter 420ms ease-out backwards;
+    animation-delay: var(--history-delay);
+  }
+  @keyframes history-enter {
+    from { opacity: 0; transform: translateY(8px); }
+  }
 }
 
 .eyebrow,
