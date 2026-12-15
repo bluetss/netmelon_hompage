@@ -66,11 +66,12 @@ try{
       const timer=setTimeout(()=>{obs.disconnect();reject(Error('Policy not applied'))},9000);
       obs.observe(hidden,{attributes:true});
     });
-    if(hidden.getClientRects().length||!['기본','Basic'].includes(d.querySelector('[data-voice="ko"] small').textContent))throw Error('Published policy mismatch');
+    if(hidden.getClientRects().length||!['뜻 · 기본 음성','Meaning · Basic Voice'].includes(d.querySelector('[data-voice="ko"] small').textContent))throw Error('Published policy mismatch');
    }
+   if(!['뜻을 제공하는 언어','Meaning languages'].includes(d.querySelector('h3').textContent))throw Error('meaning heading');
    const rows=[...d.querySelectorAll('li small')];
    const voice=pattern=>rows.find(s=>pattern.test(s.closest('li').querySelector('.voice-name').textContent))?.textContent;
-   if(rows.length!==76||!['기본','Basic'].includes(voice(/필리핀어|Filipino/))||!['기본 · 고급','Basic · Advanced'].includes(voice(/영어|^English$/)))throw Error('voice coverage');
+   if(rows.length!==76||!['뜻 · 기본 음성','Meaning · Basic Voice'].includes(voice(/필리핀어|Filipino/))||!['뜻 · 기본 음성 · 고급 음성','Meaning · Basic Voice · Premium Voice'].includes(voice(/영어|^English$/)))throw Error('voice coverage');
    await Promise.all([...d.querySelectorAll('img'),...document.querySelectorAll('.training-languages img')].map(i=>i.decode()));
    if(!d.open||d.querySelectorAll('li').length!==76||d.scrollWidth>d.clientWidth+1)throw Error('dialog');
    d.querySelector('button').click();

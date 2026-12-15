@@ -93,16 +93,15 @@ export function languageList(lang){
   const language=code.split('-')[0];
   const basic=policy.basicPlayback.includes(language);
   const advanced=policy.advancedPlayback.includes(language) && !policy.androidDebugOnly.includes(language);
-  const status=advanced?(ko?'기본 · 고급':'Basic · Advanced'):
-    basic?(ko?'기본':'Basic'):(ko?'확인된 음성 없음':'No verified voice');
+  const status=advanced?(ko?'뜻 · 기본 음성 · 고급 음성':'Meaning · Basic Voice · Premium Voice'):
+    basic?(ko?'뜻 · 기본 음성':'Meaning · Basic Voice'):(ko?'뜻':'Meaning');
   return `<li lang="${lang}" data-voice="${language}"><span class="voice-name">${icons}<span>${names.of(code)}</span></span>${defer?'<small>'+status+'</small>':''}</li>`;
  };
  const sorted=[...policy.translationPreferences].sort((a,b)=>names.of(a).localeCompare(names.of(b),lang));
  return `<ul class="training-languages">${training.map(code=>row(code,false)).join('')}</ul>
- <button type="button" class="language-open" aria-haspopup="dialog" aria-controls="language-options">${ko?'번역 언어 설정 보기':'View translation settings'}</button>
+ <button type="button" class="language-open" aria-haspopup="dialog" aria-controls="language-options">${ko?'뜻을 제공하는 언어 보기':'View meaning languages'}</button>
  <dialog id="language-options" aria-labelledby="language-title">
- <form method="dialog"><h3 id="language-title">${ko?'번역 언어 설정':'Translation settings'}</h3><button autofocus>${ko?'닫기':'Close'}</button></form>
- <p>${ko?'훈련할 때 읽고 싶은 번역 언어를 고르세요. 콘텐츠마다 제공되는 번역이 다르며, 언어를 고르는 것만으로 새 번역이 만들어지지는 않습니다. 국기는 사용 국가와 지역의 예시입니다.':'Choose your preferred translation language. Availability varies by content. Selecting a language does not create a new translation. Flags show example countries and regions.'}</p>
- <p>${ko?'Android 시험 기기에서 확인한 번역 음성입니다. 기본 음성은 기기에 따라 다릅니다. 중국어와 태국어의 고급 음성은 시험 버전 한정이며, 중국어는 간체와 번체를 따로 시험하지 않았습니다.':'Translation audio tested on an Android device. Basic voices vary by device. Advanced Chinese and Thai voices were tested only in a test build. Chinese scripts were not tested separately.'}</p>
+ <form method="dialog"><h3 id="language-title">${ko?'뜻을 제공하는 언어':'Meaning languages'}</h3><button autofocus>${ko?'닫기':'Close'}</button></form>
+ <p>${ko?'콘텐츠마다 뜻을 제공하는 언어가 다릅니다. 기본 음성은 기기에 설치된 언어에 따라 달라집니다.':'Available meaning languages vary by content. Basic Voice depends on the languages installed on your device.'}</p>
  <ul>${sorted.map(code=>row(code,true)).join('')}</ul></dialog>`;
 }

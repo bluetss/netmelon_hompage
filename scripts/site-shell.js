@@ -137,8 +137,8 @@ async function refreshVoiceList(dialog) {
       const ko = row.lang === 'ko';
       row.hidden = !meaningSample.includes(code);
       row.querySelector('small').textContent = advancedPlayback.includes(code)
-        ? (ko?'기본 · 고급':'Basic · Advanced') : basicPlayback.includes(code)
-        ? (ko?'기본':'Basic') : (ko?'확인된 음성 없음':'No verified voice');
+        ? (ko?'뜻 · 기본 음성 · 고급 음성':'Meaning · Basic Voice · Premium Voice') : basicPlayback.includes(code)
+        ? (ko?'뜻 · 기본 음성':'Meaning · Basic Voice') : (ko?'뜻':'Meaning');
     }
   } catch {
     // The bundled evidence remains available when offline.
