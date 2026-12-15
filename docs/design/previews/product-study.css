@@ -141,3 +141,16 @@ html:has(#language-options[open]) {overflow:hidden}
  #language-options[open] {animation:language-slide .24s ease-out}
  @keyframes language-slide {from{transform:translateY(100%)}}
 }
+
+.training-languages li,.language-regions {display:inline-flex;align-items:center;gap:5px}
+.language-regions {flex-wrap:wrap;gap:3px}
+.language-regions img {width:18px;height:14px;object-fit:cover;border-radius:2px}
+.language-scroll .language-regions {display:flex;margin-top:4px}
+@media(min-width:701px) {
+ .language-scroll .language-regions {display:inline-flex;vertical-align:middle;margin:0 0 0 8px}
+}
+@media(max-width:540px) {
+ .training-languages li {padding:4px 6px;gap:4px}
+ .training-languages .language-regions img {width:15px;height:11px}
+ .training-languages .language-regions img+img {margin-inline-start:-5px}
+}
