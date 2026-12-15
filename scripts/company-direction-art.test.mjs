@@ -272,9 +272,9 @@ test('careers share verified technology tags across languages',()=>{
 
 test('voice evidence is scoped to the translation list and excludes experimental advanced packs',()=>{
  const product=directionArtwork(cards,'product','ko');
- const entries=[...product.matchAll(/<li lang="ko">.*?<small>(.*?)<\/small><\/li>/g)];
+ const entries=[...product.matchAll(/<li lang="ko" data-voice="[^"]+">.*?<small>(.*?)<\/small><\/li>/g)];
  assert.equal(entries.length,76);
- assert.equal(entries.filter(([,status])=>status==='기본 · 고급').length,31);
- assert.equal(entries.filter(([,status])=>status==='확인된 음성 없음').length,8);
- assert.match(entries.find(([html])=>html.includes('필리핀어'))[0],/<small>기본<\/small>/);
+ assert.equal(entries.filter(([,status])=>status==='뜻 · 기본 음성 · 고급 음성').length,31);
+ assert.equal(entries.filter(([,status])=>status==='뜻').length,8);
+ assert.match(entries.find(([html])=>html.includes('필리핀어'))[0],/<small>뜻 · 기본 음성<\/small>/);
 });
