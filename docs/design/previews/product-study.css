@@ -155,30 +155,42 @@ html:has(#language-options[open]) {overflow:hidden}
  .training-languages .language-regions img+img {margin-inline-start:-5px}
 }
 
-/* The phone is shared across steps. Keep the artwork out of layout. */
+/* Opening scene only. Keep the text and device above one full-bleed wave. */
 .playback-art {display:none}
-.demo-stage[data-company-step="0"] .product-demo {position:relative}
-.demo-stage[data-company-step="0"] .playback-art {
- display:block;position:absolute;pointer-events:none;color:var(--npq-color-primary);
- width:min(214%,44vw,620px);aspect-ratio:610/440;max-width:none;left:50%;top:50%;
- transform:translate(-50%,-50%)
+.demo-stage[data-company-step="0"] {isolation:isolate}
+.demo-stage[data-company-step="0"] > .playback-art {
+ display:block;position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 23% 48%,color-mix(in srgb,var(--particle-edge) 17%,transparent),transparent 54%);
+ mask-image:radial-gradient(ellipse 43% 47% at 75% 46%,transparent 42%,#0002 66%,#000 100%)
 }
+.playback-art canvas {display:block;width:100%;height:100%}
 @media(max-width:700px){
- .demo-stage[data-company-step="0"] .playback-art {width:min(218%,91vw)}
+ .demo-stage[data-company-step="0"] > .playback-art {
+  background:radial-gradient(ellipse at 50% 73%,color-mix(in srgb,var(--particle-edge) 18%,transparent),transparent 54%);
+  mask-image:linear-gradient(transparent 26%,#0001 41%,#000 60%)
+ }
 }
-.playback-art canvas {position:absolute;width:100%;top:50%;transform:translateY(-50%);overflow:visible}
 @media(prefers-reduced-motion:no-preference){
- .demo-stage.played-intro .playback-art canvas {animation:wave-open .78s cubic-bezier(.16,1,.3,1) both}
- .demo-stage.played-intro:not(.playing-intro) .playback-art canvas {animation-play-state:paused}
- @keyframes wave-open {from {clip-path:inset(0 50%)} to {clip-path:inset(0)}}
+ .demo-stage[data-company-step="0"] .playback-art canvas {animation:wave-open 1.2s cubic-bezier(.16,1,.3,1) both}
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .product-demo {animation:film-rise .86s cubic-bezier(.16,1,.3,1) both}
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .selected :is(h1,p) {animation:film-rise .72s cubic-bezier(.16,1,.3,1) .08s both}
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .selected p {animation-delay:.19s}
+ @keyframes film-rise {from {opacity:0;translate:0 24px}to {opacity:1;translate:0 0}}
+ @keyframes wave-open {from {opacity:0;scale:1.08 .54}to {opacity:1;scale:1}}
 }
 @media(min-width:701px) and (max-aspect-ratio:5/4){
  [data-product-study="a"] .demo-stage[data-company-step="0"] .product-demo {
   width:min(29vw,34svh,330px)
  }
 }
-@media(max-width:700px) and (max-height:760px){
+@media(max-width:700px){
  [data-product-study="a"] .demo-stage[data-company-step="0"] .product-card-copy:not(.selected) {display:none}
+}
+@media(max-width:700px) and (min-height:761px){
+ [data-product-study="a"] .demo-stage[data-company-step="0"] .product-demo {width:min(25svh,56vw,270px)}
+}
+@media(max-width:700px) and (max-height:760px){
+
  [data-product-study="a"] .demo-stage[data-company-step="0"] .demo-text h1 {
   font-size:clamp(22px,6.7vw,32px)
  }
