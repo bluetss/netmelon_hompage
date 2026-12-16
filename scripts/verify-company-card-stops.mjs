@@ -49,12 +49,37 @@ try{
       const check=(valid,reason)=>{if(!valid)errors.push(reason)};
       check(start===header&&y()===header,'entry');
       if(core)check(core.offsetHeight<=room+1&&grid.scrollHeight<=room,'core height '+core.offsetHeight);
+      if(core){
+        const art=[...document.querySelectorAll('.company-form')];
+        check(art.length===3,'story artwork');
+        for(const scene of art){
+          const text=scene.previousElementSibling.getBoundingClientRect(),box=scene.getBoundingClientRect();
+          check(box.width>0&&(box.left>=text.right-1||box.top>=text.bottom-1),'art overlaps copy');
+        }
+        const value=grid.querySelector('.company-core-value-card'),symbol=core.querySelector('.company-compass');
+        check(symbol?.querySelectorAll('circle').length===grid.children.length,'value count');
+        value.dispatchEvent(new Event('pointerenter'));
+        check(symbol?.querySelector('.highlight'),'value highlight');
+        value.dispatchEvent(new Event('pointerleave'));
+        check(!symbol?.querySelector('.highlight'),'value reset');
+      }
       const move=async top=>{
         scrollTo({top,behavior:'instant'});
         // Background CDP targets can defer scroll events until their next paint.
         dispatchEvent(new Event('scroll'));
         await new Promise(r=>setTimeout(r,110));
       };
+      if(core&&CSS.supports('d','path("M0,0L1,1")')){
+        const mission=document.querySelector('#team-mission');
+        const animation=mission.querySelector('.company-form path').getAnimations()[0];
+        const initial=animation.currentTime;
+        const previous=scrollY;
+        await move(previous+mission.getBoundingClientRect().top-innerHeight*.5);
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches)check(animation.currentTime===1000,'reduced motion');
+        else check(animation.currentTime>0&&animation.currentTime<1000,'curve transition');
+        await move(previous);
+        check(Math.abs(initial-animation.currentTime)<2,'reverse transition');
+      }
       if(c.offsetHeight>room+2){
         await move(c.offsetHeight);
         check(Math.abs(c.getBoundingClientRect().bottom-innerHeight)<=2,'bottom '+[scrollY,c.getBoundingClientRect().bottom,c.style.getPropertyValue('--stack-top'),c.previousElementSibling?.getBoundingClientRect().top,getComputedStyle(c).top]);

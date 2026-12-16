@@ -56,6 +56,8 @@ function connect(heading){
       const response=await fetch('/company/public-overview?locale='+locale,{
         signal:controller.signal,credentials:'omit',cache:'no-store',headers:{Accept:'application/json'}
       });
+      // The local static preview has no Hosting API rewrites.
+      if(response.status===404 && ['127.0.0.1','localhost'].includes(location.hostname))return;
       if(!response.ok)throw Error('Company publication HTTP '+response.status);
       const profile=publishedProfile(await response.json(),locale,Number(heading.dataset.published));
       if(!profile||!main.isConnected)return;
