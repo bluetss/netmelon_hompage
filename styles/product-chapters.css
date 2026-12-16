@@ -52,9 +52,12 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  background:transparent;color:inherit;perspective:1200px;overflow:visible
 }
 .fold-preview .device-turn {perspective:1800px;border-radius:0;--hinge:1.25s cubic-bezier(.42,0,.25,1)}
+/* Counter the depth of the moving edge at the same angle as the hinge. */
+@property --opening-angle {syntax:"<angle>";initial-value:0deg;inherits:false}
 .device-axis {
- display:block;position:absolute;inset:50% auto auto 50%;height:min(100cqh,128cqw);aspect-ratio:2448/1848;
- transform-style:preserve-3d;transform:translate(-75%,-50%);transition:transform var(--hinge),height var(--hinge)
+ display:block;position:absolute;inset:50% auto auto 50%;height:min(92cqh,124cqw);aspect-ratio:2448/1848;
+ transform-style:preserve-3d;transform:translate(-75%,-50%);translate:0 0 calc(-1 * min(66cqh,89cqw) * sin(var(--opening-angle)));
+ transition:transform var(--hinge),height var(--hinge),--opening-angle var(--hinge)
 }
 [data-model="duo"] .device-axis {aspect-ratio:2853/2007}
 .hinged-panel,.fold-frame,.inside-left {position:absolute;inset:0}
@@ -62,8 +65,8 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  right:50%;transform-origin:right center;transform-style:preserve-3d;
  transform:rotateY(180deg);transition:transform var(--hinge)
 }
-.unfolded .device-axis {height:min(100cqh,66cqw);transform:translate(-50%,-50%)}
-[data-model="fold"] .unfolded .device-axis {height:min(100cqh,71cqw)}
+.unfolded .device-axis {--opening-angle:180deg;height:min(92cqh,66cqw);transform:translate(-50%,-50%)}
+[data-model="fold"] .unfolded .device-axis {height:min(92cqh,71cqw)}
 [data-model="duo"] .cover {border-radius:1% 16% 16% 1% / 1% 11% 11% 1%;border-color:#0b1019;box-shadow:0 0 0 1px #8c9eb6,0 2px 0 2px #263242}
 [data-model="duo"] .cover video {border-radius:inherit}
 .unfolded .hinged-panel {transform:rotateY(0)}
@@ -86,7 +89,7 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 .device-turn:not(.moving,.flat) .inside {visibility:hidden}
 .device-turn.flat .inside {clip-path:none;transform:none}
 .device-turn.flat .hinged-panel {visibility:hidden}
-.fold-preview.dragging {scroll-snap-type:none}
+.fold-preview:is(.dragging,.sliding) {scroll-snap-type:none}
 .fold-preview .device-turn {cursor:grab}
 .fold-preview.dragging,.fold-preview.dragging .device-turn {cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.fold-preview .device-turn {--hinge:0s}}

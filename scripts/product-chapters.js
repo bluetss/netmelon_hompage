@@ -5,15 +5,37 @@
   const clips=preview.querySelectorAll('video');
   const pages=[...document.querySelectorAll('.device-pages button')];
   const models=[...preview.querySelectorAll('figure')];
-  function select(index){
-    preview.scrollTo({left:index*preview.clientWidth,behavior:'instant'});
-    playback();
+  let slideFrame;
+  function stopSlide(){
+    cancelAnimationFrame(slideFrame);
+    preview.classList.remove('sliding');
   }
+  function select(index){
+    cancelAnimationFrame(slideFrame);
+    const start=preview.scrollLeft;
+    const distance=index*preview.clientWidth-start;
+    const duration=reduced.matches || Math.abs(distance)<1 ? 0 : 520;
+    const began=performance.now();
+    preview.classList.add('sliding');
+    function advance(now){
+      const t=duration?Math.min(1,Math.max(0,(now-began)/duration)):1;
+      preview.scrollLeft=start+distance*(t*t*(3-2*t));
+      if(t<1)slideFrame=requestAnimationFrame(advance);
+      else{
+        stopSlide();
+        playback();
+        preview.dispatchEvent(new Event("devicechange"));
+      }
+    }
+    advance(began);
+  }
+  preview.addEventListener('wheel',stopSlide,{passive:true});
   pages.forEach((page,index)=>page.addEventListener('click',()=>select(index)));
   // Native scrolling handles touch and trackpads. Capture a mouse only after
   // horizontal intent is clear, leaving clicks available to open the hinge.
   let drag;
   preview.addEventListener('pointerdown',event=>{
+    stopSlide();
     if(event.pointerType!=='mouse'||event.button!==0)return;
     drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:preview.scrollLeft};
   });
@@ -45,7 +67,7 @@
     event.preventDefault();
     const index=event.key==='ArrowLeft'?0:1;
     select(index);
-    models[index].querySelector('button').focus({preventScroll:true});
+    preview.focus({preventScroll:true});
   });
   for(const control of document.querySelectorAll('[data-remote]')){
     control.addEventListener('click',()=>{
@@ -83,7 +105,8 @@
       const open=button.classList.toggle('unfolded');
       button.setAttribute('aria-label',open?button.dataset.close:button.dataset.open);
       const incoming=faces[Number(open)];
-      if(incoming.readyState)incoming.currentTime=0;
+      // Returning to the cover keeps the training visible after the launch intro.
+      if(incoming.readyState)incoming.currentTime=open?0:3;
       playback();
       const motion=panel.getAnimations().find(a=>a.transitionProperty==='transform');
       const turnId=++revision;
@@ -136,7 +159,7 @@
     if(active!==visible){visible=active;playback()}
   }
   window.addEventListener('scroll',syncClip,{passive:true});
-  window.addEventListener('resize',()=>{syncClip();playback()});
+  window.addEventListener('resize',()=>{stopSlide();syncClip();playback()});
   syncClip();
   const observer=new IntersectionObserver(entries=>{
     for (const entry of entries) {

@@ -53,6 +53,12 @@ try{
      await mouse('mouseMoved',x+direction*40);
      await mouse('mouseMoved',x+direction*160);
      await mouse('mouseReleased',x+direction*160);
+     await evaluate(`new Promise(resolve=>{
+      const rail=document.querySelector('.fold-preview');
+      if(!rail.classList.contains('sliding'))return resolve(true);
+      rail.addEventListener('devicechange',()=>resolve(true),{once:true});
+      setTimeout(()=>resolve(false),4000);
+     })`);
      const selected=await evaluate("document.querySelector('.device-pages [aria-pressed=true]').textContent");
      if(selected!==(direction<0?'Galaxy Z Fold8':'iPhone Duo'))throw Error('Mouse drag failed: '+selected);
     }
@@ -136,12 +142,25 @@ try{
        const faces=[...button.querySelectorAll('video')];
        const keys=i?['fold-cover','fold']:['duo','duo-open'];
        check(faces.length===2&&faces.every((clip,index)=>clip.dataset.clip==='/media/ko/'+keys[index]+'.mp4'),'device posture mapping');
+       const finished=new Promise(resolve=>{
+        strip.addEventListener('devicechange',resolve,{once:true});
+        setTimeout(resolve,4000);
+       });
        pages[i].click();
+       if(i && !matchMedia('(prefers-reduced-motion: reduce)').matches)check(strip.classList.contains('sliding'),'animated switch');
+       await finished;
        await wait();
        check(pages[i].getAttribute('aria-pressed')==='true' && !button.closest('figure').inert,'selected device');
        for(const [index,clip] of faces.entries()){
         if(button.classList.contains('unfolded')!==Boolean(index))button.click();
-        button.getAnimations({subtree:true}).forEach(a=>a.finish());
+        const motions=button.getAnimations({subtree:true});
+        const slot=button.getBoundingClientRect();
+        for(const fraction of [.15,.3,.4,.6,.8]){
+         motions.forEach(a=>{a.pause();a.currentTime=a.effect.getTiming().duration*fraction});
+         const bounds=button.querySelector('.hinged-panel').getBoundingClientRect();
+         check(bounds.top>=slot.top+3 && bounds.bottom<=slot.bottom-3,'hinge clearance '+i+' '+fraction);
+        }
+        motions.forEach(a=>a.finish());
         await wait();
         check(button.classList.contains('flat')===Boolean(index),'hinge settled '+i);
         const panel=button.querySelector('.hinged-panel');
