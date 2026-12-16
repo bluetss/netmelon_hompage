@@ -64,9 +64,11 @@ try{
         await move(scrollY+preview.getBoundingClientRect().top-header+40);
         const button=preview.querySelector('.home-install');
         const copy=preview.querySelector('.hero-motto-copy').getBoundingClientRect();
-        const center=copy.width ? copy.left+copy.width/2 : document.documentElement.clientWidth/2;
         const box=button?.getBoundingClientRect();
-        check(box?.width>0&&Math.abs(box.left+box.width/2-center)<=1,'install alignment');
+        const aligned=copy.width
+          ? ['h2','#home-app-copy'].every(selector=>Math.abs(box?.left-preview.querySelector(selector).getBoundingClientRect().left)<=1)
+          : Math.abs(box?.left+box?.width/2-document.documentElement.clientWidth/2)<=1;
+        check(box?.width>0&&aligned,'install alignment');
       }
       for(const row of document.querySelectorAll('.company-content-row')){
         const title=row.querySelector('.company-row-main')?.getBoundingClientRect();
