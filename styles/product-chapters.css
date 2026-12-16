@@ -152,6 +152,36 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 .fold-frame,.remote {
  box-shadow:0 0 0 1px #bbc0c9,0 2px 0 2px #60656e,0 5px 0 2px #242931,0 28px 48px -20px #07162270;
 }
+/* Fold8 has a narrow spine beside the cover display. The inner halves
+   keep matching edges so the video joins at the hinge. */
+[data-model="fold"] .device-axis {
+ --rim:clamp(2px,.55cqw,3px);
+ --corner:clamp(7px,2.2cqw,14px);
+ --metal:linear-gradient(155deg,#e2e8ee,#798899 28%,#cbd4dd 55%,#526477 80%,#adbcc9);
+}
+[data-model="fold"] :is(.fold-frame,.inside-left) {
+ border-width:var(--rim);border-color:#10141a;
+ border-radius:var(--corner);
+ box-shadow:0 0 0 1px #b1bfce,0 1px 0 2px #506173,0 20px 36px -16px #07162266
+}
+[data-model="fold"] .inside-left {
+ border-radius:var(--corner) 0 0 var(--corner);
+ box-shadow:-1px 0 0 1px #8696a8
+}
+[data-model="fold"] .cover {
+ border-radius:3px var(--corner) var(--corner) 3px;
+ left:4.4%;overflow:visible
+}
+[data-model="fold"] .cover video {border-radius:1px calc(var(--corner) - var(--rim)) calc(var(--corner) - var(--rim)) 1px}
+[data-model="fold"] .cover::before {
+ content:"";position:absolute;top:0;bottom:0;right:calc(100% + var(--rim) + 1px);
+ width:4.5%;border-radius:3px 0 0 3px;
+ background:linear-gradient(90deg,#445061,transparent 42%,#10162299),var(--metal)
+}
+[data-model="fold"] .cover::after {
+ content:"";position:absolute;top:1.6%;left:50%;transform:translateX(-50%);
+ width:3%;aspect-ratio:1;border-radius:50%;background:#080c12;box-shadow:0 0 0 1px #233543
+}
 .watch-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,480px);gap:6%;text-align:center}
 .watch-pair>div {display:grid;justify-items:center;gap:var(--company-space-md)}
 .remote {display:grid;justify-items:center;align-content:center;aspect-ratio:1;width:100%;

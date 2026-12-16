@@ -110,6 +110,11 @@ try{
      if(chapter.id==='product-devices'){
       const strip=q('.fold-preview'),buttons=all('.device-turn');
       check(buttons.length===2&&!q('[data-model-choice]'),'two device films');
+      for(const part of ['.cover','.inside']){
+       const frames=buttons.map(b=>getComputedStyle(b.querySelector(part)));
+       check(frames[0].borderTopLeftRadius!==frames[1].borderTopLeftRadius &&
+         frames[0].borderTopWidth!==frames[1].borderTopWidth,'distinct device frames '+part);
+      }
       const mobile=innerWidth<=700;
       check(mobile?strip.scrollWidth>strip.clientWidth:strip.scrollWidth<=strip.clientWidth+1,'film layout');
       for(const [i,button] of buttons.entries()){
