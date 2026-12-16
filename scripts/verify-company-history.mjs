@@ -48,10 +48,32 @@ const fixture=await installArtifactFixture(run,events,{profileResponse(locale){
 }});
 try {
   await run("Emulation.setFocusEmulationEnabled",{enabled:true});
-  for(const width of [320,768,1024,1440])for(const route of ["company","en/company"]){
+  // Keep synthetic milestones out of the managed profile.
+  let isolatedStorage;
+  const snapshots = new Map();
+  for(const width of [320,768,1024,1440,390,375,412])for(const route of ["company","en/company"]){
     reads=0;profileReads=0;
     mode=width===320?"retry":width===768?"long":width===1024?"missing":"seed";
     await run("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
+    if (isolatedStorage) await run("Page.removeScriptToEvaluateOnNewDocument",isolatedStorage);
+    const simulate=width===375||width===412;
+    const previous=width===1024||simulate ? snapshots.get(route) : null;
+    isolatedStorage=await run("Page.addScriptToEvaluateOnNewDocument",{source:`
+      const memory = new Map(${JSON.stringify(previous||[])});
+      Object.defineProperty(window,'localStorage',{value:{
+        getItem:k=>memory.get(k)??null,
+        setItem:(k,v)=>{if(innerWidth===390)throw Error('Storage disabled');memory.set(k,v)}
+      }});
+      window.historyTestEntries=()=>[...memory];
+      if(${simulate}){
+        const original=window.fetch;
+        window.fetch=async (url,...args)=>{
+          if(!String(url).includes('/web-cms/public/company-history?'))return original(url,...args);
+          if(innerWidth===375)throw new DOMException('Timeout','TimeoutError');
+          return new Response('',{status:503});
+        };
+      }
+    `});
     await navigate(route);
     const profile=await evaluate(`new Promise((resolve,reject)=>{
       const main=document.querySelector("main"),heading=main.querySelector("#company-freedom-statement");
@@ -80,6 +102,7 @@ try {
       const list=document.querySelector(".company-history-list");
       const timer=setTimeout(()=>reject(Error("No history response "+list.outerHTML.slice(0,200)+" "+list.closest("#history").getBoundingClientRect().top+" "+scrollY)),8000);
       const inspect=()=>{
+        if(list.hasAttribute("aria-busy"))return;
         const retry=list.querySelector("button:not(:disabled)");
         if(retry){retry.click();return}
         const items=list.querySelectorAll(".history-events p");
@@ -95,8 +118,10 @@ try {
       list.closest("#history").scrollIntoView({behavior:"instant"});
       inspect();
     })`);
-    console.log(width,route,mode,reads,result);
-    if(result.source!==(mode==="missing"?"previous-public":"cms")||reads!==(mode==="retry"?2:1)||result.events!==(mode==="long"?20:4)||result.years!==(mode==="long"?20:3)||result.clipped||result.boxed||result.unsafe||result.overflow)process.exitCode=1;
+    console.log(width,route,simulate?(width===375?'timeout':'503'):mode,reads,result);
+    if(width===768)snapshots.set(route,await evaluate('window.historyTestEntries()'));
+    const long=simulate||mode==="long"||mode==="missing";
+    if(result.source!==(simulate||mode==="missing"?"last-public":mode==="retry"?"previous-public":"cms")||reads!==(simulate?0:1)||result.events!==(long?20:4)||result.years!==(long?20:3)||result.clipped||result.boxed||result.unsafe||result.overflow)process.exitCode=1;
   }
   if(fixture.receipt.failures.length)throw Error(JSON.stringify(fixture.receipt.failures));
 }finally{
