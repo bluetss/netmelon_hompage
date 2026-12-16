@@ -229,7 +229,7 @@
   grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:var(--company-space-lg);
   align-content:center
  }
- [data-company-page] main[data-study="b"] #app-preview :is(h2,#home-app-copy) {
+ [data-company-page] main[data-study="b"] #app-preview :is(h2,#home-app-copy,.product-entry-buttons) {
   margin-inline:0;text-align:start;justify-content:flex-start
  }
  [data-company-page] main[data-study="b"] #app-preview .voice-product {
