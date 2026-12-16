@@ -5,10 +5,48 @@
   const clips=preview.querySelectorAll('video');
   const pages=[...document.querySelectorAll('.device-pages button')];
   const models=[...preview.querySelectorAll('figure')];
-  pages.forEach((page,index)=>page.addEventListener('click',()=>{
+  function select(index){
     preview.scrollTo({left:index*preview.clientWidth,behavior:'instant'});
     playback();
-  }));
+  }
+  pages.forEach((page,index)=>page.addEventListener('click',()=>select(index)));
+  // Native scrolling handles touch and trackpads. Capture a mouse only after
+  // horizontal intent is clear, leaving clicks available to open the hinge.
+  let drag;
+  preview.addEventListener('pointerdown',event=>{
+    if(event.pointerType!=='mouse'||event.button!==0)return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:preview.scrollLeft};
+  });
+  preview.addEventListener('pointermove',event=>{
+    if(event.pointerId!==drag?.id)return;
+    const dx=drag.x-event.clientX;
+    if(!drag.active){
+      if(Math.abs(dx)<8 || Math.abs(dx)<Math.abs(event.clientY-drag.y))return;
+      drag.active=true;
+      preview.setPointerCapture(drag.id);
+      preview.classList.add('dragging');
+    }
+    preview.scrollLeft=drag.left+dx;
+  });
+  function endDrag(event){
+    if(event.pointerId!==drag?.id)return;
+    const start=drag;
+    drag=null;
+    if(!start.active)return;
+    const delta=event.type==='pointerup'?start.x-event.clientX:0;
+    const step=Math.abs(delta)>=Math.min(64,preview.clientWidth*.15)?Math.sign(delta):0;
+    const index=Math.round(start.left/preview.clientWidth)+step;
+    select(Math.max(0,Math.min(models.length-1,index)));
+    preview.classList.remove('dragging');
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])preview.addEventListener(type,endDrag);
+  preview.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+    event.preventDefault();
+    const index=event.key==='ArrowLeft'?0:1;
+    select(index);
+    models[index].querySelector('button').focus({preventScroll:true});
+  });
   for(const control of document.querySelectorAll('[data-remote]')){
     control.addEventListener('click',()=>{
       const playing=control.parentElement.classList.toggle('playing');
@@ -38,12 +76,11 @@
       }
       canvas.getContext('2d').drawImage(inner,0,0);
     }
-    function turn(automatic=false){
+    function turn(){
       cancelAnimationFrame(frame);
       button.classList.remove('flat');
       button.classList.add('moving');
       const open=button.classList.toggle('unfolded');
-      button.classList.toggle('auto-open',automatic && open);
       button.setAttribute('aria-label',open?button.dataset.close:button.dataset.open);
       const incoming=faces[Number(open)];
       if(incoming.readyState)incoming.currentTime=0;
@@ -69,17 +106,16 @@
     faces.forEach((clip,index)=>{
       clip.addEventListener('ended',()=>{
         if(visible && !document.hidden && !reduced.matches &&
-           index===Number(button.classList.contains('unfolded')))turn(true);
+           index===Number(button.classList.contains('unfolded')))turn();
       });
     });
   }
   function playback(){
     const bounds=preview.getBoundingClientRect();
-    const single=preview.scrollWidth>preview.clientWidth+1;
-    const current=single?Math.round(preview.scrollLeft/preview.clientWidth):0;
+    const current=Math.round(preview.scrollLeft/preview.clientWidth);
     pages.forEach((page,i)=>{
       page.setAttribute('aria-pressed',String(i===current));
-      models[i].inert=single && i!==current;
+      models[i].inert=i!==current;
     });
     for(const clip of clips){
       const button=clip.closest('button');

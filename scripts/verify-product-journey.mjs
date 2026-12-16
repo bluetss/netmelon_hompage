@@ -43,6 +43,20 @@ try{
    {name:'prefers-color-scheme',value:width===820?'dark':'light'}]});
   for(const path of ['','products/naepopquiz']){
    await navigate(lang+path);
+   if(width===1440 && path){
+    const mouse=(type,x)=>run('Input.dispatchMouseEvent',{
+     type,x,y:Math.round(height*.56),button:'left',buttons:type==='mouseReleased'?0:1,clickCount:1
+    });
+    for(const direction of [-1,1]){
+     const x=width/2;
+     await mouse('mousePressed',x);
+     await mouse('mouseMoved',x+direction*40);
+     await mouse('mouseMoved',x+direction*160);
+     await mouse('mouseReleased',x+direction*160);
+     const selected=await evaluate("document.querySelector('.device-pages [aria-pressed=true]').textContent");
+     if(selected!==(direction<0?'Galaxy Z Fold8':'iPhone Duo'))throw Error('Mouse drag failed: '+selected);
+    }
+   }
    const result=await evaluate(`(async()=>{
     const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
     const issues=[],check=(condition,id)=>{if(!condition)issues.push(id)};
@@ -115,19 +129,16 @@ try{
        check(frames[0].borderTopLeftRadius!==frames[1].borderTopLeftRadius &&
          frames[0].borderTopWidth!==frames[1].borderTopWidth,'distinct device frames '+part);
       }
-      const mobile=innerWidth<=700 || innerHeight>=innerWidth;
       const pages=all('.device-pages button');
-      check(pages.length===2 && (pages[0].offsetWidth>0)===mobile,'device selectors');
-      check(mobile?strip.scrollWidth>strip.clientWidth:strip.scrollWidth<=strip.clientWidth+1,'film layout');
+      check(pages.length===2 && pages.every(p=>p.offsetWidth>0),'device selectors');
+      check(Math.abs(strip.scrollWidth-2*strip.clientWidth)<=2,'film layout');
       for(const [i,button] of buttons.entries()){
        const faces=[...button.querySelectorAll('video')];
        const keys=i?['fold-cover','fold']:['duo','duo-open'];
        check(faces.length===2&&faces.every((clip,index)=>clip.dataset.clip==='/media/ko/'+keys[index]+'.mp4'),'device posture mapping');
-       if(mobile){
-        pages[i].click();
-        await wait();
-       }
-       if(mobile)check(pages[i].getAttribute('aria-pressed')==='true' && !button.closest('figure').inert,'selected device');
+       pages[i].click();
+       await wait();
+       check(pages[i].getAttribute('aria-pressed')==='true' && !button.closest('figure').inert,'selected device');
        for(const [index,clip] of faces.entries()){
         if(button.classList.contains('unfolded')!==Boolean(index))button.click();
         button.getAnimations({subtree:true}).forEach(a=>a.finish());
@@ -141,6 +152,7 @@ try{
         const r=clip.getBoundingClientRect();
         const visibleFrame=clip.parentElement.getBoundingClientRect();
         const area=button.getBoundingClientRect();
+        check(Math.abs(visibleFrame.left+visibleFrame.width/2-area.left-area.width/2)<area.width*.025,'centered model');
         check(visibleFrame.left>=area.left-2 && visibleFrame.right<=area.right+2,'frame in slot '+i);
         if(!index)check(r.height>area.height*.8,'large cover');
         check(r.width>0 && faces[1-index].paused,'other posture paused');
@@ -160,7 +172,7 @@ try{
           clip.playbackRate=1;
           check(button.classList.contains('unfolded'),'automatic unfold');
          }
-         if(mobile)check([...buttons[1-i].querySelectorAll('video')].every(v=>v.paused),'hidden film paused');
+         check([...buttons[1-i].querySelectorAll('video')].every(v=>v.paused),'hidden film paused');
         }else check(!clip.getAttribute('src'),'reduced motion');
        }
        button.click();

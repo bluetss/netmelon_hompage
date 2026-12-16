@@ -42,11 +42,11 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 #product-devices .chapter-copy p:last-child {max-width:64ch;text-wrap:balance}
 #product-devices .chapter-scene {display:flex;flex-direction:column;align-self:stretch;min-height:0;max-width:none;width:100%;gap:0}
 .fold-preview {
- width:100%;min-width:0;flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:var(--company-space-md);
+ width:100%;min-width:0;flex:1;min-height:0;display:flex;align-items:stretch;justify-content:start;user-select:none;
  padding:12px 0;overflow-x:auto;overscroll-behavior-x:contain;
- scroll-snap-type:x mandatory;scrollbar-width:thin
+ scroll-snap-type:x mandatory;scrollbar-width:none
 }
-.fold-preview figure {width:calc((100% - var(--company-space-md))/2);display:flex;flex-direction:column;margin:0;flex:none;overflow:clip;scroll-snap-align:center;text-align:center;container-type:inline-size}
+.fold-preview figure {width:100%;display:flex;flex-direction:column;margin:0;flex:none;overflow:clip;scroll-snap-align:center;text-align:center;container-type:inline-size}
 .chapter-scene .device-turn,.chapter-scene .device-turn:hover {
  display:block;width:100%;flex:1;container-type:size;position:relative;padding:0;border:0;
  background:transparent;color:inherit;perspective:1200px;overflow:visible
@@ -86,28 +86,24 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 .device-turn:not(.moving,.flat) .inside {visibility:hidden}
 .device-turn.flat .inside {clip-path:none;transform:none}
 .device-turn.flat .hinged-panel {visibility:hidden}
-@media(min-width:701px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){
- [data-model="fold"] .auto-open :is(.device-axis,.hinged-panel){transition-delay:.32s}
-}
+.fold-preview.dragging {scroll-snap-type:none}
+.fold-preview .device-turn {cursor:grab}
+.fold-preview.dragging,.fold-preview.dragging .device-turn {cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.fold-preview .device-turn {--hinge:0s}}
-.fold-preview figcaption {text-wrap:balance;line-height:1.35;margin-top:var(--company-space-md);font-size:var(--npq-type-title-medium-font-size);font-weight:600}
+.fold-preview figcaption {display:none}
 .quiz-options {display:flex;gap:var(--company-space-xs);justify-content:center;flex-wrap:wrap}
-.device-pages {display:none}
 @media(max-width:700px),(orientation:portrait) {
  #product-devices .chapter-copy {justify-items:start;text-align:start}
- .fold-preview figure {width:100%}
- .fold-preview {scrollbar-width:none;justify-content:start;gap:0}
- .fold-preview figcaption {display:none}
- .device-pages {display:flex;justify-content:center;gap:var(--company-space-md)}
- .chapter-scene .device-pages button {
-  border:none;border-radius:0;background:none;color:var(--company-muted);
-  font-size:var(--npq-type-body-medium-font-size);position:relative
- }
- .device-pages button[aria-pressed="true"] {color:var(--npq-color-on-surface)}
- .device-pages button::after {content:"";position:absolute;inset:auto 10% 0;height:3px;
-  background:currentColor;opacity:.2;border-radius:4px}
- .device-pages button[aria-pressed="true"]::after {background:var(--npq-color-primary);opacity:1}
 }
+.device-pages {display:flex;justify-content:center;gap:var(--company-space-md)}
+.chapter-scene .device-pages button {
+ border:none;border-radius:0;background:none;color:var(--company-muted);
+ font-size:var(--npq-type-body-medium-font-size);position:relative
+}
+.device-pages button[aria-pressed="true"] {color:var(--npq-color-on-surface)}
+.device-pages button::after {content:"";position:absolute;inset:auto 10% 0;height:3px;
+ background:currentColor;opacity:.2;border-radius:4px}
+.device-pages button[aria-pressed="true"]::after {background:var(--npq-color-primary);opacity:1}
 .chapter-path {padding:0;margin:0;width:100%;list-style:none;counter-reset:path}
 .chapter-path li {display:grid;align-items:center;grid-template-columns:auto 1fr;gap:4px 1em;
  counter-increment:path;padding:var(--company-space-md) 0;word-break:keep-all}
