@@ -51,6 +51,12 @@ try{
       if(core)check(core.offsetHeight<=room+1&&grid.scrollHeight<=room,'core height '+core.offsetHeight);
       if(core){
         check(!document.querySelector('[data-company-type="company"] [data-company-card]:not(#history) :is(img,svg,canvas,video)'), 'unexpected company artwork');
+        for(const key of ['mission','vision']){
+          const title=document.querySelector('#company-detail-'+key);
+          const label=document.querySelector('#company-'+key+'-title');
+          check(title.matches('h2') && parseFloat(getComputedStyle(title).fontSize)>parseFloat(getComputedStyle(label).fontSize),key+' title hierarchy');
+          check(title.scrollWidth<=title.clientWidth+1,key+' overflow');
+        }
         const timeline=document.querySelector('#history .company-history-list');
         check(timeline && timeline.style.getPropertyValue('--timeline-progress')!=='','history progress');
       }

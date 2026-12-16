@@ -66,7 +66,10 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
     const header = markup.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] || '';
     assert((markup.match(/id="app-install-dialog"/g)||[]).length===1, relativePath+' requires one installation dialog');
     if(markup.includes('data-company-type="company"')) {
-      assert((markup.match(/class="company-message"/g)||[]).length===4,relativePath+' requires four label/title pairs');
+      assert((markup.match(/class="story-kicker"/g)||[]).length===4,relativePath+' requires one label per story');
+      for(const key of ['mission','vision']){
+        assert(markup.includes('<h2 class="story-title" id="company-detail-'+key+'"'),relativePath+' requires a published statement heading for '+key);
+      }
     }
     const moving = /^(en\/)?index\.html$/.test(relativePath);
     if (!moving) {

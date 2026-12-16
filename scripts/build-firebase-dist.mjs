@@ -273,10 +273,6 @@ for (const relativePath of htmlFiles) {
     pageSource = pageSource.replace('</head>', `<script type="application/json" id="company-technology">${JSON.stringify(technologies("ko"))}</script><script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
   }
   const page = composeCompanyPage(pageSource, relativePath, publishedFiles, contract);
-  if (contract?.pageType==='company') {
-    page.html=page.html.replace(/(<p class="story-kicker"[^>]*>[^<]*<\/p>\s*<h2 class="story-title"[^>]*>[\s\S]*?<\/h2>)/g,
-      '<div class="company-message">$1</div>');
-  }
   if (!comparison) composeDesign(page);
   if (['company.html','en/company.html'].includes(relativePath)) {
     const lang = relativePath.startsWith('en/') ? 'en' : 'ko';
