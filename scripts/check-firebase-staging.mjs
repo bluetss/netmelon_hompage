@@ -165,7 +165,7 @@ for(const prefix of ['', 'en/']) {
   for(const key of ['devices','watch','car','quiz','room','offline','controls','channel','platforms']){
     assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
   }
-  assert(product.includes('data-clip="/media/ko/shadow.mp4"') && !home.includes('data-clip='),'Device video must reuse the app capture');
+  assert(['duo','fold'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
   assert(home.includes('class="playback-art"') && !product.includes('record-sleeve') &&
     !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');

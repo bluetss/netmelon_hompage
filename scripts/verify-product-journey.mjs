@@ -47,9 +47,10 @@ try{
     const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
     const issues=[],check=(condition,id)=>{if(!condition)issues.push(id)};
     const wait=()=>new Promise(resolve=>setTimeout(resolve,100));
-    const move=async card=>{
+    const move=async (card,onScroll)=>{
      card.scrollIntoView({behavior:'instant',block:'start'});
      dispatchEvent(new Event('scroll'));
+     onScroll?.();
      await wait();
     };
     const home=!!q('#app-preview'),install=q('.install-origin a');
@@ -107,26 +108,27 @@ try{
      check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
      check(document.documentElement.scrollWidth<=innerWidth,chapter.id+' overflow');
      if(chapter.id==='product-devices'){
-      for(const choice of all('[data-model-choice]')){
-       choice.click();
-       check(choice.getAttribute('aria-pressed')==='true','device');
-       for(let i=0;i<2;i++){
-        q('.fold-toggle').click();
-        const frame=q('.fold-frame');
-        frame.getAnimations().forEach(a=>a.finish());
-        check(frame.getBoundingClientRect().right<=innerWidth,'device overflow');
-        if(!q('.folded'))check(q('.fold-lines').scrollHeight<=frame.clientHeight+1,'device text');
+      const strip=q('.fold-preview'),films=all('.fold-frame video');
+      check(films.length===2&&!q('[data-model-choice]'),'two device films');
+      const mobile=innerWidth<=700;
+      check(mobile?strip.scrollWidth>strip.clientWidth:strip.scrollWidth<=strip.clientWidth+1,'film layout');
+      for(const [i,clip] of films.entries()){
+       if(mobile){
+        strip.scrollTo({left:i?strip.scrollWidth:0,behavior:'instant'});
+        strip.dispatchEvent(new Event('scroll'));
+        await wait();
        }
+       const r=clip.getBoundingClientRect();
+       check(r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight,'device visible '+i);
+       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        if(clip.readyState<2)await new Promise(resolve=>{
+         const t=setTimeout(resolve,5000);
+         clip.addEventListener('loadeddata',()=>{clearTimeout(t);resolve()},{once:true});
+        });
+        check(clip.readyState>=2&&!clip.paused,'device playback '+i);
+        if(mobile)check(films[1-i].paused,'hidden film paused');
+       }else check(!clip.getAttribute('src'),'reduced motion');
       }
-      const clip=q('.fold-frame video');
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-       if(clip.readyState<2)await new Promise(resolve=>{
-        const t=setTimeout(resolve,4000);
-        clip.addEventListener('loadeddata',()=>{clearTimeout(t);resolve()},{once:true});
-       });
-       check(clip.readyState>=2&&!clip.paused,'device playback');
-      }else check(!clip.getAttribute('src'),'reduced motion');
-
      }
      for(const button of chapter.querySelectorAll('[data-remote]')){
       button.click();
@@ -139,7 +141,7 @@ try{
       check(q('#product-channel a[href$="/creators"]'),'creator guide');
      }
      if(chapter.id==='product-quiz'){
-      check(q('.fold-frame video').paused,'covered device playback');
+      check(all('.fold-frame video').every(c=>c.paused),'covered device playback');
       all('.quiz-options button')[1].click();
       check(q('.recall em').textContent==='___','retry');
       all('.quiz-options button')[0].click();
@@ -152,13 +154,11 @@ try{
     if(home){
      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
      const hasFlight=()=>install.getAnimations().some(a=>a.effect.getKeyframes().some(f=>f.transform?.includes('translate')));
-     await move(q('.site-footer'));
+     await move(q('.site-footer'),()=>check(hasFlight()!==reduced,'footer flight'));
      check(q('.install-origin a')===install,'footer header');
-     check(hasFlight()!==reduced,'footer flight');
      install.getAnimations().forEach(a=>a.finish());
-     await move(anchors[4]);
+     await move(anchors[4],()=>check(hasFlight()!==reduced,'reverse flight'));
      check(q('[data-install-dock] a')===install,'return from footer');
-     check(hasFlight()!==reduced,'reverse flight');
      await move(anchors[3]);
      check(q('[data-install-dock] a')===install,'back to agent');
     }

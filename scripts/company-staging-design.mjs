@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {studyPage} from './company-art-studies.mjs';
 import {directionArtwork} from './company-direction-art.mjs';
 import {addHeaderInstall} from './product-entry-actions.mjs';
-import {productChapters} from './product-chapters.mjs';
+import {productChapters,deviceFilms} from './product-chapters.mjs';
 import {screens} from './company-screen-gallery.mjs';
 
 // Publish the selected artwork only. The comparison shell stays local.
@@ -13,7 +13,7 @@ export async function prepareDesign(root,dist) {
   await appendFile(join(dist,'styles/company-layout.css'),'\n'+await readFile(join(root,'styles/product-chapters.css'),'utf8'));
   const media=join(dist,'media/ko');
   await mkdir(media,{recursive:true});
-  for(const key of Object.keys(screens)) for(const ext of ['webp','mp4']) {
+  for(const key of [...Object.keys(screens),...deviceFilms]) for(const ext of ['webp','mp4']) {
     const file=key+'.'+ext;
     await copyFile(join(source,'media/ko',file),join(media,file));
   }

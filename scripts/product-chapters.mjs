@@ -1,9 +1,10 @@
 import {languageList} from './company-languages.mjs';
 
+export const deviceFilms=['duo','fold'];
+
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
  const title=t('카페에서 주문하기','Ordering at a café');
- const line='Hi, could I get a latte, please?';
  const bars=Array.from({length:35},(_,i)=>`<i style="--level:${Math.round(18+72*Math.abs(Math.sin(i*.56)*Math.cos(i*.14)))}%"></i>`).join('');
  const wave=`<div class="chapter-wave" aria-hidden="true">${bars}</div>`;
  const steps=rows=>`<ol class="chapter-path">${rows.map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol>`;
@@ -11,14 +12,12 @@ export function productChapters(locale,studio){
  <strong>${title}</strong>${wave}
  <button type="button" data-remote data-pause="${t('예시 일시 정지','Pause illustration')}" data-play="${t('예시 재생','Play illustration')}" aria-label="${t('예시 재생','Play illustration')}"><span aria-hidden="true"></span></button></div><small>${caption}</small>`;
  const chapters=[
- ['devices',t('기기에 맞는 훈련','Screen layouts'),t('펼치면 한눈에 들어오는 대화','From pocket to open screen'),
- t('iPhone Duo와 Galaxy Z Fold8의 화면 비율에 맞춘 훈련 예시를 비교해 보세요. 접으면 한 문장에 집중하고 펼치면 앞뒤 대화까지 함께 볼 수 있어요.','Focus on a line on the go. Open the screen to see the conversation around it. Compare compact and open layouts.'),
- `<div class="fold-preview" data-model="duo">
- <div class="fold-frame"><video muted playsinline loop preload="none" poster="/media/ko/shadow.webp" data-clip="/media/ko/shadow.mp4" aria-label="${t('쉐도잉 훈련 영상','Shadowing demo')}"></video>
- <div class="fold-lines" lang="en"><span>What can I get you?</span><strong>${line}</strong><span>Of course. What size?</span></div></div>
- <div class="fold-controls">${['iPhone Duo','Galaxy Z Fold8'].map((name,i)=>`<button type="button" data-model-choice="${i?'fold':'duo'}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
- <button type="button" class="fold-toggle" aria-expanded="true" data-open="${t('펼쳐 보기','Unfold')}" data-close="${t('접어 보기','Fold')}">${t('접어 보기','Fold')}</button>
- <small>${t('휴대폰 앱 영상을 활용한 화면 구성 예시','Layout illustration using a phone app recording')}</small></div>`],
+ ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('한 손으로 고르고, 펼쳐서 말하고','Unfold a wider view of Naepopquiz'),
+ t('접은 화면에서 훈련 언어를 고르고, 펼친 화면에서 문장과 대화 흐름을 한눈에 확인하세요. 콘텐츠 제작부터 쉐도잉까지, 화면에 맞춰 즐겨 보세요.','Choose a language on the cover screen. Unfold to follow each line in context, from creating a conversation to shadowing it.'),
+ `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
+ ${deviceFilms.map(key=>{const name=key==='duo'?'iPhone Duo':'Galaxy Z Fold8';return `<figure data-model="${key}">
+ <div class="fold-frame"><video muted playsinline loop preload="none" poster="/media/ko/${key}.webp" data-clip="/media/ko/${key}.mp4" aria-label="${name} · ${t('내팝퀴즈 앱 화면','Naepopquiz in action')}"></video></div>
+ <figcaption>${name}</figcaption></figure>`}).join('')}</div>`],
  ['watch',t('스마트워치','Smartwatches'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
  t('Apple Watch에서는 현재 문장을 보며 iPhone의 재생을 조절하세요. Galaxy Watch에서는 Wear OS 미디어 컨트롤로 연결된 휴대폰의 재생을 멈추거나 이어 들을 수 있어요.','See the current line on Apple Watch and control your iPhone. On Galaxy Watch, use Wear OS media controls to pause or resume playback on your phone.'),
  `<div class="watch-pair">${['Apple Watch','Galaxy Watch'].map((name,i)=>`<div>${remote(i?'round':'square',name)}</div>`).join('')}</div><small>${t('휴대폰 재생 제어 예시','Phone playback control illustration')}</small>`],
