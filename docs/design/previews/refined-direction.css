@@ -349,39 +349,11 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
  [data-company-page] main.creator-page .creator-section[data-company-card] .creator-features > div {margin:0;padding-block:var(--company-space-sm)}
 }
 
-/* Company story: one text column, one responsive drawing surface. */
+/* History timeline */
 [data-company-type="company"] {
  --story-line:color-mix(in srgb,var(--npq-color-primary) 75%,var(--company-ink));
  --story-ink:color-mix(in srgb,var(--company-ink) 72%,var(--npq-color-primary));
 }
-[data-company-type="company"] :is(.company-form,.company-compass) {
- display:block;fill:none;stroke:var(--story-line);stroke-width:1.6;pointer-events:none;
- overflow:visible;max-width:100%;height:auto;aspect-ratio:1
-}
-[data-company-type="company"] .company-form path:nth-child(3n+1) {stroke:var(--story-ink)}
-[data-company-type="company"] #team-mission .company-form path {stroke-width:2.2}
-[data-company-type="company"] svg .connection {stroke:var(--story-ink);stroke-width:2.5}
-[data-company-type="company"] :is(.company-form,.company-compass) circle {
- fill:var(--story-ink);stroke:var(--company-card-base);stroke-width:3
-}
-[data-company-page] main[data-company-type="company"] [data-company-card] :is(.hero-motto-copy,.story-content):has(> .company-form) {
- grid-template-rows:auto auto;align-items:center;align-content:center
-}
-[data-company-page] main[data-company-type="company"] [data-company-card] :is(.hero-motto-copy,.story-content):has(> .company-form)>:first-child {
- grid-area:1/1;align-self:end
-}
-[data-company-page] main[data-company-type="company"] [data-company-card] :is(.hero-motto-copy,.story-content):has(> .company-form)>p {
- grid-area:2/1;align-self:start;max-width:42ch;margin:0
-}
-[data-company-page] main[data-company-type="company"] [data-company-card] :is(.hero-motto-copy,.story-content)>.company-form:last-child {
- grid-area:1/2/3/3;width:min(100%,64svh);justify-self:center
-}
-[data-company-type="company"] .company-compass {
- width:min(78%,36svh);margin:var(--company-space-md) auto 0;stroke-width:2
-}
-[data-company-type="company"] .company-compass .highlight {stroke-width:6;stroke:var(--story-ink)}
-[data-company-type="company"] .company-compass .highlight circle {fill:var(--npq-color-primary);r:21px}
-[data-company-type="company"] #core-values .company-core-value-card:hover h3 {color:var(--story-ink)}
 [data-company-type="company"] .company-history-list {position:relative;padding-inline-start:var(--company-space-lg)}
 [data-company-type="company"] .company-history-list:has(.year)::before {
  content:"";position:absolute;inset:0 auto 0 6px;width:2px;
@@ -391,31 +363,4 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
 [data-company-type="company"] .company-history-list .year::before {
  content:"";position:absolute;left:calc(1px - var(--company-space-lg));top:calc(50% - 6px);
  width:12px;height:12px;border-radius:50%;background:var(--story-ink);box-shadow:0 0 0 4px var(--company-card-base)
-}
-@media(max-width:899px){
- [data-company-page] main[data-company-type="company"] [data-company-card] :is(.hero-motto-copy,.story-content)>.company-form:last-child {
-  grid-area:3/1; width:min(100%,42svh); margin-top:var(--company-space-xs)
- }
- [data-company-page] main[data-company-type="company"] #core-values .company-message {
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,11svh,96px);column-gap:var(--company-space-xs)
- }
- [data-company-type="company"] #core-values .company-compass {grid-area:1/2/3/3;width:100%;align-self:center;margin:0}
-}
-
-@media(max-width:380px) and (max-height:740px){
- [data-company-page] main[data-company-type="company"] :is(#company,#core-values) {
-  padding:var(--company-space-sm) var(--company-gutter)
- }
- [data-company-page] main[data-company-type="company"] #company .hero-motto-copy>.company-form:last-child {
-  width:min(100%,22svh)
- }
- [data-company-page] main[data-company-type="company"] #core-values .company-message {
-  grid-template-columns:minmax(0,1fr) 52px
- }
- [data-company-page] main[data-company-type="company"] #core-values .company-core-value-card {
-  padding-block:4px
- }
- [data-company-page] main[data-company-type="company"] #core-values .company-core-value-card p {
-  line-height:1.35
- }
 }
