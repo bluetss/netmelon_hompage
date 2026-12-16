@@ -77,10 +77,29 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
     assert(/<nav class="footer-links"[^>]*>[\s\S]*?data-theme-open[\s\S]*?<\/nav>/.test(markup), `${relativePath} appearance must share the footer utility links.`);
   }
   if (!source.includes('id="ir-request-form"') && !source.includes('class="problem-application-form"')) continue;
+  if (source.includes('class="problem-application-form"')) {
+    const locale = relativePath.startsWith('en/') ? '/en' : '';
+    if (relativePath.endsWith('problems.html')) {
+      const cards = [...source.matchAll(/<details class="problem-card [^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+      assert(cards.length, relativePath+' has no problem cards');
+      for (const [,slug,body] of cards) {
+        if (!body.includes('class="problem-application-form"')) continue;
+        assert(body.includes(`class="problem-detail-link" href="${locale}/problems/${slug}"`), slug+' detail must open the corresponding problem');
+        assert(body.includes(`aria-controls="problem-application-${slug}"`) && body.includes(`id="problem-application-${slug}"`), slug+' proposal toggle must target its own panel');
+      }
+    } else {
+      assert(!source.includes('problem-detail-primary-action') && !source.includes('data-problem-application-toggle'), relativePath+' must not duplicate the proposal action');
+      assert((source.match(/class="problem-intake-submit"/g)||[]).length === 1, relativePath+' needs one submit button');
+      assert(!source.includes('class="problem-career-link"') || source.indexOf('class="problem-career-link"') > source.indexOf('class="problem-intake-submit"'), relativePath+' career action must follow the form');
+    }
+  }
   const prefix = "../".repeat(relativePath.split("/").length - 1);
   assert(source.includes(`<script src="${prefix}scripts/runtime-config.js"></script>`), `${relativePath} intake form is missing runtime config.`);
 }
 
+if (!expectedApiBase) {
+  assert(runtimeConfig.includes('if (location.hostname === "company-dev.netmelonai.com") window.__NPQ_PROBLEM_INTAKE_API_BASE__ = "https://npq-public-intake-dwg6e75nqq-uc.a.run.app"'), "Missing host-bound staging proposal endpoint");
+}
 const manifest = JSON.parse(await readFile(path.join(DIST, "release-manifest.json"), "utf8"));
 const companyPrivacy = await readFile(path.join(DIST, "company-privacy.html"), "utf8");
 const privacyContact = await readFile(path.join(DIST, "privacy-contact.html"), "utf8");

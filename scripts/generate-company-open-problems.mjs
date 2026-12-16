@@ -164,8 +164,8 @@ function renderApplication(problem, careers) {
   const titleId = panelId + "-title";
   return [
     '<div class="problem-card-actions">',
-    '<a class="problem-detail-link" href="problems/' + htmlEscape(problem.slug, true) + '.html">문제 자세히 보기</a>',
-    '<button class="problem-interest" type="button" data-problem-application-toggle aria-expanded="false" aria-controls="' + htmlEscape(panelId, true) + '"><span data-problem-application-label>해결 방안 보내기</span></button>',
+    '<a class="problem-detail-link" href="problems/' + htmlEscape(problem.slug, true) + '.html">문제 배경과 핵심 질문 보기</a>',
+    '<button class="problem-interest" type="button" data-problem-application-toggle aria-expanded="false" aria-controls="' + htmlEscape(panelId, true) + '"><span data-problem-application-label>해결 방안 작성하기</span></button>',
     renderCareerLinks(careers, "", problem.problemId),
     "</div>",
     '<section class="problem-application" id="' + htmlEscape(panelId, true) + '" aria-labelledby="' + htmlEscape(titleId, true) + '" hidden>',
@@ -330,13 +330,9 @@ function renderDetailPage(detailTemplate, shellPartials, source, problem, career
   output = output.replaceAll("__OPEN_PROBLEM_SUMMARY__", htmlEscape(problem.summary));
   output = replaceOnce(output, "<!-- __OPEN_PROBLEM_BUILD_META__ -->", buildMeta);
   output = replaceOnce(output, "<!-- __OPEN_PROBLEM_SCHEMA__ -->", escapeScriptJson(buildDetailSchema(problem)));
-  const heroActions = isOpen ? [
-    '<a class="problem-detail-primary-action" href="#participate">해결 방안 제안하기</a>',
-    renderCareerLinks(careersForProblem(problem, careerMap), "../", problem.problemId),
-  ].filter(Boolean).join("\n") : "";
-  output = replaceOnce(output, "<!-- __OPEN_PROBLEM_HERO_ACTION__ -->", heroActions);
+  const careerLink = isOpen ? renderCareerLinks(careersForProblem(problem, careerMap), "../", problem.problemId) : "";
   output = replaceOnce(output, "<!-- __OPEN_PROBLEM_DETAIL_CONTENT__ -->", renderDetailContent(problem));
-  output = replaceOnce(output, "<!-- __OPEN_PROBLEM_PARTICIPATION__ -->", renderDetailParticipation(problem));
+  output = replaceOnce(output, "<!-- __OPEN_PROBLEM_PARTICIPATION__ -->", renderDetailParticipation(problem) + careerLink);
   output = replaceOnce(output, "<!-- __SITE_HEADER__ -->", renderDetailHeader(shellPartials.header).split("\n").map((line) => "  " + line).join("\n"));
   output = replaceOnce(output, "<!-- __SITE_FOOTER__ -->", shellPartials.footer.split("\n").map((line) => "  " + line).join("\n"));
   output = replaceOnce(output, "<!-- __SITE_SHELL_SCRIPT__ -->", '  <script src="../scripts/site-shell.js" defer></script>');

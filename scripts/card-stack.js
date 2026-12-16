@@ -104,6 +104,20 @@
   function refreshCards(){cards=collectCards();observeCards();update();}
   if(guide)compactGuide.addEventListener('change',refreshCards);
   stack.addEventListener('company:content-updated',refreshCards);
+  stack.addEventListener('company:reveal-proposal',event=>{
+    const panel=event.target;
+    const card=panel.closest('[data-company-card]');
+    update();
+    const stage=readingStages.get(card);
+    if(!stage)return;
+    event.preventDefault();
+    // Include the sticky entry hold, which scrollIntoView cannot account for.
+    const inset=stage.top+16;
+    const within=panel.getBoundingClientRect().top-card.getBoundingClientRect().top;
+    const top=scrollY+stage.anchor.getBoundingClientRect().top+stage.hold+within-inset;
+    window.scrollTo({top,behavior:'instant'});
+    positionStages();
+  });
   window.addEventListener('resize',update);
   window.addEventListener('pageshow',update);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
