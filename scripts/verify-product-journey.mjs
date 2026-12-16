@@ -56,6 +56,21 @@ try{
     check(!!install,'initial install');
     if(home){
      await move(q('#app-preview'));
+     const initialY=scrollY;
+     const tour=q('.demo-track');
+     const half=tour.getBoundingClientRect().top+scrollY-innerHeight*.58;
+     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+     for(const delta of [0,80,0]){
+      scrollTo({top:half+delta,behavior:'instant'});
+      dispatchEvent(new Event('scroll'));
+      await wait();
+      const frame=q('.screen-transfer');
+      check(reduced?!frame:frame?.getBoundingClientRect().width>0,'transfer '+delta);
+     }
+     scrollTo({top:initialY,behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+     await wait();
+     check(!q('.screen-transfer'),'release');
      check(q('#app-preview a.home-install')===install,'intro dock');
     }
     const stage=q('.demo-stage'),anchors=all('.demo-anchor');
@@ -73,7 +88,7 @@ try{
      check(document.documentElement.scrollWidth<=innerWidth,'overflow '+i);
     }
     const chapters=all('.product-chapter');
-    check(chapters.length===(home?0:7),'chapters');
+    check(chapters.length===(home?0:9),'chapters');
     for(const chapter of chapters){
      await move(chapter);
      check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
@@ -99,6 +114,12 @@ try{
        check(clip.readyState>=2&&!clip.paused,'device playback');
       }else check(!clip.getAttribute('src'),'reduced motion');
 
+     }
+     for(const button of chapter.querySelectorAll('[data-remote]')){
+      button.click();
+      check(button.parentElement.classList.contains('playing'),'remote play');
+      button.click();
+      check(!button.parentElement.classList.contains('playing'),'remote pause');
      }
      if(chapter.id==='product-channel'){
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');

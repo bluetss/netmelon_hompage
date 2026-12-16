@@ -31,4 +31,14 @@
 
 ## 유지보수
 
-scripts/company-staging-design.mjs가 기존 카드 다섯 개를 한 번 구성하고 메인에서만 표시한다. 마지막 카드에서 푸터로 이동하면 설치 버튼이 헤더로 복귀한다. scripts/product-chapters.mjs는 제품소개 전용 카드 일곱 개를 관리한다. 같은 영상 URL과 언어 목록을 재사용한다. scripts/verify-product-journey.mjs는 관리 Chrome의 백그라운드 탭에서 두 경로를 순회하고 설치 버튼의 이동과 복귀, 영상 전환, 언어 안내, 접기·펼치기, 퀴즈 재시도 및 크리에이터 연결을 확인한다.
+scripts/company-staging-design.mjs가 기존 카드 다섯 개를 한 번 구성하고 메인에서만 표시한다. 마지막 카드에서 푸터로 이동하면 설치 버튼이 헤더로 복귀한다. scripts/product-chapters.mjs는 제품소개 전용 카드 아홉 개를 관리한다. 같은 영상 URL과 언어 목록을 재사용한다. scripts/verify-product-journey.mjs는 관리 Chrome의 백그라운드 탭에서 두 경로를 순회하고 설치 버튼의 이동과 복귀, 영상 전환, 언어 안내, 접기·펼치기, 퀴즈 재시도 및 크리에이터 연결을 확인한다.
+
+## 스크롤 전환과 기기별 안내
+
+메인 두 번째 카드의 쉐도잉 화면과 다음 영상의 프레임을 측정해 스크롤 위치에 따라 좌표와 너비를 보간한다. 전환 중에는 복제한 화면 한 개만 보이며 역방향으로도 동작한다. 동작 줄이기 설정에서는 바로 전환한다.
+
+제품소개는 폴더블, 워치, 차량 오디오 순으로 시작한다. 기기 외형은 직접 그린 설명용 프레임이다. 제조사 3D 파일을 사용하지 않는다. 현재 영상은 기존 휴대폰 녹화본이며 Fold8과 Duo에서 새로 촬영한 자료는 없다.
+
+- 앱 docs/WATCH_PLAYBACK_CONTROLS.md와 application/ios/NPQWatch를 근거로 Apple Watch의 동반 앱과 Wear OS의 시스템 미디어 제어를 구분한다. 워치 자체에서 음성을 재생한다고 안내하지 않는다.
+- application/lib/utils/shadowing_media_session_service.dart의 휴대폰 재생과 일반 블루투스 오디오 연결을 설명한다. 차량 전용 앱이나 잠금 상태 재생 권한을 보장하지 않는다.
+- 워치와 차량의 조작 예시는 파형만 제어한다. 실제 기기 연결이나 오디오 출력 검증을 대신하지 않는다.

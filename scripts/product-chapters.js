@@ -27,6 +27,12 @@
   fit();
   compact.addEventListener('change',fit);
   segmented.addEventListener('change',fit);
+  for(const control of document.querySelectorAll('[data-remote]')){
+    control.addEventListener('click',()=>{
+      const playing=control.parentElement.classList.toggle('playing');
+      control.setAttribute('aria-label',playing?control.dataset.pause:control.dataset.play);
+    });
+  }
   const quiz=document.querySelector('.recall');
   const feedback=quiz.querySelector('p');
   quiz.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
@@ -40,7 +46,7 @@
     clip.play().catch(()=>{ /* The poster remains available when autoplay is restricted. */ });
   }
   // A pinned chapter can remain in the viewport behind its successor.
-  const next=document.querySelector('#product-quiz');
+  const next=document.querySelector('#product-watch');
   function syncClip(){
     const rect=preview.getBoundingClientRect();
     const active=rect.top<innerHeight && rect.bottom>0 && next.getBoundingClientRect().top>rect.top;

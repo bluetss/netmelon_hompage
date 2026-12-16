@@ -271,13 +271,44 @@ function connectInstall(){
   ],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});
 
  }
+ const front=card.querySelector?.('.voice-product [data-screen="shadow"]');
+ const landing=document.querySelector('.demo-stage [data-screen="shadow"]');
+ let flying;
+ function transfer(progress,offset){
+  if(!front || !landing)return;
+  if(progress<=0 || progress>=1 || motion.matches){
+   if(flying){
+    flying.remove();flying=null;
+    front.style.removeProperty('visibility');landing.style.removeProperty('visibility');
+   }
+   return;
+  }
+  const a=front.getBoundingClientRect(),b=landing.getBoundingClientRect();
+  if(!a.width || !b.width){
+   if(flying)transfer(0,0);
+   return;
+  }
+  if(!flying){
+   flying=front.cloneNode(true);
+   flying.className='device-frame screen-transfer';
+   flying.setAttribute('aria-hidden','true');
+   flying.querySelector('img').loading='eager';
+   document.body.append(flying);
+   front.style.visibility=landing.style.visibility='hidden';
+  }
+  const mix=(x,y)=>x+(y-x)*progress;
+  flying.style.width=a.width+'px';
+  flying.style.transform='translate3d('+mix(a.left,b.left)+'px,'+mix(a.top,b.top-offset)+'px,0) scale('+mix(1,b.width/a.width)+')';
+ }
  function syncInstall(){
   const top=header.getBoundingClientRect().bottom;
   const span=Math.max(1,window.innerHeight-top);
   const tour=document.querySelector('.demo-track');
-  if(tour && !motion.matches){
-   const progress=Math.max(0,Math.min(1,(innerHeight-tour.getBoundingClientRect().top)/span));
+  if(tour){
+   const tourTop=tour.getBoundingClientRect().top;
+   const progress=Math.max(0,Math.min(1,(innerHeight-tourTop)/span));
    const departure=String(progress*progress*(3-2*progress));
+   transfer(Number(departure),Math.max(0,tourTop-top));
    if(card.style.getPropertyValue('--departure')!==departure)card.style.setProperty('--departure',departure);
   }
   if(tour && tour.getBoundingClientRect().top<top+span*.5){

@@ -7,15 +7,24 @@ export function productChapters(locale,studio){
  const bars=Array.from({length:35},(_,i)=>`<i style="--level:${Math.round(18+72*Math.abs(Math.sin(i*.56)*Math.cos(i*.14)))}%"></i>`).join('');
  const wave=`<div class="chapter-wave" aria-hidden="true">${bars}</div>`;
  const steps=rows=>`<ol class="chapter-path">${rows.map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol>`;
+ const remote=(classes,caption)=>`<div class="remote ${classes}">
+ <strong>${title}</strong>${wave}
+ <button type="button" data-remote data-pause="${t('예시 일시 정지','Pause illustration')}" data-play="${t('예시 재생','Play illustration')}" aria-label="${t('예시 재생','Play illustration')}"><span aria-hidden="true"></span></button></div><small>${caption}</small>`;
  const chapters=[
- ['devices',t('기기에 맞는 훈련','Screen layouts'),t('한 손에 들고, 넓게 펼치고','From pocket to open screen'),
- t('이동 중에는 한 문장에 집중하고, 넓은 화면에서는 대화의 흐름을 살펴보세요. 접었을 때와 펼쳤을 때의 화면 구성을 비교할 수 있어요.','Focus on a line on the go. Open the screen to see the conversation around it. Compare compact and open layouts.'),
+ ['devices',t('기기에 맞는 훈련','Screen layouts'),t('펼치면 한눈에 들어오는 대화','From pocket to open screen'),
+ t('iPhone Duo와 Galaxy Z Fold8의 화면 비율에 맞춘 훈련 예시를 비교해 보세요. 접으면 한 문장에 집중하고 펼치면 앞뒤 대화까지 함께 볼 수 있어요.','Focus on a line on the go. Open the screen to see the conversation around it. Compare compact and open layouts.'),
  `<div class="fold-preview" data-model="duo">
  <div class="fold-frame"><video muted playsinline loop preload="none" poster="/media/ko/shadow.webp" data-clip="/media/ko/shadow.mp4" aria-label="${t('쉐도잉 훈련 영상','Shadowing demo')}"></video>
  <div class="fold-lines" lang="en"><span>What can I get you?</span><strong>${line}</strong><span>Of course. What size?</span></div></div>
  <div class="fold-controls">${['iPhone Duo','Galaxy Z Fold8'].map((name,i)=>`<button type="button" data-model-choice="${i?'fold':'duo'}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
  <button type="button" class="fold-toggle" aria-expanded="true" data-open="${t('펼쳐 보기','Unfold')}" data-close="${t('접어 보기','Fold')}">${t('접어 보기','Fold')}</button>
  <small>${t('휴대폰 앱 영상을 활용한 화면 구성 예시','Layout illustration using a phone app recording')}</small></div>`],
+ ['watch',t('스마트워치','Smartwatches'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
+ t('Apple Watch에서는 현재 문장을 보며 iPhone의 재생을 조절하세요. Galaxy Watch에서는 Wear OS 미디어 컨트롤로 연결된 휴대폰의 재생을 멈추거나 이어 들을 수 있어요.','See the current line on Apple Watch and control your iPhone. On Galaxy Watch, use Wear OS media controls to pause or resume playback on your phone.'),
+ `<div class="watch-pair">${['Apple Watch','Galaxy Watch'].map((name,i)=>`<div>${remote(i?'round':'square',name)}</div>`).join('')}</div><small>${t('휴대폰 재생 제어 예시','Phone playback control illustration')}</small>`],
+ ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서 이어 듣는 대화','Take the conversation on the road'),
+ t('출발 전에 휴대폰을 차량 블루투스에 연결하고 오디오 입력을 블루투스로 선택하세요. 앱에서 듣기만 모드를 시작하면 차량 스피커로 들을 수 있어요.','Before setting off, pair your phone and select Bluetooth audio in your car. Start Listen Only in the app to hear the conversation through the car speakers.'),
+ remote('dashboard',t('블루투스 오디오 재생 예시','Bluetooth audio playback illustration'))],
  ['quiz',t('퀴즈','Quiz'),t('듣던 문장을 내 힘으로','Find the words yourself'),
  t('보기에서 정답을 고르거나 직접 입력해 보세요. 말하기 퀴즈는 앱에서 목소리로 답할 수 있어요.','Choose an answer or type it yourself. In the app, try a speaking quiz and answer aloud.'),
  `<div class="recall"><small>${t('포장 주문을 하려면?','Order a latte for takeout')}</small><strong lang="en">Could I get a latte <em>___</em>?</strong>
