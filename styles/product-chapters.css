@@ -97,7 +97,8 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
    transform:translateX(calc(var(--shift) * var(--departure,0))) scale(calc(1 - .12 * var(--departure,0)));
    filter:opacity(calc(1 - var(--departure,0)));
  }
- .screen-transfer {display:block;position:fixed;top:0;left:0;z-index:10;pointer-events:none;transform-origin:0 0}
+ .device-frame.screen-transfer {display:block;position:fixed;top:0;left:0;z-index:10;pointer-events:none;transform-origin:0 0}
+ main[data-company-type="home"][data-product-study="a"] .demo-stage[data-company-step="0"] .product-demo {animation:none}
  .screen-transfer img {display:block;width:100%;height:auto}
 }
 

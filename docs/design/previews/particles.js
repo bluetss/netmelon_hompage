@@ -306,7 +306,7 @@ function connectInstall(){
   const tour=document.querySelector('.demo-track');
   if(tour){
    const tourTop=tour.getBoundingClientRect().top;
-   const progress=Math.max(0,Math.min(1,(innerHeight-tourTop)/span));
+   const progress=tourTop<=top+1?1:Math.max(0,(innerHeight-tourTop)/span);
    const departure=String(progress*progress*(3-2*progress));
    transfer(Number(departure),Math.max(0,tourTop-top));
    if(card.style.getPropertyValue('--departure')!==departure)card.style.setProperty('--departure',departure);

@@ -58,14 +58,27 @@ try{
      await move(q('#app-preview'));
      const initialY=scrollY;
      const tour=q('.demo-track');
-     const half=tour.getBoundingClientRect().top+scrollY-innerHeight*.58;
+     const start=tour.getBoundingClientRect().top+scrollY-innerHeight;
+     const distance=innerHeight-q('.site-header').getBoundingClientRect().bottom;
      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-     for(const delta of [0,80,0]){
-      scrollTo({top:half+delta,behavior:'instant'});
+     for(const delta of [.1,.5,.9,.99,.5,.1]){
+      scrollTo({top:start+distance*delta,behavior:'instant'});
       dispatchEvent(new Event('scroll'));
       await wait();
       const frame=q('.screen-transfer');
-      check(reduced?!frame:frame?.getBoundingClientRect().width>0,'transfer '+delta);
+      check(reduced?!frame:!!frame,'transfer '+delta);
+      if(frame){
+       const image=frame.querySelector('img');
+       const rect=image.getBoundingClientRect();
+       check(getComputedStyle(frame).position==='fixed'&&image.naturalWidth>0,'transfer image');
+       // Enable hit testing only for this synchronous visibility assertion.
+       image.style.pointerEvents='auto';
+       try{
+        for(const fraction of [.25,.5,.75]){
+         check(document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height*fraction)===image,'occluded '+delta+' '+fraction);
+        }
+       }finally{image.style.removeProperty('pointer-events')}
+      }
      }
      scrollTo({top:initialY,behavior:'instant'});
      dispatchEvent(new Event('scroll'));
