@@ -124,7 +124,7 @@ for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.
 }
 for (const prefix of ['', 'en/']) {
   const home = await readFile(path.join(DIST, prefix, 'index.html'), 'utf8');
-  assert(home.includes('id="home-hero-lines"') && !home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
+  assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {
@@ -150,7 +150,18 @@ for(const prefix of ['', 'en/']) {
   const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
   assert(product.includes('<main data-product-study="a" '), 'Missing fixed product presentation');
-  assert((product.match(/<video muted playsinline/g)||[]).length===5, 'Expected five inline product demos');
+  for(const page of [home,product]){
+    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===5, 'Expected five shared tour videos');
+    assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
+    const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+    assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));
+    const order=['app','feed','studio','agent','languages'].map(key=>page.indexOf('id="naepopquiz-'+key+'"'));
+    assert(order.every((n,i)=>n>(i?order[i-1]:page.indexOf('id="app-preview"'))),'Wrong product tour order');
+  }
+  for(const key of ['devices','quiz','room','offline','controls','channel','platforms']){
+    assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
+  }
+  assert(product.includes('data-clip="/media/ko/shadow.mp4"') && !home.includes('data-clip='),'Device video must reuse the app capture');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
   assert(product.includes('class="playback-art"') && !product.includes('record-sleeve') &&
     !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');

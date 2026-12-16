@@ -253,15 +253,25 @@ function connectInstall(){
  function place(parent){
   if(link.parentElement===parent)return;
   const focused=document.activeElement===link;
-  parent.append(link);
+  parent.insertBefore(link,parent.querySelector(':scope > .language-open'));
   if(focused)link.focus({preventScroll:true});
  }
  function syncInstall(){
   const top=header.getBoundingClientRect().bottom;
   const span=Math.max(1,window.innerHeight-top);
+  const tour=document.querySelector('.demo-track');
+  if(tour && !motion.matches){
+   const progress=Math.max(0,Math.min(1,(innerHeight-tour.getBoundingClientRect().top)/span));
+   const departure=String(progress*progress*(3-2*progress));
+   if(card.style.getPropertyValue('--departure')!==departure)card.style.setProperty('--departure',departure);
+  }
+  if(tour && tour.getBoundingClientRect().top<top+span*.5){
+   place(tour.querySelector('[data-install-dock]'));
+   return;
+  }
   const arrival=(window.innerHeight-card.getBoundingClientRect().top)/span;
   const t=window.scrollY<=0?0:Math.max(0,Math.min(1,(arrival-.35)/.65));
-  if(t===0 || t===1 || motion.matches){
+  if(t<=.001 || t>=.999 || motion.matches){
    place(t<.5?slot:dock);
    return;
   }

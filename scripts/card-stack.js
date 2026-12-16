@@ -78,7 +78,7 @@
       }
     }
     visible.forEach((card,index)=>{
-      applySurface(card,index);
+      applySurface(card,index+(stack.dataset.companyType==='product' && stack.querySelector('.demo-track')?5:0));
       const bottom=Math.min(top,innerHeight-card.offsetHeight);
       const hold=staged && card.offsetHeight>room+1 ? room : 0;
       if(hold){
@@ -91,7 +91,7 @@
         }
         readingStages.set(card,{anchor,top,hold,bottom});
       }else card.style.setProperty('--stack-top',bottom+'px');
-      card.style.setProperty('--stack-hold',(index<visible.length-1 ? room+hold : 0)+'px');
+      card.style.setProperty('--stack-hold',(index<visible.length-1 || (card.id==="app-preview" && stack.querySelector(".demo-track")) ? room+hold : 0)+'px');
       card.style.zIndex=String(index+1);
     });
     stack.style.setProperty('--company-final-hold',visible.length ? (room+(readingStages.get(visible.at(-1))?.hold||0))+'px' : '0px');
@@ -127,7 +127,7 @@
   // Keep one install link, including when a CMS refresh replaces its dock.
   const slot=header?.querySelector('.install-origin');
   const link=slot?.querySelector('.product-install-action');
-  if(link && stack.querySelector('[data-install-dock]')) {
+  if(link && !stack.querySelector('#app-preview') && stack.querySelector('[data-install-dock]')) {
     const footer=document.querySelector('.site-footer');
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     let animation;

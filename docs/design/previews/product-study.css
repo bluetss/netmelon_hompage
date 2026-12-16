@@ -28,7 +28,7 @@ main[data-product-study] .product-card-copy {display:grid;justify-items:start;ga
 .demo-stage .device-rim video.selected {opacity:1}
 .demo-text {display:grid;min-width:0}
 [data-product-study="a"] .demo-text .product-card-copy {
- grid-area:1/1;opacity:0;transform:translateY(22px);visibility:hidden
+ grid-area:1/1;opacity:0;transform:translateY(min(22px,1svh));visibility:hidden
 }
 [data-product-study="a"] .demo-text .selected {opacity:1;transform:none;visibility:visible}
 [data-company-page] main[data-product-study="b"] .product-card-content {

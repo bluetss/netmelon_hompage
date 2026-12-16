@@ -217,17 +217,22 @@
   function connectInstall() {
     const link = text.querySelector('.product-install-action');
     const menu = header.querySelector('.download-menu');
-    const dock = link.parentElement;
+    const dock = text.querySelector('.product-entry-buttons');
     const slot = document.createElement('span');
     slot.className = 'install-origin';
     const column = document.createElement('div');
     column.className = 'demo-column';
     stage.append(column);
     column.append(text,dock);
+    const studio=text.querySelector('[data-studio-entry]');
+    const channel=main.querySelector('#product-channel .chapter-scene');
+    if(studio && channel) channel.append(studio);
     text.querySelectorAll('.product-entry-buttons').forEach(group=>group.remove());
-    menu.replaceWith(slot);
-    slot.append(link);
-    link.classList.add('demo-install');
+    if(link){
+      menu.replaceWith(slot);
+      slot.append(link);
+      link.classList.add('demo-install');
+    }
     dock.setAttribute('data-install-dock','');
     dock.append(languages);
   }

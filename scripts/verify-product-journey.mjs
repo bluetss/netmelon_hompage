@@ -1,0 +1,136 @@
+// Run only inside npq browser run, against the owned Windows Chrome target.
+import {installArtifactFixture} from './company-artifact-fixture.mjs';
+const endpoint = process.env.NPQ_BROWSER_CDP_ENDPOINT;
+if (!endpoint) throw Error('Managed Chrome required');
+const {webSocketDebuggerUrl} = await (await fetch(endpoint + '/json/version')).json();
+const ws = new WebSocket(webSocketDebuggerUrl);
+await new Promise((resolve,reject) => {ws.onopen=resolve; ws.onerror=reject;});
+let sequence=0;
+const pending=new Map(), events=new Map();
+ws.onmessage=({data})=>{
+  const message=JSON.parse(data);
+  if(message.id){pending.get(message.id)?.(message);pending.delete(message.id);}
+  else events.get(message.method)?.(message);
+};
+const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
+  const id=++sequence;
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timeout'));},60000);
+  pending.set(id,message=>{clearTimeout(timer);message.error?reject(Error(message.error.message)):resolve(message.result);});
+  ws.send(JSON.stringify({id,method,params,sessionId}));
+});
+const {targetId}=await call("Target.createTarget",{url:"about:blank",background:true});
+const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});
+const run=(method,params={})=>call(method,params,sessionId);
+const evaluate=async expression=>{
+  const result=await run('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+  return result.result.value;
+};
+const base='https://company-dev.netmelonai.com';
+async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),60000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
+const live=process.argv.includes('--live');
+const fixture=live?null:await installArtifactFixture(run,events);
+try{
+ await run('Emulation.setFocusEmulationEnabled',{enabled:true});
+
+ const errors=[];
+ events.set('Runtime.exceptionThrown',({params})=>errors.push(params.exceptionDetails.exception?.description?.slice(0,180)));
+ await run('Runtime.enable');
+ for (const [width,height,lang] of [[390,844,''],[1440,900,'en/'],[820,1180,''],[320,640,'en/'],[1024,768,''],[375,720,'']]){
+  await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
+  await run('Emulation.setEmulatedMedia',{features:[
+   {name:'prefers-reduced-motion',value:width===375?'reduce':'no-preference'},
+   {name:'prefers-color-scheme',value:width===820?'dark':'light'}]});
+  for(const path of ['','products/naepopquiz']){
+   await navigate(lang+path);
+   const result=await evaluate(`(async()=>{
+    const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+    const issues=[],check=(condition,id)=>{if(!condition)issues.push(id)};
+    const wait=()=>new Promise(resolve=>setTimeout(resolve,100));
+    const move=async card=>{
+     card.scrollIntoView({behavior:'instant',block:'start'});
+     dispatchEvent(new Event('scroll'));
+     await wait();
+    };
+    const home=!!q('#app-preview'),install=q('.install-origin a');
+    check(!!install,'initial install');
+    if(home){
+     await move(q('#app-preview'));
+     check(q('#app-preview a.home-install')===install,'intro dock');
+    }
+    const stage=q('.demo-stage'),anchors=all('.demo-anchor');
+    check(anchors.length===5,'tour length');
+    for(const [i,anchor] of anchors.entries()){
+     await move(anchor);
+     check(stage.dataset.companyStep===String(i),'step '+i);
+     check(stage.contains(document.elementFromPoint(innerWidth*.48,innerHeight*.55)),'hidden stage '+i);
+     const frame=stage.querySelector('.device-frame').getBoundingClientRect();
+     check(frame.width>0&&frame.x>=0&&frame.right<=innerWidth+1,'frame '+i);
+     const caption=q('.demo-text .selected').getBoundingClientRect();
+     check(caption.bottom<=frame.top+2||caption.left>=frame.right-2||caption.right<=frame.left+2,'copy collision '+i);
+     if(home||i>0)check(q('[data-install-dock] a')===install,'install dock '+i);
+     check(!!q('video.selected')&&q('.language-open').hidden===(i!==4),'media '+i);
+     check(document.documentElement.scrollWidth<=innerWidth,'overflow '+i);
+    }
+    q('.language-open').click();
+    check(q('#language-options').open,'language action');
+    q('#language-options').close();
+    const chapters=all('.product-chapter');
+    check(chapters.length===(home?0:7),'chapters');
+    for(const chapter of chapters){
+     await move(chapter);
+     check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
+     check(document.documentElement.scrollWidth<=innerWidth,chapter.id+' overflow');
+     if(chapter.id==='product-devices'){
+      for(const choice of all('[data-model-choice]')){
+       choice.click();
+       check(choice.getAttribute('aria-pressed')==='true','device');
+       for(let i=0;i<2;i++){
+        q('.fold-toggle').click();
+        const frame=q('.fold-frame');
+        frame.getAnimations().forEach(a=>a.finish());
+        check(frame.getBoundingClientRect().right<=innerWidth,'device overflow');
+        if(!q('.folded'))check(q('.fold-lines').scrollHeight<=frame.clientHeight+1,'device text');
+       }
+      }
+      const clip=q('.fold-frame video');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+       if(clip.readyState<2)await new Promise(resolve=>{
+        const t=setTimeout(resolve,4000);
+        clip.addEventListener('loadeddata',()=>{clearTimeout(t);resolve()},{once:true});
+       });
+       check(clip.readyState>=2&&!clip.paused,'device playback');
+      }else check(!clip.getAttribute('src'),'reduced motion');
+
+     }
+     if(chapter.id==='product-channel'){
+      check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
+      check(q('#product-channel a[href$="/creators"]'),'creator guide');
+     }
+     if(chapter.id==='product-quiz'){
+      check(q('.fold-frame video').paused,'covered device playback');
+      all('.quiz-options button')[1].click();
+      check(q('.recall em').textContent==='___','retry');
+      all('.quiz-options button')[0].click();
+      check(q('.recall em').textContent==='to go','answer');
+     }
+    }
+    await move(anchors[3]);
+    check(q('[data-install-dock] a')===install,'back to agent');
+    scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'));await wait();
+    check(q('.install-origin a')===install,'back to header');
+    return issues;
+   })()`);
+   console.log(width,lang+path,result);
+   if(result.length)process.exitCode=1;
+  }
+ }
+ if(errors.length)throw Error(errors[0]);
+ if(fixture?.receipt.failures.length)throw Error(JSON.stringify(fixture.receipt.failures));
+}finally{
+ if(fixture)await fixture.complete();
+ await run('Emulation.setEmulatedMedia',{features:[]});
+ await run('Emulation.clearDeviceMetricsOverride');
+ await run('Emulation.setFocusEmulationEnabled',{enabled:false});
+ await run('Page.navigate',{url:'about:blank'});ws.close();
+}

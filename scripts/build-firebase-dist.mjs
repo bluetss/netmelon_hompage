@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {technologies} from './company-technologies.mjs';
 import {addHeaderInstall} from './product-entry-actions.mjs';
-import {prepareDesign,composeDesign} from './company-staging-design.mjs';
+import {prepareDesign,composeDesign,composeProductJourney} from './company-staging-design.mjs';
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
@@ -291,6 +291,7 @@ for (const relativePath of htmlFiles) {
   layoutPages.push({...page, html: undefined, contract});
 }
 for(const route of contracts.pages.keys())if(!publishedFiles.has(route))throw Error(`Contract has no published screen: ${route}`);
+if (!comparison) await composeProductJourney(DIST,layoutPages);
 await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPages, null, 2) + '\n');
 
 await writeFile(
