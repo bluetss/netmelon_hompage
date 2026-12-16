@@ -21,9 +21,15 @@ export function productChapters(locale,studio){
  `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
  ${devices.map(({model,name,films})=>`<figure data-model="${model}">
  <button class="device-turn" type="button" aria-label="${name} · ${t('펼친 화면 보기','Show unfolded screen')}" data-open="${name} · ${t('펼친 화면 보기','Show unfolded screen')}" data-close="${name} · ${t('접은 화면 보기','Show cover screen')}">
- <span class="device-axis" aria-hidden="true">${films.map(key=>`<span class="fold-frame"><video muted playsinline preload="none" poster="/media/ko/${key}.webp" data-clip="/media/ko/${key}.mp4"></video></span>`).join('')}</span>
+ <span class="device-axis" aria-hidden="true">
+  <span class="hinged-panel">
+   <span class="fold-frame cover"><video muted playsinline preload="none" poster="/media/ko/${films[0]}.webp" data-clip="/media/ko/${films[0]}.mp4"></video></span>
+   <span class="inside-left"><canvas></canvas></span>
+  </span>
+  <span class="fold-frame inside"><video muted playsinline preload="none" poster="/media/ko/${films[1]}.webp" data-clip="/media/ko/${films[1]}.mp4"></video></span>
+ </span>
  </button>
- <figcaption>${name} <span aria-hidden="true">↻</span></figcaption></figure>`).join('')}</div>`],
+ <figcaption>${name}</figcaption></figure>`).join('')}</div>`],
  ['watch',t('스마트워치','Smartwatches'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
  t('Apple Watch에서는 현재 문장을 보며 iPhone의 재생을 조절하세요. Galaxy Watch에서는 Wear OS 미디어 컨트롤로 연결된 휴대폰의 재생을 멈추거나 이어 들을 수 있어요.','See the current line on Apple Watch and control your iPhone. On Galaxy Watch, use Wear OS media controls to pause or resume playback on your phone.'),
  `<div class="watch-pair">${['Apple Watch','Galaxy Watch'].map((name,i)=>`<div>${remote(i?'round':'square',name)}</div>`).join('')}</div><small>${t('휴대폰 재생 제어 예시','Phone playback control illustration')}</small>`],

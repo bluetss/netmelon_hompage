@@ -18,12 +18,45 @@
   let visible=false;
   for(const button of preview.querySelectorAll('.device-turn')){
     const faces=[...button.querySelectorAll('video')];
+    const panel=button.querySelector('.hinged-panel');
+    const canvas=panel.querySelector('canvas');
+    const inner=faces[1];
+    canvas.parentElement.style.backgroundImage='url("'+inner.poster+'")';
+    let frame,revision=0;
+    // Only the moving half needs a copy. Once flat, show the original video.
+    function paint(){
+      if(inner.readyState<2)return;
+      if(canvas.width!==inner.videoWidth/2 || canvas.height!==inner.videoHeight){
+        canvas.width=inner.videoWidth/2;
+        canvas.height=inner.videoHeight;
+      }
+      canvas.getContext('2d').drawImage(inner,0,0);
+    }
     function turn(){
+      cancelAnimationFrame(frame);
+      button.classList.remove('flat');
+      button.classList.add('moving');
       const open=button.classList.toggle('unfolded');
       button.setAttribute('aria-label',open?button.dataset.close:button.dataset.open);
       const incoming=faces[Number(open)];
       if(incoming.readyState)incoming.currentTime=0;
       playback();
+      const motion=panel.getAnimations().find(a=>a.transitionProperty==='transform');
+      const turnId=++revision;
+      function settle(){
+        if(turnId!==revision)return;
+        cancelAnimationFrame(frame);
+        button.classList.toggle('flat',open);
+        button.classList.remove('moving');
+      }
+      function sync(){
+        paint();
+        frame=requestAnimationFrame(sync);
+      }
+      if(motion){
+        sync();
+        motion.finished.then(settle,settle);
+      }else settle();
     }
     button.addEventListener('click',turn);
     faces.forEach((clip,index)=>{

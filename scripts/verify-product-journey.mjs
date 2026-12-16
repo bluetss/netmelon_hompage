@@ -125,6 +125,12 @@ try{
         if(button.classList.contains('unfolded')!==Boolean(index))button.click();
         button.getAnimations({subtree:true}).forEach(a=>a.finish());
         await wait();
+        check(button.classList.contains('flat')===Boolean(index),'hinge settled '+i);
+        const panel=button.querySelector('.hinged-panel');
+        const axis=button.querySelector('.device-axis');
+        const hinge=panel.getBoundingClientRect();
+        const center=axis.getBoundingClientRect().left+axis.offsetWidth/2;
+        check(Math.abs((index?hinge.right:hinge.left)-center)<2,'spine position '+i);
         const r=clip.getBoundingClientRect();
         check(r.width>0 && faces[1-index].paused,'other posture paused');
         check(r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight,'device visible '+i);
