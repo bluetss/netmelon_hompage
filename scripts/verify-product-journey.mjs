@@ -108,26 +108,46 @@ try{
      check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
      check(document.documentElement.scrollWidth<=innerWidth,chapter.id+' overflow');
      if(chapter.id==='product-devices'){
-      const strip=q('.fold-preview'),films=all('.fold-frame video');
-      check(films.length===2&&!q('[data-model-choice]'),'two device films');
+      const strip=q('.fold-preview'),buttons=all('.device-turn');
+      check(buttons.length===2&&!q('[data-model-choice]'),'two device films');
       const mobile=innerWidth<=700;
       check(mobile?strip.scrollWidth>strip.clientWidth:strip.scrollWidth<=strip.clientWidth+1,'film layout');
-      for(const [i,clip] of films.entries()){
+      for(const [i,button] of buttons.entries()){
+       const faces=[...button.querySelectorAll('video')];
+       const keys=i?['fold-cover','fold']:['duo','duo-open'];
+       check(faces.length===2&&faces.every((clip,index)=>clip.dataset.clip==='/media/ko/'+keys[index]+'.mp4'),'device posture mapping');
        if(mobile){
         strip.scrollTo({left:i?strip.scrollWidth:0,behavior:'instant'});
         strip.dispatchEvent(new Event('scroll'));
         await wait();
        }
-       const r=clip.getBoundingClientRect();
-       check(r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight,'device visible '+i);
-       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-        if(clip.readyState<2)await new Promise(resolve=>{
-         const t=setTimeout(resolve,5000);
-         clip.addEventListener('loadeddata',()=>{clearTimeout(t);resolve()},{once:true});
-        });
-        check(clip.readyState>=2&&!clip.paused,'device playback '+i);
-        if(mobile)check(films[1-i].paused,'hidden film paused');
-       }else check(!clip.getAttribute('src'),'reduced motion');
+       for(const [index,clip] of faces.entries()){
+        if(button.classList.contains('unfolded')!==Boolean(index))button.click();
+        button.getAnimations({subtree:true}).forEach(a=>a.finish());
+        await wait();
+        const r=clip.getBoundingClientRect();
+        check(r.width>0 && faces[1-index].paused,'other posture paused');
+        check(r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight,'device visible '+i);
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+         if(clip.readyState<2)await new Promise(resolve=>{
+          const t=setTimeout(resolve,5000);
+          clip.addEventListener('loadeddata',()=>{clearTimeout(t);resolve()},{once:true});
+         });
+         check(clip.readyState>=2&&!clip.paused,'device playback '+i);
+         if(index===0){
+          await new Promise(resolve=>{
+           const t=setTimeout(resolve,3500);
+           clip.addEventListener('ended',()=>{clearTimeout(t);resolve()},{once:true});
+           clip.playbackRate=8;
+          });
+          clip.playbackRate=1;
+          check(button.classList.contains('unfolded'),'automatic unfold');
+         }
+         if(mobile)check([...buttons[1-i].querySelectorAll('video')].every(v=>v.paused),'hidden film paused');
+        }else check(!clip.getAttribute('src'),'reduced motion');
+       }
+       button.click();
+       check(!button.classList.contains('unfolded'),'manual fold');
       }
      }
      for(const button of chapter.querySelectorAll('[data-remote]')){

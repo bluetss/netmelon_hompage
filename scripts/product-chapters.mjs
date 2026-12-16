@@ -1,6 +1,10 @@
 import {languageList} from './company-languages.mjs';
 
-export const deviceFilms=['duo','fold'];
+const devices=[
+ {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
+ {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
+];
+export const deviceFilms=devices.flatMap(device=>device.films);
 
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -12,12 +16,14 @@ export function productChapters(locale,studio){
  <strong>${title}</strong>${wave}
  <button type="button" data-remote data-pause="${t('예시 일시 정지','Pause illustration')}" data-play="${t('예시 재생','Play illustration')}" aria-label="${t('예시 재생','Play illustration')}"><span aria-hidden="true"></span></button></div><small>${caption}</small>`;
  const chapters=[
- ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('한 손으로 고르고, 펼쳐서 말하고','Unfold a wider view of Naepopquiz'),
- t('접은 화면에서 훈련 언어를 고르고, 펼친 화면에서 문장과 대화 흐름을 한눈에 확인하세요. 콘텐츠 제작부터 쉐도잉까지, 화면에 맞춰 즐겨 보세요.','Choose a language on the cover screen. Unfold to follow each line in context, from creating a conversation to shadowing it.'),
+ ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접으면 한 문장에 집중하고, 펼치면 대화를 한눈에','Unfold a wider view of Naepopquiz'),
+ t('작은 화면에서는 한 문장씩 듣고 따라 말하세요. 넓은 화면에서는 문장과 훈련 목록을 나란히 보며 이어서 말해 보세요.','Focus on one line at a time in full screen on the cover display. Unfold and use the standard view to see your sentence and training list side by side.'),
  `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
- ${deviceFilms.map(key=>{const name=key==='duo'?'iPhone Duo':'Galaxy Z Fold8';return `<figure data-model="${key}">
- <div class="fold-frame"><video muted playsinline loop preload="none" poster="/media/ko/${key}.webp" data-clip="/media/ko/${key}.mp4" aria-label="${name} · ${t('내팝퀴즈 앱 화면','Naepopquiz in action')}"></video></div>
- <figcaption>${name}</figcaption></figure>`}).join('')}</div>`],
+ ${devices.map(({model,name,films})=>`<figure data-model="${model}">
+ <button class="device-turn" type="button" aria-label="${name} · ${t('펼친 화면 보기','Show unfolded screen')}" data-open="${name} · ${t('펼친 화면 보기','Show unfolded screen')}" data-close="${name} · ${t('접은 화면 보기','Show cover screen')}">
+ <span class="device-axis" aria-hidden="true">${films.map(key=>`<span class="fold-frame"><video muted playsinline preload="none" poster="/media/ko/${key}.webp" data-clip="/media/ko/${key}.mp4"></video></span>`).join('')}</span>
+ </button>
+ <figcaption>${name} <span aria-hidden="true">↻</span></figcaption></figure>`).join('')}</div>`],
  ['watch',t('스마트워치','Smartwatches'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
  t('Apple Watch에서는 현재 문장을 보며 iPhone의 재생을 조절하세요. Galaxy Watch에서는 Wear OS 미디어 컨트롤로 연결된 휴대폰의 재생을 멈추거나 이어 들을 수 있어요.','See the current line on Apple Watch and control your iPhone. On Galaxy Watch, use Wear OS media controls to pause or resume playback on your phone.'),
  `<div class="watch-pair">${['Apple Watch','Galaxy Watch'].map((name,i)=>`<div>${remote(i?'round':'square',name)}</div>`).join('')}</div><small>${t('휴대폰 재생 제어 예시','Phone playback control illustration')}</small>`],

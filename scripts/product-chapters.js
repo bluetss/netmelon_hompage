@@ -16,12 +16,31 @@
     feedback.textContent=i?feedback.dataset.no:feedback.dataset.yes;
   }));
   let visible=false;
+  for(const button of preview.querySelectorAll('.device-turn')){
+    const faces=[...button.querySelectorAll('video')];
+    function turn(){
+      const open=button.classList.toggle('unfolded');
+      button.setAttribute('aria-label',open?button.dataset.close:button.dataset.open);
+      const incoming=faces[Number(open)];
+      if(incoming.readyState)incoming.currentTime=0;
+      playback();
+    }
+    button.addEventListener('click',turn);
+    faces.forEach((clip,index)=>{
+      clip.addEventListener('ended',()=>{
+        if(visible && !document.hidden && !reduced.matches &&
+           index===Number(button.classList.contains('unfolded')))turn();
+      });
+    });
+  }
   function playback(){
     const bounds=preview.getBoundingClientRect();
     for(const clip of clips){
-      const rect=clip.getBoundingClientRect();
+      const button=clip.closest('button');
+      const rect=button.getBoundingClientRect();
+      const active=clip===button.querySelectorAll('video')[Number(button.classList.contains('unfolded'))];
       const shown=Math.min(rect.right,bounds.right)-Math.max(rect.left,bounds.left)>rect.width/2;
-      if(!visible || !shown || document.hidden || reduced.matches){clip.pause();continue}
+      if(!active || !visible || !shown || document.hidden || reduced.matches){clip.pause();continue}
       if(!clip.hasAttribute('src'))clip.src=clip.dataset.clip;
       if(clip.paused)clip.play().catch(()=>{ /* Keep the captured poster. */ });
     }

@@ -46,20 +46,29 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  padding:12px 6px var(--company-space-md);overflow-x:auto;overscroll-behavior-x:contain;
  scroll-snap-type:x mandatory;scrollbar-width:thin
 }
-.fold-preview figure {width:min-content;margin:0;flex:none;scroll-snap-align:center;text-align:center}
+.fold-preview figure {width:min(45%,610px);margin:0;flex:none;scroll-snap-align:center;text-align:center;container-type:inline-size}
+.chapter-scene .device-turn,.chapter-scene .device-turn:hover {
+ display:block;width:100%;height:min(46svh,420px,68cqw);padding:0;border:0;
+ background:transparent;color:inherit;perspective:1200px;overflow:visible
+}
+.device-axis {display:grid;place-items:center;height:100%;grid-template:100% / 100%;
+ transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,0,.28,1)}
+.device-turn.unfolded .device-axis,.fold-frame:last-child {transform:rotateY(180deg)}
 .fold-frame {
- height:min(46svh,420px,33vw);background:#111;border:4px solid #202327;
- border-radius:7% / 9%;overflow:hidden
+ grid-area:1 / 1;height:100%;background:#111;border:4px solid #202327;
+ border-radius:7% / 9%;overflow:hidden;backface-visibility:hidden
 }
 .fold-frame video {aspect-ratio:2448/1848;display:block;height:100%;width:auto}
-[data-model="duo"] .fold-frame video {aspect-ratio:1398/2034}
+.fold-frame:first-child video {aspect-ratio:1248/1972}
+[data-model="duo"] .fold-frame:first-child video {aspect-ratio:1398/2034}
+[data-model="duo"] .fold-frame:last-child video {aspect-ratio:2853/2007}
+@media(prefers-reduced-motion:reduce){.device-axis{transition:none}}
 .fold-preview figcaption {text-wrap:balance;line-height:1.35;margin-top:var(--company-space-md);font-size:var(--npq-type-title-medium-font-size);font-weight:600}
 .quiz-options {display:flex;gap:var(--company-space-xs);justify-content:center;flex-wrap:wrap}
 @media(max-width:700px){
  #product-devices .chapter-copy {justify-items:start;text-align:start}
- .fold-frame {height:min(39svh,54vw)}
- .fold-preview figure {min-width:84%;display:grid;justify-items:center}
- .fold-preview [data-model="duo"] .fold-frame {height:min(36svh,78vw)}
+ .fold-preview figure {width:88%}
+ .chapter-scene .device-turn,.chapter-scene .device-turn:hover {height:min(39svh,68cqw)}
  .fold-preview {scrollbar-width:none}
  .fold-preview figcaption {font-size:var(--npq-type-body-medium-font-size)}
  .fold-preview {justify-content:start;gap:var(--company-space-md);scroll-padding-inline:6px}
