@@ -142,16 +142,23 @@ main[data-product-study] .product-card-copy {display:grid;justify-items:start;ga
 
 /* Keep both actions on the existing 46px row, outside the text grid. */
 [data-company-page] main[data-product-study="a"] [data-install-dock].product-entry-buttons {
- flex-wrap:nowrap;gap:var(--company-space-xs);min-width:0;height:46px;box-sizing:border-box
+ position:relative;flex-wrap:nowrap;gap:var(--company-space-xs);min-width:0;height:46px;box-sizing:border-box
 }
-[data-install-dock] .language-open:not([hidden]) {
- display:inline-flex;align-items:center;justify-content:center;gap:6px;
+[data-company-page] main[data-product-study="a"] .demo-column [data-install-dock][data-agent-actions] {
+ justify-content:center;width:min(100%,calc(328px + var(--company-space-xs)));justify-self:start
+}
+@media(max-width:700px){
+ [data-company-page] main[data-product-study="a"] .demo-column [data-install-dock][data-agent-actions] {justify-self:center}
+}
+[data-install-dock] .language-open:not([hidden]) {display:inline-flex}
+[data-install-dock] .language-open {
+ align-items:center;justify-content:center;gap:6px;
  width:164px;height:46px;min-height:46px;padding:0 8px;border-radius:999px;box-sizing:border-box;
  color:var(--npq-color-on-surface);background:var(--company-card-base);
  border:1px solid color-mix(in srgb,currentColor 26%,transparent);
  font:inherit;font-size:var(--npq-type-body-medium-font-size);font-weight:600;white-space:nowrap;cursor:pointer
 }
-[data-company-page] [data-install-dock]:has(.language-open:not([hidden])) :is(a.product-install-action[data-company-action],.language-open) {
+[data-company-page] [data-install-dock]:is([data-agent-actions],:has(.language-open:not([hidden]))) :is(a.product-install-action[data-company-action],.language-open) {
  width:min(164px,calc(50% - 4px));min-width:0;font-size:var(--npq-type-body-medium-font-size)
 }
 [data-install-dock] .language-open:not([hidden]):hover {background:color-mix(in srgb,currentColor 8%,transparent)}
@@ -240,4 +247,17 @@ html:has(#language-options[open]) {overflow:hidden}
  .flag-wave {mask-image:linear-gradient(transparent 34%,#000 44%,#000 82%,transparent 91%)}
  .flag-wave img {width:min(9vw,6dvh)}
  .flag-wave img.target {width:min(12vw,8dvh)}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+ [data-install-dock] .language-open {
+   transition:opacity 140ms ease-out,display 140ms allow-discrete;
+ }
+ [data-install-dock] .language-open[hidden] {opacity:0;pointer-events:none;position:absolute;right:0}
+ [data-install-dock] .language-open:not([hidden]) {
+   transition:opacity 280ms ease-out 120ms,display 400ms allow-discrete;
+ }
+ @starting-style {
+   [data-install-dock] .language-open:not([hidden]) {opacity:0}
+ }
 }

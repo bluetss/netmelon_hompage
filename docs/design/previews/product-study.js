@@ -163,11 +163,29 @@
       next.load();
     });
   }
+  let dockMotion;
+  function positionActions(supports, agent) {
+    const dock = languages.closest('[data-install-dock]');
+    const install = dock?.querySelector('.product-install-action');
+    const before = install?.getBoundingClientRect().left;
+    dockMotion?.cancel();
+    if (!supports && document.activeElement === languages) install?.focus({preventScroll:true});
+    languages.hidden = !supports;
+    languages.inert = !supports;
+    dock?.toggleAttribute('data-agent-actions',agent);
+    if (!install || motion.matches || !install.animate) return;
+    const dx = before - install.getBoundingClientRect().left;
+    if (Math.abs(dx)<1) return;
+    // Individual translate leaves the header transfer's transform untouched.
+    dockMotion = install.animate([{translate:dx+'px 0'},{translate:'0px 0'}],
+      {duration:460,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+  motion.addEventListener('change',()=>dockMotion?.cancel());
   function select(active) {
     if (active === index) return;
     index = active;
     const supports = cards[active]===languageCard;
-    languages.hidden = !supports;
+    positionActions(supports,cards[active].id==="naepopquiz-agent");
     wave.hidden = !supports;
     if (supports) {
       for (const img of wave.querySelectorAll('[data-src]')) {

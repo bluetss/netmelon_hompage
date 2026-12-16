@@ -54,9 +54,47 @@ try{
     });
     if(sizes.length!==5||new Set(sizes).size!==1)throw Error('Inconsistent mobile demos '+sizes.join(' / '));
    }
-   q('#naepopquiz-languages').scrollIntoView({behavior:'instant'});
-   dispatchEvent(new Event('scroll'));
-   await new Promise(r=>setTimeout(r,550));
+   const moveTo=id=>{
+     q('#naepopquiz-'+id).scrollIntoView({behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+   };
+   // Background tabs can suspend the animation clock. Sample the actual effects.
+   const effects=()=>q('[data-install-dock]').getAnimations({subtree:true});
+   const settle=()=>effects().forEach(effect=>effect.finish());
+   moveTo('agent');
+   settle();
+   const install=q('[data-install-dock] .product-install-action');
+   const x=()=>install.getBoundingClientRect().left;
+   const start=x();
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const sample=()=>{
+     const slide=install.getAnimations().find(a=>a.effect.getKeyframes().some(k=>k.translate));
+     if(reduced){if(slide)throw Error('Unexpected reduced motion');return}
+     if(!slide)throw Error('Missing install slide');
+     slide.pause();slide.currentTime=0;
+     const first=x();
+     slide.currentTime=180;
+     const mid=x();
+     slide.finish();
+     const last=x();
+     if(!(mid>Math.min(first,last)&&mid<Math.max(first,last)))throw Error('Invalid midpoint '+[first,mid,last]);
+     return first;
+   };
+   moveTo('languages');
+   const entry=sample();
+   if(!reduced && Math.abs(entry-start)>2)throw Error('Install jumped on entry');
+   settle();
+   const end=x();
+   if(getComputedStyle(q('.language-open')).opacity!=='1')throw Error('Language button did not appear');
+   if(end>=start-10 || install.getBoundingClientRect().right>q('.language-open').getBoundingClientRect().left)throw Error('Install did not move left '+[start,end]);
+   moveTo('agent');
+   const back=sample();
+   if(!reduced && Math.abs(back-end)>2)throw Error('Install jumped on return');
+   settle();
+   if(Math.abs(x()-start)>1||!q('.language-open').hidden)throw Error('Install did not return');
+   moveTo('languages');
+   settle();
+   if(q('[data-install-dock] .product-install-action')!==install)throw Error('Install was replaced');
    const v=q('video.selected'),heading=q('#languages-heading');
    const b=q('[data-install-dock] .language-open'),d=q('#language-options');
    if(!b||!b.offsetWidth||!d||q('.demo-text .language-summary'))throw Error('language controls');
