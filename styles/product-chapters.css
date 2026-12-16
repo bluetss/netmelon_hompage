@@ -36,25 +36,25 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  padding:0 var(--company-space-sm)}
 .chapter-scene button:is(:hover,[aria-pressed="true"]) {background:var(--npq-color-on-surface);color:var(--npq-color-surface)}
 [data-company-page] main[data-product-chapters] #product-devices {
- grid-template-columns:minmax(0,1fr);gap:var(--company-space-lg)
+ grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(245px,1fr);gap:var(--company-space-sm);padding-block:var(--company-space-md)
 }
 #product-devices .chapter-copy {justify-items:center;text-align:center}
 #product-devices .chapter-copy p:last-child {max-width:64ch;text-wrap:balance}
-#product-devices .chapter-scene {display:block;max-width:none;width:100%}
+#product-devices .chapter-scene {display:flex;flex-direction:column;align-self:stretch;min-height:0;max-width:none;width:100%;gap:0}
 .fold-preview {
- width:100%;min-width:0;display:flex;align-items:center;justify-content:center;gap:var(--company-space-xl);
- padding:12px 6px var(--company-space-md);overflow-x:auto;overscroll-behavior-x:contain;
+ width:100%;min-width:0;flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:var(--company-space-md);
+ padding:12px 0;overflow-x:auto;overscroll-behavior-x:contain;
  scroll-snap-type:x mandatory;scrollbar-width:thin
 }
-.fold-preview figure {width:min(45%,610px);margin:0;flex:none;scroll-snap-align:center;text-align:center;container-type:inline-size}
+.fold-preview figure {width:calc((100% - var(--company-space-md))/2);display:flex;flex-direction:column;margin:0;flex:none;overflow:clip;scroll-snap-align:center;text-align:center;container-type:inline-size}
 .chapter-scene .device-turn,.chapter-scene .device-turn:hover {
- display:block;width:100%;height:min(46svh,420px,68cqw);padding:0;border:0;
+ display:block;width:100%;flex:1;container-type:size;position:relative;padding:0;border:0;
  background:transparent;color:inherit;perspective:1200px;overflow:visible
 }
 .fold-preview .device-turn {perspective:1800px;border-radius:0;--hinge:1.25s cubic-bezier(.42,0,.25,1)}
 .device-axis {
- display:block;position:relative;height:100%;aspect-ratio:2448/1848;margin:auto;
- transform-style:preserve-3d;transform:translateX(-25%);transition:transform var(--hinge)
+ display:block;position:absolute;inset:50% auto auto 50%;height:min(100cqh,128cqw);aspect-ratio:2448/1848;
+ transform-style:preserve-3d;transform:translate(-75%,-50%);transition:transform var(--hinge),height var(--hinge)
 }
 [data-model="duo"] .device-axis {aspect-ratio:2853/2007}
 .hinged-panel,.fold-frame,.inside-left {position:absolute;inset:0}
@@ -62,7 +62,10 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  right:50%;transform-origin:right center;transform-style:preserve-3d;
  transform:rotateY(180deg);transition:transform var(--hinge)
 }
-.unfolded .device-axis {transform:translateX(0)}
+.unfolded .device-axis {height:min(100cqh,66cqw);transform:translate(-50%,-50%)}
+[data-model="fold"] .unfolded .device-axis {height:min(100cqh,71cqw)}
+[data-model="duo"] .cover {border-radius:1% 16% 16% 1% / 1% 11% 11% 1%;border-color:#0b1019;box-shadow:0 0 0 1px #8c9eb6,0 2px 0 2px #263242}
+[data-model="duo"] .cover video {border-radius:inherit}
 .unfolded .hinged-panel {transform:rotateY(0)}
 .fold-frame,.inside-left {
  overflow:hidden;backface-visibility:hidden;background:#111;
@@ -83,16 +86,27 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 .device-turn:not(.moving,.flat) .inside {visibility:hidden}
 .device-turn.flat .inside {clip-path:none;transform:none}
 .device-turn.flat .hinged-panel {visibility:hidden}
+@media(min-width:701px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){
+ [data-model="fold"] .auto-open :is(.device-axis,.hinged-panel){transition-delay:.32s}
+}
 @media(prefers-reduced-motion:reduce){.fold-preview .device-turn {--hinge:0s}}
 .fold-preview figcaption {text-wrap:balance;line-height:1.35;margin-top:var(--company-space-md);font-size:var(--npq-type-title-medium-font-size);font-weight:600}
 .quiz-options {display:flex;gap:var(--company-space-xs);justify-content:center;flex-wrap:wrap}
-@media(max-width:700px){
+.device-pages {display:none}
+@media(max-width:700px),(orientation:portrait) {
  #product-devices .chapter-copy {justify-items:start;text-align:start}
- .fold-preview figure {width:88%}
- .chapter-scene .device-turn,.chapter-scene .device-turn:hover {height:min(39svh,68cqw)}
- .fold-preview {scrollbar-width:none}
- .fold-preview figcaption {font-size:var(--npq-type-body-medium-font-size)}
- .fold-preview {justify-content:start;gap:var(--company-space-md);scroll-padding-inline:6px}
+ .fold-preview figure {width:100%}
+ .fold-preview {scrollbar-width:none;justify-content:start;gap:0}
+ .fold-preview figcaption {display:none}
+ .device-pages {display:flex;justify-content:center;gap:var(--company-space-md)}
+ .chapter-scene .device-pages button {
+  border:none;border-radius:0;background:none;color:var(--company-muted);
+  font-size:var(--npq-type-body-medium-font-size);position:relative
+ }
+ .device-pages button[aria-pressed="true"] {color:var(--npq-color-on-surface)}
+ .device-pages button::after {content:"";position:absolute;inset:auto 10% 0;height:3px;
+  background:currentColor;opacity:.2;border-radius:4px}
+ .device-pages button[aria-pressed="true"]::after {background:var(--npq-color-primary);opacity:1}
 }
 .chapter-path {padding:0;margin:0;width:100%;list-style:none;counter-reset:path}
 .chapter-path li {display:grid;align-items:center;grid-template-columns:auto 1fr;gap:4px 1em;
@@ -123,7 +137,7 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 }
 @media(max-width:800px) {
  [data-company-page] main[data-product-chapters] .product-chapter {
-  grid-template-columns:minmax(0,1fr);gap:var(--company-space-lg);padding-block:var(--company-space-md)
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(245px,1fr);gap:var(--company-space-sm);padding-block:var(--company-space-md);padding-block:var(--company-space-md)
  }
  .chapter-path li {padding:var(--company-space-sm) 0}
  .chapter-scene {max-width:480px;width:100%;justify-self:center}

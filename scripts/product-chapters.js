@@ -3,6 +3,12 @@
   if (!preview) return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clips=preview.querySelectorAll('video');
+  const pages=[...document.querySelectorAll('.device-pages button')];
+  const models=[...preview.querySelectorAll('figure')];
+  pages.forEach((page,index)=>page.addEventListener('click',()=>{
+    preview.scrollTo({left:index*preview.clientWidth,behavior:'instant'});
+    playback();
+  }));
   for(const control of document.querySelectorAll('[data-remote]')){
     control.addEventListener('click',()=>{
       const playing=control.parentElement.classList.toggle('playing');
@@ -32,11 +38,12 @@
       }
       canvas.getContext('2d').drawImage(inner,0,0);
     }
-    function turn(){
+    function turn(automatic=false){
       cancelAnimationFrame(frame);
       button.classList.remove('flat');
       button.classList.add('moving');
       const open=button.classList.toggle('unfolded');
+      button.classList.toggle('auto-open',automatic && open);
       button.setAttribute('aria-label',open?button.dataset.close:button.dataset.open);
       const incoming=faces[Number(open)];
       if(incoming.readyState)incoming.currentTime=0;
@@ -58,16 +65,22 @@
         motion.finished.then(settle,settle);
       }else settle();
     }
-    button.addEventListener('click',turn);
+    button.addEventListener('click',()=>turn());
     faces.forEach((clip,index)=>{
       clip.addEventListener('ended',()=>{
         if(visible && !document.hidden && !reduced.matches &&
-           index===Number(button.classList.contains('unfolded')))turn();
+           index===Number(button.classList.contains('unfolded')))turn(true);
       });
     });
   }
   function playback(){
     const bounds=preview.getBoundingClientRect();
+    const single=preview.scrollWidth>preview.clientWidth+1;
+    const current=single?Math.round(preview.scrollLeft/preview.clientWidth):0;
+    pages.forEach((page,i)=>{
+      page.setAttribute('aria-pressed',String(i===current));
+      models[i].inert=single && i!==current;
+    });
     for(const clip of clips){
       const button=clip.closest('button');
       const rect=button.getBoundingClientRect();

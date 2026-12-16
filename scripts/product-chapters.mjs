@@ -29,7 +29,9 @@ export function productChapters(locale,studio){
   <span class="fold-frame inside"><video muted playsinline preload="none" poster="/media/ko/${films[1]}.webp" data-clip="/media/ko/${films[1]}.mp4"></video></span>
  </span>
  </button>
- <figcaption>${name}</figcaption></figure>`).join('')}</div>`],
+ <figcaption>${name}</figcaption></figure>`).join('')}</div>
+ <div class="device-pages" role="group" aria-label="${t('기기 선택','Choose device')}">
+ ${devices.map(({name},i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`],
  ['watch',t('스마트워치','Smartwatches'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
  t('Apple Watch에서는 현재 문장을 보며 iPhone의 재생을 조절하세요. Galaxy Watch에서는 Wear OS 미디어 컨트롤로 연결된 휴대폰의 재생을 멈추거나 이어 들을 수 있어요.','See the current line on Apple Watch and control your iPhone. On Galaxy Watch, use Wear OS media controls to pause or resume playback on your phone.'),
  `<div class="watch-pair">${['Apple Watch','Galaxy Watch'].map((name,i)=>`<div>${remote(i?'round':'square',name)}</div>`).join('')}</div><small>${t('휴대폰 재생 제어 예시','Phone playback control illustration')}</small>`],
