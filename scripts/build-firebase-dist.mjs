@@ -81,7 +81,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -236,7 +236,12 @@ for (const relativePath of htmlFiles) {
     await injectRuntimeConfig(relativePath);
   }
   if (['company.html','en/company.html'].includes(relativePath)) {
-    await writeFile(path.join(DIST, relativePath), html.replace('</body>', '<script type="module" src="/scripts/history-runtime.mjs"></script></body>'));
+    const locale=relativePath.startsWith('en/')?'en':'ko';
+    const snapshot=await readJson('data/company-source.'+locale+'.json');
+    const published=Date.parse(snapshot.publishedAt);
+    if(!Number.isFinite(published))throw Error('Missing company publication time');
+    const profile=html.replace('id="company-freedom-statement"',`id="company-freedom-statement" data-published="${published}"`);
+    await writeFile(path.join(DIST, relativePath), profile.replace('</body>', '<script type="module" src="/scripts/company-profile.mjs"></script><script type="module" src="/scripts/history-runtime.mjs"></script></body>'));
   }
   if(['research.html','en/research.html'].includes(relativePath)) {
     const researchTarget=path.join(DIST,relativePath);

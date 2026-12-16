@@ -60,6 +60,13 @@
           }
         },
         {
+          "source": "/company/public-overview",
+          "run": {
+            "serviceId": "naepopquiz-flask-server-dev",
+            "region": "us-central1"
+          }
+        },
+        {
           "source": "/web-cms/public/company-history",
           "run": {
             "serviceId": "naepopquiz-flask-server-dev",

@@ -12,7 +12,7 @@ export function artifactPath(url,root=path.resolve('dist')) {
   if(result!==root&&!result.startsWith(root+path.sep))throw Error('Fixture path escapes artifact');
   return result;
 }
-export async function installArtifactFixture(run,events,{researchResponse,historyResponse,voiceResponse}={}) {
+export async function installArtifactFixture(run,events,{researchResponse,historyResponse,voiceResponse,profileResponse}={}) {
   const root=path.resolve('dist');
   await run('Network.enable');
   await run('Network.setBlockedURLs',{urls:['https://company-dev.netmelonai.com/cdn-cgi/rum*','*www.gstatic.com/firebasejs/*','*firestore.googleapis.com/*','*.firebaseio.com/*']});
@@ -33,6 +33,14 @@ export async function installArtifactFixture(run,events,{researchResponse,histor
         seed.advancedPlayback=seed.advancedPlayback.filter(c=>!seed.androidDebugOnly.includes(c));
         const body=Buffer.from(JSON.stringify(voiceResponse ? voiceResponse(seed) : seed)).toString('base64');
         await run('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body});
+        return;
+      }
+      if(request.method==='GET' && new URL(request.url).pathname==='/company/public-overview') {
+        const locale=new URL(request.url).searchParams.get('locale');
+        if(!['ko','en'].includes(locale))throw Error('Profile fixture locale mismatch');
+        const data=profileResponse ? profileResponse(locale) : {isDefault:true};
+        const body=Buffer.from(JSON.stringify(data)).toString('base64');
+        await run('Fetch.fulfillRequest',{requestId,responseCode:data.status||200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body});
         return;
       }
       if(request.method==='GET' && new URL(request.url).pathname==='/web-cms/public/company-history') {
