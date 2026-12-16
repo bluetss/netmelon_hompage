@@ -78,7 +78,7 @@
       }
     }
     visible.forEach((card,index)=>{
-      applySurface(card,index+(stack.dataset.companyType==='product' && stack.querySelector('.demo-track')?5:0));
+      applySurface(card,index);
       const bottom=Math.min(top,innerHeight-card.offsetHeight);
       const hold=staged && card.offsetHeight>room+1 ? room : 0;
       if(hold){

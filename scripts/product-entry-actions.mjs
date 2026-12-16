@@ -31,12 +31,12 @@ function addDialog(html,en) {
   return html;
 }
 
-// Home and product move the existing content link between the header and the card.
-export function addHeaderInstall(file,html) {
-  if (!html.includes('class="site-header"') || /^(en\/)?(index|products\/naepopquiz)\.html$/.test(file)) return html;
+// The homepage moves its link. Chapter-only products use the shared fixed header.
+export function addHeaderInstall(file,html,{fixedProduct=false}={}) {
+  if (!html.includes('class="site-header"') || (!fixedProduct && /^(en\/)?(index|products\/naepopquiz)\.html$/.test(file))) return html;
   const en=file.startsWith('en/');
   const slot='<span class="install-origin"><a class="story-link product-install-action" href="/install'+(en?'?lang=en':'')+'">'+(en?'Get the app':'앱 설치')+'</a></span>';
-  const result=html.replace(/<div class="download-menu">[\s\S]*?<\/div>\s*<\/div>/,slot);
+  const result=html.replace(/<div class="download-menu">[\s\S]*?<\/div>\s*<\/div>/,fixedProduct ? slot.replace('<a class=', '<a data-company-action="primary" class=') : slot);
   if(result===html) throw Error('Missing header download menu: '+file);
   return result.includes('id="app-install-dialog"') ? result : addDialog(result,en);
 }

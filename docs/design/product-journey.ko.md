@@ -31,4 +31,4 @@
 
 ## 유지보수
 
-scripts/company-staging-design.mjs가 기존 카드 다섯 개를 한 번 구성하고 메인과 제품소개에서 공유한다. scripts/product-chapters.mjs는 제품소개 전용 설명과 일곱 개의 추가 카드를 관리한다. 같은 영상 URL과 언어 목록을 재사용한다. scripts/verify-product-journey.mjs는 관리 Chrome의 백그라운드 탭에서 두 경로를 순회하고 설치 버튼의 이동과 복귀, 영상 전환, 언어 안내, 접기·펼치기, 퀴즈 재시도 및 크리에이터 연결을 확인한다.
+scripts/company-staging-design.mjs가 기존 카드 다섯 개를 한 번 구성하고 메인에서만 표시한다. 마지막 카드에서 푸터로 이동하면 설치 버튼이 헤더로 복귀한다. scripts/product-chapters.mjs는 제품소개 전용 카드 일곱 개를 관리한다. 같은 영상 URL과 언어 목록을 재사용한다. scripts/verify-product-journey.mjs는 관리 Chrome의 백그라운드 탭에서 두 경로를 순회하고 설치 버튼의 이동과 복귀, 영상 전환, 언어 안내, 접기·펼치기, 퀴즈 재시도 및 크리에이터 연결을 확인한다.

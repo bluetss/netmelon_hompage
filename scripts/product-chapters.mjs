@@ -1,21 +1,6 @@
-const details=[
- ['들리는 속도부터, 내 목소리까지','문장이 빠르면 속도를 낮추고 반복 횟수를 정하세요. 먼저 듣고, 쉐도잉으로 전환해 같은 문장을 직접 말해 보세요.','Your pace. Your voice.','Slow a sentence down and set how often it repeats. Listen first, then switch to shadowing and say the same line aloud.'],
- ['한 문장으로 시작하는 나만의 피드','마음에 드는 표현을 발견하면 책갈피에 남기세요. 채널을 구독하고 훈련리스트에 콘텐츠를 모으면 다음에도 쉽게 이어갈 수 있어요.','Build a feed around what you say','Bookmark expressions you want to use. Subscribe to channels and collect content in training lists to revisit later.'],
- ['일정표 속 장면을 대화로','“처음 만난 동료와 커피를 주문할 때”처럼 상황을 적어 보세요. 스튜디오에서 대사를 다듬고 리허설팩으로 훈련하세요.','Rehearse a moment from your day','Describe a scene like ordering coffee with a new colleague. Edit the lines in Studio and practice with your rehearsal pack.'],
- ['다시 말할 표현을 찾는 시간','훈련 에이전트에게 다음 목표를 알려 주세요. 훈련 기록을 바탕으로 재훈련할 표현을 추천받고 다음 계획을 세워 보세요.','What should you repeat next?','Tell the training agent your goal. Use suggestions based on your training history to choose expressions to revisit and plan your next session.'],
- ['말할 언어와 뜻을 볼 언어를 따로','한국어, 영어, 일본어, 태국어 중 말할 언어를 고르세요. 콘텐츠에 포함된 뜻을 익숙한 언어로 확인하고, 지원 언어에서 음성 제공 범위를 살펴보세요.','Choose how you speak and read','Practice Korean, English, Japanese or Thai. Read meanings available for that content and check Languages for voice options.']
-];
-export function deepenTour(html,locale){
- let i=0;
- const result=html.replace(/(<div class="product-card-copy">\s*<h[12][^>]*>)[\s\S]*?(<\/h[12]>\s*<p[^>]*>)[\s\S]*?<\/p>/g,(_,h,p)=>{
-   const [title,body]=details[i++].slice(locale==='en'?2:0);
-   return h+title+p+body+'</p>';
- });
- if(i!==details.length)throw Error('Unexpected tour structure');
- return result;
-}
+import {languageList} from './company-languages.mjs';
 
-export function productChapters(locale){
+export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
  const title=t('카페에서 주문하기','Ordering at a café');
  const line='Hi, could I get a latte, please?';
@@ -47,12 +32,12 @@ export function productChapters(locale){
  `<div class="now-playing"><small>Naepopquiz</small><strong>${title}</strong>${wave}<div aria-hidden="true" class="transport"><svg width="112" height="36" viewBox="0 0 112 36" fill="currentColor"><rect x="12" y="5" width="8" height="26" rx="3"/><rect x="26" y="5" width="8" height="26" rx="3"/><path d="M72 5l20 13-20 13z"/><rect x="93" y="5" width="6" height="26" rx="3"/></svg></div></div>`],
  ['channel',t('크리에이터','Creators'),t('내가 만든 대화가 누군가의 훈련으로','Give your conversations an audience'),
  t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
- steps([[t('스튜디오','Studio'),t('상황별 대화 만들기','Write a scene')],[t('채널','Channel'),t('리허설팩 공개하기','Publish your rehearsal pack')],[t('구독자','Subscribers'),t('게시물과 댓글로 소통하기','Talk in posts and comments')]])+`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>`],
+ steps([[t('스튜디오','Studio'),t('상황별 대화 만들기','Write a scene')],[t('채널','Channel'),t('리허설팩 공개하기','Publish your rehearsal pack')],[t('구독자','Subscribers'),t('게시물과 댓글로 소통하기','Talk in posts and comments')]])+`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
   ['platforms',t('앱과 웹','App and web'),t('브라우저에서 발견하고, 앱에서 소리 내어','Explore online. Speak in the app.'),
  t('브라우저에서는 홈피드를 둘러보고 콘텐츠를 들어 보세요. 직접 목소리로 답하는 퀴즈와 오프라인 재생은 앱에서 이용할 수 있어요.','Browse the feed and listen in your browser. Switch to the app for spoken quizzes and offline playback.'),
- steps([[t('웹','Web'),t('홈피드 · 듣기 · 스튜디오','Feed · Listening · Studio')],[t('Android와 iPhone','Android and iPhone'),t('쉐도잉 · 말하기 퀴즈 · 시스템 플레이어','Shadowing · Spoken quizzes · System player')],[t('프리미엄 앱','Premium in the app'),t('지원 콘텐츠 오프라인 저장','Offline downloads for eligible content')]])]
+ steps([[t('웹','Web'),t('홈피드 · 듣기 · 스튜디오','Feed · Listening · Studio')],[t('Android와 iPhone','Android and iPhone'),t('쉐도잉 · 말하기 퀴즈 · 시스템 플레이어','Shadowing · Spoken quizzes · System player')],[t('프리미엄 앱','Premium in the app'),t('지원 콘텐츠 오프라인 저장','Offline downloads for eligible content')]])+languageList(locale).replace('class="language-open" hidden','class="language-open"')]
  ];
  return chapters.map(([id,label,title,body,scene])=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
- <div class="chapter-copy"><p>${label}</p><h2 id="chapter-${id}" data-company-component="section-title">${title}</h2><p data-company-component="body">${body}</p></div>
+ <div class="chapter-copy"><p>${label}</p><${id==='devices'?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${id==='devices'?'h1':'h2'}><p data-company-component="body">${body}</p></div>
  <div class="chapter-scene">${scene}</div></section>`).join('');
 }

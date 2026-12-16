@@ -250,11 +250,26 @@ function connectInstall(){
  const header=menu.closest('header');
  link.classList.add('home-install');
  menu.replaceWith(slot);
- function place(parent){
+ const footer=document.querySelector('.site-footer');
+ let flight;
+ function place(parent,animate=false){
   if(link.parentElement===parent)return;
+  const from=animate && !motion.matches ? link.getBoundingClientRect() : null;
+  flight?.cancel();
   const focused=document.activeElement===link;
   parent.insertBefore(link,parent.querySelector(':scope > .language-open'));
   if(focused)link.focus({preventScroll:true});
+  if(!from || !link.animate)return;
+  const to=link.getBoundingClientRect();
+  const x=from.left+from.width/2-to.left-to.width/2;
+  const y=from.top-to.top;
+  if(!to.width || Math.abs(y)>innerHeight)return;
+  flight=link.animate([
+   {transform:'translate('+x+'px,'+y+'px) scaleX('+from.width/to.width+')'},
+   {transform:'translate('+x/2+'px,'+y/2+'px) scale(.24)',color:'transparent'},
+   {transform:'none'}
+  ],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});
+
  }
  function syncInstall(){
   const top=header.getBoundingClientRect().bottom;
@@ -266,7 +281,9 @@ function connectInstall(){
    if(card.style.getPropertyValue('--departure')!==departure)card.style.setProperty('--departure',departure);
   }
   if(tour && tour.getBoundingClientRect().top<top+span*.5){
-   place(tour.querySelector('[data-install-dock]'));
+   const controls=tour.querySelector('[data-install-dock]');
+   const atFooter=footer && footer.getBoundingClientRect().top<innerHeight-Math.min(64,footer.offsetHeight/2);
+   place(atFooter?slot:controls,atFooter||link.parentElement===slot);
    return;
   }
   const arrival=(window.innerHeight-card.getBoundingClientRect().top)/span;

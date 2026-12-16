@@ -2,7 +2,8 @@ import {appendFile,copyFile,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {studyPage} from './company-art-studies.mjs';
 import {directionArtwork} from './company-direction-art.mjs';
-import {productChapters, deepenTour} from './product-chapters.mjs';
+import {addHeaderInstall} from './product-entry-actions.mjs';
+import {productChapters} from './product-chapters.mjs';
 import {screens} from './company-screen-gallery.mjs';
 
 // Publish the selected artwork only. The comparison shell stays local.
@@ -46,7 +47,7 @@ export function composeDesign(page) {
   if(page.html.includes('/__design/')) throw Error('Comparison link on '+page.route);
 }
 
-// Both routes use the same five media slots, language dialog and playback controller.
+// Transfer the generated tour to the home route before building the product chapters.
 export async function composeProductJourney(dist, pages) {
   for (const prefix of ['', 'en/']) {
     const locale=prefix?'en':'ko';
@@ -60,10 +61,14 @@ export async function composeProductJourney(dist, pages) {
     await writeFile(join(dist,home),landing.replace('<main ', '<main data-product-study="a" ')
       .replace('</main>',()=>intro+'</main>')
       .replace('</head>','<script defer src="/scripts/product-study.js"></script></head>'));
-    const chapters=productChapters(locale);
-    await writeFile(join(dist,product),source.replace(tour,()=>deepenTour(tour,locale)+chapters)
-      .replace('</head>','<script defer src="/scripts/product-chapters.js"></script></head>'));
+    const studio=tour.match(/<a [^>]*data-studio-entry[^>]*>[^<]*<\/a>/)?.[0];
+    if(!studio)throw Error('Missing Studio entry');
+    const chapters=productChapters(locale,studio);
+    const detail=source.replace(tour,()=>chapters)
+      .replace('data-product-study="a"', 'data-product-chapters')
+      .replace('/scripts/product-study.js','/scripts/product-chapters.js');
+    await writeFile(join(dist,product),addHeaderInstall(product,detail,{fixedProduct:true}));
     pages.find(p=>p.route===home).cards+=5;
-    pages.find(p=>p.route===product).cards+=(chapters.match(/data-company-card/g)||[]).length;
+    pages.find(p=>p.route===product).cards=(chapters.match(/data-company-card/g)||[]).length;
   }
 }

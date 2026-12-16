@@ -224,9 +224,6 @@
     column.className = 'demo-column';
     stage.append(column);
     column.append(text,dock);
-    const studio=text.querySelector('[data-studio-entry]');
-    const channel=main.querySelector('#product-channel .chapter-scene');
-    if(studio && channel) channel.append(studio);
     text.querySelectorAll('.product-entry-buttons').forEach(group=>group.remove());
     if(link){
       menu.replaceWith(slot);
@@ -237,9 +234,16 @@
     dock.append(languages);
   }
   function update() {
-    const offset = top() - track.getBoundingClientRect().top;
+    const headerBottom=top();
+    const offset = headerBottom - track.getBoundingClientRect().top;
+    // A jump from the home hero can select a step before intersection delivery.
+    const bounds=device.getBoundingClientRect();
+    const wasVisible=visible;
+    visible=bounds.top<innerHeight && bounds.bottom>headerBottom;
+    const previous=index;
     const step = anchors[1].offsetTop;
     if (step) select(Math.max(0,Math.min(cards.length-1,Math.round(offset/step))));
+    if(previous===index && wasVisible!==visible)playback();
   }
   cards[0].before(track);
   cards.forEach((card,i) => {
@@ -272,10 +276,7 @@
   if (variant === 'a') connectInstall();
   main.dispatchEvent(new Event('company:content-updated'));
   select(0);
-  new IntersectionObserver(([entry])=>{
-    visible = entry.isIntersecting;
-    playback();
-  }).observe(device);
+  new IntersectionObserver(update).observe(device);
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   document.addEventListener('visibilitychange',playback);

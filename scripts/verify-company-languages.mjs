@@ -38,7 +38,7 @@ try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const [prefix,width,height] of [['',390,844],['en/',1440,900],['',820,1180],['en/',320,640]]){
   await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
-  await navigate(prefix+'products/naepopquiz');
+  await navigate(prefix);
   const result=await evaluate(`(async()=>{
    const q=s=>document.querySelector(s);
    if(innerWidth<=700){
@@ -105,7 +105,7 @@ try{
    if(flagsInWave.length!==regionFiles.size||flagsInWave.some(img=>!regionFiles.delete(img.getAttribute('src'))))throw Error('flag coverage');
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
      const flights=flagsInWave.map(img=>img.getAnimations()[0]);
-     if(flights.some(f=>!f||f.playState!=='running'))throw Error('flag motion');
+     if(flights.some(f=>!f||f.playState!=='running'))throw Error('flag motion '+JSON.stringify([document.hidden,v.readyState,flights.slice(0,3).map(f=>[f?.playState,f?.animationName]),q('.demo-stage').getBoundingClientRect().top,flights.filter(f=>!f).length]));
      const rect=q('.flag-wave').getBoundingClientRect();
      const inside=()=>flagsInWave.filter(img=>{
        const box=img.getBoundingClientRect();
@@ -173,6 +173,6 @@ try{
  if(fixture)await fixture.complete();
  await run('Emulation.clearDeviceMetricsOverride');
  await run('Emulation.setFocusEmulationEnabled',{enabled:false});
- await run('Page.navigate',{url:live?base+'/products/naepopquiz#naepopquiz-languages':'about:blank'});
+ await run('Page.navigate',{url:live?base+'/#naepopquiz-languages':'about:blank'});
  ws.close();
 }

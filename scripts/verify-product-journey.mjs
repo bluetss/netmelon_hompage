@@ -59,7 +59,7 @@ try{
      check(q('#app-preview a.home-install')===install,'intro dock');
     }
     const stage=q('.demo-stage'),anchors=all('.demo-anchor');
-    check(anchors.length===5,'tour length');
+    check(anchors.length===(home?5:0),'tour length');
     for(const [i,anchor] of anchors.entries()){
      await move(anchor);
      check(stage.dataset.companyStep===String(i),'step '+i);
@@ -72,9 +72,6 @@ try{
      check(!!q('video.selected')&&q('.language-open').hidden===(i!==4),'media '+i);
      check(document.documentElement.scrollWidth<=innerWidth,'overflow '+i);
     }
-    q('.language-open').click();
-    check(q('#language-options').open,'language action');
-    q('#language-options').close();
     const chapters=all('.product-chapter');
     check(chapters.length===(home?0:7),'chapters');
     for(const chapter of chapters){
@@ -115,8 +112,25 @@ try{
       check(q('.recall em').textContent==='to go','answer');
      }
     }
-    await move(anchors[3]);
-    check(q('[data-install-dock] a')===install,'back to agent');
+    q('.language-open').click();
+    check(q('#language-options').open,'language action');
+    q('#language-options').close();
+    if(home){
+     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+     const hasFlight=()=>install.getAnimations().some(a=>a.effect.getKeyframes().some(f=>f.transform?.includes('translate')));
+     await move(q('.site-footer'));
+     check(q('.install-origin a')===install,'footer header');
+     check(hasFlight()!==reduced,'footer flight');
+     install.getAnimations().forEach(a=>a.finish());
+     await move(anchors[4]);
+     check(q('[data-install-dock] a')===install,'return from footer');
+     check(hasFlight()!==reduced,'reverse flight');
+     await move(anchors[3]);
+     check(q('[data-install-dock] a')===install,'back to agent');
+    }
+    install.click();
+    check(q('#app-install-dialog').open,'install action');
+    q('#app-install-dialog').close();
     scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'));await wait();
     check(q('.install-origin a')===install,'back to header');
     return issues;
