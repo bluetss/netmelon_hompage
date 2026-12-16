@@ -28,8 +28,18 @@ const evaluate=async expression=>{
 };
 const base='https://company-dev.netmelonai.com';
 async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),15000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
-let mode, reads=0;
-const fixture=await installArtifactFixture(run,events,{historyResponse(seed){
+let mode, reads=0, profileReads=0;
+const fixture=await installArtifactFixture(run,events,{profileResponse(locale){
+  profileReads++;
+  if(mode==="retry" && profileReads===1)return {status:503};
+  const meta={sourceVersionId:"published-"+locale,publishedAt:"2030-01-01T00:00:00Z"};
+  const identity={freedomStatement:"<b>Headline</b>",companyIntroBody:"Intro",mission:"Mission text",vision:"Vision text"};
+  const coreValues=Array.from({length:5},(_,i)=>({key:"v"+i,title:"Value "+i,body:"Description "+i,order:i}));
+  if(locale==="ko")return {...meta,identity,coreValues};
+  const fields=Object.entries(identity).map(([key,targetText])=>({fieldPath:"identity."+key,targetText,status:"published"}));
+  for(const v of coreValues)for(const key of ["title","body"])fields.push({fieldPath:"coreValues."+v.key+"."+key,targetText:v[key],status:"reviewed"});
+  return {targetLocale:"en",routes:[{routeId:"company.overview",...meta,fields}]};
+},historyResponse(seed){
   reads++;
   if(mode==="missing")return {status:404};
   if(mode==="retry" && reads===1)return {};
@@ -39,10 +49,33 @@ const fixture=await installArtifactFixture(run,events,{historyResponse(seed){
 try {
   await run("Emulation.setFocusEmulationEnabled",{enabled:true});
   for(const width of [320,768,1024,1440])for(const route of ["company","en/company"]){
-    reads=0;
+    reads=0;profileReads=0;
     mode=width===320?"retry":width===768?"long":width===1024?"missing":"seed";
     await run("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
     await navigate(route);
+    const profile=await evaluate(`new Promise((resolve,reject)=>{
+      const main=document.querySelector("main"),heading=main.querySelector("#company-freedom-statement");
+      const timer=setTimeout(()=>reject(Error("No company profile response")),8000);
+      const inspect=()=>{
+        const retry=main.querySelector(".company-profile-status button");
+        if(retry){
+          if(!heading.textContent||main.dataset.profileVersion)reject(Error("Lost static content"));
+          retry.click();return;
+        }
+        if(!main.dataset.profileVersion)return;
+        observer.disconnect();clearTimeout(timer);
+        resolve(heading.textContent==="<b>Headline</b>"&&!heading.querySelector("b")
+          &&main.querySelector(".overview-copy").textContent==="Intro"
+          &&main.querySelector("#company-detail-mission").textContent==="Mission text"
+          &&main.querySelector("#company-detail-vision").textContent==="Vision text"
+          &&main.querySelector(".company-core-value-card h3").textContent==="Value 0"
+          &&main.dataset.profileVersion==="published-"+document.documentElement.lang.slice(0,2));
+      };
+      const observer=new MutationObserver(inspect);
+      observer.observe(main,{childList:true,subtree:true});
+      inspect();
+    })`);
+    if(!profile||profileReads!==(mode==="retry"?2:1))throw Error("Profile mismatch "+profileReads);
     const result=await evaluate(`new Promise((resolve,reject)=>{
       const list=document.querySelector(".company-history-list");
       const timer=setTimeout(()=>reject(Error("No history response "+list.outerHTML.slice(0,200)+" "+list.closest("#history").getBoundingClientRect().top+" "+scrollY)),8000);

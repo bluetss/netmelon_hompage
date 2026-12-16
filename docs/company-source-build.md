@@ -24,6 +24,16 @@
 
 목표: 회사 홈페이지의 SEO 핵심 문구를 runtime fetch에 의존하지 않고, Studio 공개본을 빌드 시점에 HTML에 주입합니다.
 
+## 회사소개 게시 후 반영
+
+한국어와 영어 회사소개는 SEO용 HTML을 먼저 표시한다. 페이지가 처음 보일 때만
+`/company/public-overview?locale=ko|en`을 한 번 읽는다. 공개본만 사용하며 관리자 인증이나
+초안 조회는 하지 않는다. 한국어는 identity와 coreValues, 영어는 company.overview의
+발행된 번역 묶음에서 소개 문구·본문·미션·비전·핵심 가치를 함께 적용한다.
+기본값 또는 정적 본문과 같거나 오래된 게시 시각은 건너뛴다. 실패 시 본문은 유지하며
+방문자가 다시 불러오기를 선택할 수 있다. 연혁은 별도 게시 경로를 유지한다.
+홈과 검색용 정적 HTML, 구조화 데이터는 기존 빌드 주기를 따른다.
+
 ## 파일 구조
 
 ```text
@@ -191,7 +201,7 @@ CI/CD에서는 배포 전 단계에 아래를 추가하세요.
 - Company Source fetch가 실패하거나 필수 필드가 비어 있으면 빌드가 실패합니다. 잘못된 문구를 배포하지 않기 위해서입니다.
 - Company Announcement fetch가 실패하거나 public snapshot 계약을 위반하면 빌드가 실패합니다. Studio CMS에는 Published로 보이는데 홈페이지에 표시되지 않으면 public snapshot API와 `data/company-announcements.ko.json`을 먼저 확인합니다.
 - production 배포용 Company Source는 published provenance가 있어야 합니다. `sourceVersionId`, `version`, `publishedAt`, `publishedBy`가 비어 있으면 배포하지 않습니다.
-- `company.html`, `problems.html`은 SEO 핵심 문구를 runtime fetch로 교체하지 않습니다.
+- `company.html`, `problems.html`은 초기 HTML에 SEO 핵심 문구를 포함합니다. 회사소개 본문은 최신 게시본 확인 후 갱신합니다.
 - production HTML에는 dev/staging API URL을 하드코딩하지 않습니다.
 - 페이지 로딩 중 runtime spinner나 skeleton을 보여주지 않습니다. 사용자는 이미 주입된 완성 HTML을 봅니다.
 

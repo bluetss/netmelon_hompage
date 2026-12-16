@@ -578,3 +578,12 @@
     border-top: 1px solid var(--company-reading-rule);
   }
 }
+
+.company-profile-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--company-space-xs);
+  margin-top: var(--company-space-sm);
+  font-size: var(--npq-type-body-medium-font-size);
+}
