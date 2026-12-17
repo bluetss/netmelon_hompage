@@ -215,6 +215,20 @@ try{
        check(!model.inert && models[1-i].inert && page.getAttribute('aria-pressed')==='true','watch selection');
        check(Math.abs(body.x+body.width/2-area.x-area.width/2)<2,'watch centered');
        check(body.top-body.height*.2>=area.top && body.bottom+body.height*.2<=area.bottom && page.getBoundingClientRect().bottom<=innerHeight,'watch clearance');
+       const film=models[0].querySelector('video');
+       if(i===0){
+        check(film.muted && film.loop && !face,'real watch video');
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches)check(!film.hasAttribute('src'),'watch poster');
+        else {
+         if(film.readyState<2)await new Promise(resolve=>{
+          const t=setTimeout(resolve,5000);
+          film.addEventListener('loadeddata',()=>{clearTimeout(t);resolve()},{once:true});
+         });
+         check(!film.paused && film.videoWidth===416 && film.videoHeight===496,'watch playback');
+        }
+        continue;
+       }
+       check(film.paused,'hidden watch paused');
        const play=face.querySelector('[data-watch-play]');
        const controls=face.querySelector('.watch-transport').getBoundingClientRect();
        check(controls.left>=body.left && controls.right<=body.right && controls.top>=body.top && controls.bottom<=body.bottom,'watch controls fit');
@@ -222,13 +236,7 @@ try{
        play.click();
        check(face.classList.contains('playing')!==initial,'watch playback toggle');
        play.click();
-       const next=face.querySelector('[data-watch-next]');
-       check(Boolean(next)===(i===0),'watch platform controls');
-       if(next){
-        const line=face.querySelector('.watch-line').textContent;
-        next.click();
-        check(face.querySelector('.watch-line').textContent!==line,'next lesson');
-       }
+
       }
      }
      for(const button of chapter.querySelectorAll('[data-remote]')){

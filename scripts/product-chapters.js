@@ -90,14 +90,6 @@
     }
     setPlaying(!reduced.matches);
     play.addEventListener('click',()=>setPlaying(!face.classList.contains('playing')));
-    const title=face.querySelector('strong');
-    const line=face.querySelector('.watch-line');
-    let nextLine='Could I get a latte, please?';
-    face.querySelector('[data-watch-next]')?.addEventListener('click',()=>{
-      [title.textContent,title.dataset.nextTitle]=[title.dataset.nextTitle,title.textContent];
-      [line.textContent,nextLine]=[nextLine,line.textContent];
-      setPlaying(true);
-    });
   }
   for(const control of document.querySelectorAll('[data-remote]')){
     control.addEventListener('click',()=>{
@@ -176,13 +168,27 @@
     }
   }
   setupGallery(preview,playback);
-  setupGallery(document.querySelector('.watch-preview'),()=>{});
+  const watch=document.querySelector('.watch-preview');
+  function syncWatch(){
+    for(const video of watch.querySelectorAll('.watch-film')){
+      if(!watch.closest('.show-watch') || video.closest('figure').inert || document.hidden || reduced.matches){
+        video.pause();
+      }else{
+        if(!video.hasAttribute('src'))video.src=video.dataset.clip;
+        if(video.paused)video.play().catch(()=>{ /* Leave the real poster visible. */ });
+      }
+    }
+  }
+  setupGallery(watch,syncWatch);
+  document.addEventListener('visibilitychange',syncWatch);
+  reduced.addEventListener('change',syncWatch);
   // A pinned chapter can remain in the viewport behind its successor.
   const next=document.querySelector('#product-watch');
   function syncClip(){
     const rect=preview.getBoundingClientRect();
     const watchTop=next.getBoundingClientRect().top;
     next.classList.toggle('show-watch',watchTop<innerHeight*.6 && document.querySelector('#product-car').getBoundingClientRect().top>innerHeight*.4);
+    syncWatch();
     const active=rect.top<innerHeight && rect.bottom>0 && watchTop>rect.top;
     if(active!==visible){visible=active;playback()}
   }

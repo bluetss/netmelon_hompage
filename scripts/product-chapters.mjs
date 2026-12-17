@@ -4,7 +4,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films);
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple');
 
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -21,15 +21,14 @@ export function productChapters(locale,studio){
  const watch=(name,i)=>`<figure data-watch="${i?'galaxy':'apple'}" aria-label="${name}">
  <div class="watch-stage">
   <div class="watch-body">
-   <div class="watch-face">
+   ${!i?`<video muted playsinline preload="none" loop class="watch-film" poster="/media/ko/watch-apple.webp" data-clip="/media/ko/watch-apple.mp4" aria-label="${t('Apple Watch에서 훈련 문장과 재생 상태 확인','Training cues and playback on Apple Watch')}"></video>`:`   <div class="watch-face">
     <img src="/images/shared-icons/app-favicon.80fa4bff6cc8b32c.svg" alt="${t('내팝퀴즈','Naepopquiz')}" draggable="false">
-    <strong data-next-title="${title}">${t('점심 약속','Lunch plans')}</strong>
+    <strong>${t('점심 약속','Lunch plans')}</strong>
     <div class="watch-transport">
      <button type="button" data-watch-play data-pause="${t('예시 일시 정지','Pause demo')}" data-play="${t('예시 재생','Play demo')}" aria-label="${t('예시 일시 정지','Pause demo')}"><span></span></button>
-     ${i?'':`<button type="button" data-watch-next aria-label="${t('다음 콘텐츠 예시','Next demo lesson')}"><span></span></button>`}
     </div>
-    ${i?wave:'<span class="watch-line" lang="en">How about the café downstairs?</span>'}
-   </div>
+    ${wave}
+   </div>`}
   </div>
  </div>
  </figure>`;
