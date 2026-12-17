@@ -36,7 +36,7 @@ const fixture=live?null:await installArtifactFixture(run,events,{voiceResponse:s
 })});
 try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
- for(const [prefix,width,height] of [['',390,844],['en/',1440,900],['',820,1180],['en/',320,640]]){
+ for(const [prefix,width,height] of [['',390,844],['',1440,900],['en/',1440,900],['',820,1180],['en/',320,640]]){
   await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
   await navigate(prefix);
   const result=await evaluate(`(async()=>{
@@ -61,6 +61,15 @@ try{
    // Background tabs can suspend the animation clock. Sample the actual effects.
    const effects=()=>q('[data-install-dock]').getAnimations({subtree:true});
    const settle=()=>effects().forEach(effect=>effect.finish());
+   const desktop=innerWidth>700;
+   const positions=[];
+   if(desktop)for(const anchor of [...document.querySelectorAll('.demo-anchor')].slice(0,4)){
+     anchor.scrollIntoView({behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+     settle();
+     positions.push(q('[data-install-dock] .product-install-action').getBoundingClientRect().left);
+   }
+   if(desktop && Math.max(...positions)-Math.min(...positions)>1)throw Error('Desktop action misaligned '+positions);
    moveTo('agent');
    settle();
    const install=q('[data-install-dock] .product-install-action');
@@ -69,7 +78,7 @@ try{
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const sample=()=>{
      const slide=install.getAnimations().find(a=>a.effect.getKeyframes().some(k=>k.translate));
-     if(reduced){if(slide)throw Error('Unexpected reduced motion');return}
+     if(reduced||desktop){if(slide)throw Error('Unexpected install slide');return x()}
      if(!slide)throw Error('Missing install slide');
      slide.pause();slide.currentTime=0;
      const first=x();
@@ -86,7 +95,7 @@ try{
    settle();
    const end=x();
    if(getComputedStyle(q('.language-open')).opacity!=='1')throw Error('Language button did not appear');
-   if(end>=start-10 || install.getBoundingClientRect().right>q('.language-open').getBoundingClientRect().left)throw Error('Install did not move left '+[start,end]);
+   if((desktop?Math.abs(end-start)>1:end>=start-10) || install.getBoundingClientRect().right>q('.language-open').getBoundingClientRect().left)throw Error('Wrong install position '+[start,end]);
    moveTo('agent');
    const back=sample();
    if(!reduced && Math.abs(back-end)>2)throw Error('Install jumped on return');

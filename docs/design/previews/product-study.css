@@ -144,11 +144,11 @@ main[data-product-study] .product-card-copy {display:grid;justify-items:start;ga
 [data-company-page] main[data-product-study="a"] [data-install-dock].product-entry-buttons {
  position:relative;flex-wrap:nowrap;gap:var(--company-space-xs);min-width:0;height:46px;box-sizing:border-box
 }
-[data-company-page] main[data-product-study="a"] .demo-column [data-install-dock][data-agent-actions] {
- justify-content:center;width:min(100%,calc(328px + var(--company-space-xs)));justify-self:start
-}
+/* Only the centered mobile row shifts when the language action appears. */
 @media(max-width:700px){
- [data-company-page] main[data-product-study="a"] .demo-column [data-install-dock][data-agent-actions] {justify-self:center}
+ [data-company-page] main[data-product-study="a"] .demo-column [data-install-dock][data-agent-actions] {
+  justify-content:center;width:min(100%,calc(328px + var(--company-space-xs)));justify-self:center
+ }
 }
 [data-install-dock] .language-open:not([hidden]) {display:inline-flex}
 [data-install-dock] .language-open {
