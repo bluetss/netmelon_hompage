@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {technologies} from './company-technologies.mjs';
 import {addHeaderInstall} from './product-entry-actions.mjs';
-import {prepareDesign,composeDesign} from './company-staging-design.mjs';
+import {prepareDesign,composeDesign,composeProductJourney} from './company-staging-design.mjs';
 import { optimizeSiteAssets } from './optimize-site-assets.mjs';
 import { composeCompanyPage, composeUtilityShell, composeNotFound, annotateDocumentContent, elements, serializeLayoutSeed } from './company-layout.mjs';
 import {loadCompanyContracts} from './company-contracts.mjs';
@@ -24,6 +24,7 @@ const comparison = process.argv.includes('--local-comparison');
 const environment = String(process.env.COMPANY_SITE_ENV || "staging").trim();
 const rawApiBase = String(process.env.COMPANY_PUBLIC_INTAKE_API_BASE || "").trim();
 const apiBase = rawApiBase.replace(/\/+$/, "");
+const stagingProposals = environment === "staging" && !comparison && !apiBase;
 const appLandingOverride = String(process.env.COMPANY_APP_LANDING_ORIGIN || "").trim().replace(/\/+$/, "");
 const sourceCommitOverride = String(process.env.COMPANY_SOURCE_COMMIT || "").trim().toLowerCase();
 const WEB_ORIGINS_BY_ENVIRONMENT = Object.freeze({
@@ -81,7 +82,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -200,7 +201,8 @@ await copyFile(path.join("data", "careers.ko.json"));
 
 await writeFile(
   path.join(DIST, "scripts", "runtime-config.js"),
-  `window.__NPQ_PUBLIC_INTAKE_API_BASE__ = ${JSON.stringify(apiBase)};\n`,
+  `window.__NPQ_PUBLIC_INTAKE_API_BASE__ = ${JSON.stringify(apiBase)};\n` +
+  (stagingProposals ? 'if (location.hostname === "company-dev.netmelonai.com") window.__NPQ_PROBLEM_INTAKE_API_BASE__ = "https://npq-public-intake-dwg6e75nqq-uc.a.run.app";\n' : ''),
   "utf8",
 );
 
@@ -241,7 +243,7 @@ for (const relativePath of htmlFiles) {
     const published=Date.parse(snapshot.publishedAt);
     if(!Number.isFinite(published))throw Error('Missing company publication time');
     const profile=html.replace('id="company-freedom-statement"',`id="company-freedom-statement" data-published="${published}"`);
-    await writeFile(path.join(DIST, relativePath), profile.replace('</body>', '<script type="module" src="/scripts/company-profile.mjs"></script><script type="module" src="/scripts/history-runtime.mjs"></script></body>'));
+    await writeFile(path.join(DIST, relativePath), profile.replace('</body>', '<script type="module" src="/scripts/company-story.mjs"></script><script type="module" src="/scripts/company-profile.mjs"></script><script type="module" src="/scripts/history-runtime.mjs"></script></body>'));
   }
   if(['research.html','en/research.html'].includes(relativePath)) {
     const researchTarget=path.join(DIST,relativePath);
@@ -271,10 +273,6 @@ for (const relativePath of htmlFiles) {
     pageSource = pageSource.replace('</head>', `<script type="application/json" id="company-technology">${JSON.stringify(technologies("ko"))}</script><script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
   }
   const page = composeCompanyPage(pageSource, relativePath, publishedFiles, contract);
-  if (contract?.pageType==='company') {
-    page.html=page.html.replace(/(<p class="story-kicker"[^>]*>[^<]*<\/p>\s*<h2 class="story-title"[^>]*>[\s\S]*?<\/h2>)/g,
-      '<div class="company-message">$1</div>');
-  }
   if (!comparison) composeDesign(page);
   if (['company.html','en/company.html'].includes(relativePath)) {
     const lang = relativePath.startsWith('en/') ? 'en' : 'ko';
@@ -289,6 +287,7 @@ for (const relativePath of htmlFiles) {
   layoutPages.push({...page, html: undefined, contract});
 }
 for(const route of contracts.pages.keys())if(!publishedFiles.has(route))throw Error(`Contract has no published screen: ${route}`);
+if (!comparison) await composeProductJourney(DIST,layoutPages);
 await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPages, null, 2) + '\n');
 
 await writeFile(
@@ -323,6 +322,7 @@ const manifest = {
   sourceCommit: sourceCommitOverride || gitValue(["rev-parse", "HEAD"], "unknown"),
   sourceDirty: Boolean(gitValue(["status", "--porcelain"], "")),
   builtAt: new Date().toISOString(),
+  stagingProposalFallback: stagingProposals,
   publicIntakeConfigured: Boolean(apiBase),
   origins: resolvedWebOrigins,
   assetOptimization,

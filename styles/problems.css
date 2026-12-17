@@ -89,7 +89,6 @@ button,input,select,textarea { font:inherit; }
 .problem-detail-hero .problem-meta { margin-bottom:20px; }
 .problem-detail-hero h1 { max-width:18ch; margin:0; font-size:var(--npq-type-display-large-font-size); line-height:var(--npq-type-display-large-line-height); letter-spacing:var(--npq-type-display-large-letter-spacing); word-break:keep-all; text-wrap:balance; }
 .problem-detail-summary { max-width:720px; margin:26px 0 0; color:var(--problem-muted); font-size:var(--npq-type-reading-compact-font-size); line-height:var(--npq-type-reading-compact-line-height); word-break:keep-all; letter-spacing: var(--npq-type-reading-compact-letter-spacing); }
-.problem-detail-primary-action { display:inline-flex; min-height:48px; align-items:center; justify-content:center; margin-top:30px; border-radius:999px; padding:0 20px; background:var(--problem-primary); color:var(--npq-color-surface-container-lowest); font-size:var(--npq-type-title-small-font-size); font-weight:var(--npq-weight-extra-bold); text-decoration:none; line-height: var(--npq-type-title-small-line-height); letter-spacing: var(--npq-type-title-small-letter-spacing); }
 .problem-detail-body { padding:clamp(64px,10vw,120px) 0; }
 .problem-detail-section { display:grid; gap:16px; }
 .problem-detail-section + .problem-detail-section { margin-top:20px; }
@@ -114,3 +113,15 @@ button,input,select,textarea { font:inherit; }
 @media (max-width:640px){ .problems-hero-inner,.problems-section-head,.problem-card-list{width:min(100% - 28px,1120px);} .problems-hero h1{font-size:var(--npq-type-display-large-font-size);line-height: var(--npq-type-display-large-line-height);letter-spacing: var(--npq-type-display-large-letter-spacing);} .problems-hero-copy{margin-top:22px;} .problem-card{border-radius:20px;} .problem-card summary{grid-template-columns:1fr;} .problem-card summary::after{justify-self:start;} .problem-interest{width:100%;} .problem-application-form{grid-template-columns:1fr;border-radius:18px;padding:18px;} .problem-intake-field.full,.problem-intake-consent.full,.problem-intake-actions.full{grid-column:auto;} .problem-intake-submit{width:100%;} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .problems-hero{position:relative;top:0;min-height:auto;} .problem-intake-submit i{animation:none;} }
 @media (max-width:640px){ .problem-card-actions{display:grid;grid-template-columns:1fr;} .problem-detail-link,.problem-career-link{width:100%;} .problem-detail-shell{width:min(100% - 28px,960px);} .problem-detail-hero h1{font-size:var(--npq-type-display-large-font-size);line-height: var(--npq-type-display-large-line-height);letter-spacing: var(--npq-type-display-large-letter-spacing);} .problem-detail-grid{grid-template-columns:1fr;} }
+
+.problem-detail-participation + .problem-career-link { margin-block-start:24px; }
+.problem-application, .problem-detail-participation { scroll-margin-top:calc(var(--problem-header) + 16px); }
+.problem-card-body, .problem-application, .problem-application-form, .problem-intake-field { min-width:0; }
+@media (max-width:640px) {
+  [data-company-page] .problem-card .problem-card-actions, .problem-card .problem-card-actions {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:12px;
+  }
+  .problem-card-actions > *, .problem-detail-participation + .problem-career-link {
+    width:100%; box-sizing:border-box; min-width:0; white-space:normal; text-align:center;
+  }
+}

@@ -307,8 +307,6 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
  }
 }
 
-[data-company-page] main[data-company-type="company"] [data-company-card] .company-message > * {margin:0}
-[data-company-page] main[data-company-type="company"] [data-company-card] .company-message h2 {margin-top:var(--company-space-xs)}
 [data-company-page] main[data-study="b"] :is(#company,#app-preview) .hero-motto-copy > :is(.overview-copy,#home-app-copy) {margin-top:var(--company-space-sm)}
 
 [data-company-page] main[data-company-type="company"] [data-company-card] #company-freedom-statement + .overview-copy {
@@ -332,9 +330,7 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
  [data-company-page] main[data-company-type="company"] #core-values .company-core-value-card {
   grid-template-columns:2ch minmax(0,1fr);column-gap:8px;padding-block:clamp(5px,1svh,12px)
  }
- [data-company-page] main[data-company-type="company"] #core-values .company-message h2 {
-  font-size:var(--npq-type-headline-small-font-size);line-height:1.22
- }
+
 }
 @media(max-width:767px){
  [data-company-page] main.creator-page.company-stack-ready :is(.company-card,.creator-layout,.creator-document) {
@@ -347,4 +343,52 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
  [data-company-page] main.creator-page .creator-section[data-company-card] > :is(p,h1,h2,ol,dl) {margin-block:0}
  [data-company-page] main.creator-page .creator-section[data-company-card] > p:empty {display:none}
  [data-company-page] main.creator-page .creator-section[data-company-card] .creator-features > div {margin:0;padding-block:var(--company-space-sm)}
+}
+
+/* History timeline */
+[data-company-type="company"] {
+ --story-line:color-mix(in srgb,var(--npq-color-primary) 75%,var(--company-ink));
+ --story-ink:color-mix(in srgb,var(--company-ink) 72%,var(--npq-color-primary));
+}
+[data-company-type="company"] .company-history-list {position:relative;padding-inline-start:var(--company-space-lg)}
+[data-company-type="company"] .company-history-list:has(.year)::before {
+ content:"";position:absolute;inset:0 auto 0 6px;width:2px;
+ background:var(--story-line);transform-origin:top;transform:scaleY(var(--timeline-progress,1))
+}
+[data-company-type="company"] .company-history-list li:has(.year) {position:relative;border-top:0}
+[data-company-type="company"] .company-history-list .year::before {
+ content:"";position:absolute;left:calc(1px - var(--company-space-lg));top:calc(50% - 6px);
+ width:12px;height:12px;border-radius:50%;background:var(--story-ink);box-shadow:0 0 0 4px var(--company-card-base)
+}
+
+/* A short section label precedes the published statement, values or timeline. */
+[data-company-page] main[data-company-type="company"] [data-company-card] .story-content > .story-kicker {
+ font-size:var(--npq-type-body-medium-font-size);line-height:1.4;font-weight:600;
+ letter-spacing:normal;text-transform:none;color:var(--company-muted);margin:0
+}
+[data-company-page] main[data-company-type="company"] [data-company-card] .story-content > .story-title {
+ grid-column:1/-1;grid-row:2;max-width:26ch;line-height:1.25;
+ word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance
+}
+[data-company-page] main[data-company-type="company"] :is(#core-values,#history) .story-content {
+ grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start
+}
+@media(min-width:900px){
+ [data-company-page] main[data-company-type="company"] #core-values .company-core-value-card h3 {
+  font-size:var(--npq-type-headline-small-font-size,24px)
+ }
+}
+@media(max-width:899px){
+ [data-company-page] main[data-company-type="company"] :is(#core-values,#history) .story-content {
+  grid-template-columns:minmax(0,1fr)
+ }
+ [data-company-page] main[data-company-type="company"] :is(#core-values,#history) .story-content>:last-child {
+  grid-area:2/1
+ }
+}
+
+@media(max-width:899px) and (max-height:680px){
+ [data-company-page] main[data-company-type="company"] #core-values .company-core-value-card {
+  padding-block:3px;row-gap:0
+ }
 }

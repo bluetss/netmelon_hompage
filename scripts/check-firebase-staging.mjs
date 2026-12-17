@@ -66,9 +66,12 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
     const header = markup.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] || '';
     assert((markup.match(/id="app-install-dialog"/g)||[]).length===1, relativePath+' requires one installation dialog');
     if(markup.includes('data-company-type="company"')) {
-      assert((markup.match(/class="company-message"/g)||[]).length===4,relativePath+' requires four label/title pairs');
+      assert((markup.match(/class="story-kicker"/g)||[]).length===4,relativePath+' requires one label per story');
+      for(const key of ['mission','vision']){
+        assert(markup.includes('<h2 class="story-title" id="company-detail-'+key+'"'),relativePath+' requires a published statement heading for '+key);
+      }
     }
-    const moving = /^(en\/)?(index|products\/naepopquiz)\.html$/.test(relativePath);
+    const moving = /^(en\/)?index\.html$/.test(relativePath);
     if (!moving) {
       assert(header.includes('class="install-origin"') && header.includes('product-install-action') && !header.includes('download-menu'), relativePath+' must use the shared install button');
     }
@@ -77,10 +80,29 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
     assert(/<nav class="footer-links"[^>]*>[\s\S]*?data-theme-open[\s\S]*?<\/nav>/.test(markup), `${relativePath} appearance must share the footer utility links.`);
   }
   if (!source.includes('id="ir-request-form"') && !source.includes('class="problem-application-form"')) continue;
+  if (source.includes('class="problem-application-form"')) {
+    const locale = relativePath.startsWith('en/') ? '/en' : '';
+    if (relativePath.endsWith('problems.html')) {
+      const cards = [...source.matchAll(/<details class="problem-card [^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+      assert(cards.length, relativePath+' has no problem cards');
+      for (const [,slug,body] of cards) {
+        if (!body.includes('class="problem-application-form"')) continue;
+        assert(body.includes(`class="problem-detail-link" href="${locale}/problems/${slug}"`), slug+' detail must open the corresponding problem');
+        assert(body.includes(`aria-controls="problem-application-${slug}"`) && body.includes(`id="problem-application-${slug}"`), slug+' proposal toggle must target its own panel');
+      }
+    } else {
+      assert(!source.includes('problem-detail-primary-action') && !source.includes('data-problem-application-toggle'), relativePath+' must not duplicate the proposal action');
+      assert((source.match(/class="problem-intake-submit"/g)||[]).length === 1, relativePath+' needs one submit button');
+      assert(!source.includes('class="problem-career-link"') || source.indexOf('class="problem-career-link"') > source.indexOf('class="problem-intake-submit"'), relativePath+' career action must follow the form');
+    }
+  }
   const prefix = "../".repeat(relativePath.split("/").length - 1);
   assert(source.includes(`<script src="${prefix}scripts/runtime-config.js"></script>`), `${relativePath} intake form is missing runtime config.`);
 }
 
+if (!expectedApiBase) {
+  assert(runtimeConfig.includes('if (location.hostname === "company-dev.netmelonai.com") window.__NPQ_PROBLEM_INTAKE_API_BASE__ = "https://npq-public-intake-dwg6e75nqq-uc.a.run.app"'), "Missing host-bound staging proposal endpoint");
+}
 const manifest = JSON.parse(await readFile(path.join(DIST, "release-manifest.json"), "utf8"));
 const companyPrivacy = await readFile(path.join(DIST, "company-privacy.html"), "utf8");
 const privacyContact = await readFile(path.join(DIST, "privacy-contact.html"), "utf8");
@@ -97,15 +119,15 @@ assert(manifest.origins?.studio === expectedAppLandingOrigin, "release manifest 
 for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.html"]) {
   const source = await readFile(path.join(DIST, relativePath), "utf8");
   const pageContent=source.match(/<main\b[\s\S]*?<\/main>/)?.[0] || '';
-  assert((pageContent.match(/class="story-link product-install-action"/g)||[]).length===1 && !pageContent.includes('product-install-qr'), `${relativePath} must have one installation action with choices in the dialog.`);
+  assert((source.match(/class="install-origin"/g)||[]).length===1 && !pageContent.includes("product-install-action") && !pageContent.includes('product-install-qr'), `${relativePath} must have one installation action with choices in the dialog.`);
   const studioLinks=[...pageContent.matchAll(/<a\b[^>]*data-studio-entry[^>]*href="([^"]+)"/g)];
   assert(studioLinks.length===1 && studioLinks[0][1]===expectedAppLandingOrigin+'/studio', `${relativePath} must expose the unified Studio entry.`);
-  assert(/<h1\b[^>]*id="home-app-title"/.test(pageContent), relativePath+' must have a semantic page title.');
-  assert(!source.includes('id="home-hero-lines"') && source.includes('id="naepopquiz-studio"'), `${relativePath} must contain product details without the company slogan.`);
+  assert(/<h1\b[^>]*id="chapter-devices"/.test(pageContent), relativePath+' must have a semantic page title.');
+  assert(!source.includes('id="home-hero-lines"') && source.includes('id="product-channel"'), `${relativePath} must contain product details without the company slogan.`);
 }
 for (const prefix of ['', 'en/']) {
   const home = await readFile(path.join(DIST, prefix, 'index.html'), 'utf8');
-  assert(home.includes('id="home-hero-lines"') && !home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
+  assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {
@@ -130,16 +152,28 @@ for(const prefix of ['', 'en/']) {
   const home = await readFile(path.join(DIST, prefix+'index.html'), 'utf8');
   const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
-  assert(product.includes('<main data-product-study="a" '), 'Missing fixed product presentation');
-  assert((product.match(/<video muted playsinline/g)||[]).length===5, 'Expected five inline product demos');
+  assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
+  assert((product.match(/class="product-chapter"/g)||[]).length===9, 'Expected nine product chapters');
+  for(const page of [home,product]){
+    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:7), "Expected five homepage demos and seven product videos");
+    assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
+    const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+    assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));
+    const order=['app','feed','studio','agent','languages'].map(key=>page.indexOf('id="naepopquiz-'+key+'"'));
+    assert(page===product ? order.every(n=>n===-1) : order.every((n,i)=>n>(i?order[i-1]:page.indexOf('id="app-preview"'))),'Wrong product tour order');
+  }
+  for(const key of ['devices','watch','car','quiz','room','offline','controls','channel','platforms']){
+    assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
+  }
+  assert(['duo','duo-open','fold-cover','fold'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
-  assert(product.includes('class="playback-art"') && !product.includes('record-sleeve') &&
+  assert(home.includes('class="playback-art"') && !product.includes('record-sleeve') &&
     !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');
   for(const key of ['feed','shadow','studio','agent','languages']) {
     if(key!=='languages')assert(home.includes('data-screen="'+key+'"'), 'Missing home screenshot: '+key);
     for(const ext of ['webp','mp4']){
       const media='media/ko/'+key+'.'+ext;
-      assert(files.includes(media) && product.includes('/'+media), 'Missing product media: '+media);
+      assert(files.includes(media) && home.includes('/'+media), 'Missing product media: '+media);
     }
   }
 }

@@ -467,32 +467,28 @@ function renderCompanyPage(source) {
     '    <section class="story-scroll" aria-label="Company overview">',
     '      <article class="story-section magnetic-section app-panel company-mission-panel" id="team-mission">',
     '        <div class="story-content">',
-    '          <p class="story-kicker">Mission</p>',
-    '          <h2 class="story-title" id="company-mission-title">Why we exist</h2>',
-    `          <p id="company-detail-mission">${textWithBreaks(identity.mission)}</p>`,
+    '          <p class="story-kicker" id="company-mission-title">Why we exist</p>',
+    `          <h2 class="story-title" id="company-detail-mission">${textWithBreaks(identity.mission)}</h2>`,
     "        </div>",
     "      </article>",
     "",
     '      <article class="story-section magnetic-section studio-panel company-vision-panel" id="team-vision">',
     '        <div class="story-content">',
-    '          <p class="story-kicker">Vision</p>',
-    '          <h2 class="story-title" id="company-vision-title">The world we want to build</h2>',
-    `          <p id="company-detail-vision">${textWithBreaks(identity.vision)}</p>`,
+    '          <p class="story-kicker" id="company-vision-title">The world we want to build</p>',
+    `          <h2 class="story-title" id="company-detail-vision">${textWithBreaks(identity.vision)}</h2>`,
     "        </div>",
     "      </article>",
     "",
     '      <article class="story-section magnetic-section company-values-panel" id="core-values">',
     '        <div class="story-content company-core-value-content">',
-    '          <p class="story-kicker">Core Values</p>',
-    '          <h2 class="story-title" id="company-core-values-title">How we work</h2>',
+    '          <h2 class="story-kicker" id="company-core-values-title">How we work</h2>',
     `          <div class="company-core-value-grid">\n${renderCoreValues(source.coreValues)}\n          </div>`,
     "        </div>",
     "      </article>",
     "",
     '      <article class="story-section magnetic-section career-panel company-history-panel" id="history">',
     '        <div class="story-content">',
-    '          <p class="story-kicker">History</p>',
-    '          <h2 class="story-title" id="company-history-title">Netmelon growth record</h2>',
+    '          <h2 class="story-kicker" id="company-history-title">Our history</h2>',
     '          <ol class="company-history-list" aria-label="Netmelon history"></ol>',
     "        </div>",
     "      </article>",
@@ -847,9 +843,9 @@ function renderEnglishProblemCard(item) {
   const accepting = item.status === "open" || item.status === "exploring";
   const panelId = `problem-application-${item.slug}`;
   const career = renderEnglishCareerLink(item);
-  const solution = accepting ? `<button class="problem-interest" type="button" data-problem-application-toggle aria-expanded="false" aria-controls="${panelId}"><span data-problem-application-label>Send solution</span></button>` : "";
+  const solution = accepting ? `<button class="problem-interest" type="button" data-problem-application-toggle aria-expanded="false" aria-controls="${panelId}"><span data-problem-application-label>Write a proposal</span></button>` : "";
   const form = accepting ? `<section class="problem-application" id="${panelId}" hidden><div class="problem-application-head"><h3>${htmlEscape(item.category)} solution</h3><p>Tell us how you would approach and validate this problem.</p></div>${renderEnglishProblemForm(item, "/en/company-privacy")}</section>` : "";
-  return `<details class="problem-card company-content-row" id="${htmlEscape(item.slug, true)}"><summary>${contentRowBody({title:item.title,description:item.summary,descriptionClass:"problem-summary",meta:[({open:"Open",exploring:"Exploring",paused:"Paused",closed:"Closed"})[item.status] || item.status,item.category]})}</summary><div class="problem-card-body"><div class="problem-card-actions"><a class="problem-detail-link" href="/en/problems/${htmlEscape(item.slug, true)}">View problem</a>${solution}${career}</div>${form}</div></details>`;
+  return `<details class="problem-card company-content-row" id="${htmlEscape(item.slug, true)}"><summary>${contentRowBody({title:item.title,description:item.summary,descriptionClass:"problem-summary",meta:[({open:"Open",exploring:"Exploring",paused:"Paused",closed:"Closed"})[item.status] || item.status,item.category]})}</summary><div class="problem-card-body"><div class="problem-card-actions"><a class="problem-detail-link" href="/en/problems/${htmlEscape(item.slug, true)}">Background and key questions</a>${solution}${career}</div>${form}</div></details>`;
 }
 
 function renderOpenProblemsPage(source, payload, problems) {
@@ -867,10 +863,8 @@ function renderOpenProblemDetail(source, payload, item) {
   const sections = [["Why this matters", [item.whyItMatters]], ["What we know", item.currentEvidence], ["Questions to answer", item.unknowns], ["Principles and constraints", item.constraints], ["Experience we are looking for", item.neededExpertise?.length ? item.neededExpertise : item.desiredContributions]].map(([title, values]) => `<section class="problem-detail-section"><h2>${title}</h2>${openProblemList(values)}</section>`).join("\n");
   const accepting = item.status === "open" || item.status === "exploring";
   const careerLink = renderEnglishCareerLink(item, "../");
-  const primaryAction = accepting ? '<a class="problem-detail-primary-action" href="#participate">Propose a solution</a>' : "";
-  const heroActions = careerLink ? `<div class="problem-card-actions">${primaryAction}${careerLink}</div>` : primaryAction;
   const participation = accepting ? `<section class="problem-detail-participation" id="participate"><div class="problem-application-head"><p class="problems-kicker">Solution</p><h2>Send your solution</h2><p>Tell us how you would approach and validate this problem.</p></div>${renderEnglishProblemForm(item, "/en/company-privacy")}</section>` : "";
-  const main = `<main class="problem-detail-main"><section class="problem-detail-hero"><div class="problem-detail-shell"><a class="problem-detail-back" href="/en/problems">All open problems</a><div class="problem-meta"><span class="is-open">${item.status === "open" ? "Open" : "Exploring"}</span><span>${htmlEscape(item.category)}</span></div><h1>${htmlEscape(item.title)}</h1><p class="problem-detail-summary">${htmlEscape(item.summary)}</p>${heroActions}</div></section><section class="problem-detail-body"><div class="problem-detail-shell">${sections}</div></section>${participation}</main><script src="../../scripts/problem-intake.js" defer></script>`;
+  const main = `<main class="problem-detail-main"><section class="problem-detail-hero"><div class="problem-detail-shell"><a class="problem-detail-back" href="/en/problems">All open problems</a><div class="problem-meta"><span class="is-open">${item.status === "open" ? "Open" : "Exploring"}</span><span>${htmlEscape(item.category)}</span></div><h1>${htmlEscape(item.title)}</h1><p class="problem-detail-summary">${htmlEscape(item.summary)}</p></div></section><section class="problem-detail-body"><div class="problem-detail-shell">${sections}${participation}${careerLink}</div></section></main><script src="../../scripts/problem-intake.js" defer></script>`;
   return pageShell({ head, headerActive: "problems", main, hrefPrefix: "../", assetPrefix: "../../" });
 }
 

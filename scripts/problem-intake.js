@@ -8,13 +8,13 @@
   if (!forms.length) return;
   const english = document.documentElement.lang.toLowerCase().startsWith("en");
   const copy = english ? {
-    open: "Send solution", close: "Close solution", required: "Please check the submitted information.",
+    open: "Write a proposal", close: "Close solution", required: "Please check the submitted information.",
     sent: "Your proposal has been sent.", failed: "The intake service is currently unavailable. Please try again later.",
     busy: (minutes) => `Request intake is busy. Please try again in ${minutes} minute(s).`,
     paused: "Request intake is temporarily paused. Please try again later.", tooLarge: "The submitted content is too long.",
     offline: "Please check your internet connection.",
   } : {
-    open: "해결 방안 보내기", close: "해결 방안 닫기", required: "입력 내용을 확인해 주세요.",
+    open: "해결 방안 작성하기", close: "해결 방안 닫기", required: "입력 내용을 확인해 주세요.",
     sent: "제안을 보냈습니다.", failed: "현재 접수 서버에 연결할 수 없습니다. 잠시 후 다시 확인해 주세요.",
     busy: (minutes) => `요청이 몰려 접수를 잠시 쉬고 있습니다. ${minutes}분 뒤 다시 시도해 주세요.`,
     paused: "안전한 운영을 위해 접수를 잠시 중단했습니다. 잠시 후 다시 확인해 주세요.", tooLarge: "입력 내용이 너무 깁니다. 내용을 줄여 주세요.",
@@ -52,9 +52,9 @@
     panel.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     setToggleLabel(toggle, true);
-    window.requestAnimationFrame(() => {
-      panel.querySelector("input[name='name']")?.focus({ preventScroll: true });
-    });
+    const reveal = new CustomEvent("company:reveal-proposal", { bubbles: true, cancelable: true });
+    if (panel.dispatchEvent(reveal)) panel.scrollIntoView({block: "start", behavior: "instant"});
+    panel.querySelector("input[name='name']")?.focus({ preventScroll: true });
   };
 
   toggles.forEach((toggle) => {
@@ -79,7 +79,8 @@
     const submitButton = form.querySelector("button[type='submit']");
     const solutionProposal = form.elements.namedItem("solutionProposal");
     const apiBase = String(
-      window.__NPQ_PUBLIC_INTAKE_API_BASE__
+      window.__NPQ_PROBLEM_INTAKE_API_BASE__
+      || window.__NPQ_PUBLIC_INTAKE_API_BASE__
       || window.__NPQ_COMPANY_API_BASE__
       || form.dataset.apiBase
       || ""
@@ -129,6 +130,7 @@
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (submitButton?.disabled) return;
       const invalid = markInvalid();
       if (invalid.length) {
         setStatus(copy.required, "error");
@@ -138,8 +140,7 @@
 
       const data = new FormData(form);
       if (String(data.get("website") || "").trim()) {
-        form.reset();
-        setStatus(copy.sent, "success");
+        setStatus(copy.required, "error");
         return;
       }
       if (!apiBase) {
@@ -178,8 +179,7 @@
             return;
           }
           if (response.status === 503) {
-            const pauseMessage = String(detail.error || "").trim();
-            setStatus(pauseMessage || copy.paused, "error");
+            setStatus(copy.paused, "error");
             return;
           }
           if (response.status === 403) {
@@ -192,7 +192,9 @@
           }
           throw new Error("SUBMIT_FAILED");
         }
-        form.reset();
+        const receipt = await response.json();
+        if (receipt?.ok !== true || !receipt.applicationId) throw new Error("INVALID_RECEIPT");
+        if (form.dataset.requestKey === requestKey) form.reset();
         delete form.dataset.requestKey;
         clearInvalid();
         setStatus(copy.sent, "success");

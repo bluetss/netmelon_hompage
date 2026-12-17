@@ -36,9 +36,9 @@ const fixture=live?null:await installArtifactFixture(run,events,{voiceResponse:s
 })});
 try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
- for(const [prefix,width,height] of [['',390,844],['en/',1440,900],['',820,1180],['en/',320,640]]){
+ for(const [prefix,width,height] of [['',390,844],['',1440,900],['en/',1440,900],['',820,1180],['en/',320,640]]){
   await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
-  await navigate(prefix+'products/naepopquiz');
+  await navigate(prefix);
   const result=await evaluate(`(async()=>{
    const q=s=>document.querySelector(s);
    if(innerWidth<=700){
@@ -54,9 +54,56 @@ try{
     });
     if(sizes.length!==5||new Set(sizes).size!==1)throw Error('Inconsistent mobile demos '+sizes.join(' / '));
    }
-   q('#naepopquiz-languages').scrollIntoView({behavior:'instant'});
-   dispatchEvent(new Event('scroll'));
-   await new Promise(r=>setTimeout(r,550));
+   const moveTo=id=>{
+     q('#naepopquiz-'+id).scrollIntoView({behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+   };
+   // Background tabs can suspend the animation clock. Sample the actual effects.
+   const effects=()=>q('[data-install-dock]').getAnimations({subtree:true});
+   const settle=()=>effects().forEach(effect=>effect.finish());
+   const desktop=innerWidth>700;
+   const positions=[];
+   if(desktop)for(const anchor of [...document.querySelectorAll('.demo-anchor')].slice(0,4)){
+     anchor.scrollIntoView({behavior:'instant'});
+     dispatchEvent(new Event('scroll'));
+     settle();
+     positions.push(q('[data-install-dock] .product-install-action').getBoundingClientRect().left);
+   }
+   if(desktop && Math.max(...positions)-Math.min(...positions)>1)throw Error('Desktop action misaligned '+positions);
+   moveTo('agent');
+   settle();
+   const install=q('[data-install-dock] .product-install-action');
+   const x=()=>install.getBoundingClientRect().left;
+   const start=x();
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const sample=()=>{
+     const slide=install.getAnimations().find(a=>a.effect.getKeyframes().some(k=>k.translate));
+     if(reduced||desktop){if(slide)throw Error('Unexpected install slide');return x()}
+     if(!slide)throw Error('Missing install slide');
+     slide.pause();slide.currentTime=0;
+     const first=x();
+     slide.currentTime=180;
+     const mid=x();
+     slide.finish();
+     const last=x();
+     if(!(mid>Math.min(first,last)&&mid<Math.max(first,last)))throw Error('Invalid midpoint '+[first,mid,last]);
+     return first;
+   };
+   moveTo('languages');
+   const entry=sample();
+   if(!reduced && Math.abs(entry-start)>2)throw Error('Install jumped on entry');
+   settle();
+   const end=x();
+   if(getComputedStyle(q('.language-open')).opacity!=='1')throw Error('Language button did not appear');
+   if((desktop?Math.abs(end-start)>1:end>=start-10) || install.getBoundingClientRect().right>q('.language-open').getBoundingClientRect().left)throw Error('Wrong install position '+[start,end]);
+   moveTo('agent');
+   const back=sample();
+   if(!reduced && Math.abs(back-end)>2)throw Error('Install jumped on return');
+   settle();
+   if(Math.abs(x()-start)>1||!q('.language-open').hidden)throw Error('Install did not return');
+   moveTo('languages');
+   settle();
+   if(q('[data-install-dock] .product-install-action')!==install)throw Error('Install was replaced');
    const v=q('video.selected'),heading=q('#languages-heading');
    const b=q('[data-install-dock] .language-open'),d=q('#language-options');
    if(!b||!b.offsetWidth||!d||q('.demo-text .language-summary'))throw Error('language controls');
@@ -67,7 +114,7 @@ try{
    if(flagsInWave.length!==regionFiles.size||flagsInWave.some(img=>!regionFiles.delete(img.getAttribute('src'))))throw Error('flag coverage');
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
      const flights=flagsInWave.map(img=>img.getAnimations()[0]);
-     if(flights.some(f=>!f||f.playState!=='running'))throw Error('flag motion');
+     if(flights.some(f=>!f||f.playState!=='running'))throw Error('flag motion '+JSON.stringify([document.hidden,v.readyState,flights.slice(0,3).map(f=>[f?.playState,f?.animationName]),q('.demo-stage').getBoundingClientRect().top,flights.filter(f=>!f).length]));
      const rect=q('.flag-wave').getBoundingClientRect();
      const inside=()=>flagsInWave.filter(img=>{
        const box=img.getBoundingClientRect();
@@ -135,6 +182,6 @@ try{
  if(fixture)await fixture.complete();
  await run('Emulation.clearDeviceMetricsOverride');
  await run('Emulation.setFocusEmulationEnabled',{enabled:false});
- await run('Page.navigate',{url:live?base+'/products/naepopquiz#naepopquiz-languages':'about:blank'});
+ await run('Page.navigate',{url:live?base+'/#naepopquiz-languages':'about:blank'});
  ws.close();
 }

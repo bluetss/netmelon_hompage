@@ -163,11 +163,29 @@
       next.load();
     });
   }
+  let dockMotion;
+  function positionActions(supports, agent) {
+    const dock = languages.closest('[data-install-dock]');
+    const install = dock?.querySelector('.product-install-action');
+    const before = install?.getBoundingClientRect().left;
+    dockMotion?.cancel();
+    if (!supports && document.activeElement === languages) install?.focus({preventScroll:true});
+    languages.hidden = !supports;
+    languages.inert = !supports;
+    dock?.toggleAttribute('data-agent-actions',agent);
+    if (!install || motion.matches || !install.animate) return;
+    const dx = before - install.getBoundingClientRect().left;
+    if (Math.abs(dx)<1) return;
+    // Individual translate leaves the header transfer's transform untouched.
+    dockMotion = install.animate([{translate:dx+'px 0'},{translate:'0px 0'}],
+      {duration:460,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+  motion.addEventListener('change',()=>dockMotion?.cancel());
   function select(active) {
     if (active === index) return;
     index = active;
     const supports = cards[active]===languageCard;
-    languages.hidden = !supports;
+    positionActions(supports,cards[active].id==="naepopquiz-agent");
     wave.hidden = !supports;
     if (supports) {
       for (const img of wave.querySelectorAll('[data-src]')) {
@@ -199,7 +217,7 @@
   function connectInstall() {
     const link = text.querySelector('.product-install-action');
     const menu = header.querySelector('.download-menu');
-    const dock = link.parentElement;
+    const dock = text.querySelector('.product-entry-buttons');
     const slot = document.createElement('span');
     slot.className = 'install-origin';
     const column = document.createElement('div');
@@ -207,16 +225,25 @@
     stage.append(column);
     column.append(text,dock);
     text.querySelectorAll('.product-entry-buttons').forEach(group=>group.remove());
-    menu.replaceWith(slot);
-    slot.append(link);
-    link.classList.add('demo-install');
+    if(link){
+      menu.replaceWith(slot);
+      slot.append(link);
+      link.classList.add('demo-install');
+    }
     dock.setAttribute('data-install-dock','');
     dock.append(languages);
   }
   function update() {
-    const offset = top() - track.getBoundingClientRect().top;
+    const headerBottom=top();
+    const offset = headerBottom - track.getBoundingClientRect().top;
+    // A jump from the home hero can select a step before intersection delivery.
+    const bounds=device.getBoundingClientRect();
+    const wasVisible=visible;
+    visible=bounds.top<innerHeight && bounds.bottom>headerBottom;
+    const previous=index;
     const step = anchors[1].offsetTop;
     if (step) select(Math.max(0,Math.min(cards.length-1,Math.round(offset/step))));
+    if(previous===index && wasVisible!==visible)playback();
   }
   cards[0].before(track);
   cards.forEach((card,i) => {
@@ -249,10 +276,7 @@
   if (variant === 'a') connectInstall();
   main.dispatchEvent(new Event('company:content-updated'));
   select(0);
-  new IntersectionObserver(([entry])=>{
-    visible = entry.isIntersecting;
-    playback();
-  }).observe(device);
+  new IntersectionObserver(update).observe(device);
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   document.addEventListener('visibilitychange',playback);

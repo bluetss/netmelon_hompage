@@ -64,3 +64,7 @@
 - 문제·논문·채용·공고 목록은 제목과 설명을 한 묶음으로 유지한다. 921px부터 날짜와 상태는 우측 열에 정렬한다. 좁은 화면에서는 논문·공고의 날짜를 제목 위에 둔다.
 - 크리에이터의 항목명과 설명, IR의 안내와 양식도 같은 폭에서 두 열로 전환한다. 채용과 IR의 안내 항목은 가는 구분선과 짧은 강조선으로 묶는다.
 - 본문 폭은 공통 토큰을 따른다. [USWDS 본문 가이드](https://designsystem.digital.gov/components/typography/)와 [NN/g의 소제목 탐색 연구](https://www.nngroup.com/articles/layer-cake-pattern-scanning/)를 참고했다.
+
+### 회사소개와 연혁
+
+회사소개 첫 카드, Mission, Vision, Core Values는 제목과 본문만 표시한다. 별도 이미지나 조형을 위한 공간을 두지 않는다. History는 연도별 항목과 세로선, 점을 유지하며 동작 줄이기 설정에서는 선 전체를 표시한다.
