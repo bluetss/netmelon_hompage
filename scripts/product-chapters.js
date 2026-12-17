@@ -156,6 +156,8 @@
   const watch=document.querySelector('.watch-preview');
   const watchCard=document.querySelector('#product-watch');
   const car=document.querySelector('#product-car');
+  const tablet=document.querySelector('#product-tablet');
+  const tabletFilm=tablet.querySelector('.tablet-film');
   const carFilm=car.querySelector('.car-film');
   const watchFilms=watch.querySelectorAll('.watch-film');
   function syncFilm(video,active){
@@ -176,7 +178,9 @@
     for(const video of watchFilms){
       syncFilm(video,watchTop<=mid && carTop>mid && !video.closest('figure').inert);
     }
-    syncFilm(carFilm,carTop<=mid && quizTop>mid);
+    const tabletTop=tablet.getBoundingClientRect().top;
+    syncFilm(carFilm,carTop<=mid && tabletTop>mid);
+    syncFilm(tabletFilm,tabletTop<=mid && quizTop>mid);
     const active=rect.top<innerHeight && rect.bottom>0 && watchTop>rect.top;
     if(active!==visible){visible=active;playback()}
   }
