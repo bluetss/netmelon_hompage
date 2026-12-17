@@ -15,6 +15,24 @@ export function productChapters(locale,studio){
  const remote=(classes,caption)=>`<div class="remote ${classes}">
  <strong>${title}</strong>${wave}
  <button type="button" data-remote data-pause="${t('예시 일시 정지','Pause illustration')}" data-play="${t('예시 재생','Play illustration')}" aria-label="${t('예시 재생','Play illustration')}"><span aria-hidden="true"></span></button></div><small>${caption}</small>`;
+ const watches=['Apple Watch','Galaxy Watch'];
+ const devicePages=names=>`<div class="device-pages" role="group" aria-label="${t('기기 선택','Choose device')}">
+ ${names.map((name,i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`;
+ const watch=(name,i)=>`<figure data-watch="${i?'galaxy':'apple'}" aria-label="${name}">
+ <div class="watch-stage">
+  <div class="watch-body">
+   <div class="watch-face">
+    <img src="/images/shared-icons/app-favicon.80fa4bff6cc8b32c.svg" alt="${t('내팝퀴즈','Naepopquiz')}" draggable="false">
+    <strong data-next-title="${title}">${t('점심 약속','Lunch plans')}</strong>
+    <div class="watch-transport">
+     <button type="button" data-watch-play data-pause="${t('예시 일시 정지','Pause demo')}" data-play="${t('예시 재생','Play demo')}" aria-label="${t('예시 일시 정지','Pause demo')}"><span></span></button>
+     ${i?'':`<button type="button" data-watch-next aria-label="${t('다음 콘텐츠 예시','Next demo lesson')}"><span></span></button>`}
+    </div>
+    ${i?wave:'<span class="watch-line" lang="en">How about the café downstairs?</span>'}
+   </div>
+  </div>
+ </div>
+ </figure>`;
  const chapters=[
  ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접으면 한 문장에 집중하고, 펼치면 대화를 한눈에','Unfold a wider view of Naepopquiz'),
  t('작은 화면에서는 한 문장씩 듣고 따라 말하세요. 넓은 화면에서는 문장과 훈련 목록을 나란히 보며 이어서 말해 보세요.','Focus on one line at a time in full screen on the cover display. Unfold and use the standard view to see your sentence and training list side by side.'),
@@ -30,11 +48,12 @@ export function productChapters(locale,studio){
  </span>
  </button>
  <figcaption>${name}</figcaption></figure>`).join('')}</div>
- <div class="device-pages" role="group" aria-label="${t('기기 선택','Choose device')}">
- ${devices.map(({name},i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`],
- ['watch',t('스마트워치','Smartwatches'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
- t('Apple Watch에서는 현재 문장을 보며 iPhone의 재생을 조절하세요. Galaxy Watch에서는 Wear OS 미디어 컨트롤로 연결된 휴대폰의 재생을 멈추거나 이어 들을 수 있어요.','See the current line on Apple Watch and control your iPhone. On Galaxy Watch, use Wear OS media controls to pause or resume playback on your phone.'),
- `<div class="watch-pair">${['Apple Watch','Galaxy Watch'].map((name,i)=>`<div>${remote(i?'round':'square',name)}</div>`).join('')}</div><small>${t('휴대폰 재생 제어 예시','Phone playback control illustration')}</small>`],
+ ${devicePages(devices.map(d=>d.name))}`],
+ ['watch',t('스마트워치 · 재생 제어 예시','Smartwatch playback demo'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
+ t('Apple Watch에서는 문장을 보며, Galaxy Watch에서는 미디어 버튼으로 휴대폰 재생을 조절하세요.','Control phone playback from either watch. Apple Watch also shows the current line.'),
+ `<div class="watch-preview" tabindex="0" role="group" aria-label="${t('스마트워치 재생 제어 예시','Watch playback demo')}">
+ ${watches.map(watch).join('')}</div>
+ ${devicePages(watches)}`],
  ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서 이어 듣는 대화','Take the conversation on the road'),
  t('출발 전에 휴대폰을 차량 블루투스에 연결하고 오디오 입력을 블루투스로 선택하세요. 앱에서 듣기만 모드를 시작하면 차량 스피커로 들을 수 있어요.','Before setting off, pair your phone and select Bluetooth audio in your car. Start Listen Only in the app to hear the conversation through the car speakers.'),
  remote('dashboard',t('블루투스 오디오 재생 예시','Bluetooth audio playback illustration'))],

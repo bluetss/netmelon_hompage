@@ -135,7 +135,7 @@ try{
        check(frames[0].borderTopLeftRadius!==frames[1].borderTopLeftRadius &&
          frames[0].borderTopWidth!==frames[1].borderTopWidth,'distinct device frames '+part);
       }
-      const pages=all('.device-pages button');
+      const pages=all('#product-devices .device-pages button');
       check(pages.length===2 && pages.every(p=>p.offsetWidth>0),'device selectors');
       check(Math.abs(strip.scrollWidth-2*strip.clientWidth)<=2,'film layout');
       for(const [i,button] of buttons.entries()){
@@ -196,6 +196,39 @@ try{
        }
        button.click();
        check(!button.classList.contains('unfolded'),'manual fold');
+      }
+     }
+     if(chapter.id==='product-watch'){
+      const strip=q('.watch-preview');
+      const pages=all('#product-watch .device-pages button');
+      const models=all('[data-watch]');
+      check(pages.length===2 && models.length===2,'watch models');
+      for(const [i,page] of pages.entries()){
+       await new Promise(resolve=>{
+        strip.addEventListener('devicechange',resolve,{once:true});
+        page.click();
+        setTimeout(resolve,4000);
+       });
+       const model=models[i],face=model.querySelector('.watch-face');
+       const body=model.querySelector('.watch-body').getBoundingClientRect();
+       const area=model.getBoundingClientRect();
+       check(!model.inert && models[1-i].inert && page.getAttribute('aria-pressed')==='true','watch selection');
+       check(Math.abs(body.x+body.width/2-area.x-area.width/2)<2,'watch centered');
+       check(body.top-body.height*.2>=area.top && body.bottom+body.height*.2<=area.bottom && page.getBoundingClientRect().bottom<=innerHeight,'watch clearance');
+       const play=face.querySelector('[data-watch-play]');
+       const controls=face.querySelector('.watch-transport').getBoundingClientRect();
+       check(controls.left>=body.left && controls.right<=body.right && controls.top>=body.top && controls.bottom<=body.bottom,'watch controls fit');
+       const initial=face.classList.contains('playing');
+       play.click();
+       check(face.classList.contains('playing')!==initial,'watch playback toggle');
+       play.click();
+       const next=face.querySelector('[data-watch-next]');
+       check(Boolean(next)===(i===0),'watch platform controls');
+       if(next){
+        const line=face.querySelector('.watch-line').textContent;
+        next.click();
+        check(face.querySelector('.watch-line').textContent!==line,'next lesson');
+       }
       }
      }
      for(const button of chapter.querySelectorAll('[data-remote]')){

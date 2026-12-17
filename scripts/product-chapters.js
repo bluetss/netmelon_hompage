@@ -3,72 +3,102 @@
   if (!preview) return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clips=preview.querySelectorAll('video');
-  const pages=[...document.querySelectorAll('.device-pages button')];
-  const models=[...preview.querySelectorAll('figure')];
-  let slideFrame;
-  function stopSlide(){
-    cancelAnimationFrame(slideFrame);
-    preview.classList.remove('sliding');
-  }
-  function select(index){
-    cancelAnimationFrame(slideFrame);
-    const start=preview.scrollLeft;
-    const distance=index*preview.clientWidth-start;
-    const duration=reduced.matches || Math.abs(distance)<1 ? 0 : 520;
-    const began=performance.now();
-    preview.classList.add('sliding');
-    function advance(now){
-      const t=duration?Math.min(1,Math.max(0,(now-began)/duration)):1;
-      preview.scrollLeft=start+distance*(t*t*(3-2*t));
-      if(t<1)slideFrame=requestAnimationFrame(advance);
-      else{
-        stopSlide();
-        playback();
-        preview.dispatchEvent(new Event("devicechange"));
+  function setupGallery(preview,onChange){
+    const pages=[...preview.parentElement.querySelectorAll('.device-pages button')];
+    const models=[...preview.querySelectorAll('figure')];
+    let slideFrame;
+    function stopSlide(){
+      cancelAnimationFrame(slideFrame);
+      preview.classList.remove('sliding');
+    }
+    function select(index){
+      cancelAnimationFrame(slideFrame);
+      const start=preview.scrollLeft;
+      const distance=index*preview.clientWidth-start;
+      const duration=reduced.matches || Math.abs(distance)<1 ? 0 : 520;
+      const began=performance.now();
+      preview.classList.add('sliding');
+      function advance(now){
+        const t=duration?Math.min(1,Math.max(0,(now-began)/duration)):1;
+        preview.scrollLeft=start+distance*(t*t*(3-2*t));
+        if(t<1)slideFrame=requestAnimationFrame(advance);
+        else{
+          stopSlide();
+          update();
+          preview.dispatchEvent(new Event("devicechange"));
+        }
       }
+      advance(began);
     }
-    advance(began);
-  }
-  preview.addEventListener('wheel',stopSlide,{passive:true});
-  pages.forEach((page,index)=>page.addEventListener('click',()=>select(index)));
-  // Native scrolling handles touch and trackpads. Capture a mouse only after
-  // horizontal intent is clear, leaving clicks available to open the hinge.
-  let drag;
-  preview.addEventListener('pointerdown',event=>{
-    stopSlide();
-    if(event.pointerType!=='mouse'||event.button!==0)return;
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:preview.scrollLeft};
-  });
-  preview.addEventListener('pointermove',event=>{
-    if(event.pointerId!==drag?.id)return;
-    const dx=drag.x-event.clientX;
-    if(!drag.active){
-      if(Math.abs(dx)<8 || Math.abs(dx)<Math.abs(event.clientY-drag.y))return;
-      drag.active=true;
-      preview.setPointerCapture(drag.id);
-      preview.classList.add('dragging');
+    preview.addEventListener('wheel',stopSlide,{passive:true});
+    pages.forEach((page,index)=>page.addEventListener('click',()=>select(index)));
+    // Native scrolling handles touch and trackpads. Capture a mouse only after
+    // horizontal intent is clear, leaving clicks available for the controls.
+    let drag;
+    preview.addEventListener('pointerdown',event=>{
+      stopSlide();
+      if(event.pointerType!=='mouse'||event.button!==0)return;
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:preview.scrollLeft};
+    });
+    preview.addEventListener('pointermove',event=>{
+      if(event.pointerId!==drag?.id)return;
+      const dx=drag.x-event.clientX;
+      if(!drag.active){
+        if(Math.abs(dx)<8 || Math.abs(dx)<Math.abs(event.clientY-drag.y))return;
+        drag.active=true;
+        preview.setPointerCapture(drag.id);
+        preview.classList.add('dragging');
+      }
+      preview.scrollLeft=drag.left+dx;
+    });
+    function endDrag(event){
+      if(event.pointerId!==drag?.id)return;
+      const start=drag;
+      drag=null;
+      if(!start.active)return;
+      const delta=event.type==='pointerup'?start.x-event.clientX:0;
+      const step=Math.abs(delta)>=Math.min(64,preview.clientWidth*.15)?Math.sign(delta):0;
+      const index=Math.round(start.left/preview.clientWidth)+step;
+      select(Math.max(0,Math.min(models.length-1,index)));
+      preview.classList.remove('dragging');
     }
-    preview.scrollLeft=drag.left+dx;
-  });
-  function endDrag(event){
-    if(event.pointerId!==drag?.id)return;
-    const start=drag;
-    drag=null;
-    if(!start.active)return;
-    const delta=event.type==='pointerup'?start.x-event.clientX:0;
-    const step=Math.abs(delta)>=Math.min(64,preview.clientWidth*.15)?Math.sign(delta):0;
-    const index=Math.round(start.left/preview.clientWidth)+step;
-    select(Math.max(0,Math.min(models.length-1,index)));
-    preview.classList.remove('dragging');
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])preview.addEventListener(type,endDrag);
+    preview.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+      event.preventDefault();
+      const index=event.key==='ArrowLeft'?0:1;
+      select(index);
+      preview.focus({preventScroll:true});
+    });
+    function update(){
+      const current=Math.round(preview.scrollLeft/preview.clientWidth);
+      pages.forEach((page,i)=>{
+        page.setAttribute('aria-pressed',String(i===current));
+        models[i].inert=i!==current;
+      });
+      onChange();
+    }
+    preview.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',()=>{stopSlide();update()});
+    update();
   }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])preview.addEventListener(type,endDrag);
-  preview.addEventListener('keydown',event=>{
-    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
-    event.preventDefault();
-    const index=event.key==='ArrowLeft'?0:1;
-    select(index);
-    preview.focus({preventScroll:true});
-  });
+  for(const face of document.querySelectorAll('.watch-face')){
+    const play=face.querySelector('[data-watch-play]');
+    function setPlaying(playing){
+      face.classList.toggle('playing',playing);
+      play.setAttribute('aria-label',playing?play.dataset.pause:play.dataset.play);
+    }
+    setPlaying(!reduced.matches);
+    play.addEventListener('click',()=>setPlaying(!face.classList.contains('playing')));
+    const title=face.querySelector('strong');
+    const line=face.querySelector('.watch-line');
+    let nextLine='Could I get a latte, please?';
+    face.querySelector('[data-watch-next]')?.addEventListener('click',()=>{
+      [title.textContent,title.dataset.nextTitle]=[title.dataset.nextTitle,title.textContent];
+      [line.textContent,nextLine]=[nextLine,line.textContent];
+      setPlaying(true);
+    });
+  }
   for(const control of document.querySelectorAll('[data-remote]')){
     control.addEventListener('click',()=>{
       const playing=control.parentElement.classList.toggle('playing');
@@ -135,11 +165,6 @@
   }
   function playback(){
     const bounds=preview.getBoundingClientRect();
-    const current=Math.round(preview.scrollLeft/preview.clientWidth);
-    pages.forEach((page,i)=>{
-      page.setAttribute('aria-pressed',String(i===current));
-      models[i].inert=i!==current;
-    });
     for(const clip of clips){
       const button=clip.closest('button');
       const rect=button.getBoundingClientRect();
@@ -150,16 +175,19 @@
       if(clip.paused)clip.play().catch(()=>{ /* Keep the captured poster. */ });
     }
   }
-  preview.addEventListener('scroll',playback,{passive:true});
+  setupGallery(preview,playback);
+  setupGallery(document.querySelector('.watch-preview'),()=>{});
   // A pinned chapter can remain in the viewport behind its successor.
   const next=document.querySelector('#product-watch');
   function syncClip(){
     const rect=preview.getBoundingClientRect();
-    const active=rect.top<innerHeight && rect.bottom>0 && next.getBoundingClientRect().top>rect.top;
+    const watchTop=next.getBoundingClientRect().top;
+    next.classList.toggle('show-watch',watchTop<innerHeight*.6 && document.querySelector('#product-car').getBoundingClientRect().top>innerHeight*.4);
+    const active=rect.top<innerHeight && rect.bottom>0 && watchTop>rect.top;
     if(active!==visible){visible=active;playback()}
   }
   window.addEventListener('scroll',syncClip,{passive:true});
-  window.addEventListener('resize',()=>{stopSlide();syncClip();playback()});
+  window.addEventListener('resize',syncClip);
   syncClip();
   const observer=new IntersectionObserver(entries=>{
     for (const entry of entries) {
