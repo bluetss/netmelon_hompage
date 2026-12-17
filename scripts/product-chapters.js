@@ -82,15 +82,6 @@
     window.addEventListener('resize',()=>{stopSlide();update()});
     update();
   }
-  for(const face of document.querySelectorAll('.watch-face')){
-    const play=face.querySelector('[data-watch-play]');
-    function setPlaying(playing){
-      face.classList.toggle('playing',playing);
-      play.setAttribute('aria-label',playing?play.dataset.pause:play.dataset.play);
-    }
-    setPlaying(!reduced.matches);
-    play.addEventListener('click',()=>setPlaying(!face.classList.contains('playing')));
-  }
   for(const control of document.querySelectorAll('[data-remote]')){
     control.addEventListener('click',()=>{
       const playing=control.parentElement.classList.toggle('playing');

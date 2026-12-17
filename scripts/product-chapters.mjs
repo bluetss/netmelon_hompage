@@ -4,7 +4,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear');
 
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -15,20 +15,13 @@ export function productChapters(locale,studio){
  const remote=(classes,caption)=>`<div class="remote ${classes}">
  <strong>${title}</strong>${wave}
  <button type="button" data-remote data-pause="${t('예시 일시 정지','Pause illustration')}" data-play="${t('예시 재생','Play illustration')}" aria-label="${t('예시 재생','Play illustration')}"><span aria-hidden="true"></span></button></div><small>${caption}</small>`;
- const watches=['Apple Watch','Galaxy Watch'];
+ const watches=['Apple Watch','Wear OS'];
  const devicePages=names=>`<div class="device-pages" role="group" aria-label="${t('기기 선택','Choose device')}">
  ${names.map((name,i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`;
  const watch=(name,i)=>`<figure data-watch="${i?'galaxy':'apple'}" aria-label="${name}">
  <div class="watch-stage">
   <div class="watch-body">
-   ${!i?`<video muted playsinline preload="none" loop class="watch-film" poster="/media/ko/watch-apple.webp" data-clip="/media/ko/watch-apple.mp4" aria-label="${t('Apple Watch에서 훈련 문장과 재생 상태 확인','Training cues and playback on Apple Watch')}"></video>`:`   <div class="watch-face">
-    <img src="/images/shared-icons/app-favicon.80fa4bff6cc8b32c.svg" alt="${t('내팝퀴즈','Naepopquiz')}" draggable="false">
-    <strong>${t('점심 약속','Lunch plans')}</strong>
-    <div class="watch-transport">
-     <button type="button" data-watch-play data-pause="${t('예시 일시 정지','Pause demo')}" data-play="${t('예시 재생','Play demo')}" aria-label="${t('예시 일시 정지','Pause demo')}"><span></span></button>
-    </div>
-    ${wave}
-   </div>`}
+   <video muted playsinline preload="none" loop class="watch-film" poster="/media/ko/watch-${i?'wear':'apple'}.webp" data-clip="/media/ko/watch-${i?'wear':'apple'}.mp4" aria-label="${i?t('Wear OS에서 훈련 일시정지와 재생','Pause and resume training on Wear OS'):t('Apple Watch에서 훈련 문장과 재생 상태 확인','Training cues and playback on Apple Watch')}"></video>
   </div>
  </div>
  </figure>`;
@@ -48,9 +41,9 @@ export function productChapters(locale,studio){
  </button>
  <figcaption>${name}</figcaption></figure>`).join('')}</div>
  ${devicePages(devices.map(d=>d.name))}`],
- ['watch',t('스마트워치 · 재생 제어 예시','Smartwatch playback demo'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
- t('Apple Watch에서는 문장을 보며, Galaxy Watch에서는 미디어 버튼으로 휴대폰 재생을 조절하세요.','Control phone playback from either watch. Apple Watch also shows the current line.'),
- `<div class="watch-preview" tabindex="0" role="group" aria-label="${t('스마트워치 재생 제어 예시','Watch playback demo')}">
+ ['watch',t('스마트워치 · 재생 제어','Smartwatch playback'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
+ t('Apple Watch에서는 문장을 보며, Galaxy Watch 등 Wear OS 기기에서는 미디어 버튼으로 휴대폰 재생을 조절하세요.','See the current line on Apple Watch or control phone playback on Wear OS watches such as Galaxy Watch.'),
+ `<div class="watch-preview" tabindex="0" role="group" aria-label="${t('스마트워치 재생 제어','Watch playback')}">
  ${watches.map(watch).join('')}</div>
  ${devicePages(watches)}`],
  ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서 이어 듣는 대화','Take the conversation on the road'),

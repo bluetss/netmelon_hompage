@@ -216,35 +216,10 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 }
 [data-watch="apple"] .watch-body {aspect-ratio: .844}
 .watch-film {display:block;width:100%;height:100%;box-sizing:border-box;padding:4%;border-radius:inherit;background:#000;object-fit:contain}
-.watch-face {
- height:100%;width:100%;border-radius:inherit;container-type:inline-size;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- color:white;background:linear-gradient(145deg,#19212a,#060709 45%);box-shadow:inset 0 0 0 2px #101315
-}
-.watch-face img {width:15cqi;height:11cqi;object-fit:contain}
-.watch-face strong {font-size:7cqi;line-height:1.2;margin-block:4cqi;text-align:center}
-.watch-transport {display:flex;gap:4cqi}
-.watch-transport button,.watch-transport button:hover {
- display:grid;place-items:center;width:max(44px,24cqi);aspect-ratio:1;padding:0;
- background:#303941;border:none;border-radius:50%;color:white
-}
-.watch-transport [data-watch-play] {background:var(--npq-color-primary);color:#061713}
-.watch-transport button span {border:4cqi solid transparent;border-left:6cqi solid currentColor;border-right:0;margin-left:1cqi}
-.playing [data-watch-play] span {width:7cqi;height:8cqi;border:solid currentColor;border-width:0 2.4cqi;margin:0}
 [data-watch="galaxy"] .watch-body {aspect-ratio:1;border-radius:50%;padding:1.7cqh}
-[data-watch="galaxy"] .watch-body::before {inset:-20% 24%;mask:linear-gradient(#000 17%,transparent 17% 83%,#000 83%);background:linear-gradient(90deg,#121512,#505756 8%,#303532 52%,#474e4a 93%,#141916)}
+[data-watch="galaxy"] .watch-body::before {inset:-20% 24%;mask:radial-gradient(ellipse 96.15% 35.71%,transparent 99%,#000 100%);background:linear-gradient(90deg,#121512,#505756 8%,#303532 52%,#474e4a 93%,#141916)}
 [data-watch="galaxy"] .watch-body::after {width:4%;right:2%;top:29%;height:12%;border-radius:4px;background:#555b60;box-shadow:0 21cqh #555b60}
-.watch-face .chapter-wave {width:50%;height:12cqi;margin-top:4cqi}
-.watch-face .chapter-wave i {animation:none;transform:scaleY(.35)}
-@media(prefers-reduced-motion:no-preference){
- #product-watch.show-watch figure:not([inert]) .watch-face img {animation:watch-enter 1.35s ease-in-out both}
- #product-watch.show-watch figure:not([inert]) .watch-face>:not(img) {animation:watch-reveal 1.35s ease-out both}
- #product-watch.show-watch figure:not([inert]) .watch-face.playing .chapter-wave i {animation:chapter-pulse 1s ease-in-out infinite alternate}
- #product-watch.show-watch figure:not([inert]) .watch-face.playing .chapter-wave i:nth-child(3n) {animation-delay:-.5s}
-
- @keyframes watch-enter {0%,34%{transform:translateY(32cqi) scale(2.15)} 44%{transform:translateY(32cqi) scale(1.9)}}
- @keyframes watch-reveal {0%,48%{opacity:0;transform:translateY(5cqi)}to{opacity:1;transform:none}}
-}
+[data-watch="galaxy"] .watch-film {padding:0}
 .remote {display:grid;justify-items:center;align-content:center;aspect-ratio:1;width:100%;
  background:linear-gradient(145deg,#232932,#090b10 64%);color:white;border:4px solid #444951;
  border-radius:26%;--accent:#65edcf;container-type:inline-size}
