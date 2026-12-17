@@ -246,12 +246,19 @@ try{
        check(carFilm.videoWidth===1080 && carFilm.videoHeight===600 && !carFilm.paused,'car playback');
       }
      }else check(carFilm.paused,'hidden car paused');
-     if(chapter.id==="product-tablet"){
-      check(!q("#product-quiz") && !q(".quiz-options"),"no quiz demo");
-      const rows=all("#product-tablet .chapter-path li");
-      check(rows.length===3 && /훈련 코드|study code/.test(rows[0].textContent),"classroom participation");
-      check(rows.every(row=>row.getBoundingClientRect().left>=0 && row.getBoundingClientRect().right<=innerWidth+1),"classroom guide fits");
-     }
+     const tabletFilm=q('#product-tablet .tablet-film');
+     if(chapter.id==='product-tablet'){
+      const bounds=tabletFilm.getBoundingClientRect();
+      check(bounds.width>bounds.height && bounds.left>=0 && bounds.right<=innerWidth+1 && bounds.bottom<=innerHeight+1,'landscape tablet fits');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)check(!tabletFilm.hasAttribute('src'),'tablet poster');
+      else {
+       if(tabletFilm.readyState<2)await new Promise(resolve=>{
+        const timer=setTimeout(resolve,5000);
+        tabletFilm.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});
+       });
+       check(tabletFilm.videoWidth>tabletFilm.videoHeight && !tabletFilm.paused,'tablet playback');
+      }
+     }else check(tabletFilm.paused,'hidden tablet paused');
      if(chapter.id==='product-channel'){
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
       check(q('#product-channel a[href$="/creators"]'),'creator guide');

@@ -155,7 +155,7 @@ for(const prefix of ['', 'en/']) {
   assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
   assert((product.match(/class="product-chapter"/g)||[]).length===9, 'Expected nine product chapters');
   for(const page of [home,product]){
-    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:7), "Expected five homepage demos and seven product videos");
+    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:8), "Expected five homepage demos and eight product videos");
     assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
     const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));
@@ -168,8 +168,8 @@ for(const prefix of ['', 'en/']) {
   const carIndex=product.indexOf('id="product-car"');
   const tabletIndex=product.indexOf('id="product-tablet"');
   const roomIndex=product.indexOf('id="product-room"');
-  assert(!product.includes('id="product-quiz"') && !product.includes("tablet-quiz") && carIndex<tabletIndex && tabletIndex<roomIndex && product.slice(tabletIndex,roomIndex).includes(prefix ? "study code" : "훈련 코드"),'Classroom guide must follow car playback and precede room overview');
-  assert(['duo','duo-open','fold-cover','fold'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
+  assert(!product.includes('id="product-quiz"') && !product.includes("tablet-quiz") && carIndex<tabletIndex && tabletIndex<roomIndex && product.slice(tabletIndex,roomIndex).includes(prefix ? "study code" : "훈련 코드") && product.slice(tabletIndex,roomIndex).includes('data-clip="/media/ko/tablet-classroom.mp4"'),'Classroom demo must follow car playback and precede room overview');
+  assert(['duo','duo-open','fold-cover','fold','tablet-classroom'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
   assert(home.includes('class="playback-art"') && !product.includes('record-sleeve') &&
     !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');
