@@ -153,23 +153,23 @@ for(const prefix of ['', 'en/']) {
   const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
   assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
-  assert((product.match(/class="product-chapter"/g)||[]).length===10, 'Expected ten product chapters');
+  assert((product.match(/class="product-chapter"/g)||[]).length===9, 'Expected nine product chapters');
   for(const page of [home,product]){
-    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:8), "Expected five homepage demos and eight product videos");
+    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:7), "Expected five homepage demos and seven product videos");
     assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
     const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));
     const order=['app','feed','studio','agent','languages'].map(key=>page.indexOf('id="naepopquiz-'+key+'"'));
     assert(page===product ? order.every(n=>n===-1) : order.every((n,i)=>n>(i?order[i-1]:page.indexOf('id="app-preview"'))),'Wrong product tour order');
   }
-  for(const key of ['devices','watch','car','tablet','quiz','room','offline','controls','channel','platforms']){
+  for(const key of ['devices','watch','car','tablet','room','offline','controls','channel','platforms']){
     assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
   }
   const carIndex=product.indexOf('id="product-car"');
   const tabletIndex=product.indexOf('id="product-tablet"');
-  const quizIndex=product.indexOf('id="product-quiz"');
-  assert(carIndex<tabletIndex && tabletIndex<quizIndex && product.slice(tabletIndex,quizIndex).includes('data-clip="/media/ko/tablet-quiz.mp4"'),'Tablet quiz must follow car playback and precede interactive quiz');
-  assert(['duo','duo-open','fold-cover','fold','tablet-quiz'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
+  const roomIndex=product.indexOf('id="product-room"');
+  assert(!product.includes('id="product-quiz"') && !product.includes("tablet-quiz") && carIndex<tabletIndex && tabletIndex<roomIndex && product.slice(tabletIndex,roomIndex).includes(prefix ? "study code" : "훈련 코드"),'Classroom guide must follow car playback and precede room overview');
+  assert(['duo','duo-open','fold-cover','fold'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');
   assert(home.includes('class="playback-art"') && !product.includes('record-sleeve') &&
     !files.includes('media/ko/places.webp'), 'Expected only the opening waveform');

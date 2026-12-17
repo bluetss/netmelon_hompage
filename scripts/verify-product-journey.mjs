@@ -122,7 +122,7 @@ try{
      check(document.documentElement.scrollWidth<=innerWidth,'overflow '+i);
     }
     const chapters=all('.product-chapter');
-    check(chapters.length===(home?0:10),'chapters');
+    check(chapters.length===(home?0:9),'chapters');
     for(const chapter of chapters){
      await move(chapter);
      check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
@@ -183,12 +183,13 @@ try{
          });
          check(clip.readyState>=2&&!clip.paused,'device playback '+i);
          if(index===0){
-          await new Promise(resolve=>{
-           const t=setTimeout(resolve,3500);
-           clip.addEventListener('ended',()=>{clearTimeout(t);resolve()},{once:true});
+          const ended=await new Promise(resolve=>{
+           const t=setTimeout(()=>resolve(false),10000);
+           clip.addEventListener('ended',()=>{clearTimeout(t);resolve(true)},{once:true});
            clip.playbackRate=8;
           });
           clip.playbackRate=1;
+          check(ended,"cover video ended "+i);
           check(button.classList.contains('unfolded'),'automatic unfold');
          }
          check([...buttons[1-i].querySelectorAll('video')].every(v=>v.paused),'hidden film paused');
@@ -245,29 +246,18 @@ try{
        check(carFilm.videoWidth===1080 && carFilm.videoHeight===600 && !carFilm.paused,'car playback');
       }
      }else check(carFilm.paused,'hidden car paused');
-     const tabletFilm=q('#product-tablet .tablet-film');
-     if(chapter.id==='product-tablet'){
-      const bounds=tabletFilm.getBoundingClientRect();
-      check(bounds.width>bounds.height && bounds.left>=0 && bounds.right<=innerWidth+1 && bounds.bottom<=innerHeight+1,'landscape tablet fits');
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches)check(!tabletFilm.hasAttribute('src'),'tablet poster');
-      else {
-       if(tabletFilm.readyState<2)await new Promise(resolve=>{
-        const timer=setTimeout(resolve,5000);
-        tabletFilm.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});
-       });
-       check(tabletFilm.videoWidth>tabletFilm.videoHeight && !tabletFilm.paused,'tablet playback');
-      }
-     }else check(tabletFilm.paused,'hidden tablet paused');
+     if(chapter.id==="product-tablet"){
+      check(!q("#product-quiz") && !q(".quiz-options"),"no quiz demo");
+      const rows=all("#product-tablet .chapter-path li");
+      check(rows.length===3 && /훈련 코드|study code/.test(rows[0].textContent),"classroom participation");
+      check(rows.every(row=>row.getBoundingClientRect().left>=0 && row.getBoundingClientRect().right<=innerWidth+1),"classroom guide fits");
+     }
      if(chapter.id==='product-channel'){
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
       check(q('#product-channel a[href$="/creators"]'),'creator guide');
      }
-     if(chapter.id==='product-quiz'){
+     if(chapter.id==='product-room'){
       check(all('.fold-frame video').every(c=>c.paused),'covered device playback');
-      all('.quiz-options button')[1].click();
-      check(q('.recall em').textContent==='___','retry');
-      all('.quiz-options button')[0].click();
-      check(q('.recall em').textContent==='to go','answer');
      }
     }
     q('.language-open').click();

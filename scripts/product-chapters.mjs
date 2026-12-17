@@ -4,7 +4,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-quiz');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth');
 
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -46,14 +46,9 @@ export function productChapters(locale,studio){
  ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서도 한 문장씩 따라 말해 보세요','Shadow one sentence at a time in your car'),
  t('주차 중에 휴대폰을 차량 블루투스에 연결하고 쉐도잉을 시작하세요. 차량 스피커에서 나오는 문장을 듣고 따라 말하거나, 듣기만 모드로 대화를 이어서 들을 수 있어요.','While parked, connect your phone to your car via Bluetooth and start shadowing. Listen through the car speakers and repeat each line aloud, or switch to Listen Only to hear the conversation straight through.'),
  `<div class="car-console"><video muted playsinline preload="none" loop class="car-film" poster="/media/ko/car-bluetooth.webp" data-clip="/media/ko/car-bluetooth.mp4" aria-label="${t('차량 블루투스 화면에서 듣기만 훈련을 일시정지하고 문장을 앞뒤로 이동하는 모습','Pausing Listen Only and moving between sentences on the car Bluetooth screen')}"></video></div>`],
- ['tablet',t('태블릿','Tablets'),t('넓은 화면에서 실전처럼 문제를 풀어보세요','Put your skills to the test on a tablet'),
- t('훈련한 표현을 얼마나 기억하고 있나요? 문제와 보기를 한눈에 살펴보고 답을 고른 뒤, 채점 결과를 확인해 보세요.','How much do you remember from training? See the question and all the choices at once. Pick an answer and check your score.'),
- `<div class="tablet-frame"><video muted playsinline preload="none" loop class="tablet-film" poster="/media/ko/tablet-quiz.webp" data-clip="/media/ko/tablet-quiz.mp4" aria-label="${t('Galaxy Tab에서 문제를 풀고 채점 결과를 확인하는 모습','Answering questions and checking results on Galaxy Tab')}"></video></div>`],
- ['quiz',t('퀴즈','Quiz'),t('듣던 문장을 내 힘으로','Find the words yourself'),
- t('보기에서 정답을 고르거나 직접 입력해 보세요. 말하기 퀴즈는 앱에서 목소리로 답할 수 있어요.','Choose an answer or type it yourself. In the app, try a speaking quiz and answer aloud.'),
- `<div class="recall"><small>${t('포장 주문을 하려면?','Order a latte for takeout')}</small><strong lang="en">Could I get a latte <em>___</em>?</strong>
- <div class="quiz-options" lang="en"><button type="button">to go</button><button type="button">for here</button></div>
- <p aria-live="polite" data-yes="${t('정답이에요. 포장 주문에는 ‘to go’를 써요.','Exactly. “To go” means takeout.')}" data-no="${t('포장 주문에 쓰는 표현을 다시 골라 보세요.','Try again. Which phrase means takeout?')}"></p></div>`],
+ ['tablet',t("학교 수업 · 챌린지룸","In the classroom · Challenge rooms"),t("우리 반 말하기 수업도 태블릿으로","Bring speaking practice into the classroom"),
+ t('학교에서 함께 쓰는 태블릿으로도 수업에 참여할 수 있어요. 선생님이 준비한 대화를 듣고 친구와 역할을 바꿔 가며 말해 보세요.','Join a lesson on a shared school tablet. Listen to the dialogue your teacher chose, then switch roles with a partner.'),
+ steps([[t('챌린지룸','Challenge rooms'),t('선생님이 알려 준 훈련 코드 입력','Enter the study code from your teacher')],[t('수업 참여','Join the lesson'),t('별명과 훈련 암호로 참석','Check in with a nickname and practice password')],[t('오늘의 과제','Today’s assignment'),t('대화를 듣고 한 문장씩 따라 말하기','Listen and repeat each line')]])],
  ['room',t('챌린지룸','Challenge rooms'),t('같은 목표로 모이는 곳','One goal, many voices'),
  t('방을 만들거나 초대로 참여하세요. 미션에서 훈련할 내용을 확인하고, 함께 풀 퀴즈와 대화로 서로의 훈련을 이어 가세요.','Create a room or join by invitation. Check the mission, work through a quiz and share how it went in the room conversation.'),
  steps([[t('미션','Mission'),title],[t('퀴즈','Quiz'),t('포장 주문 표현 떠올리기','Recall the phrase for takeout')],[t('대화','Conversation'),t('다른 주문 표현 나누기','Share another way to order')]])],
