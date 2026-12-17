@@ -45,7 +45,7 @@ export function productChapters(locale,studio){
  ${devicePages(watches)}`],
  ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서 이어 듣는 대화','Take the conversation on the road'),
  t('출발 전에 휴대폰을 차량 블루투스에 연결하고 오디오 입력을 블루투스로 선택하세요. 앱에서 듣기만 모드를 시작하면 차량 스피커로 들을 수 있어요.','Before setting off, pair your phone and select Bluetooth audio in your car. Start Listen Only in the app to hear the conversation through the car speakers.'),
- `<div class="car-console"><video muted playsinline preload="none" loop class="car-film" poster="/media/ko/car-bluetooth.webp" data-clip="/media/ko/car-bluetooth.mp4" aria-label="${t('차량 블루투스 화면에서 듣기만 훈련을 잠시 멈추고 다시 재생하는 모습','Pausing and resuming Listen Only from the car Bluetooth screen')}"></video></div>`],
+ `<div class="car-console"><video muted playsinline preload="none" loop class="car-film" poster="/media/ko/car-bluetooth.webp" data-clip="/media/ko/car-bluetooth.mp4" aria-label="${t('차량 블루투스 화면에서 듣기만 훈련을 일시정지하고 문장을 앞뒤로 이동하는 모습','Pausing Listen Only and moving between sentences on the car Bluetooth screen')}"></video></div>`],
  ['quiz',t('퀴즈','Quiz'),t('듣던 문장을 내 힘으로','Find the words yourself'),
  t('보기에서 정답을 고르거나 직접 입력해 보세요. 말하기 퀴즈는 앱에서 목소리로 답할 수 있어요.','Choose an answer or type it yourself. In the app, try a speaking quiz and answer aloud.'),
  `<div class="recall"><small>${t('포장 주문을 하려면?','Order a latte for takeout')}</small><strong lang="en">Could I get a latte <em>___</em>?</strong>
