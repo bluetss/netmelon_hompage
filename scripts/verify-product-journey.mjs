@@ -228,12 +228,23 @@ try{
        }
       }
      }
-     for(const button of chapter.querySelectorAll('[data-remote]')){
-      button.click();
-      check(button.parentElement.classList.contains('playing'),'remote play');
-      button.click();
-      check(!button.parentElement.classList.contains('playing'),'remote pause');
-     }
+     const carFilm=q('#product-car .car-film');
+     if(chapter.id==='product-car'){
+      const bounds=carFilm.parentElement.getBoundingClientRect();
+      check(bounds.width>0 && bounds.left>=0 && bounds.right<=innerWidth+1 &&
+       bounds.top>=chapter.querySelector('.chapter-copy').getBoundingClientRect().bottom-1 &&
+       bounds.bottom<=innerHeight+1,'car console bounds');
+      check(all('.watch-film').every(video=>video.paused),'covered watch paused');
+      check(carFilm.muted && carFilm.loop && !chapter.querySelector('[data-remote]'),'recorded car film');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)check(!carFilm.hasAttribute('src'),'car poster');
+      else {
+       if(carFilm.readyState<2)await new Promise(resolve=>{
+        const timer=setTimeout(resolve,5000);
+        carFilm.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});
+       });
+       check(carFilm.videoWidth===1080 && carFilm.videoHeight===600 && !carFilm.paused,'car playback');
+      }
+     }else check(carFilm.paused,'hidden car paused');
      if(chapter.id==='product-channel'){
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
       check(q('#product-channel a[href$="/creators"]'),'creator guide');

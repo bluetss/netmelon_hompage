@@ -155,7 +155,7 @@ for(const prefix of ['', 'en/']) {
   assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
   assert((product.match(/class="product-chapter"/g)||[]).length===9, 'Expected nine product chapters');
   for(const page of [home,product]){
-    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:6), "Expected five homepage demos and six product videos");
+    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:7), "Expected five homepage demos and seven product videos");
     assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
     const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));

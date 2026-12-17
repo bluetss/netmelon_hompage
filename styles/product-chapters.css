@@ -35,12 +35,12 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,currentColor 28%,transparent);
  padding:0 var(--company-space-sm)}
 .chapter-scene button:is(:hover,[aria-pressed="true"]) {background:var(--npq-color-on-surface);color:var(--npq-color-surface)}
-[data-company-page] main[data-product-chapters] :is(#product-devices,#product-watch) {
+[data-company-page] main[data-product-chapters] :is(#product-devices,#product-watch,#product-car) {
  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(245px,1fr);gap:var(--company-space-sm);padding-block:var(--company-space-md)
 }
-:is(#product-devices,#product-watch) .chapter-copy {justify-items:center;text-align:center}
-:is(#product-devices,#product-watch) .chapter-copy p:last-child {max-width:64ch;text-wrap:balance}
-:is(#product-devices,#product-watch) .chapter-scene {display:flex;flex-direction:column;align-self:stretch;min-height:0;max-width:none;width:100%;gap:0}
+:is(#product-devices,#product-watch,#product-car) .chapter-copy {justify-items:center;text-align:center}
+:is(#product-devices,#product-watch,#product-car) .chapter-copy p:last-child {max-width:64ch;text-wrap:balance}
+:is(#product-devices,#product-watch,#product-car) .chapter-scene {display:flex;flex-direction:column;align-self:stretch;min-height:0;max-width:none;width:100%;gap:0}
 :is(.fold-preview,.watch-preview) {
  width:100%;min-width:0;flex:1;min-height:0;display:flex;align-items:stretch;justify-content:start;user-select:none;
  padding:12px 0;overflow-x:auto;overscroll-behavior-x:contain;
@@ -96,7 +96,7 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 .fold-preview figcaption {display:none}
 .quiz-options {display:flex;gap:var(--company-space-xs);justify-content:center;flex-wrap:wrap}
 @media(max-width:700px),(orientation:portrait) {
- :is(#product-devices,#product-watch) .chapter-copy {justify-items:start;text-align:start}
+ :is(#product-devices,#product-watch,#product-car) .chapter-copy {justify-items:start;text-align:start}
 }
 .device-pages {display:flex;justify-content:center;gap:var(--company-space-md)}
 .chapter-scene .device-pages button {
@@ -162,7 +162,7 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 }
 
 /* Independent illustrations, not manufacturer renders. */
-.fold-frame,.remote {
+.fold-frame {
  box-shadow:0 0 0 1px #bbc0c9,0 2px 0 2px #60656e,0 5px 0 2px #242931,0 28px 48px -20px #07162270;
 }
 /* Fold8 has a narrow spine beside the cover display. The inner halves
@@ -220,19 +220,11 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 [data-watch="galaxy"] .watch-body::before {inset:-20% 24%;mask:radial-gradient(ellipse 96.15% 35.71%,transparent 99%,#000 100%);background:linear-gradient(90deg,#121512,#505756 8%,#303532 52%,#474e4a 93%,#141916)}
 [data-watch="galaxy"] .watch-body::after {width:4%;right:2%;top:29%;height:12%;border-radius:4px;background:#555b60;box-shadow:0 21cqh #555b60}
 [data-watch="galaxy"] .watch-film {padding:0}
-.remote {display:grid;justify-items:center;align-content:center;aspect-ratio:1;width:100%;
- background:linear-gradient(145deg,#232932,#090b10 64%);color:white;border:4px solid #444951;
- border-radius:26%;--accent:#65edcf;container-type:inline-size}
-.remote.round {border-radius:50%}
-.remote strong {font-size:8cqi;line-height:1.3}
-.remote .chapter-wave {height:20cqi;width:67%}
-.remote:not(.playing) .chapter-wave i {animation:none;transform:scaleY(.35)}
-.chapter-scene .remote button {display:grid;place-items:center;background:#ffffff1a;border:0;border-radius:50%;padding:0;width:44px;height:44px;color:white}
-.remote button span {border:8px solid transparent;border-right:0;border-left:13px solid;margin-left:4px}
-.remote.playing button span {border:solid;border-width:0 4px;width:13px;height:16px;margin:0}
-.remote.dashboard {width:min(92%,500px);aspect-ratio:2.3;border-radius:8% / 17%;padding:16px 0}
-.dashboard strong {font-size:5cqi}
-.dashboard .chapter-wave {height:14cqi}
-@media(prefers-reduced-motion:no-preference){
- .in-view .remote.playing .chapter-wave i {animation-iteration-count:infinite}
+#product-car .chapter-scene {align-items:center;justify-content:center;container-type:size}
+.car-console {
+ width:min(100cqw,174cqh,1080px);box-sizing:border-box;
+ padding:clamp(4px,1cqw,12px);border:1px solid #62676f;
+ border-radius:clamp(10px,2cqw,24px);background:#101115;
+ box-shadow:0 12px 24px #040c1829
 }
+.car-film {display:block;width:100%;aspect-ratio:9/5;object-fit:contain;border-radius:clamp(5px,1cqw,12px)}

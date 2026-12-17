@@ -82,12 +82,6 @@
     window.addEventListener('resize',()=>{stopSlide();update()});
     update();
   }
-  for(const control of document.querySelectorAll('[data-remote]')){
-    control.addEventListener('click',()=>{
-      const playing=control.parentElement.classList.toggle('playing');
-      control.setAttribute('aria-label',playing?control.dataset.pause:control.dataset.play);
-    });
-  }
   const quiz=document.querySelector('.recall');
   const feedback=quiz.querySelector('p');
   quiz.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
@@ -160,29 +154,35 @@
   }
   setupGallery(preview,playback);
   const watch=document.querySelector('.watch-preview');
-  function syncWatch(){
-    for(const video of watch.querySelectorAll('.watch-film')){
-      if(!watch.closest('.show-watch') || video.closest('figure').inert || document.hidden || reduced.matches){
-        video.pause();
-      }else{
-        if(!video.hasAttribute('src'))video.src=video.dataset.clip;
-        if(video.paused)video.play().catch(()=>{ /* Leave the real poster visible. */ });
-      }
+  const watchCard=document.querySelector('#product-watch');
+  const car=document.querySelector('#product-car');
+  const carFilm=car.querySelector('.car-film');
+  const watchFilms=watch.querySelectorAll('.watch-film');
+  function syncFilm(video,active){
+    if(!active || document.hidden || reduced.matches){
+      video.pause();
+      return;
     }
+    if(!video.hasAttribute('src'))video.src=video.dataset.clip;
+    if(video.paused)video.play().catch(()=>{ /* Leave the recorded poster visible. */ });
   }
-  setupGallery(watch,syncWatch);
-  document.addEventListener('visibilitychange',syncWatch);
-  reduced.addEventListener('change',syncWatch);
-  // A pinned chapter can remain in the viewport behind its successor.
-  const next=document.querySelector('#product-watch');
+  // Pinned cards stay in the viewport after the next chapter covers them.
   function syncClip(){
     const rect=preview.getBoundingClientRect();
-    const watchTop=next.getBoundingClientRect().top;
-    next.classList.toggle('show-watch',watchTop<innerHeight*.6 && document.querySelector('#product-car').getBoundingClientRect().top>innerHeight*.4);
-    syncWatch();
+    const watchTop=watchCard.getBoundingClientRect().top;
+    const carTop=car.getBoundingClientRect().top;
+    const quizTop=quiz.closest('.product-chapter').getBoundingClientRect().top;
+    const mid=innerHeight*.5;
+    for(const video of watchFilms){
+      syncFilm(video,watchTop<=mid && carTop>mid && !video.closest('figure').inert);
+    }
+    syncFilm(carFilm,carTop<=mid && quizTop>mid);
     const active=rect.top<innerHeight && rect.bottom>0 && watchTop>rect.top;
     if(active!==visible){visible=active;playback()}
   }
+  setupGallery(watch,syncClip);
+  document.addEventListener('visibilitychange',syncClip);
+  reduced.addEventListener('change',syncClip);
   window.addEventListener('scroll',syncClip,{passive:true});
   window.addEventListener('resize',syncClip);
   syncClip();

@@ -48,4 +48,4 @@ scripts/company-staging-design.mjs가 기존 카드 다섯 개를 한 번 구성
 
 - 앱 docs/WATCH_PLAYBACK_CONTROLS.md와 application/ios/NPQWatch를 근거로 Apple Watch의 동반 앱과 Wear OS의 시스템 미디어 제어를 구분한다. 워치 자체에서 음성을 재생한다고 안내하지 않는다. Apple Watch Series 12 시뮬레이터에서 iPhone 18 Pro의 듣기 훈련을 연결하고 simctl로 416×496 화면을 녹화했다. 휴대폰에서 재생을 제어했고, 워치에 문장과 일시정지·재생 상태가 반영되는 두 구간을 편집했다. Wear OS 5 에뮬레이터의 시스템 미디어 제어 화면을 432×432로 녹화했다. 워치에서 일시정지와 재생을 눌렀을 때 연결된 Fold8의 내팝퀴즈 MediaSession이 PLAYING → PAUSED → PLAYING으로 전환됐다. 촬영에 사용한 Pixel Watch 앱 알림 접근은 종료 직후 해제했다. Galaxy Watch 실기기에서 촬영한 영상은 아니다.
 - application/lib/utils/shadowing_media_session_service.dart의 휴대폰 재생과 일반 블루투스 오디오 연결을 설명한다. 차량 전용 앱이나 잠금 상태 재생 권한을 보장하지 않는다.
-- 차량의 조작 예시는 파형만 제어한다. 실제 기기 연결이나 오디오 출력 검증을 대신하지 않는다.
+- Android Automotive OS 35 에뮬레이터와 Fold8 에뮬레이터를 블루투스로 연결했다. 휴대폰의 A2DP 출력 대상과 차량 AVRCP 연결을 확인했다. 차량 Bluetooth Audio 화면에서 일시정지와 재생을 눌러 휴대폰 내팝퀴즈의 PLAYING → PAUSED → PLAYING 전환을 확인했다. 실제 녹화본에서 위아래 여백만 제거하고 1080×600 무음 영상으로 제공한다. 실차 스피커의 음질이나 Android Auto 화면 투사는 이번 검증 범위에 포함하지 않는다.
