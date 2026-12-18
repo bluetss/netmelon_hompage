@@ -4,13 +4,11 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen');
 
-export function productChapters(locale,studio){
+export function productChapters(locale,studio,studioOrigin){
  const t=(ko,en)=>locale==='ko'?ko:en;
- const title=t('카페에서 주문하기','Ordering at a café');
- const bars=Array.from({length:35},(_,i)=>`<i style="--level:${Math.round(18+72*Math.abs(Math.sin(i*.56)*Math.cos(i*.14)))}%"></i>`).join('');
- const wave=`<div class="chapter-wave" aria-hidden="true">${bars}</div>`;
+ const recording=(chapter,asset,label)=>`<div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="${chapter}-film" data-recording poster="/media/ko/${asset}.webp" data-clip="/media/ko/${asset}.mp4" aria-label="${label}"></video></div></div>`;
  const steps=rows=>`<ol class="chapter-path">${rows.map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol>`;
  const watches=['Apple Watch','Wear OS'];
  const devicePages=names=>`<div class="device-pages" role="group" aria-label="${t('기기 선택','Choose device')}">
@@ -55,14 +53,18 @@ export function productChapters(locale,studio){
    <div aria-hidden="true" class="room-covers">${[1,2,3,4].map(n=>`<img loading="lazy" decoding="async" alt="" src="/media/ko/room-cover-${n}.webp">`).join('')}</div>
    <div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="room-film" poster="/media/ko/challenge-room.webp" data-clip="/media/ko/challenge-room.mp4" aria-label="${t('챌린지룸에서 카페 주문 미션을 선택하고 영어로 따라 말하는 모습','Choosing a coffee order mission and shadowing it in English')}"></video></div></div>
  </div>`],
- ['premium',t('무료 · 프리미엄','Free · Premium'),t('내 속도에 맞춰 훈련하세요.','Train at your own pace.'),
- t('무료로 듣고 따라 말하세요. 프리미엄에서는 고급 음성으로 훈련하고, 지원하는 콘텐츠를 앱에 저장해 오프라인에서도 들을 수 있어요.','Start listening and shadowing for free. With Premium, train with advanced voices and save eligible content in the app for offline listening.'),
+ ['premium',t('무료 · 프리미엄','Free · Premium'),t('프리미엄으로 훈련에 몰입하세요.','Stay focused with Premium.'),
+ t('화면을 꺼도 광고 없이 듣고, 나만의 대화를 만들어 따라 말하세요.','Keep listening without ads when your screen is off. Create conversations in Studio and plan your next session with the training agent.'),
  `<table class="plan-compare" aria-labelledby="chapter-premium">
    <thead><tr><th scope="col">${t('앱 기능','App features')}</th><th scope="col">${t('무료','Free')}</th><th scope="col">${t('프리미엄','Premium')}</th></tr></thead>
    <tbody>${[
      [t('듣기·쉐도잉','Listening & shadowing'),true],
      [t('기본 음성','Standard voices'),true],
      [t('고급 음성','Advanced voices'),t('대상자 체험','Eligible trial')],
+     [t('광고 없는 재생','Ad-free playback'),false],
+     [t('잠금화면 재생','Lock screen & background play'),false],
+     [t('스튜디오 콘텐츠 생성','Studio content creation'),false],
+     [t('훈련 에이전트 · 계획 생성','Training agent plans'),false],
      [t('오프라인 저장','Offline saves'),false],
      [t('크레딧 구매','Credit packs'),false]
    ].map(([feature,free])=>{
@@ -71,16 +73,17 @@ export function productChapters(locale,studio){
      return `<tr><th scope="row">${feature}</th><td>${free===true?yes:free||no}</td><td>${yes}</td></tr>`;
    }).join('')}</tbody>
  </table>
- <p class="plan-credit">${t('유료 구독 중에는 제공량을 다 써도 크레딧을 추가로 구매해 콘텐츠 제작을 이어갈 수 있어요.','On a paid subscription, you can buy credits to keep creating content after you use your allowance.')}</p>`],
- ['offline',t('프리미엄 · 앱','Premium · App'),t('신호가 끊겨도, 대화는 계속','Keep going offline'),
- t('인터넷이 연결돼 있을 때 저장 가능한 콘텐츠를 앱에 내려받으세요. 오프라인 보관함에서 열면 데이터 연결 없이 다시 들을 수 있어요.','Download eligible content in the app while connected. Open it from your offline library and listen again without a connection.'),
- `<div class="offline-art"><svg viewBox="0 0 240 156" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M24 50Q120 -30 216 50M52 77Q120 20 188 77M80 102Q120 69 160 102"/><path d="M120 105V149M101 131L120 150L139 131"/></svg><strong>${title}</strong>${wave}</div>`],
- ['controls',t('시스템 플레이어 · 앱','System player · App'),t('잠금 화면에서도 한 번에','Control playback at a glance'),
- t('다른 콘텐츠를 둘러볼 때는 미니플레이어로 재생을 조절하세요. Android 알림이나 iPhone 잠금 화면에서도 잠시 멈추고 다시 듣거나, 다음 콘텐츠가 있으면 건너뛸 수 있어요.','Use the mini player while you browse. Pause or resume from Android media controls or the iPhone Lock Screen, and skip ahead when another item is available.'),
- `<div class="now-playing"><small>Naepopquiz</small><strong>${title}</strong>${wave}<div aria-hidden="true" class="transport"><svg width="112" height="36" viewBox="0 0 112 36" fill="currentColor"><rect x="12" y="5" width="8" height="26" rx="3"/><rect x="26" y="5" width="8" height="26" rx="3"/><path d="M72 5l20 13-20 13z"/><rect x="93" y="5" width="6" height="26" rx="3"/></svg></div></div>`],
- ['channel',t('크리에이터','Creators'),t('내가 만든 대화가 누군가의 훈련으로','Give your conversations an audience'),
+ <p class="plan-credit">${t('스튜디오와 훈련 에이전트는 제공량을 함께 사용해요. 유료 구독 중에는 크레딧을 추가로 구매할 수 있어요.','Studio and the training agent share your allowance each billing period. You can buy extra credits with a paid subscription.')}</p>
+ <a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
+ ['offline',t('프리미엄 · 앱','Premium · App'),t('인터넷 없이도 훈련을 이어가세요.','Keep training without a connection.'),
+ t('비행기 안에서도, 신호가 끊긴 지하철에서도 미리 저장해 둔 대화를 오프라인 보관함에서 열어 듣고 따라 말하세요.','On a flight or a subway with no signal, open a saved conversation in your offline library and shadow each line.'),
+ recording('offline','offline-play',t('오프라인 보관함에서 저장한 대화 재생하기','Playing a saved conversation from the offline library'))],
+ ['controls',t('프리미엄 · 잠금화면','Premium · Lock screen'),t('화면을 잠가도 훈련은 계속됩니다.','Control playback at a glance'),
+ t('백그라운드 재생을 켜면 다른 앱을 쓰거나 화면을 잠가도 대화가 이어져요. 잠금화면에서 잠시 멈추거나 다음 문장으로 넘어가세요.','Turn on background playback to keep listening while using other apps. Pause or skip to the next sentence from the lock screen.'),
+ recording('controls','lock-screen',t('잠금화면에서 훈련 재생 제어하기','Controlling playback from the lock screen'))],
+ ['channel',t('스튜디오','Studio'),t('내가 만든 콘텐츠가 누군가의 훈련으로','Turn your content into someone else’s training'),
  t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
- steps([[t('스튜디오','Studio'),t('상황별 대화 만들기','Write a scene')],[t('채널','Channel'),t('리허설팩 공개하기','Publish your rehearsal pack')],[t('구독자','Subscribers'),t('게시물과 댓글로 소통하기','Talk in posts and comments')]])+`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
+ recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio'))+`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
   ['platforms',t('앱과 웹','App and web'),t('브라우저에서 발견하고, 앱에서 소리 내어','Explore online. Speak in the app.'),
  t('브라우저에서는 홈피드를 둘러보고 콘텐츠를 들어 보세요. 직접 목소리로 답하는 퀴즈와 오프라인 재생은 앱에서 이용할 수 있어요.','Browse the feed and listen in your browser. Switch to the app for spoken quizzes and offline playback.'),
  steps([[t('웹','Web'),t('홈피드 · 듣기 · 스튜디오','Feed · Listening · Studio')],[t('Android와 iPhone','Android and iPhone'),t('쉐도잉 · 말하기 퀴즈 · 시스템 플레이어','Shadowing · Spoken quizzes · System player')],[t('프리미엄 앱','Premium in the app'),t('지원 콘텐츠 오프라인 저장','Offline downloads for eligible content')]])+languageList(locale).replace('class="language-open" hidden','class="language-open"')]

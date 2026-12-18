@@ -170,6 +170,7 @@ for(const prefix of ['', 'en/']) {
   const carIndex=product.indexOf('id="product-car"');
   const tabletIndex=product.indexOf('id="product-tablet"');
   const roomIndex=product.indexOf('id="product-room"');
+  assert(product.includes('class="story-link plan-subscribe" data-company-action="primary" href="'+expectedAppLandingOrigin+'/billing"'),"Expected the unified Premium billing route");
   assert(!product.includes('id="product-quiz"') && !product.includes("tablet-quiz") && carIndex<tabletIndex && tabletIndex<roomIndex && product.slice(tabletIndex,roomIndex).includes(prefix ? "study code" : "훈련 코드") && product.slice(tabletIndex,roomIndex).includes('data-clip="/media/ko/tablet-classroom.mp4"'),'Classroom demo must follow car playback and precede room overview');
   assert(['duo','duo-open','fold-cover','fold','tablet-classroom'].every(key=>product.includes('data-clip="/media/ko/'+key+'.mp4"')&&['webp','mp4'].every(ext=>files.includes('media/ko/'+key+'.'+ext))) && !home.includes('data-clip='),'Device video must reuse the app capture');
   assert(![home,product].some(html=>html.includes('/__design/')), 'Local comparison link in release');

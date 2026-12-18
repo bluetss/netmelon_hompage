@@ -152,6 +152,7 @@
   const car=document.querySelector('#product-car');
   const tablet=document.querySelector('#product-tablet');
   const room=document.querySelector('#product-room');
+  const capturedScenes=[...document.querySelectorAll('video[data-recording]')];
   const roomFilm=room.querySelector('.room-film');
   const tabletFilm=tablet.querySelector('.tablet-film');
   const carFilm=car.querySelector('.car-film');
@@ -177,6 +178,10 @@
     const tabletTop=tablet.getBoundingClientRect().top;
     syncFilm(carFilm,carTop<=mid && tabletTop>mid);
     syncFilm(tabletFilm,tabletTop<=mid && roomTop>mid);
+    for(const film of capturedScenes){
+      const card=film.closest('.product-chapter');
+      syncFilm(film,card.getBoundingClientRect().top<=mid && card.nextElementSibling.getBoundingClientRect().top>mid);
+    }
     const inRoom=roomTop<=mid && room.nextElementSibling.getBoundingClientRect().top>mid;
     if(room.classList.contains('room-active')!==inRoom)room.classList.toggle('room-active',inRoom);
     syncFilm(roomFilm,inRoom);
@@ -189,13 +194,6 @@
   window.addEventListener('scroll',syncClip,{passive:true});
   window.addEventListener('resize',syncClip);
   syncClip();
-  const observer=new IntersectionObserver(entries=>{
-    for (const entry of entries) {
-      entry.target.classList.toggle('in-view',entry.isIntersecting);
-
-    }
-  },{threshold:.15});
-  document.querySelectorAll('.chapter-scene').forEach(scene=>observer.observe(scene));
   document.addEventListener('visibilitychange',playback);
   reduced.addEventListener('change',playback);
 })();
