@@ -263,6 +263,25 @@ try{
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
       check(q('#product-channel a[href$="/creators"]'),'creator guide');
      }
+     const roomFilm=q('#product-room .room-film');
+     if(chapter.id==='product-room'){
+      const covers=all('#product-room .room-covers img');
+      check(covers.length===4,'challenge covers');
+      await Promise.all(covers.map(image=>image.decode()));
+      const bounds=roomFilm.getBoundingClientRect();
+      check(bounds.width>100 && bounds.height>bounds.width && bounds.left>=0 && bounds.right<=innerWidth+1 &&
+        bounds.top>=0 && bounds.bottom<=innerHeight+1,'challenge framing');
+      check(tabletFilm.paused,'classroom paused during challenge');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+       check(!roomFilm.hasAttribute('src') && roomFilm.paused,'challenge poster');
+      }else{
+       if(roomFilm.readyState<2)await new Promise(resolve=>{
+        const timer=setTimeout(resolve,5000);
+        roomFilm.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});
+       });
+       check(roomFilm.videoWidth<roomFilm.videoHeight && !roomFilm.paused,'challenge playback');
+      }
+     }else check(roomFilm.paused,'hidden challenge paused');
      if(chapter.id==='product-room'){
       check(all('.fold-frame video').every(c=>c.paused),'covered device playback');
      }
