@@ -293,10 +293,10 @@ video:is(.agent-film,.channel-film) {aspect-ratio:6/13}
 
 /* Only the clock and media player are published. Keep system notifications out of the crop. */
 #product-controls .device-frame {width:min(100%,50svh,440px)}
-#product-controls .device-rim {border-radius:12cqi 12cqi 6cqi 6cqi}
-#product-controls .device-rim::before {border-radius:11cqi 11cqi 5cqi 5cqi}
+#product-controls .device-rim {border-radius:12cqi 12cqi 0 0;padding-bottom:0}
+#product-controls .device-rim::before {border-radius:11cqi 11cqi 0 0;bottom:0}
 #product-controls .device-rim::after {display:none}
-#product-controls .device-rim .controls-film {aspect-ratio:720/634;border-radius:10cqi 10cqi 4cqi 4cqi}
+#product-controls .device-rim .controls-film {aspect-ratio:720/634;border-radius:10cqi 10cqi 0 0;display:block}
 @media(max-width:800px), (orientation:portrait) {
  :is(#product-agent,#product-offline) .device-frame {width:min(100%,clamp(135px,calc(46svh - 164px),315px))}
  #product-channel .device-frame {width:min(100%,clamp(120px,calc(46svh - 192px),300px))}

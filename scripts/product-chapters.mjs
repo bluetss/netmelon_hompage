@@ -56,6 +56,12 @@ export function productChapters(locale,studio,studioOrigin){
    <div aria-hidden="true" class="room-covers">${[1,2,3,4].map(n=>`<img loading="lazy" decoding="async" alt="" src="/media/ko/room-cover-${n}.webp">`).join('')}</div>
    <div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="room-film" poster="/media/ko/challenge-room.webp" data-clip="/media/ko/challenge-room.mp4" aria-label="${t('챌린지룸에서 카페 주문 미션을 선택하고 영어로 따라 말하는 모습','Choosing a coffee order mission and shadowing it in English')}"></video></div></div>
  </div>`],
+ ['offline',t('오프라인','Offline'),t('인터넷 없이도 훈련을 이어가세요.','Keep training without a connection.'),
+ t('비행기 안에서도, 신호가 끊긴 지하철에서도 미리 저장해 둔 대화를 오프라인 보관함에서 열어 듣고 따라 말하세요.','On a flight or a subway with no signal, open a saved conversation in your offline library and shadow each line.'),
+ recording('offline','offline-play',t('오프라인 보관함에서 저장한 대화 재생하기','Playing a saved conversation from the offline library'))],
+ ['controls',t('잠금화면','Lock screen'),t('화면을 잠가도 훈련은 계속됩니다.','Control playback at a glance'),
+ t('백그라운드 재생을 켜면 다른 앱을 쓰거나 화면을 잠가도 대화가 이어져요. 잠금화면에서 잠시 멈추거나 다음 문장으로 넘어가세요.','Turn on background playback to keep listening while using other apps. Pause or skip to the next sentence from the lock screen.'),
+ recording('controls','lock-screen',t('잠금화면에서 훈련 재생 제어하기','Controlling playback from the lock screen'))],
  ['premium',t('프리미엄','Premium'),t('프리미엄을 구독하고 더 많은 기능으로 훈련에 몰입하세요.','Subscribe to Premium for more ways to focus on training.'),
  t('화면을 꺼도 광고 없이 듣고, 저장한 대화는 인터넷 없이도 따라 말하세요.','Listen ad-free with the screen off and shadow saved conversations offline.'),
  `<table class="plan-compare" aria-labelledby="chapter-premium">
@@ -78,12 +84,6 @@ export function productChapters(locale,studio,studioOrigin){
  </table>
  <p class="plan-credit">${t('스튜디오와 훈련 에이전트는 제공량을 공유해요. 유료 구독 중에는 크레딧을 더 살 수 있어요.','Studio and the training agent share your allowance each billing period. You can buy extra credits with a paid subscription.')}</p>`,
  `<a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
- ['offline',t('프리미엄 · 앱','Premium · App'),t('인터넷 없이도 훈련을 이어가세요.','Keep training without a connection.'),
- t('비행기 안에서도, 신호가 끊긴 지하철에서도 미리 저장해 둔 대화를 오프라인 보관함에서 열어 듣고 따라 말하세요.','On a flight or a subway with no signal, open a saved conversation in your offline library and shadow each line.'),
- recording('offline','offline-play',t('오프라인 보관함에서 저장한 대화 재생하기','Playing a saved conversation from the offline library'))],
- ['controls',t('프리미엄 · 잠금화면','Premium · Lock screen'),t('화면을 잠가도 훈련은 계속됩니다.','Control playback at a glance'),
- t('백그라운드 재생을 켜면 다른 앱을 쓰거나 화면을 잠가도 대화가 이어져요. 잠금화면에서 잠시 멈추거나 다음 문장으로 넘어가세요.','Turn on background playback to keep listening while using other apps. Pause or skip to the next sentence from the lock screen.'),
- recording('controls','lock-screen',t('잠금화면에서 훈련 재생 제어하기','Controlling playback from the lock screen'))],
  ];
  return chapters.map(([id,label,title,body,scene,actions],index)=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
  ${actions?'<div class="chapter-intro">':''}<div class="chapter-copy"><p>${label}</p><${index===0?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${index===0?'h1':'h2'}><p data-company-component="body">${body}</p></div>

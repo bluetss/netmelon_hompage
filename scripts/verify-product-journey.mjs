@@ -327,7 +327,11 @@ try{
      }
     }
     if(!home){
-     check(chapters.at(-1).id==='product-controls','Lock screen ends the product journey');
+     check(chapters.at(-1).id==='product-premium','Premium ends the product journey');
+     const controls=q('.controls-film'),rim=controls.closest('.device-rim');
+     for(const style of [getComputedStyle(controls),getComputedStyle(rim),getComputedStyle(rim,'::before')]){
+      check(style.borderBottomLeftRadius==='0px' && style.borderBottomRightRadius==='0px' && parseFloat(style.borderTopLeftRadius)>0,'Square lock screen crop with rounded top');
+     }
      await move(q('.site-footer'));
      check(q('.controls-film').paused,'Lock screen pauses at footer');
     }else{

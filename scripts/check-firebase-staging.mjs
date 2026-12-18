@@ -164,7 +164,7 @@ for(const prefix of ['', 'en/']) {
     const order=['app','feed','studio','agent','languages'].map(key=>page.indexOf('id="naepopquiz-'+key+'"'));
     assert(page===product ? order.every(n=>n===-1) : order.every((n,i)=>n>(i?order[i-1]:page.indexOf('id="app-preview"'))),'Wrong product tour order');
   }
-  for(const key of ['agent','channel','devices','watch','car','tablet','room','premium','offline','controls']){
+  for(const key of ['agent','channel','devices','watch','car','tablet','room','offline','controls','premium']){
     assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
   }
   const carIndex=product.indexOf('id="product-car"');
