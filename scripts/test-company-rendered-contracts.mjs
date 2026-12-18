@@ -80,6 +80,9 @@ test('the plan comparison ends the product tour and limits credit purchases to P
     }
     const rows=all(chapters[index]).filter(n=>n.tag==='tr');
     assert.equal(rows.length,10);
+    assert(html.includes('<th scope="row">'+(prefix?'Agent':'에이전트')+'</th>'));
+    assert(html.includes('<th scope="row">'+(prefix?'Advanced voices':'고급 음성')+'</th><td aria-describedby="voice-trial-note">*</td>'));
+    assert(html.includes('id="voice-trial-note">* '+(prefix?'Only first-time sign-ups can try advanced voices free for 7 days.':'처음 가입한 분에 한해 고급 음성을 7일간 무료로 체험할 수 있어요.')));
     assert.equal(all(chapters[index]).filter(n=>n.attrs?.href?.endsWith('/billing')).length,1);
     assert.deepEqual(chapters.slice(0,3).map(n=>n.attrs.id),['product-agent','product-channel','product-devices']);
     assert.deepEqual(rows.slice(1).map(row=>all(row).filter(n=>n.attrs?.role==='img').length),
