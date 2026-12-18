@@ -151,6 +151,8 @@
   const watchCard=document.querySelector('#product-watch');
   const car=document.querySelector('#product-car');
   const tablet=document.querySelector('#product-tablet');
+  const room=document.querySelector('#product-room');
+  const roomFilm=room.querySelector('.room-film');
   const tabletFilm=tablet.querySelector('.tablet-film');
   const carFilm=car.querySelector('.car-film');
   const watchFilms=watch.querySelectorAll('.watch-film');
@@ -167,14 +169,17 @@
     const rect=preview.getBoundingClientRect();
     const watchTop=watchCard.getBoundingClientRect().top;
     const carTop=car.getBoundingClientRect().top;
-    const nextChapterTop=tablet.nextElementSibling.getBoundingClientRect().top;
+    const roomTop=room.getBoundingClientRect().top;
     const mid=innerHeight*.5;
     for(const video of watchFilms){
       syncFilm(video,watchTop<=mid && carTop>mid && !video.closest('figure').inert);
     }
     const tabletTop=tablet.getBoundingClientRect().top;
     syncFilm(carFilm,carTop<=mid && tabletTop>mid);
-    syncFilm(tabletFilm,tabletTop<=mid && nextChapterTop>mid);
+    syncFilm(tabletFilm,tabletTop<=mid && roomTop>mid);
+    const inRoom=roomTop<=mid && room.nextElementSibling.getBoundingClientRect().top>mid;
+    if(room.classList.contains('room-active')!==inRoom)room.classList.toggle('room-active',inRoom);
+    syncFilm(roomFilm,inRoom);
     const active=rect.top<innerHeight && rect.bottom>0 && watchTop>rect.top;
     if(active!==visible){visible=active;playback()}
   }

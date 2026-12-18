@@ -4,7 +4,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room');
 
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -49,9 +49,12 @@ export function productChapters(locale,studio){
  ['tablet',t("학교 수업 · 챌린지룸","In the classroom · Challenge rooms"),t("우리 반 말하기 수업도 태블릿으로","Bring speaking practice into the classroom"),
  t("선생님이 알려 준 훈련 코드로 챌린지룸에 들어가세요. 학교에서 함께 쓰는 태블릿으로 오늘의 과제를 열고, 수업에서 배운 표현을 따라 말해 보세요.","Enter the study code from your teacher to join the challenge room. Open today’s assignment on a shared school tablet and repeat the expressions you learned in class."),
  `<div class="tablet-frame"><video muted playsinline preload="none" loop class="tablet-film" poster="/media/ko/tablet-classroom.webp" data-clip="/media/ko/tablet-classroom.mp4" aria-label="${t('Galaxy Tab에서 예시 훈련 코드를 입력하는 모습','Entering an example study code on Galaxy Tab')}"></video></div>`],
- ['room',t('챌린지룸','Challenge rooms'),t('같은 목표로 모이는 곳','One goal, many voices'),
- t('방을 만들거나 초대로 참여하세요. 미션에서 훈련할 내용을 확인하고, 함께 풀 퀴즈와 대화로 서로의 훈련을 이어 가세요.','Create a room or join by invitation. Check the mission, work through a quiz and share how it went in the room conversation.'),
- steps([[t('미션','Mission'),title],[t('퀴즈','Quiz'),t('포장 주문 표현 떠올리기','Recall the phrase for takeout')],[t('대화','Conversation'),t('다른 주문 표현 나누기','Share another way to order')]])],
+ ['room',t('챌린지룸','Challenge rooms'),t('혼자보다 함께, 말하기에 도전하세요.','Take on a speaking challenge together.'),
+ t('관심 있는 챌린지룸에 참여하거나 직접 만들어 보세요. 같은 목표를 가진 사람들과 함께 말하기 훈련을 이어갈 수 있습니다.','Join a challenge room that interests you or create your own. Keep speaking with people who share your goal.'),
+ `<div class="room-stage">
+   <div aria-hidden="true" class="room-covers">${[1,2,3,4].map(n=>`<img loading="lazy" decoding="async" alt="" src="/media/ko/room-cover-${n}.webp">`).join('')}</div>
+   <div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="room-film" poster="/media/ko/challenge-room.webp" data-clip="/media/ko/challenge-room.mp4" aria-label="${t('챌린지룸에서 카페 주문 미션을 선택하고 영어로 따라 말하는 모습','Choosing a coffee order mission and shadowing it in English')}"></video></div></div>
+ </div>`],
  ['offline',t('프리미엄 · 앱','Premium · App'),t('신호가 끊겨도, 대화는 계속','Keep going offline'),
  t('인터넷이 연결돼 있을 때 저장 가능한 콘텐츠를 앱에 내려받으세요. 오프라인 보관함에서 열면 데이터 연결 없이 다시 들을 수 있어요.','Download eligible content in the app while connected. Open it from your offline library and listen again without a connection.'),
  `<div class="offline-art"><svg viewBox="0 0 240 156" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M24 50Q120 -30 216 50M52 77Q120 20 188 77M80 102Q120 69 160 102"/><path d="M120 105V149M101 131L120 150L139 131"/></svg><strong>${title}</strong>${wave}</div>`],

@@ -17,6 +17,10 @@ export async function prepareDesign(root,dist) {
     const file=key+'.'+ext;
     await copyFile(join(source,'media/ko',file),join(media,file));
   }
+  for(const n of [1,2,3,4]) {
+    const file=`room-cover-${n}.webp`;
+    await copyFile(join(source,'media/ko',file),join(media,file));
+  }
   for(const script of ['particles.js','product-study.js'])
     await copyFile(join(source,script),join(dist,'scripts',script));
   const icon=await readFile(join(root,'images/shared-icons/npq-brand.80fa4bff6cc8b32c.svg'));
