@@ -129,7 +129,7 @@ try{
      check(document.documentElement.scrollWidth<=innerWidth,'overflow '+i);
     }
     const chapters=all('.product-chapter');
-    check(chapters.length===(home?0:10),'chapters');
+    check(chapters.length===(home?0:9),'chapters');
     for(const chapter of chapters){
      await move(chapter);
      check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
@@ -318,10 +318,14 @@ try{
       check(all('.fold-frame video').every(c=>c.paused),'covered device playback');
      }
     }
-    q('.language-open').click();
-    check(q('#language-options').open,'language action');
-    q('#language-options').close();
-    if(home){
+    if(!home){
+     check(chapters.at(-1).id==='product-channel','Studio ends the product journey');
+     await move(q('.site-footer'));
+     check(q('.channel-film').paused,'Studio pauses at footer');
+    }else{
+     q('.language-open').click();
+     check(q('#language-options').open,'language action');
+     q('#language-options').close();
      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
      const hasFlight=()=>install.getAnimations().some(a=>a.effect.getKeyframes().some(f=>f.transform?.includes('translate')));
      await move(q('.site-footer'),()=>check(hasFlight()!==reduced,'footer flight'));

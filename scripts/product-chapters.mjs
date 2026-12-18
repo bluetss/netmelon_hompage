@@ -1,5 +1,3 @@
-import {languageList} from './company-languages.mjs';
-
 const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
@@ -9,7 +7,6 @@ export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-app
 export function productChapters(locale,studio,studioOrigin){
  const t=(ko,en)=>locale==='ko'?ko:en;
  const recording=(chapter,asset,label)=>`<div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="${chapter}-film" data-recording poster="/media/ko/${asset}.webp" data-clip="/media/ko/${asset}.mp4" aria-label="${label}"></video></div></div>`;
- const steps=rows=>`<ol class="chapter-path">${rows.map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol>`;
  const watches=['Apple Watch','Wear OS'];
  const devicePages=names=>`<div class="device-pages" role="group" aria-label="${t('기기 선택','Choose device')}">
  ${names.map((name,i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`;
@@ -84,9 +81,6 @@ export function productChapters(locale,studio,studioOrigin){
  ['channel',t('스튜디오','Studio'),t('내가 만든 콘텐츠가 누군가의 훈련으로','Turn your content into someone else’s training'),
  t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
  recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio'))+`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
-  ['platforms',t('앱과 웹','App and web'),t('브라우저에서 발견하고, 앱에서 소리 내어','Explore online. Speak in the app.'),
- t('브라우저에서는 홈피드를 둘러보고 콘텐츠를 들어 보세요. 직접 목소리로 답하는 퀴즈와 오프라인 재생은 앱에서 이용할 수 있어요.','Browse the feed and listen in your browser. Switch to the app for spoken quizzes and offline playback.'),
- steps([[t('웹','Web'),t('홈피드 · 듣기 · 스튜디오','Feed · Listening · Studio')],[t('Android와 iPhone','Android and iPhone'),t('쉐도잉 · 말하기 퀴즈 · 시스템 플레이어','Shadowing · Spoken quizzes · System player')],[t('프리미엄 앱','Premium in the app'),t('지원 콘텐츠 오프라인 저장','Offline downloads for eligible content')]])+languageList(locale).replace('class="language-open" hidden','class="language-open"')]
  ];
  return chapters.map(([id,label,title,body,scene])=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
  <div class="chapter-copy"><p>${label}</p><${id==='devices'?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${id==='devices'?'h1':'h2'}><p data-company-component="body">${body}</p></div>
