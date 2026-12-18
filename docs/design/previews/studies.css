@@ -148,7 +148,7 @@
  [data-company-page] main[data-study="b"] :is(#company,#app-preview) .shell {
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
   align-content:start;justify-items:start;align-items:start;
-  padding:clamp(0px,calc(10svh - 56px),var(--company-space-lg)) clamp(8px,3vw,32px) 0;
+  padding:var(--company-intro-top) var(--company-intro-side) 0;
   gap:0;width:100%;max-width:100%;box-sizing:border-box;
  }
  [data-company-page] main[data-study="b"] :is(#company,#app-preview) .hero-motto-copy {display:contents}

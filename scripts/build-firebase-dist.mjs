@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {publishLanguages} from './build-site-locales.mjs';
 import {technologies} from './company-technologies.mjs';
 import {addHeaderInstall} from './product-entry-actions.mjs';
 import {prepareDesign,composeDesign,composeProductJourney} from './company-staging-design.mjs';
@@ -223,11 +224,13 @@ for (const utility of ['install.html', 'data-deletion.html']) {
   const ko = composeUtilityShell(source, referenceShell)
     .replace(/(<a class="lang-link" href=")[^"]+/, '$1/en/' + route)
     .replace('</head>', `<script>if(new URLSearchParams(location.search).get('lang')==='en')location.replace('/en/${route}'+location.search)</script></head>`);
-  const en = composeUtilityShell(source.replace('<html lang="ko">', '<html lang="en">'), englishShell)
+  const en = composeUtilityShell(source.replace('휴대폰으로 QR 코드를 스캔하거나 앱스토어를 선택하세요.', 'Scan the QR code with your phone or choose an app store.').replace('<html lang="ko">', '<html lang="en">'), englishShell)
     .replace(/(<a class="lang-link" href=")[^"]+/, '$1/' + route);
   await writeFile(target, ko, 'utf8');
   await writeFile(path.join(DIST, 'en', utility), en, 'utf8');
 }
+const localeScript = await publishLanguages(ROOT,DIST);
+await copyFile("scripts/site-locales.js");
 const htmlFiles = await listHtmlFiles();
 const publishedFiles = new Set(htmlFiles);
 const layoutPages = [];
@@ -283,6 +286,7 @@ for (const relativePath of htmlFiles) {
       events.map(e=>'<p>'+escape(e.text)+'</p>').join('')+'</div></li>').join('');
     page.html = page.html.replace('</body>',()=>'<template id="prior-history">'+rows+'</template></body>');
   }
+  if (page.html.includes('class="lang-link"')) page.html = page.html.replace("</body>", localeScript + "</body>");
   await writeFile(target, page.html, 'utf8');
   layoutPages.push({...page, html: undefined, contract});
 }

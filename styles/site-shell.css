@@ -477,3 +477,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .company-topics dt { font-size: var(--npq-type-title-small-font-size); line-height: var(--npq-type-title-small-line-height); font-weight: var(--npq-weight-extra-bold); }
 .company-topics dd { margin: 8px 0 0; font-size: var(--npq-type-reading-compact-font-size); line-height: var(--npq-type-reading-compact-line-height); }
+
+.site-nav select.lang-link {
+  font: inherit;
+  color: inherit;
+  width: 8em;
+  max-width: 100%;
+  padding-inline: .5em;
+  cursor: pointer;
+}
+.site-nav select.lang-link option {
+  color: var(--npq-color-on-surface);
+  background-color: var(--npq-color-surface);
+}
+body[lang] :is(h1,h2,h3,p,button,.site-nav a) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
