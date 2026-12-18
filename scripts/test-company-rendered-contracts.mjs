@@ -66,18 +66,21 @@ test('release rejects missing, duplicated, swapped and disconnected media on bot
   }
 });
 
-test('the plan comparison follows Challenge rooms and limits credit purchases to Premium',async()=>{
+test('the plan comparison ends the product tour and limits credit purchases to Premium',async()=>{
   for(const prefix of ['', 'en/']){
     const html=await readFile('dist/'+prefix+'products/naepopquiz.html','utf8');
     const chapters=all(elements(html)).filter(n=>n.attrs?.class==='product-chapter');
     const index=chapters.findIndex(n=>n.attrs.id==='product-premium');
-    assert.equal(chapters[index-1].attrs.id,'product-room');
-    assert.equal(chapters[index+1].attrs.id,'product-offline');
+    assert.equal(index,chapters.length-1);
+    assert.deepEqual(chapters.slice(-4).map(n=>n.attrs.id),
+      ['product-room','product-offline','product-controls','product-premium']);
+    for(const [id,label] of [['offline',prefix?'Offline':'오프라인'],['controls',prefix?'Lock screen':'잠금화면']]){
+      const card=html.split('id="product-'+id+'"')[1].split('</section>')[0];
+      assert(card.includes('<div class="chapter-copy"><p>'+label+'</p>'));
+    }
     const rows=all(chapters[index]).filter(n=>n.tag==='tr');
     assert.equal(rows.length,10);
     assert.equal(all(chapters[index]).filter(n=>n.attrs?.href?.endsWith('/billing')).length,1);
-    assert.deepEqual(chapters.slice(index+1).map(n=>n.attrs.id),
-      ['product-offline','product-controls']);
     assert.deepEqual(chapters.slice(0,3).map(n=>n.attrs.id),['product-agent','product-channel','product-devices']);
     assert.deepEqual(rows.slice(1).map(row=>all(row).filter(n=>n.attrs?.role==='img').length),
       [2,2,1,2,2,2,2,2,2]);
