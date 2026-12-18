@@ -25,6 +25,8 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&q
 const features=rows=>`<dl class="creator-features">${rows.map(([title,body])=>`<div><dt>${title}</dt><dd>${body}</dd></div>`).join('')}</dl>`;
 const businessModel={
  ko:{
+  diagram:'프리미엄 수익을 플랫폼 개선과 크리에이터 보상에 사용해 더 좋은 훈련 콘텐츠와 서비스를 만드는 과정',
+  zoom:'비즈니스 모델 이미지 크게 보기',
   lead:'공개한 훈련 콘텐츠로 내 강좌를 알리고, 채널 수익화를 신청해 프리미엄 구독 수익을 나눠 받을 수 있습니다.',
   rows:[
    ['무료 훈련과 프리미엄 구독','누구나 공개 콘텐츠를 듣고 따라 말할 수 있습니다. 프리미엄 회원은 고급 음성, 잠금화면 재생, 오프라인 저장 등을 이용할 수 있습니다.'],
@@ -33,6 +35,8 @@ const businessModel={
   ]
  },
  en:{
+  diagram:'Premium revenue funds platform improvements and creator rewards, supporting better training content and services.',
+  zoom:'View the full-size business model diagram',
   lead:'Use your public training content to promote your courses and apply to share in Premium subscription revenue.',
   rows:[
    ['Free training and Premium subscriptions','Anyone can listen to public content and speak along. Premium adds advanced voices, lock screen playback and offline saves.'],
@@ -74,7 +78,7 @@ ${header}
 <p>${locale==='ko'?'구독자는 앱과 웹에서 공유한 콘텐츠를 열고 따라 말할 수 있습니다. 영어로 훈련하면서 한국어로 뜻을 보는 식으로 뜻 언어를 따로 고릅니다. 공개하기 전에 구독자에게 필요한 언어로 문장의 뜻이 표시되는지 확인하세요.':'Subscribers can open a shared link in the app or on the web and shadow each line. They can practice English with Korean notes, for example. Before publishing, check that meanings are available in the language your audience needs.'}</p>${features(t.cards)}</section>
 <section class="creator-section" id="challenges"><h2>${d.sections[1]}</h2><p>${t.challengeLead}</p>${features(t.challengeCards)}</section>
 <section class="creator-section" id="announcements"><h2>${d.sections[2]}</h2><p>${t.marketingLead}</p><p>${t.marketingDetail}</p><p class="creator-example">${d.example}</p></section>
-<section class="creator-section" id="business-model"><h2>${d.sections[3]}</h2><p class="creator-context">${businessModel[locale].lead}</p>${features(businessModel[locale].rows)}</section>
+<section class="creator-section" id="business-model"><h2>${d.sections[3]}</h2><p class="creator-context">${businessModel[locale].lead}</p><a class="creator-model" href="/images/business-model-${locale}.png" aria-label="${businessModel[locale].zoom}"><img src="/images/business-model-${locale}.png" width="2000" height="1125" alt="${businessModel[locale].diagram}"></a>${features(businessModel[locale].rows)}</section>
 <section class="creator-section" id="management"><h2>${d.sections[4]}</h2>${features(t.manageCards)}<p>${t.transferNote}</p></section>
 <section class="creator-section" id="how-it-works"><h2>${d.sections[5]}</h2><ol class="creator-steps">${t.steps.map(([h,p])=>`<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ol></section>
 <section class="creator-section" id="faq"><h2>${d.sections[6]}</h2>${t.faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>

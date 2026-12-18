@@ -50,3 +50,6 @@ body {background:var(--surface);}
   .creator-contents { display: none; }
   .creator-section { padding-block: 24px; margin: 0; }
 }
+
+.creator-model { display: block; margin-block: 24px; cursor: zoom-in; }
+.creator-model img { display: block; width: 100%; height: auto; }
