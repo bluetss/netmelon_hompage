@@ -49,7 +49,7 @@ export function productChapters(locale,studio,studioOrigin){
  `<div class="car-console"><video muted playsinline preload="none" loop class="car-film" poster="/media/ko/car-bluetooth.webp" data-clip="/media/ko/car-bluetooth.mp4" aria-label="${t('차량 블루투스 화면에서 듣기만 훈련을 일시정지하고 문장을 앞뒤로 이동하는 모습','Pausing Listen Only and moving between sentences on the car Bluetooth screen')}"></video></div>`],
  ['tablet',t("학교 수업 · 챌린지룸","In the classroom · Challenge rooms"),t("우리 반 말하기 수업도 태블릿으로","Bring speaking practice into the classroom"),
  t("선생님이 알려 준 훈련 코드로 챌린지룸에 들어가세요. 학교에서 함께 쓰는 태블릿으로 오늘의 과제를 열고, 수업에서 배운 표현을 따라 말해 보세요.","Enter the study code from your teacher to join the challenge room. Open today’s assignment on a shared school tablet and repeat the expressions you learned in class."),
- `<div class="tablet-frame"><video muted playsinline preload="none" loop class="tablet-film" poster="/media/ko/tablet-classroom.webp" data-clip="/media/ko/tablet-classroom.mp4" aria-label="${t('Galaxy Tab에서 예시 훈련 코드를 입력하는 모습','Entering an example study code on Galaxy Tab')}"></video></div>`],
+ `<div class="tablet-frame"><video muted playsinline preload="none" loop class="tablet-film" poster="/media/ko/tablet-classroom.webp" data-clip="/media/ko/tablet-classroom.mp4" aria-label="${t('Galaxy Tab에서 챌린지룸 듣기 과제를 재생하고 완료 결과를 확인하는 모습','Playing a challenge room listening assignment and checking the completed result on Galaxy Tab')}"></video></div>`],
  ['room',t('챌린지룸','Challenge rooms'),t('혼자보다 함께, 말하기에 도전하세요.','Take on a speaking challenge together.'),
  t('관심 있는 챌린지룸에 참여하거나 직접 만들어 보세요. 같은 목표를 가진 사람들과 함께 말하기 훈련을 이어갈 수 있습니다.','Join a challenge room that interests you or create your own. Keep speaking with people who share your goal.'),
  `<div class="room-stage">
