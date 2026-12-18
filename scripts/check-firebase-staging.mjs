@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile, readdir, stat } from "node:fs/promises";
+import {checkMediaBindings,checkMediaFiles,checkRoomCovers} from './company-media-contract.mjs';
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -145,7 +146,7 @@ for (const name of files.filter(name => name.endsWith('.html'))) {
   const html = await readFile(path.join(DIST, name), 'utf8');
   assert((html.match(/rel="stylesheet"/g) || []).length <= 1, `${name} must request at most one stylesheet.`);
 }
-console.log(`Firebase company staging artifact is valid (${files.length} files).`);
+const expectedCovers = await checkMediaFiles(ROOT,DIST,files);
 
 assert(!files.some(name=>name.startsWith('__design/')), 'Local comparison pages cannot ship.');
 for(const prefix of ['', 'en/']) {
@@ -154,8 +155,9 @@ for(const prefix of ['', 'en/']) {
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
   assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
   assert((product.match(/class="product-chapter"/g)||[]).length===9, 'Expected nine product chapters');
+  checkMediaBindings(home,product,prefix);
+  checkRoomCovers(product,expectedCovers,prefix);
   for(const page of [home,product]){
-    assert((page.match(/<video muted playsinline preload="none"/g)||[]).length===(page===home?5:8), "Expected five homepage demos and eight product videos");
     assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
     const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));
@@ -181,3 +183,4 @@ for(const prefix of ['', 'en/']) {
     }
   }
 }
+console.log(`Firebase company staging artifact is valid (${files.length} files).`);

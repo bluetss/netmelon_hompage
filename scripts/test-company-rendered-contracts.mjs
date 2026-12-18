@@ -1,3 +1,4 @@
+import {checkMediaBindings,checkRoomCovers} from './company-media-contract.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -38,5 +39,26 @@ test('compiled legal JSON preserves exact source content except semantic view at
     const nodes=all(elements(await readFile('dist/'+prefix+'data-deletion.html','utf8')));
     const body=nodes.find(n=>n.attrs?.id==='policy-content');
     assert.ok(all(body).some(n=>n.tag==='ol'),prefix+' initial body must contain the actual deletion instructions');
+  }
+});
+
+test('release rejects missing, duplicated, swapped and disconnected media on both journeys',async()=>{
+  for (const prefix of ['', 'en/']) {
+    const home=await readFile('dist/'+prefix+'index.html','utf8');
+    const product=await readFile('dist/'+prefix+'products/naepopquiz.html','utf8');
+    checkMediaBindings(home,product,prefix);
+    const reject=(changed,pattern)=>assert.throws(()=>checkMediaBindings(home,changed,prefix),pattern);
+    reject(product.replace(/<video [^>]*challenge-room\.mp4[^>]*><\/video>/,''),/video count/);
+    reject(product.replace('watch-wear.mp4','watch-apple.mp4'),/watch-wear source/);
+    reject(product.replace(/(car-bluetooth|tablet-classroom)\.mp4/g,
+      name=>name.startsWith('car')?'tablet-classroom.mp4':'car-bluetooth.mp4'),/car-bluetooth source/);
+    reject(product.replace('class="room-film"','class="inactive"'),/player selector/);
+    reject(product.replace('fold-cover.webp','fold.webp'),/fold-cover poster/);
+    reject(product.replace('data-clip="/media/ko/duo.mp4"','src="/media/ko/duo.mp4"'),/playback attributes/);
+    assert.throws(()=>checkMediaBindings(home.replace('feed.mp4','studio.mp4'),product,prefix),/feed source/);
+    const covers=all(elements(product)).filter(n=>n.tag==='img' && n.parent.attrs?.class==='room-covers');
+    const urls=covers.map(n=>n.attrs['data-site-src']);
+    assert.equal(new Set(urls).size,4);
+    assert.throws(()=>checkRoomCovers(product.replaceAll(urls[0],urls[1]),urls,prefix),/challenge room covers/);
   }
 });

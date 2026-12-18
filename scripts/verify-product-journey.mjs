@@ -275,6 +275,8 @@ try{
       const covers=all('#product-room .room-covers img');
       check(covers.length===4,'challenge covers');
       await Promise.all(covers.map(image=>image.decode()));
+      check(new Set(covers.map(image=>getComputedStyle(image).getPropertyValue('--tilt').trim())).size===4 &&
+        covers.every(image=>getComputedStyle(image).getPropertyValue('--tilt').trim()),'four challenge cover positions');
       const bounds=roomFilm.getBoundingClientRect();
       check(bounds.width>100 && bounds.height>bounds.width && bounds.left>=0 && bounds.right<=innerWidth+1 &&
         bounds.top>=0 && bounds.bottom<=innerHeight+1,'challenge framing');

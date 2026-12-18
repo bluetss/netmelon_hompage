@@ -256,13 +256,13 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  border-radius:var(--company-space-sm);box-shadow:0 8px 20px #040c1826;
  transform:rotate(var(--tilt))
 }
-.room-covers img:nth-child(1) {left:3%;top:13%;--tilt:-11deg;--dx:65%;--dy:80%}
-.room-covers img:nth-child(2) {right:4%;top:23%;--tilt:7deg;--dx:-50%;--dy:90%}
-.room-covers img:nth-child(3) {left:5%;bottom:26%;--tilt:6deg;--dx:50%;--dy:-90%}
-.room-covers img:nth-child(4) {right:2%;bottom:15%;--tilt:-10deg;--dx:-65%;--dy:-80%}
+.room-covers img:nth-of-type(1) {left:3%;top:13%;--tilt:-11deg;--dx:65%;--dy:80%}
+.room-covers img:nth-of-type(2) {right:4%;top:23%;--tilt:7deg;--dx:-50%;--dy:90%}
+.room-covers img:nth-of-type(3) {left:5%;bottom:26%;--tilt:6deg;--dx:50%;--dy:-90%}
+.room-covers img:nth-of-type(4) {right:2%;bottom:15%;--tilt:-10deg;--dx:-65%;--dy:-80%}
 @media(prefers-reduced-motion:no-preference) {
  .room-covers img {transition:transform .85s cubic-bezier(.22,1,.36,1)}
- .room-covers img:nth-child(even) {transition-delay:.09s}
+ .room-covers img:nth-of-type(even) {transition-delay:.09s}
  #product-room:not(.room-active) .room-covers img {transform:translate(var(--dx),var(--dy)) scale(.8)}
 }
 @media(min-width:801px) and (orientation:landscape) {
