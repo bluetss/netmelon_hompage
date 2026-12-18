@@ -416,3 +416,40 @@ body[data-company-page][lang] main :is(h1,h2,h3,.hero-line,p,dt,dd,li,button,sum
 
 /* Screen captures follow physical frame coordinates in both writing directions. */
 body[dir="rtl"] :is(.voice-product,.product-demo,.demo-stage-media,.study-art) {direction:ltr}
+
+/* Keep the language control the same size in row and column navigation. */
+body[data-company-page] .site-header .site-nav select.lang-link {
+  appearance:none;
+  box-sizing:border-box;
+  display:block;
+  inline-size:112px;
+  block-size:44px;
+  min-block-size:44px;
+  max-block-size:44px;
+  flex:0 0 auto;
+  margin:0;
+  padding:0 28px 0 14px;
+  border:1px solid var(--npq-color-outline-variant);
+  border-radius:999px;
+  color:var(--npq-color-on-surface);
+  background-color:var(--npq-color-surface);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23778088' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  font-family:var(--npq-font-family-base);
+  font-size:var(--npq-type-title-small-font-size);
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:normal;
+  text-align:start;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  cursor:pointer;
+}
+body[data-company-page] .site-header .site-nav select.lang-link:hover {
+  border-color:var(--npq-color-on-surface);
+}
+@media(max-width:1200px){
+ body[data-company-page] .site-header .site-nav select.lang-link {margin:8px 12px}
+}
+body[data-company-page] .site-header.is-compact .site-nav select.lang-link {margin:8px 12px}

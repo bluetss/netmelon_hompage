@@ -482,7 +482,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font: inherit;
   color: inherit;
   width: 112px;
-  flex: 0 0 112px;
+  flex: 0 0 auto;
   max-width: 100%;
   padding-inline: .5em;
   cursor: pointer;
@@ -637,3 +637,5 @@ body[lang] :is(h1,h2,h3,p,button,.site-nav a) {
     border: 1px solid var(--site-line);
   }
 @media(min-width:1201px){body[data-company-page] .site-header .shell {width:calc(100% - 56px);max-width:1280px;gap:16px}body[data-company-page] .site-header .site-nav{flex-wrap:nowrap}body[data-company-page] .site-header:not(.is-compact) .site-nav>a{white-space:nowrap;flex-shrink:0}body[data-company-page] .site-header .brand{flex-shrink:0}body[data-company-page] .site-header.is-compact .mobile-actions{flex-basis:auto}body[data-company-page] .site-header.is-compact .site-nav{gap:0}}
+
+
