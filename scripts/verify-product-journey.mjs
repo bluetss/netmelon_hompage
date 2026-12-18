@@ -279,8 +279,19 @@ try{
        }
       }
       const plans=q("#product-premium table");
-      check(plans.rows.length===6 && getComputedStyle(plans).borderCollapse==="separate","plan rows");
+      check(plans.rows.length===10 && getComputedStyle(plans).borderCollapse==="separate","plan rows");
       check(getComputedStyle(plans.rows[1].cells[1]).textAlign==="center","plan alignment");
+     }
+     for(const film of all('video[data-recording]')){
+      if(!chapter.contains(film)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+       check(film.paused,film.className+' paused');
+      }else{
+       if(film.readyState<2)await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error(film.className+' not ready')),8000);
+        film.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});
+       });
+       check(!film.paused && film.videoWidth>0 && (film.classList.contains("controls-film")?film.videoWidth>film.videoHeight:film.videoHeight>film.videoWidth),film.className+' playback');
+      }
      }
      const roomFilm=q('#product-room .room-film');
      if(chapter.id==='product-room'){

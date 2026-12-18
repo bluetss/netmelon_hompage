@@ -287,7 +287,7 @@ for (const relativePath of htmlFiles) {
   layoutPages.push({...page, html: undefined, contract});
 }
 for(const route of contracts.pages.keys())if(!publishedFiles.has(route))throw Error(`Contract has no published screen: ${route}`);
-if (!comparison) await composeProductJourney(DIST,layoutPages);
+if (!comparison) await composeProductJourney(DIST,layoutPages,resolvedWebOrigins.studio);
 await writeFile(path.join(DIST, 'layout-manifest.json'), JSON.stringify(layoutPages, null, 2) + '\n');
 
 await writeFile(

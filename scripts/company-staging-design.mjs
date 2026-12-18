@@ -52,7 +52,7 @@ export function composeDesign(page) {
 }
 
 // Transfer the generated tour to the home route before building the product chapters.
-export async function composeProductJourney(dist, pages) {
+export async function composeProductJourney(dist, pages, studioOrigin) {
   for (const prefix of ['', 'en/']) {
     const locale=prefix?'en':'ko';
     const home=prefix+'index.html', product=prefix+'products/naepopquiz.html';
@@ -67,7 +67,7 @@ export async function composeProductJourney(dist, pages) {
       .replace('</head>','<script defer src="/scripts/product-study.js"></script></head>'));
     const studio=tour.match(/<a [^>]*data-studio-entry[^>]*>[^<]*<\/a>/)?.[0];
     if(!studio)throw Error('Missing Studio entry');
-    const chapters=productChapters(locale,studio);
+    const chapters=productChapters(locale,studio,studioOrigin);
     const detail=source.replace(tour,()=>chapters)
       .replace('data-product-study="a"', 'data-product-chapters')
       .replace('/scripts/product-study.js','/scripts/product-chapters.js');

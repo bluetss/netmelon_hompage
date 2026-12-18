@@ -49,6 +49,9 @@ test('release rejects missing, duplicated, swapped and disconnected media on bot
     checkMediaBindings(home,product,prefix);
     const reject=(changed,pattern)=>assert.throws(()=>checkMediaBindings(home,changed,prefix),pattern);
     reject(product.replace(/<video [^>]*challenge-room\.mp4[^>]*><\/video>/,''),/video count/);
+    reject(product.replace('offline-play.mp4','lock-screen.mp4'),/offline-play source/);
+    reject(product.replace('data-recording','data-unbound'),/offline-play playback selector/);
+    reject(product.replace('studio.mp4','offline-play.mp4'),/studio source/);
     reject(product.replace('watch-wear.mp4','watch-apple.mp4'),/watch-wear source/);
     reject(product.replace(/(car-bluetooth|tablet-classroom)\.mp4/g,
       name=>name.startsWith('car')?'tablet-classroom.mp4':'car-bluetooth.mp4'),/car-bluetooth source/);
@@ -71,9 +74,14 @@ test('the plan comparison follows Challenge rooms and limits credit purchases to
     assert.equal(chapters[index-1].attrs.id,'product-room');
     assert.equal(chapters[index+1].attrs.id,'product-offline');
     const rows=all(chapters[index]).filter(n=>n.tag==='tr');
-    assert.equal(rows.length,6);
+    assert.equal(rows.length,10);
+    assert.equal(all(chapters[index]).filter(n=>n.attrs?.href?.endsWith('/billing')).length,1);
+    assert.deepEqual(chapters.slice(index+1,index+4).map(n=>n.attrs.id),
+      ['product-offline','product-controls','product-channel']);
+    assert.deepEqual(rows.slice(1).map(row=>all(row).filter(n=>n.attrs?.role==='img').length),
+      [2,2,1,2,2,2,2,2,2]);
     const marks=all(rows.at(-1)).filter(n=>n.tag==='span');
     assert.deepEqual(marks.map(n=>n.attrs['aria-label']),prefix?['Unavailable','Available']:['이용 불가','이용 가능']);
-    assert(html.includes(prefix?'On a paid subscription':'유료 구독 중'));
+    assert(html.includes(prefix?'with a paid subscription':'유료 구독 중'));
   }
 });
