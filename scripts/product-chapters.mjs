@@ -4,7 +4,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom');
 
 export function productChapters(locale,studio){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -23,8 +23,8 @@ export function productChapters(locale,studio){
  </div>
  </figure>`;
  const chapters=[
- ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접으면 한 문장에 집중하고, 펼치면 대화를 한눈에','Unfold a wider view of Naepopquiz'),
- t('작은 화면에서는 한 문장씩 듣고 따라 말하세요. 넓은 화면에서는 문장과 훈련 목록을 나란히 보며 이어서 말해 보세요.','Focus on one line at a time in full screen on the cover display. Unfold and use the standard view to see your sentence and training list side by side.'),
+ ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접어도 펼쳐도, 내 페이스로 쉐도잉','Shadow at your own pace, folded or open'),
+ t('접었을 때는 한 문장을 화면 가득 띄우고 따라 말해 보세요. 펼치면 옆에 있는 훈련 목록에서 다시 말하고 싶은 문장을 바로 고를 수 있어요.','Focus on one sentence in full screen on the cover display and say it aloud. Unfold your phone to pick a sentence to repeat from the list alongside it.'),
  `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
  ${devices.map(({model,name,films})=>`<figure data-model="${model}">
  <button class="device-turn" type="button" aria-label="${name} · ${t('펼친 화면 보기','Show unfolded screen')}" data-open="${name} · ${t('펼친 화면 보기','Show unfolded screen')}" data-close="${name} · ${t('접은 화면 보기','Show cover screen')}">
@@ -38,19 +38,17 @@ export function productChapters(locale,studio){
  </button>
  <figcaption>${name}</figcaption></figure>`).join('')}</div>
  ${devicePages(devices.map(d=>d.name))}`],
- ['watch',t('스마트워치 · 재생 제어','Smartwatch playback'),t('손목에서 잠깐 멈추고, 다시 듣고','Pause and resume from your wrist'),
- t('Apple Watch에서는 문장을 보며, Galaxy Watch 등 Wear OS 기기에서는 미디어 버튼으로 휴대폰 재생을 조절하세요.','See the current line on Apple Watch or control phone playback on Wear OS watches such as Galaxy Watch.'),
+ ['watch',t('스마트워치','Smartwatches'),t('휴대폰은 주머니에, 쉐도잉은 손목에서','Keep your phone in your pocket as you shadow'),
+ t('휴대폰에서 쉐도잉을 시작하고 한 문장씩 따라 말해 보세요. Apple Watch 또는 Wear OS 기반의 Galaxy Watch에서 훈련을 멈추고 이어갈 수 있어요. Apple Watch에서는 지금 말할 문장도 확인할 수 있어요.','Start shadowing on your phone and repeat each line aloud. Pause and resume from Apple Watch or a Wear OS watch such as Galaxy Watch. On Apple Watch, you can also read the current line.'),
  `<div class="watch-preview" tabindex="0" role="group" aria-label="${t('스마트워치 재생 제어','Watch playback')}">
  ${watches.map(watch).join('')}</div>
  ${devicePages(watches)}`],
- ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서 이어 듣는 대화','Take the conversation on the road'),
- t('출발 전에 휴대폰을 차량 블루투스에 연결하고 오디오 입력을 블루투스로 선택하세요. 앱에서 듣기만 모드를 시작하면 차량 스피커로 들을 수 있어요.','Before setting off, pair your phone and select Bluetooth audio in your car. Start Listen Only in the app to hear the conversation through the car speakers.'),
- `<div class="car-console"><video muted playsinline preload="none" loop class="car-film" poster="/media/ko/car-bluetooth.webp" data-clip="/media/ko/car-bluetooth.mp4" aria-label="${t('차량 블루투스 화면에서 듣기만 훈련을 잠시 멈추고 다시 재생하는 모습','Pausing and resuming Listen Only from the car Bluetooth screen')}"></video></div>`],
- ['quiz',t('퀴즈','Quiz'),t('듣던 문장을 내 힘으로','Find the words yourself'),
- t('보기에서 정답을 고르거나 직접 입력해 보세요. 말하기 퀴즈는 앱에서 목소리로 답할 수 있어요.','Choose an answer or type it yourself. In the app, try a speaking quiz and answer aloud.'),
- `<div class="recall"><small>${t('포장 주문을 하려면?','Order a latte for takeout')}</small><strong lang="en">Could I get a latte <em>___</em>?</strong>
- <div class="quiz-options" lang="en"><button type="button">to go</button><button type="button">for here</button></div>
- <p aria-live="polite" data-yes="${t('정답이에요. 포장 주문에는 ‘to go’를 써요.','Exactly. “To go” means takeout.')}" data-no="${t('포장 주문에 쓰는 표현을 다시 골라 보세요.','Try again. Which phrase means takeout?')}"></p></div>`],
+ ['car',t('차량 블루투스','Car Bluetooth'),t('차 안에서도 한 문장씩 따라 말해 보세요','Shadow one sentence at a time in your car'),
+ t('주차 중에 휴대폰을 차량 블루투스에 연결하고 쉐도잉을 시작하세요. 차량 스피커에서 나오는 문장을 듣고 따라 말하거나, 듣기만 모드로 대화를 이어서 들을 수 있어요.','While parked, connect your phone to your car via Bluetooth and start shadowing. Listen through the car speakers and repeat each line aloud, or switch to Listen Only to hear the conversation straight through.'),
+ `<div class="car-console"><video muted playsinline preload="none" loop class="car-film" poster="/media/ko/car-bluetooth.webp" data-clip="/media/ko/car-bluetooth.mp4" aria-label="${t('차량 블루투스 화면에서 듣기만 훈련을 일시정지하고 문장을 앞뒤로 이동하는 모습','Pausing Listen Only and moving between sentences on the car Bluetooth screen')}"></video></div>`],
+ ['tablet',t("학교 수업 · 챌린지룸","In the classroom · Challenge rooms"),t("우리 반 말하기 수업도 태블릿으로","Bring speaking practice into the classroom"),
+ t("선생님이 알려 준 훈련 코드로 챌린지룸에 들어가세요. 학교에서 함께 쓰는 태블릿으로 오늘의 과제를 열고, 수업에서 배운 표현을 따라 말해 보세요.","Enter the study code from your teacher to join the challenge room. Open today’s assignment on a shared school tablet and repeat the expressions you learned in class."),
+ `<div class="tablet-frame"><video muted playsinline preload="none" loop class="tablet-film" poster="/media/ko/tablet-classroom.webp" data-clip="/media/ko/tablet-classroom.mp4" aria-label="${t('Galaxy Tab에서 예시 훈련 코드를 입력하는 모습','Entering an example study code on Galaxy Tab')}"></video></div>`],
  ['room',t('챌린지룸','Challenge rooms'),t('같은 목표로 모이는 곳','One goal, many voices'),
  t('방을 만들거나 초대로 참여하세요. 미션에서 훈련할 내용을 확인하고, 함께 풀 퀴즈와 대화로 서로의 훈련을 이어 가세요.','Create a room or join by invitation. Check the mission, work through a quiz and share how it went in the room conversation.'),
  steps([[t('미션','Mission'),title],[t('퀴즈','Quiz'),t('포장 주문 표현 떠올리기','Recall the phrase for takeout')],[t('대화','Conversation'),t('다른 주문 표현 나누기','Share another way to order')]])],
