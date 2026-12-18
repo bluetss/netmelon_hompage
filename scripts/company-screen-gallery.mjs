@@ -13,7 +13,7 @@ function deviceFrame(key,media){
 }
 export function screenshots(lang){
  return Object.entries(screens).filter(([key])=>key!=='languages').map(([key,labels])=>deviceFrame(key,
-  `<img src="${base+key}.webp" width="648" height="1404" loading="lazy" alt="${labels[Number(lang==='en')]}">`
+  `<img src="${base+key}.webp" width="648" height="1404" loading="${key==='shadow'?'eager':'lazy'}" alt="${labels[Number(lang==='en')]}">`
  )).join('');
 }
 // Silent visualisation driven by the opening video.
