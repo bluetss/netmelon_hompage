@@ -50,7 +50,7 @@ test('release rejects missing, duplicated, swapped and disconnected media on bot
     const reject=(changed,pattern)=>assert.throws(()=>checkMediaBindings(home,changed,prefix),pattern);
     reject(product.replace(/<video [^>]*challenge-room\.mp4[^>]*><\/video>/,''),/video count/);
     reject(product.replace('offline-play.mp4','lock-screen.mp4'),/offline-play source/);
-    reject(product.replace('data-recording','data-unbound'),/offline-play playback selector/);
+    reject(product.replace('data-recording','data-unbound'),/agent playback selector/);
     reject(product.replace('studio.mp4','offline-play.mp4'),/studio source/);
     reject(product.replace('watch-wear.mp4','watch-apple.mp4'),/watch-wear source/);
     reject(product.replace(/(car-bluetooth|tablet-classroom)\.mp4/g,
@@ -76,8 +76,9 @@ test('the plan comparison follows Challenge rooms and limits credit purchases to
     const rows=all(chapters[index]).filter(n=>n.tag==='tr');
     assert.equal(rows.length,10);
     assert.equal(all(chapters[index]).filter(n=>n.attrs?.href?.endsWith('/billing')).length,1);
-    assert.deepEqual(chapters.slice(index+1,index+4).map(n=>n.attrs.id),
-      ['product-offline','product-controls','product-channel']);
+    assert.deepEqual(chapters.slice(index+1).map(n=>n.attrs.id),
+      ['product-offline','product-controls']);
+    assert.deepEqual(chapters.slice(0,3).map(n=>n.attrs.id),['product-agent','product-channel','product-devices']);
     assert.deepEqual(rows.slice(1).map(row=>all(row).filter(n=>n.attrs?.role==='img').length),
       [2,2,1,2,2,2,2,2,2]);
     const marks=all(rows.at(-1)).filter(n=>n.tag==='span');

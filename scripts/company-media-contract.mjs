@@ -8,11 +8,12 @@ import {elements} from './company-layout.mjs';
 // Playback selects the home tour and device faces by their position in the DOM.
 const tour = ['shadow','feed','studio','agent','languages'];
 const chapters = [
+  ['agent','agent'], ['studio','channel'],
   ['duo','devices','duo','cover'], ['duo-open','devices','duo','inside'],
   ['fold-cover','devices','fold','cover'], ['fold','devices','fold','inside'],
   ['watch-apple','watch','apple'], ['watch-wear','watch','galaxy'],
   ['car-bluetooth','car'], ['tablet-classroom','tablet'], ['challenge-room','room'],
-  ['offline-play','offline'], ['lock-screen','controls'], ['studio','channel'],
+  ['offline-play','offline'], ['lock-screen','controls'],
 ];
 
 function* walk(node) {
@@ -46,7 +47,7 @@ export function checkMediaBindings(home, product, locale) {
       } else {
         if (device) assert(ancestor(node,'data-watch',device),label+' wrong watch');
         assert.equal(a.class,chapter+'-film',label+' player selector');
-        if (['offline','controls','channel'].includes(chapter)) assert('data-recording' in a,label+' playback selector');
+        if (['offline','controls','channel','agent'].includes(chapter)) assert('data-recording' in a,label+' playback selector');
         assert('loop' in a,label+' loop');
       }
     });

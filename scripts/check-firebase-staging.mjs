@@ -123,7 +123,7 @@ for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.
   assert((source.match(/class="install-origin"/g)||[]).length===1 && !pageContent.includes("product-install-action") && !pageContent.includes('product-install-qr'), `${relativePath} must have one installation action with choices in the dialog.`);
   const studioLinks=[...pageContent.matchAll(/<a\b[^>]*data-studio-entry[^>]*href="([^"]+)"/g)];
   assert(studioLinks.length===1 && studioLinks[0][1]===expectedAppLandingOrigin+'/studio', `${relativePath} must expose the unified Studio entry.`);
-  assert(/<h1\b[^>]*id="chapter-devices"/.test(pageContent), relativePath+' must have a semantic page title.');
+  assert(/<h1\b[^>]*id="chapter-agent"/.test(pageContent), relativePath+' must have a semantic page title.');
   assert(!source.includes('id="home-hero-lines"') && source.includes('id="product-channel"'), `${relativePath} must contain product details without the company slogan.`);
 }
 for (const prefix of ['', 'en/']) {
@@ -154,17 +154,17 @@ for(const prefix of ['', 'en/']) {
   const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
   assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
-  assert((product.match(/class="product-chapter"/g)||[]).length===10, 'Expected ten product chapters');
+  assert((product.match(/class="product-chapter"/g)||[]).length===10 && !product.includes('id="product-platforms"'), 'Expected ten chapters without App and web');
   checkMediaBindings(home,product,prefix);
   checkRoomCovers(product,expectedCovers,prefix);
   for(const page of [home,product]){
-    assert((page.match(/id="language-options"/g)||[]).length===1, 'Language dialog must be unique');
+    assert((page.match(/id="language-options"/g)||[]).length===(page===home?1:0), 'Language dialog belongs to the home tour only');
     const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert(new Set(ids).size===ids.length,'Duplicate IDs on '+prefix+' journey '+ids.filter((id,i)=>ids.indexOf(id)!==i));
     const order=['app','feed','studio','agent','languages'].map(key=>page.indexOf('id="naepopquiz-'+key+'"'));
     assert(page===product ? order.every(n=>n===-1) : order.every((n,i)=>n>(i?order[i-1]:page.indexOf('id="app-preview"'))),'Wrong product tour order');
   }
-  for(const key of ['devices','watch','car','tablet','room','premium','offline','controls','channel','platforms']){
+  for(const key of ['agent','channel','devices','watch','car','tablet','room','premium','offline','controls']){
     assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
   }
   const carIndex=product.indexOf('id="product-car"');

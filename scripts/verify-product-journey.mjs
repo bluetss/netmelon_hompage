@@ -266,6 +266,14 @@ try{
        check(tabletFilm.videoWidth>tabletFilm.videoHeight && !tabletFilm.paused,'tablet playback');
       }
      }else check(tabletFilm.paused,'hidden tablet paused');
+     if(['product-channel','product-premium'].includes(chapter.id)){
+      const copy=chapter.querySelector('.chapter-copy').getBoundingClientRect();
+      const scene=chapter.querySelector('.chapter-scene').getBoundingClientRect();
+      const actions=chapter.querySelector('.chapter-actions').getBoundingClientRect();
+      const desktop=matchMedia('(min-width:801px) and (orientation:landscape)').matches;
+      check(desktop ? Math.abs(actions.left-copy.left)<1 && actions.top>=copy.bottom-1 && actions.right<=scene.left+1
+        : actions.top>=scene.bottom-1,chapter.id+' action placement');
+     }
      if(chapter.id==='product-channel'){
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
       check(q('#product-channel a[href$="/creators"]'),'creator guide');
@@ -318,10 +326,14 @@ try{
       check(all('.fold-frame video').every(c=>c.paused),'covered device playback');
      }
     }
-    q('.language-open').click();
-    check(q('#language-options').open,'language action');
-    q('#language-options').close();
-    if(home){
+    if(!home){
+     check(chapters.at(-1).id==='product-controls','Lock screen ends the product journey');
+     await move(q('.site-footer'));
+     check(q('.controls-film').paused,'Lock screen pauses at footer');
+    }else{
+     q('.language-open').click();
+     check(q('#language-options').open,'language action');
+     q('#language-options').close();
      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
      const hasFlight=()=>install.getAnimations().some(a=>a.effect.getKeyframes().some(f=>f.transform?.includes('translate')));
      await move(q('.site-footer'),()=>check(hasFlight()!==reduced,'footer flight'));
