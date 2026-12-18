@@ -129,7 +129,7 @@ try{
      check(document.documentElement.scrollWidth<=innerWidth,'overflow '+i);
     }
     const chapters=all('.product-chapter');
-    check(chapters.length===(home?0:9),'chapters');
+    check(chapters.length===(home?0:10),'chapters');
     for(const chapter of chapters){
      await move(chapter);
      check(chapter.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5)),chapter.id+' covered');
@@ -269,6 +269,11 @@ try{
      if(chapter.id==='product-channel'){
       check(q('#product-channel [data-studio-entry]')?.href==='https://app-dev.naepopquiz.com/studio','studio target');
       check(q('#product-channel a[href$="/creators"]'),'creator guide');
+     }
+     if(chapter.id==="product-premium"){
+      const plans=q("#product-premium table");
+      check(plans.rows.length===6 && getComputedStyle(plans).borderCollapse==="separate","plan rows");
+      check(getComputedStyle(plans.rows[1].cells[1]).textAlign==="center","plan alignment");
      }
      const roomFilm=q('#product-room .room-film');
      if(chapter.id==='product-room'){

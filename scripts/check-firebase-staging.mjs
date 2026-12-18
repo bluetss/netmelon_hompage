@@ -154,7 +154,7 @@ for(const prefix of ['', 'en/']) {
   const product = await readFile(path.join(DIST, prefix+'products/naepopquiz.html'), 'utf8');
   assert(home.includes('data-study="b"') && home.includes('id="app-preview"'), 'Missing selected home artwork');
   assert(product.includes('<main data-product-chapters ') && !product.includes('class="playback-art"'), 'Expected standalone chapters');
-  assert((product.match(/class="product-chapter"/g)||[]).length===9, 'Expected nine product chapters');
+  assert((product.match(/class="product-chapter"/g)||[]).length===10, 'Expected ten product chapters');
   checkMediaBindings(home,product,prefix);
   checkRoomCovers(product,expectedCovers,prefix);
   for(const page of [home,product]){
@@ -164,7 +164,7 @@ for(const prefix of ['', 'en/']) {
     const order=['app','feed','studio','agent','languages'].map(key=>page.indexOf('id="naepopquiz-'+key+'"'));
     assert(page===product ? order.every(n=>n===-1) : order.every((n,i)=>n>(i?order[i-1]:page.indexOf('id="app-preview"'))),'Wrong product tour order');
   }
-  for(const key of ['devices','watch','car','tablet','room','offline','controls','channel','platforms']){
+  for(const key of ['devices','watch','car','tablet','room','premium','offline','controls','channel','platforms']){
     assert(product.includes('id="product-'+key+'"')&&!home.includes('id="product-'+key+'"'),'Product chapter '+key);
   }
   const carIndex=product.indexOf('id="product-car"');

@@ -55,6 +55,23 @@ export function productChapters(locale,studio){
    <div aria-hidden="true" class="room-covers">${[1,2,3,4].map(n=>`<img loading="lazy" decoding="async" alt="" src="/media/ko/room-cover-${n}.webp">`).join('')}</div>
    <div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="room-film" poster="/media/ko/challenge-room.webp" data-clip="/media/ko/challenge-room.mp4" aria-label="${t('챌린지룸에서 카페 주문 미션을 선택하고 영어로 따라 말하는 모습','Choosing a coffee order mission and shadowing it in English')}"></video></div></div>
  </div>`],
+ ['premium',t('무료 · 프리미엄','Free · Premium'),t('내 속도에 맞춰 훈련하세요.','Train at your own pace.'),
+ t('무료로 듣고 따라 말하세요. 프리미엄에서는 고급 음성으로 훈련하고, 지원하는 콘텐츠를 앱에 저장해 오프라인에서도 들을 수 있어요.','Start listening and shadowing for free. With Premium, train with advanced voices and save eligible content in the app for offline listening.'),
+ `<table class="plan-compare" aria-labelledby="chapter-premium">
+   <thead><tr><th scope="col">${t('앱 기능','App features')}</th><th scope="col">${t('무료','Free')}</th><th scope="col">${t('프리미엄','Premium')}</th></tr></thead>
+   <tbody>${[
+     [t('듣기·쉐도잉','Listening & shadowing'),true],
+     [t('기본 음성','Standard voices'),true],
+     [t('고급 음성','Advanced voices'),t('대상자 체험','Eligible trial')],
+     [t('오프라인 저장','Offline saves'),false],
+     [t('크레딧 구매','Credit packs'),false]
+   ].map(([feature,free])=>{
+     const yes=`<span class="plan-check" role="img" aria-label="${t('이용 가능','Available')}">✓</span>`;
+     const no=`<span role="img" aria-label="${t('이용 불가','Unavailable')}">—</span>`;
+     return `<tr><th scope="row">${feature}</th><td>${free===true?yes:free||no}</td><td>${yes}</td></tr>`;
+   }).join('')}</tbody>
+ </table>
+ <p class="plan-credit">${t('유료 구독 중에는 제공량을 다 써도 크레딧을 추가로 구매해 콘텐츠 제작을 이어갈 수 있어요.','On a paid subscription, you can buy credits to keep creating content after you use your allowance.')}</p>`],
  ['offline',t('프리미엄 · 앱','Premium · App'),t('신호가 끊겨도, 대화는 계속','Keep going offline'),
  t('인터넷이 연결돼 있을 때 저장 가능한 콘텐츠를 앱에 내려받으세요. 오프라인 보관함에서 열면 데이터 연결 없이 다시 들을 수 있어요.','Download eligible content in the app while connected. Open it from your offline library and listen again without a connection.'),
  `<div class="offline-art"><svg viewBox="0 0 240 156" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M24 50Q120 -30 216 50M52 77Q120 20 188 77M80 102Q120 69 160 102"/><path d="M120 105V149M101 131L120 150L139 131"/></svg><strong>${title}</strong>${wave}</div>`],
