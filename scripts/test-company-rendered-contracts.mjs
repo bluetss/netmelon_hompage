@@ -62,3 +62,18 @@ test('release rejects missing, duplicated, swapped and disconnected media on bot
     assert.throws(()=>checkRoomCovers(product.replaceAll(urls[0],urls[1]),urls,prefix),/challenge room covers/);
   }
 });
+
+test('the plan comparison follows Challenge rooms and limits credit purchases to Premium',async()=>{
+  for(const prefix of ['', 'en/']){
+    const html=await readFile('dist/'+prefix+'products/naepopquiz.html','utf8');
+    const chapters=all(elements(html)).filter(n=>n.attrs?.class==='product-chapter');
+    const index=chapters.findIndex(n=>n.attrs.id==='product-premium');
+    assert.equal(chapters[index-1].attrs.id,'product-room');
+    assert.equal(chapters[index+1].attrs.id,'product-offline');
+    const rows=all(chapters[index]).filter(n=>n.tag==='tr');
+    assert.equal(rows.length,6);
+    const marks=all(rows.at(-1)).filter(n=>n.tag==='span');
+    assert.deepEqual(marks.map(n=>n.attrs['aria-label']),prefix?['Unavailable','Available']:['이용 불가','이용 가능']);
+    assert(html.includes(prefix?'On a paid subscription':'유료 구독 중'));
+  }
+});

@@ -273,3 +273,33 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  }
  #product-room .chapter-copy {justify-items:start;text-align:start}
 }
+
+/* A single comparison panel, with the shared chapter heading and install action. */
+[data-company-page] main[data-product-chapters] #product-premium {
+ --mint:var(--npq-color-primary);
+ --wash:color-mix(in srgb,var(--mint) 34%,transparent);
+ background-image:radial-gradient(ellipse at 84% 32%,var(--wash),transparent 62%),
+  radial-gradient(ellipse at 66% 112%,color-mix(in srgb,#ff9184 26%,transparent),transparent 54%),
+  radial-gradient(ellipse at 6% 100%,color-mix(in srgb,#15c4ed 22%,transparent),transparent 60%);
+ grid-template-rows:auto;
+}
+#product-premium .chapter-scene::before {display:none}
+#product-premium .chapter-scene {grid-template-columns:minmax(0,1fr);gap:var(--company-space-sm)}
+#product-premium .plan-compare {
+ width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 var(--company-space-xs);
+ color:var(--company-ink);font-size:var(--npq-type-body-medium-font-size);line-height:1.4;
+}
+#product-premium .plan-compare :is(th,td) {border:0;vertical-align:middle;padding:var(--company-space-sm) 3px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+#product-premium .plan-compare th:first-child {width:43%;text-align:start;padding-inline-start:var(--company-space-md);font-weight:600}
+#product-premium .plan-compare tbody :is(th,td) {background:color-mix(in srgb,var(--company-card-base) 63%,transparent)}
+#product-premium .plan-compare tbody th {border-radius:32px 0 0 32px}
+#product-premium .plan-compare tbody td:last-child {border-radius:0 32px 32px 0;background:var(--wash)}
+.plan-check {
+ display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;
+ background:var(--company-ink);color:var(--company-card-base);font-weight:700
+}
+.plan-credit {margin:0;padding-inline:var(--company-space-md);font-size:var(--npq-type-body-medium-font-size);line-height:1.55;word-break:keep-all;color:var(--company-ink)}
+@media(max-width:800px){
+ #product-premium .chapter-copy {text-align:center;justify-items:center}
+ #product-premium .plan-compare :is(th,td) {padding-block:var(--company-space-xs)}
+}
