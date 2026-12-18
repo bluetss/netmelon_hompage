@@ -18,6 +18,12 @@ export function productChapters(locale,studio,studioOrigin){
  </div>
  </figure>`;
  const chapters=[
+ ['agent',t('훈련 에이전트','Training agent'),t('말하고 싶은 순간을 훈련 계획으로','Turn a real conversation into a training plan'),
+ t('해외 출장에서 첫 회의를 앞두고 있나요? 훈련 에이전트에게 목표를 알려 주세요. 회의에서 쓸 표현을 준비하고, 훈련 기록을 보며 다시 말해 볼 문장을 골라 보세요.','Getting ready for a meeting abroad? Tell the training agent your goal. Prepare the phrases you’ll need and use your training history to choose what to say again.'),
+ recording('agent','agent',t('훈련 에이전트와 목표에 맞는 훈련 계획 세우기','Planning a session with the training agent'))],
+ ['channel',t('스튜디오','Studio'),t('내가 만든 콘텐츠가 누군가의 훈련으로','Turn your content into someone else’s training'),
+ t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
+ recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio')),`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
  ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접어도 펼쳐도, 내 페이스로 쉐도잉','Shadow at your own pace, folded or open'),
  t('접었을 때는 한 문장을 화면 가득 띄우고 따라 말해 보세요. 펼치면 옆에 있는 훈련 목록에서 다시 말하고 싶은 문장을 바로 고를 수 있어요.','Focus on one sentence in full screen on the cover display and say it aloud. Unfold your phone to pick a sentence to repeat from the list alongside it.'),
  `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
@@ -50,8 +56,8 @@ export function productChapters(locale,studio,studioOrigin){
    <div aria-hidden="true" class="room-covers">${[1,2,3,4].map(n=>`<img loading="lazy" decoding="async" alt="" src="/media/ko/room-cover-${n}.webp">`).join('')}</div>
    <div class="device-frame"><div class="device-rim"><video muted playsinline preload="none" loop class="room-film" poster="/media/ko/challenge-room.webp" data-clip="/media/ko/challenge-room.mp4" aria-label="${t('챌린지룸에서 카페 주문 미션을 선택하고 영어로 따라 말하는 모습','Choosing a coffee order mission and shadowing it in English')}"></video></div></div>
  </div>`],
- ['premium',t('무료 · 프리미엄','Free · Premium'),t('프리미엄으로 훈련에 몰입하세요.','Stay focused with Premium.'),
- t('화면을 꺼도 광고 없이 듣고, 나만의 대화를 만들어 따라 말하세요.','Keep listening without ads when your screen is off. Create conversations in Studio and plan your next session with the training agent.'),
+ ['premium',t('프리미엄','Premium'),t('프리미엄을 구독하고 더 많은 기능으로 훈련에 몰입하세요.','Subscribe to Premium for more ways to focus on training.'),
+ t('화면을 꺼도 광고 없이 듣고, 저장한 대화는 인터넷 없이도 따라 말하세요.','Listen ad-free with the screen off and shadow saved conversations offline.'),
  `<table class="plan-compare" aria-labelledby="chapter-premium">
    <thead><tr><th scope="col">${t('앱 기능','App features')}</th><th scope="col">${t('무료','Free')}</th><th scope="col">${t('프리미엄','Premium')}</th></tr></thead>
    <tbody>${[
@@ -70,19 +76,16 @@ export function productChapters(locale,studio,studioOrigin){
      return `<tr><th scope="row">${feature}</th><td>${free===true?yes:free||no}</td><td>${yes}</td></tr>`;
    }).join('')}</tbody>
  </table>
- <p class="plan-credit">${t('스튜디오와 훈련 에이전트는 제공량을 함께 사용해요. 유료 구독 중에는 크레딧을 추가로 구매할 수 있어요.','Studio and the training agent share your allowance each billing period. You can buy extra credits with a paid subscription.')}</p>
- <a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
+ <p class="plan-credit">${t('스튜디오와 훈련 에이전트는 제공량을 공유해요. 유료 구독 중에는 크레딧을 더 살 수 있어요.','Studio and the training agent share your allowance each billing period. You can buy extra credits with a paid subscription.')}</p>`,
+ `<a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
  ['offline',t('프리미엄 · 앱','Premium · App'),t('인터넷 없이도 훈련을 이어가세요.','Keep training without a connection.'),
  t('비행기 안에서도, 신호가 끊긴 지하철에서도 미리 저장해 둔 대화를 오프라인 보관함에서 열어 듣고 따라 말하세요.','On a flight or a subway with no signal, open a saved conversation in your offline library and shadow each line.'),
  recording('offline','offline-play',t('오프라인 보관함에서 저장한 대화 재생하기','Playing a saved conversation from the offline library'))],
  ['controls',t('프리미엄 · 잠금화면','Premium · Lock screen'),t('화면을 잠가도 훈련은 계속됩니다.','Control playback at a glance'),
  t('백그라운드 재생을 켜면 다른 앱을 쓰거나 화면을 잠가도 대화가 이어져요. 잠금화면에서 잠시 멈추거나 다음 문장으로 넘어가세요.','Turn on background playback to keep listening while using other apps. Pause or skip to the next sentence from the lock screen.'),
  recording('controls','lock-screen',t('잠금화면에서 훈련 재생 제어하기','Controlling playback from the lock screen'))],
- ['channel',t('스튜디오','Studio'),t('내가 만든 콘텐츠가 누군가의 훈련으로','Turn your content into someone else’s training'),
- t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
- recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio'))+`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
  ];
- return chapters.map(([id,label,title,body,scene])=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
- <div class="chapter-copy"><p>${label}</p><${id==='devices'?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${id==='devices'?'h1':'h2'}><p data-company-component="body">${body}</p></div>
- <div class="chapter-scene">${scene}</div></section>`).join('');
+ return chapters.map(([id,label,title,body,scene,actions],index)=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
+ ${actions?'<div class="chapter-intro">':''}<div class="chapter-copy"><p>${label}</p><${index===0?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${index===0?'h1':'h2'}><p data-company-component="body">${body}</p></div>
+ ${actions?`<div class="chapter-actions">${actions}</div></div>`:''}<div class="chapter-scene">${scene}</div></section>`).join('');
 }

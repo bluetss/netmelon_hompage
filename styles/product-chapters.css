@@ -34,11 +34,11 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,currentColor 28%,transparent);
  padding:0 var(--company-space-sm)}
 .chapter-scene button:is(:hover,[aria-pressed="true"]) {background:var(--npq-color-on-surface);color:var(--npq-color-surface)}
-[data-company-page] main[data-product-chapters] :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-channel) {
+[data-company-page] main[data-product-chapters] :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) {
  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(var(--chapter-scene-min,245px),1fr);gap:var(--company-space-sm);padding-block:var(--company-space-md)
 }
-:is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-channel) .chapter-copy {justify-items:center;text-align:center}
-:is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-channel) .chapter-copy p:last-child {max-width:64ch;text-wrap:balance}
+:is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) .chapter-copy {justify-items:center;text-align:center}
+:is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) .chapter-copy p:last-child {max-width:64ch;text-wrap:balance}
 :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room) .chapter-scene {display:flex;flex-direction:column;align-self:stretch;min-height:0;max-width:none;width:100%;gap:0}
 :is(.fold-preview,.watch-preview) {
  width:100%;min-width:0;flex:1;min-height:0;display:flex;align-items:stretch;justify-content:start;user-select:none;
@@ -94,7 +94,7 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
 @media(prefers-reduced-motion:reduce){.fold-preview .device-turn {--hinge:0s}}
 .fold-preview figcaption {display:none}
 @media(max-width:700px),(orientation:portrait) {
- :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-channel) .chapter-copy {justify-items:start;text-align:start}
+ :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) .chapter-copy {justify-items:start;text-align:start}
 }
 .device-pages {display:flex;justify-content:center;gap:var(--company-space-md)}
 .chapter-scene .device-pages button {
@@ -123,15 +123,21 @@ main[data-study="b"] [data-install-dock]:has(.language-open:not([hidden])):not(:
  .screen-transfer img {display:block;width:100%;height:auto}
 }
 
-#product-channel .chapter-scene {grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;gap:var(--company-space-xs)}
-:is(#product-offline,#product-controls,#product-channel) .device-frame {grid-column:1/-1;width:min(100%,clamp(140px,27svh,300px))}
-video[data-recording] {display:block;width:100%;aspect-ratio:720/1544;object-fit:contain}
-video.channel-film {aspect-ratio:6/13}
-#product-offline .device-frame {width:min(100%,clamp(155px,31svh,325px))}
-@media(max-width:800px){
 
- #product-channel .chapter-scene {grid-template-columns:repeat(2,minmax(0,1fr))}
- #product-channel .chapter-scene a {min-width:0;width:100%;padding-inline:4px;white-space:normal;text-align:center}
+:is(#product-offline,#product-controls,#product-agent,#product-channel) .device-frame {grid-column:1/-1;width:min(100%,clamp(140px,27svh,300px))}
+video[data-recording] {display:block;width:100%;aspect-ratio:720/1544;object-fit:contain}
+video:is(.agent-film,.channel-film) {aspect-ratio:6/13}
+:is(#product-agent,#product-offline) .device-frame {width:min(100%,clamp(155px,31svh,325px))}
+.chapter-intro {display:contents}
+.chapter-actions {display:flex;gap:var(--company-space-xs);justify-content:center;order:1;flex-wrap:wrap}
+.chapter-actions a {min-width:0;white-space:normal;text-align:center}
+@media(min-width:801px) and (orientation:landscape) {
+ .chapter-intro {display:grid;min-width:0;gap:var(--company-space-md)}
+ .chapter-actions {justify-content:flex-start}
+}
+@media(max-width:800px){
+ #product-channel .chapter-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #product-channel .chapter-actions a {width:100%;padding-inline:4px}
 }
 
 /* Independent illustrations, not manufacturer renders. */
@@ -211,7 +217,7 @@ video.channel-film {aspect-ratio:6/13}
 .tablet-film {display:block;width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:clamp(6px,1cqw,14px)}
 
 @media (max-width:360px) and (max-height:700px) {
- [data-company-page] main[data-product-chapters] :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-channel) {
+ [data-company-page] main[data-product-chapters] :is(#product-devices,#product-watch,#product-car,#product-tablet,#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) {
   grid-template-rows:auto minmax(var(--chapter-scene-min,172px),1fr);
   padding-block:var(--company-space-sm);
  }
@@ -242,15 +248,15 @@ video.channel-film {aspect-ratio:6/13}
  #product-room:not(.room-active) .room-covers img {transform:translate(var(--dx),var(--dy)) scale(.8)}
 }
 @media(min-width:801px) and (orientation:landscape) {
- [data-company-page] main[data-product-chapters] :is(#product-room,#product-premium,#product-offline,#product-controls,#product-channel) {
+ [data-company-page] main[data-product-chapters] :is(#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) {
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   grid-template-rows:minmax(var(--chapter-scene-min,320px),1fr);
   gap:var(--company-space-xl);padding-block:var(--company-space-xl)
  }
- :is(#product-room,#product-premium,#product-offline,#product-controls,#product-channel) .chapter-copy {justify-items:start;text-align:start}
+ :is(#product-room,#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) .chapter-copy {justify-items:start;text-align:start}
 }
 
-:is(#product-premium,#product-offline,#product-controls,#product-channel) {--chapter-scene-min:min-content}
+:is(#product-premium,#product-offline,#product-controls,#product-agent,#product-channel) {--chapter-scene-min:min-content}
 /* A single comparison panel, with the shared chapter heading and install action. */
 [data-company-page] main[data-product-chapters] #product-premium {
  --mint:var(--npq-color-primary);
@@ -292,6 +298,6 @@ video.channel-film {aspect-ratio:6/13}
 #product-controls .device-rim::after {display:none}
 #product-controls .device-rim .controls-film {aspect-ratio:720/634;border-radius:10cqi 10cqi 4cqi 4cqi}
 @media(max-width:800px), (orientation:portrait) {
- #product-offline .device-frame {width:min(100%,clamp(135px,calc(46svh - 164px),315px))}
+ :is(#product-agent,#product-offline) .device-frame {width:min(100%,clamp(135px,calc(46svh - 164px),315px))}
  #product-channel .device-frame {width:min(100%,clamp(120px,calc(46svh - 192px),300px))}
 }
