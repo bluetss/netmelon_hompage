@@ -77,6 +77,8 @@ try{
     check(!!install,'initial install');
     if(home){
      await move(q('#app-preview'));
+     const source=q('.voice-product [data-screen="shadow"] img');
+     check(source.hasAttribute('src') && source.loading==='eager','transfer source ready to load');
      const initialY=scrollY;
      const tour=q('.demo-track');
      const start=tour.getBoundingClientRect().top+scrollY-innerHeight;
@@ -86,12 +88,17 @@ try{
       scrollTo({top:start+distance*delta,behavior:'instant'});
       dispatchEvent(new Event('scroll'));
       await wait();
+      if(!reduced && !q('.screen-transfer')){
+       check(source.isConnected && source.checkVisibility({visibilityProperty:true}),'keep loading source visible');
+       await source.decode();
+       await new Promise(resolve=>requestAnimationFrame(resolve));
+      }
       const frame=q('.screen-transfer');
       check(reduced?!frame:!!frame,'transfer '+delta);
       if(frame){
        const image=frame.querySelector('img');
        const rect=image.getBoundingClientRect();
-       check(getComputedStyle(frame).position==='fixed'&&image.naturalWidth>0,'transfer image');
+       check(image===source&&getComputedStyle(frame).position==='fixed'&&image.naturalWidth>0,'transfer image');
        // Enable hit testing only for this synchronous visibility assertion.
        image.style.pointerEvents='auto';
        try{
@@ -104,7 +111,7 @@ try{
      scrollTo({top:initialY,behavior:'instant'});
      dispatchEvent(new Event('scroll'));
      await wait();
-     check(!q('.screen-transfer'),'release');
+     check(!q('.screen-transfer') && source===q('.voice-product [data-screen="shadow"] img'),'release');
      check(q('#app-preview a.home-install')===install,'intro dock');
     }
     const stage=q('.demo-stage'),anchors=all('.demo-anchor');
@@ -268,6 +275,8 @@ try{
       const covers=all('#product-room .room-covers img');
       check(covers.length===4,'challenge covers');
       await Promise.all(covers.map(image=>image.decode()));
+      check(new Set(covers.map(image=>getComputedStyle(image).getPropertyValue('--tilt').trim())).size===4 &&
+        covers.every(image=>getComputedStyle(image).getPropertyValue('--tilt').trim()),'four challenge cover positions');
       const bounds=roomFilm.getBoundingClientRect();
       check(bounds.width>100 && bounds.height>bounds.width && bounds.left>=0 && bounds.right<=innerWidth+1 &&
         bounds.top>=0 && bounds.bottom<=innerHeight+1,'challenge framing');

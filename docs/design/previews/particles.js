@@ -273,11 +273,26 @@ function connectInstall(){
  }
  const front=card.querySelector?.('.voice-product [data-screen="shadow"]');
  const landing=document.querySelector('.demo-stage [data-screen="shadow"]');
- let flying;
+ const screen=front?.querySelector('img');
+ const rim=screen?.parentElement;
+ let flying,placeholder;
+ let screenReady=false;
+ // The moving screen must never race a second image request on a cold visit.
+ if(screen && landing){
+  const ready=()=>{screenReady=true;syncInstall()};
+  const decoded=()=>screen.decode().then(ready,()=>{
+   // Leave the original browser image and alt text in place on decode failure.
+   console.warn('Unable to decode the shadowing preview');
+  });
+  if(screen.complete && screen.naturalWidth)decoded();
+  else screen.addEventListener('load',decoded,{once:true});
+ }
  function transfer(progress,offset){
-  if(!front || !landing)return;
+  if(!screenReady || !landing)return;
   if(progress<=0 || progress>=1 || motion.matches){
    if(flying){
+    placeholder.replaceWith(screen);
+    placeholder=null;
     flying.remove();flying=null;
     front.style.removeProperty('visibility');landing.style.removeProperty('visibility');
    }
@@ -289,10 +304,18 @@ function connectInstall(){
    return;
   }
   if(!flying){
-   flying=front.cloneNode(true);
+   // Keep the grid slot at the exact intrinsic ratio on resize and reverse.
+   placeholder=document.createElement('span');
+   placeholder.style.display='block';
+   placeholder.style.aspectRatio=screen.naturalWidth+'/'+screen.naturalHeight;
+   screen.replaceWith(placeholder);
+   flying=front.cloneNode(false);
    flying.className='device-frame screen-transfer';
    flying.setAttribute('aria-hidden','true');
-   flying.querySelector('img').loading='eager';
+   flying.removeAttribute('data-screen');
+   const movingRim=rim.cloneNode(false);
+   movingRim.append(screen);
+   flying.append(movingRim);
    document.body.append(flying);
    front.style.visibility=landing.style.visibility='hidden';
   }
