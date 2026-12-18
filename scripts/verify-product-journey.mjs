@@ -271,6 +271,13 @@ try{
       check(q('#product-channel a[href$="/creators"]'),'creator guide');
      }
      if(chapter.id==="product-premium"){
+      for(const selector of ['.chapter-copy','h2','.chapter-copy p:last-child']){
+       const current=getComputedStyle(q('#product-premium '+selector));
+       const previous=getComputedStyle(q('#product-room '+selector));
+       for(const key of ['textAlign','justifyItems','fontSize','lineHeight','maxWidth','textWrap']){
+        check(current[key]===previous[key],selector+' shared message '+key);
+       }
+      }
       const plans=q("#product-premium table");
       check(plans.rows.length===6 && getComputedStyle(plans).borderCollapse==="separate","plan rows");
       check(getComputedStyle(plans.rows[1].cells[1]).textAlign==="center","plan alignment");
