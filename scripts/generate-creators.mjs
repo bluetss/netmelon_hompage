@@ -23,11 +23,29 @@ en:{title:'For creators | Netmelon',description:'Turn your teaching materials in
 };
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const features=rows=>`<dl class="creator-features">${rows.map(([title,body])=>`<div><dt>${title}</dt><dd>${body}</dd></div>`).join('')}</dl>`;
-const documentation={
- ko:{title:'내 콘텐츠로 말하기 훈련 채널을 만드세요.',intro:'영상과 강의에 나온 표현을 말하기 훈련으로 만들고, 챌린지로 구독자의 참여를 이끌어 보세요. 채널 공지에서는 다음 강좌와 행사도 알릴 수 있습니다.',toc:'이 문서의 내용',sections:['훈련 콘텐츠 제작과 공유','챌린지와 과제 운영','강좌와 행사 홍보','채널 관리와 소유권 이전','시작하기','자주 묻는 질문','스튜디오 및 문의'],example:'예를 들어 새 강좌의 설명회를 안내하려면 대표 공지에 제목·안내 내용·신청 페이지를 설정합니다. 지난해 등록한 회화 자료와 지난달 등록한 표현 훈련에서도 같은 최신 공지를 조회합니다.',contact:'자료 등록은 Studio에서 시작할 수 있습니다. 채널 수익화 프로그램의 참여 가능 여부와 조건은 아래 크리에이터 협업 이메일로 문의하세요.'},
- en:{title:'Build a channel where your audience speaks along.',intro:'Turn scripts and lessons into speaking sessions, invite subscribers to challenges, and promote new courses and events through channel announcements.',toc:'On this page',sections:['Create and share training content','Challenges and assignments','Promote courses and events','Channel management and ownership','Get started','Frequently asked questions','Studio and contact'],example:'For example, set an announcement title, details and registration link for a new course information session. Conversation materials published last year and expression practice published last month read the same latest announcement.',contact:'Open Studio to add teaching materials. Use the partnership email below to ask about channel monetization availability and eligibility.'}
+const businessModel={
+ ko:{
+  lead:'공개한 훈련 콘텐츠로 내 강좌를 알리고, 채널 수익화를 신청해 프리미엄 구독 수익을 나눠 받을 수 있습니다.',
+  rows:[
+   ['무료 훈련과 프리미엄 구독','누구나 공개 콘텐츠를 듣고 따라 말할 수 있습니다. 프리미엄 회원은 고급 음성, 잠금화면 재생, 오프라인 저장 등을 이용할 수 있습니다.'],
+   ['추가 크레딧 구매','스튜디오에서 콘텐츠를 만들거나 훈련 에이전트와 계획을 세울 때 같은 제공량을 사용합니다. 유료 구독 중에는 크레딧을 추가로 구매해 계속 이용할 수 있습니다.'],
+   ['크리에이터 수익 배분','정산이 확정된 프리미엄 구독 수익에서 비용과 준비금을 제외하고 배분액을 정합니다. 수익화 승인을 받은 채널의 몫은 유료 회원의 전체 유효 쉐도잉 시간 중 해당 콘텐츠가 차지하는 비중에 따라 달라집니다. 프로모션 이용 기간은 제외됩니다.']
+  ]
+ },
+ en:{
+  lead:'Use your public training content to promote your courses and apply to share in Premium subscription revenue.',
+  rows:[
+   ['Free training and Premium subscriptions','Anyone can listen to public content and speak along. Premium adds advanced voices, lock screen playback and offline saves.'],
+   ['Extra credits','Creating content in Studio and planning sessions with the training agent draw on the same allowance. Paid subscribers can buy extra credits to keep going.'],
+   ['Creator revenue sharing','Costs and reserves are deducted from settled Premium subscription revenue before distribution. Each approved channel’s share depends on the proportion of eligible shadowing time that paying members spend on its content. Promotional access periods are excluded.']
+  ]
+ }
 };
-const sectionIds=['content','challenges','announcements','management','how-it-works','faq','contact'];
+const documentation={
+ ko:{title:'내 콘텐츠로 말하기 훈련 채널을 만드세요.',intro:'영상과 강의에 나온 표현을 말하기 훈련으로 만들고, 챌린지로 구독자의 참여를 이끌어 보세요. 채널 공지에서는 다음 강좌와 행사도 알릴 수 있습니다.',toc:'이 문서의 내용',sections:['훈련 콘텐츠 제작과 공유','챌린지와 과제 운영','강좌와 행사 홍보','내팝퀴즈 비즈니스 모델','채널 관리와 소유권 이전','시작하기','자주 묻는 질문','스튜디오 및 문의'],example:'예를 들어 새 강좌의 설명회를 안내하려면 대표 공지에 제목·안내 내용·신청 페이지를 설정합니다. 지난해 등록한 회화 자료와 지난달 등록한 표현 훈련에서도 같은 최신 공지를 조회합니다.',contact:'자료 등록은 Studio에서 시작할 수 있습니다. 채널 수익화 프로그램의 참여 가능 여부와 조건은 아래 크리에이터 협업 이메일로 문의하세요.'},
+ en:{title:'Build a channel where your audience speaks along.',intro:'Turn scripts and lessons into speaking sessions, invite subscribers to challenges, and promote new courses and events through channel announcements.',toc:'On this page',sections:['Create and share training content','Challenges and assignments','Promote courses and events','How Naepopquiz earns and shares revenue','Channel management and ownership','Get started','Frequently asked questions','Studio and contact'],example:'For example, set an announcement title, details and registration link for a new course information session. Conversation materials published last year and expression practice published last month read the same latest announcement.',contact:'Open Studio to add teaching materials. Use the partnership email below to ask about channel monetization availability and eligibility.'}
+};
+const sectionIds=['content','challenges','announcements','business-model','management','how-it-works','faq','contact'];
 for(const locale of ['ko','en']){
  const t=copy[locale],d=documentation[locale],prefix=locale==='en'?'../':'';
  const base=await readFile(path.join(root,locale==='en'?'en/index.html':'index.html'),'utf8');
@@ -56,10 +74,11 @@ ${header}
 <p>${locale==='ko'?'구독자는 앱과 웹에서 공유한 콘텐츠를 열고 따라 말할 수 있습니다. 영어로 훈련하면서 한국어로 뜻을 보는 식으로 뜻 언어를 따로 고릅니다. 공개하기 전에 구독자에게 필요한 언어로 문장의 뜻이 표시되는지 확인하세요.':'Subscribers can open a shared link in the app or on the web and shadow each line. They can practice English with Korean notes, for example. Before publishing, check that meanings are available in the language your audience needs.'}</p>${features(t.cards)}</section>
 <section class="creator-section" id="challenges"><h2>${d.sections[1]}</h2><p>${t.challengeLead}</p>${features(t.challengeCards)}</section>
 <section class="creator-section" id="announcements"><h2>${d.sections[2]}</h2><p>${t.marketingLead}</p><p>${t.marketingDetail}</p><p class="creator-example">${d.example}</p></section>
-<section class="creator-section" id="management"><h2>${d.sections[3]}</h2>${features(t.manageCards)}<p>${t.transferNote}</p></section>
-<section class="creator-section" id="how-it-works"><h2>${d.sections[4]}</h2><ol class="creator-steps">${t.steps.map(([h,p])=>`<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ol></section>
-<section class="creator-section" id="faq"><h2>${d.sections[5]}</h2>${t.faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
-<section class="creator-section" id="contact"><h2>${d.sections[6]}</h2><p>${d.contact}</p><p><a class="creator-button" href="mailto:creator@netmelonai.com?subject=Creator%20partnership">${t.contact}</a></p><p>${t.fine}</p></section>
+<section class="creator-section" id="business-model"><h2>${d.sections[3]}</h2><p class="creator-context">${businessModel[locale].lead}</p>${features(businessModel[locale].rows)}</section>
+<section class="creator-section" id="management"><h2>${d.sections[4]}</h2>${features(t.manageCards)}<p>${t.transferNote}</p></section>
+<section class="creator-section" id="how-it-works"><h2>${d.sections[5]}</h2><ol class="creator-steps">${t.steps.map(([h,p])=>`<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ol></section>
+<section class="creator-section" id="faq"><h2>${d.sections[6]}</h2>${t.faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
+<section class="creator-section" id="contact"><h2>${d.sections[7]}</h2><p>${d.contact}</p><p><a class="creator-button" href="mailto:creator@netmelonai.com?subject=Creator%20partnership">${t.contact}</a></p><p>${t.fine}</p></section>
 </article>
 </div>
 </main>
