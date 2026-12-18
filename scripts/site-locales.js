@@ -105,13 +105,15 @@
         } else visit(record.target);
       }
     }).observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+    delete document.documentElement.dataset.languageLoading;
     document.dispatchEvent(new Event('site:localized'));
     document.querySelector('[data-company-layout]')?.dispatchEvent(new Event('company:content-updated'));
   }
-  fetch(catalog[code]).then(response => {
+  (window.siteLanguageReady || fetch(catalog[code]).then(response => {
     if (!response.ok) throw Error('Language unavailable');
     return response.json();
-  }).then(apply).catch(error => {
+  })).then(apply).catch(error => {
+    delete document.documentElement.dataset.languageLoading;
     menu.value = 'en';
     const message = document.createElement('p');
     message.setAttribute('role','alert');

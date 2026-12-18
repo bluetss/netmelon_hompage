@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {publishLanguages} from './build-site-locales.mjs';
+import {publishLanguages,languageBootstrap} from './build-site-locales.mjs';
 import {technologies} from './company-technologies.mjs';
 import {addHeaderInstall} from './product-entry-actions.mjs';
 import {prepareDesign,composeDesign,composeProductJourney} from './company-staging-design.mjs';
@@ -286,7 +286,7 @@ for (const relativePath of htmlFiles) {
       events.map(e=>'<p>'+escape(e.text)+'</p>').join('')+'</div></li>').join('');
     page.html = page.html.replace('</body>',()=>'<template id="prior-history">'+rows+'</template></body>');
   }
-  if (page.html.includes('class="lang-link"')) page.html = page.html.replace("</body>", localeScript + "</body>");
+  if (page.html.includes('class="lang-link"')) page.html = page.html.replace("</head>", languageBootstrap(localeScript)+"</head>").replace("</body>", localeScript + "</body>");
   await writeFile(target, page.html, 'utf8');
   layoutPages.push({...page, html: undefined, contract});
 }

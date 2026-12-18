@@ -24,3 +24,10 @@ export async function publishLanguages(root, dist) {
   }
   return `<script defer src="/scripts/site-locales.js" data-locales='${JSON.stringify(catalog)}'></script>`;
 }
+
+// Start loading before the body can paint; the catalog is immutable and shared
+// by subsequent page visits. Release the gate on both success and failure.
+export function languageBootstrap(script) {
+  const catalog=JSON.parse(script.slice(script.indexOf('{'),script.lastIndexOf('}')+1));
+  return `<style id="site-language-gate">html[data-language-loading] body{visibility:hidden}</style><script>(()=>{const catalog=${JSON.stringify(catalog)};const code=new URLSearchParams(location.search).get('lang');if(!location.pathname.startsWith('/en')||!Object.hasOwn(catalog,code))return;document.documentElement.dataset.languageLoading='';window.siteLanguageReady=fetch(catalog[code]).then(r=>{if(!r.ok)throw Error('Language unavailable');return r.json()});window.siteLanguageReady.catch(()=>{delete document.documentElement.dataset.languageLoading});})();</script>`;
+}
