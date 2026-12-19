@@ -2,180 +2,211 @@
   "locale": "en",
   "jobs": [
     {
-      "id": "founding-growth-creator-partnerships",
-      "title": "Founding Growth & Creator Partnerships",
-      "team": "Growth & Partnerships",
+      "id": "chief-ai-officer",
+      "title": "Chief AI Officer (CAIO)",
+      "team": "AI",
       "status": "closed",
-      "employmentType": "Short-term paid project",
-      "location": "To be agreed",
-      "workMode": "Hybrid",
-      "mission": "Build the first repeatable path from learner acquisition to speaking, payment, and creator supply.",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Own the quality and cost of AI-generated conversation materials.",
       "responsibilities": [
-        "Define the first anchor learner cohort and validate the funnel from outreach and acquisition through first speech, repeat use, and payment.",
-        "Design and run channel and message experiments, connecting CAC, activation, paid conversion, and retention in every decision.",
-        "Source education, language, and content creators and own personalized outreach, meetings, commercial terms, contracts, and pilot operations.",
-        "Build and operate the pipeline from creator outreach to repeatable supply and learner selection or purchase.",
-        "Turn customer rejection, churn, and language into decision-ready evidence for weekly reviews with the founder.",
-        "Maintain source, usage-right, compensation, and contract records and escalate rights or trust risks immediately."
+        "Compare translations and quizzes across models and reproduce errors.",
+        "Build evaluation sets and check quality and cost before each model change."
       ],
       "requirements": [
-        "Evidence that you personally delivered acquisition, conversion, or partnership outcomes for an app, subscription service, advertising program, or creator campaign.",
-        "Ability to contact unfamiliar customers or creators directly and change the target, message, or offer based on rejection evidence.",
-        "Ability to manage acquisition, first value, payment, and repeat use as one funnel rather than optimizing impressions or installs.",
-        "Ability to define the next experiment and stopping criteria with a small budget and incomplete data.",
-        "Ability to negotiate partner terms while protecting long-term trust."
+        "Experience writing LLM evaluations and reducing generation errors"
       ],
       "preferred": [
-        "Hands-on performance or growth marketing experience for an app or subscription product.",
-        "Acquisition, CRM, or lifecycle experience in edtech or consumer subscriptions.",
-        "Creator sourcing, outreach, negotiation, and campaign ownership in influencer marketing or an MCN.",
-        "Experience measuring paid or creator channels through payment and retention.",
-        "Experience building in an early-stage team and stopping failed hypotheses with evidence."
+        "Experience running multilingual AI products"
+      ],
+      "kpi": [
+        "Content error rate and cost per completed set"
+      ],
+      "primaryProblemIds": [
+        "llm-content-engineering"
+      ]
+    },
+    {
+      "id": "chief-information-officer",
+      "title": "Chief Information Officer (CIO)",
+      "team": "Information Systems",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Connect product and business systems so teams can rely on consistent records.",
+      "responsibilities": [
+        "Trace inconsistencies in account and subscription records.",
+        "Build event-driven integrations that detect missed and duplicate updates."
+      ],
+      "requirements": [
+        "Experience implementing data integrations and access controls"
+      ],
+      "preferred": [
+        "Experience auditing access and restoring records"
+      ],
+      "kpi": [
+        "Record discrepancies and recovery time"
+      ],
+      "primaryProblemIds": []
+    },
+    {
+      "id": "chief-technology-officer",
+      "title": "Chief Technology Officer (CTO)",
+      "team": "Engineering",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Make the first speaking session reliable across mobile and web.",
+      "responsibilities": [
+        "Trace failed first sessions and fix client and server code.",
+        "Automate device tests and design recovery for failed releases."
+      ],
+      "requirements": [
+        "Experience shipping interfaces and APIs and resolving incidents"
+      ],
+      "preferred": [
+        "Experience operating Flutter and cloud services"
+      ],
+      "kpi": [
+        "First-session start rate and recovery time"
+      ],
+      "primaryProblemIds": [
+        "first-speech-product-research"
+      ]
+    },
+    {
+      "id": "chief-marketing-officer",
+      "title": "Chief Marketing Officer (CMO)",
+      "team": "Growth",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Turn content discovery into repeat speaking practice and subscriptions.",
+      "responsibilities": [
+        "Interview users, produce campaign materials and test acquisition channels.",
+        "Automate campaign analysis and choose experiments using first sessions and return visits."
+      ],
+      "requirements": [
+        "Experience improving paid conversion through campaigns you ran"
+      ],
+      "preferred": [
+        "Experience launching subscriptions or entering new markets"
+      ],
+      "kpi": [
+        "First-session and paid subscription conversion"
       ],
       "primaryProblemIds": [
         "paid-learner-growth"
       ]
     },
     {
-      "id": "founding-conversation-learning-scientist",
-      "title": "Founding Conversation Learning Scientist",
-      "team": "Learning Science & Product",
-      "status": "closed",
-      "employmentType": "Paid project with subsequent hiring review",
-      "location": "To be agreed",
-      "workMode": "Hybrid",
-      "mission": "Design training and assessment that help Korean speakers construct and sustain English conversations appropriate to their purpose and audience.",
-      "responsibilities": [
-        "Design a conversation capability model linking conventions, functions, purpose, empathy, and utterance-generation difficulty.",
-        "Build progression from shadowing through recall, variation, personal experience, persuasion, and unexpected questions.",
-        "Observe Korean learners' speech and classify failures in retrieval, discourse, fluency, interaction, and anxiety.",
-        "Develop rubrics, assessment tasks, and before-and-after comparisons to measure transfer.",
-        "Review AI conversation tasks and feedback for linguistic validity, educational benefit, and misjudgment risk.",
-        "Translate learner research and experiments into product requirements with the founder, product, and engineering teams.",
-        "End ineffective hypotheses based on evidence and design the next curriculum and product experiments."
-      ],
-      "requirements": [
-        "Applied experience in applied linguistics, second-language acquisition, English education, or learning science.",
-        "Ability to observe Korean learners' speech errors and diagnose their causes systematically.",
-        "Experience designing and improving task-based training, curricula, or speaking-assessment rubrics.",
-        "Ability to turn interviews and speech evidence into education or product decisions.",
-        "Ability to make hypotheses measurable independently of English fluency.",
-        "Ability to independently evaluate the linguistic validity and learning effects of AI output."
-      ],
-      "preferred": [
-        "English conversation teaching, research, or curriculum experience with Korean adults.",
-        "Experience developing edtech, speaking training, or consumer learning products.",
-        "Familiarity with CEFR, ACTFL, and performance-based speaking assessment.",
-        "Experience combining learning experiments, qualitative research, and basic statistics.",
-        "Experience evaluating AI tutors, LLM feedback, or speech assessment.",
-        "Experience connecting research rapidly to prototypes and decisions in an early-stage team."
-      ],
-      "primaryProblemIds": [
-        "learning-content-lead"
-      ]
-    },
-    {
-      "id": "english-speaking-content-contributor",
-      "title": "English Speaking Content Contributor",
-      "team": "Content & Learning",
-      "status": "closed",
-      "employmentType": "Paid per accepted content item",
-      "location": "Remote within Korea",
-      "workMode": "Remote",
-      "mission": "Resolve the initial content cold start by writing and validating small units of words, idioms, phrasal verbs, and speaking situations used in real conversations.",
-      "responsibilities": [
-        "Choose a published word, idiom, phrasal verb, or conversation mission and submit it.",
-        "Write core meanings, real usage situations, original English examples, and natural Korean explanations.",
-        "Record a short follow-up response, difficulty, and register.",
-        "AI may assist drafting, but personally verify meaning, sentence patterns, naturalness, and references.",
-        "Provide one revision within the stated deadline when requested by a reviewer.",
-        "Accepted items are assembled into vocabulary, idiom, phrasal-verb, rehearsal, and home-feed training content."
-      ],
-      "requirements": [
-        "Ability to write concise, accurate Korean and English explanations and examples.",
-        "Write original examples instead of copying textbooks, dictionaries, subtitles, or blogs.",
-        "Record references and reasoning in the required format.",
-        "Follow acceptance, copyright, and content-safety standards.",
-        "Agree to voluntary short-term mission participation without required working hours or ongoing participation."
-      ],
-      "preferred": [
-        "Study in English literature, English education, translation, applied linguistics, or TESOL.",
-        "Translation, proofreading, teaching, textbook, or dialogue-writing experience.",
-        "Experience explaining common English errors made by Korean learners.",
-        "Experience using or creating rehearsal, shadowing, or conversation materials."
-      ],
-      "compensation": "KRW 1,000 per accepted item; up to 20 items and KRW 20,000 per contributor.",
-      "primaryProblemIds": [
-        "creator-supply"
-      ]
-    },
-    {
-      "id": "conversation-content-producer-pd",
-      "title": "Conversation Content Producer (PD)",
-      "team": "Content Studio",
-      "status": "closed",
-      "employmentType": "Project-based production contract",
-      "location": "To be agreed",
-      "workMode": "Agreed per project",
-      "mission": "Develop an English conversation format suited to its performers and connect a four-to-six-episode pilot to Naepopquiz training, reuse, and purchases.",
-      "responsibilities": [
-        "Define the learners, repeatable program format, four-to-six-episode plan, and production schedule.",
-        "Discover and recruit performers, coordinating episode participation terms and schedules.",
-        "Deliver scripts, filming, editing, titles, thumbnails, and short-form assets personally or through agreed collaborators.",
-        "Coordinate educational review of expressions, translations, and difficulty, and provide training-pack source materials.",
-        "Record sources, music and video rights, performers' name, image, and voice permissions, and advertising disclosures per episode.",
-        "Apply traceable CTAs and campaign or deep-link identifiers to measure app entry and learning after viewing.",
-        "Recommend retaining, revising, or ending the format and evaluate season contracts or shared-IP arrangements."
-      ],
-      "requirements": [
-        "A portfolio of digital video projects completed from planning through publication.",
-        "Ability to turn performers' strengths into repeatable interview, entertainment, or education formats.",
-        "Ability to manage casting, filming, editing, schedules, and quality with a small budget.",
-        "Ability to interpret app entry, training starts and completion, and purchases rather than views alone.",
-        "Ability to record copyright, personality rights, advertising disclosures, and agreed usage scope.",
-        "Ability to independently deliver agreed outcomes and deadlines rather than working-hour commitments."
-      ],
-      "preferred": [
-        "Pilot or season production for web entertainment, interviews, education, or creator-led shows.",
-        "Direct discovery and recruitment of emerging performers, experts, or education creators.",
-        "Repurposing footage into full episodes, Shorts, Reels, and educational content.",
-        "Edtech, English conversation, shadowing, or learning-content production.",
-        "Branded content, sponsorship, or creator revenue-share experience.",
-        "Analysis of post-viewing behavior with GA4, Firebase Analytics, or YouTube Analytics."
-      ],
-      "primaryProblemIds": [
-        "creator-supply"
-      ]
-    },
-    {
-      "id": "chief-marketing-officer",
-      "title": "Chief Marketing Officer (CMO)",
-      "team": "Growth & Partnerships",
+      "id": "chief-operating-officer",
+      "title": "Chief Operating Officer (COO)",
+      "team": "Operations",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Lead marketing with the founder and help turn English learning materials from creators and teachers into first speaking practice, repeat learning, and paid subscriptions.",
+      "mission": "Own support requests and rights reports from intake through resolution.",
       "responsibilities": [
-        "Interview learners, creators, and teachers and use their feedback to shape landing pages, content, and campaigns.",
-        "Help creators and teachers publish materials for an upcoming video or class and see how learners use them.",
-        "Test content, search, partnerships, and referrals, and work with the product team to improve first practice, repeat use, and paid conversion.",
-        "Compare channel costs and outcomes to decide what to scale, adapt, or stop."
+        "Review complex reports and define decision and appeal procedures.",
+        "Automate triage and route sensitive cases to a human reviewer."
       ],
       "requirements": [
-        "Experience turning customer interviews into campaigns you personally ran.",
-        "Experience testing acquisition channels on a small budget and adapting based on results.",
-        "Experience designing and running partnerships with creators, teachers, or community organizers.",
-        "Ability to measure first use, repeat visits, and paid conversion.",
-        "When applications open, share one project you led and explain your decisions, actions, and results. Ranges or ratios are welcome for confidential figures."
+        "Experience writing service policies and resolving disputes"
       ],
       "preferred": [
-        "Growth or partnership experience at a subscription app, education service, or creator platform."
+        "Experience with content rights and community operations"
       ],
       "kpi": [
-        "First 30 days: Interview users and partners, choose the priority audience, and identify where to improve.",
-        "By day 60: Run a partner pilot from material preparation through publication and first practice.",
-        "By day 90: Compare first practice, repeat learning, conversion, and cost. Propose which channels to repeat and a budget for the next quarter."
+        "Resolution time and reopened case rate"
+      ],
+      "primaryProblemIds": [
+        "content-rights"
+      ]
+    },
+    {
+      "id": "chief-financial-officer",
+      "title": "Chief Financial Officer (CFO)",
+      "team": "Finance",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Assess whether subscription revenue can sustain AI costs and creator payouts.",
+      "responsibilities": [
+        "Reconcile receipts and fees and model margins by product.",
+        "Automate discrepancy checks and define controls before payout approval."
+      ],
+      "requirements": [
+        "Experience closing accounts and analysing subscription margins"
+      ],
+      "preferred": [
+        "Experience with revenue sharing or international settlements"
+      ],
+      "kpi": [
+        "Settlement discrepancies and contribution margin"
+      ],
+      "primaryProblemIds": [
+        "ai-business-model"
+      ]
+    },
+    {
+      "id": "head-of-conversation-training",
+      "title": "Head of Conversation Training",
+      "team": "Conversation Training",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Design practice that helps speakers recall and adapt expressions in conversation.",
+      "responsibilities": [
+        "Write dialogue and pronunciation tasks and test transfer to unfamiliar situations.",
+        "Automate practice analysis and validate how the next sentence is selected."
+      ],
+      "requirements": [
+        "Experience designing speaking tasks and testing their effectiveness"
+      ],
+      "preferred": [
+        "Research in applied linguistics or pronunciation assessment"
+      ],
+      "kpi": [
+        "Unaided recall and transfer rates"
+      ],
+      "primaryProblemIds": [
+        "learning-content-lead",
+        "multilingual-pronunciation",
+        "adaptive-shadowing-stream"
+      ]
+    },
+    {
+      "id": "head-of-creator-ecosystem",
+      "title": "Head of Creator Ecosystem",
+      "team": "Creator Ecosystem",
+      "status": "closed",
+      "employmentType": "Engagement type to be announced",
+      "location": "Location to be announced",
+      "workMode": "Work arrangement to be announced",
+      "mission": "Help creators publish consistently and earn from their work.",
+      "responsibilities": [
+        "Recruit teachers and creators and guide them through their first publication.",
+        "Automate onboarding guidance and use practice and earnings data to support repeat publishing."
+      ],
+      "requirements": [
+        "Experience recruiting partners and sustaining their participation"
+      ],
+      "preferred": [
+        "Experience with creator monetization or video production"
+      ],
+      "kpi": [
+        "First publication and repeat publishing rates"
+      ],
+      "primaryProblemIds": [
+        "creator-supply"
       ]
     }
   ]

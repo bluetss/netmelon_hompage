@@ -621,7 +621,7 @@
         setOptionalDetailTagSection(detailTechStackSection, detailTechStack, resolveTechStack(job));
         setOptionalDetailTagSection(detailToolStackSection, detailToolStack, resolveToolStack(job));
         setOptionalDetailTagSection(detailExperienceTagsSection, detailExperienceTags, job.experienceTags);
-        setOptionalDetailListSection(detailTechnicalChallengesSection, detailTechnicalChallenges, job.technicalChallenges);
+        setOptionalDetailListSection(detailTechnicalChallengesSection, detailTechnicalChallenges, (job.technicalChallenges || []).filter(item => !/^Primary\s*·/.test(item)));
 
         setDetailSection(detailResponsibilities, job.responsibilities);
         setDetailSection(detailRequirements, job.requirements);
@@ -639,8 +639,8 @@
           `근무방식: ${job.workMode || "-"}`,
           `레벨: ${job.seniority || "-"}`,
           `경력구간: ${job.experienceBand || "-"}`,
-          `공고기간: ${formatHiringPeriod(job)}`,
-          `우선순위: ${job.priority}`,
+          ...(acceptingApplications ? [`공고기간: ${formatHiringPeriod(job)}`] : []),
+          ...(acceptingApplications && job.priority ? [`우선순위: ${job.priority}`] : []),
           ...(resolveTechStack(job).length > 0
             ? [`관련기술: ${resolveTechStack(job).slice(0, 6).join(", ")}`]
             : []),

@@ -523,269 +523,220 @@
       ]
     },
     {
-      "num": 15,
-      "id": "english-speaking-content-contributor",
-      "slug": "english-speaking-content-contributor",
-      "title": "영어 말하기 콘텐츠 기여자",
-      "team": "Content & Learning",
+      "id": "chief-ai-officer",
+      "title": "CAIO · AI 총괄",
+      "team": "AI",
       "status": "closed",
-      "employmentType": "건별 유급 콘텐츠 기여",
-      "location": "원격(국내)",
-      "workMode": "원격",
-      "seniority": "협의",
-      "experienceBand": "무관",
-      "hiringPeriodType": "fixed_term",
-      "priority": "P2 - Normal",
-      "mission": "내팝퀴즈의 초기 콘텐츠 콜드스타트를 해결하기 위해 실제 대화에서 쓸 수 있는 단어·숙어·구동사와 말하기 상황을 작은 단위로 작성하고 검증합니다.",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "회화 콘텐츠를 만드는 AI의 품질과 비용을 책임집니다.",
       "responsibilities": [
-        "공개된 미션 중 원하는 단어·숙어·구동사 또는 대화 상황을 선택해 제출합니다.",
-        "표현의 핵심 의미, 실제 사용 상황, 직접 작성한 영어 예문과 자연스러운 한국어 설명을 작성합니다.",
-        "상대방이 이어서 말할 수 있는 짧은 응답과 난이도·격식 정보를 함께 기록합니다.",
-        "AI를 초안 작성에 사용할 수 있지만 의미·문형·자연스러움과 참고 근거를 직접 확인합니다.",
-        "검수자가 수정을 요청한 항목은 안내된 기한 안에 1회 보완할 수 있습니다.",
-        "승인된 콘텐츠는 단어장·숙어장·구동사장·리허설팩과 홈피드 훈련 재료로 조합됩니다."
+        "같은 원문으로 모델별 번역과 퀴즈를 비교하고 오류를 재현합니다.",
+        "평가용 사례와 자동 검사를 만들고 모델 변경 전후의 품질과 원가를 검증합니다."
       ],
       "requirements": [
-        "영어와 한국어로 짧고 정확한 설명과 예문을 작성할 수 있는 분",
-        "교재·사전·영상 자막·블로그의 예문을 복사하지 않고 직접 작성할 수 있는 분",
-        "참고한 자료와 작성 근거를 정해진 형식으로 기록할 수 있는 분",
-        "승인 기준과 저작권·콘텐츠 안전 기준을 준수할 수 있는 분",
-        "근무시간이나 계속 참여 의무 없이 원하는 미션만 자율적으로 선택하는 단기 기여 방식에 동의하는 분"
+        "LLM 평가 코드를 작성하고 생성 오류를 줄인 경험"
       ],
       "preferred": [
-        "영어영문학·영어교육·통번역·응용언어학·TESOL 관련 전공자",
-        "번역·교정·영어교육·교재 또는 대화문 작성 경험",
-        "한국어 학습자가 자주 틀리는 영어 표현을 설명해 본 경험",
-        "리허설·쉐도잉·회화 콘텐츠를 직접 사용하거나 제작해 본 경험"
+        "다국어 생성 서비스 운영 경험"
       ],
       "kpi": [
-        "승인된 콘텐츠 1건당 1,000원, 1인 최대 20건, 총 20,000원 지급",
-        "승인된 콘텐츠 원자 수와 첫 검수 통과율",
-        "중복·의미 오류·부자연스러운 표현·출처 누락 건수",
-        "단어장·숙어장·구동사장·리허설팩으로 실제 조합 가능한 비율",
-        "수정 요청에 대한 정확한 보완과 제출 형식 준수"
+        "콘텐츠 오류율과 완성본당 생성 비용"
       ],
-      "techStack": ["Naepopquiz Studio", "Content Validation"],
-      "toolStack": ["웹 작성 폼", "사전·코퍼스 참고자료", "AI 보조 도구"],
-      "experienceTags": ["영어영문학", "영어교육", "통번역", "응용언어학", "TESOL", "번역", "교정", "콘텐츠 작성"],
+      "slug": "chief-ai-officer",
       "technicalChallenges": [
-        "프로그램 - initial-content-cold-start — 홈피드와 훈련에 필요한 최소 기본 콘텐츠 축적",
-        "Supporting - learning-content-lead — 실제 대화로 전이되는 학습·콘텐츠 설계",
-        "Primary · creator-supply — 반복 가능한 언어 콘텐츠 원천 공급",
-        "Guardrail - content-rights — 직접 작성·참고 근거·이용 범위 준수",
-        "Guardrail - llm-content-engineering — AI 초안을 그대로 제출하지 않고 의미와 자연스러움을 검증"
+        "Primary · llm-content-engineering"
       ]
     },
     {
-      "num": 16,
-      "id": "conversation-content-producer-pd",
-      "slug": "conversation-content-producer-pd",
-      "title": "Conversation Content Producer (PD)",
-      "team": "Content Studio",
+      "id": "chief-information-officer",
+      "title": "CIO · 정보 시스템 총괄",
+      "team": "Information Systems",
       "status": "closed",
-      "employmentType": "프로젝트 제작 도급",
-      "location": "협의",
-      "workMode": "프로젝트 협의",
-      "seniority": "경력 무관·포트폴리오 필수",
-      "experienceBand": "무관",
-      "hiringPeriodType": "fixed_term",
-      "priority": "P1 - High",
-      "mission": "출연자에게 맞는 영어회화 콘텐츠 포맷을 만들고, 4~6편의 파일럿을 시청에서 내팝퀴즈 훈련·재사용·구매까지 연결합니다.",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "제품과 운영팀이 같은 정보를 근거로 일하도록 시스템을 연결합니다.",
       "responsibilities": [
-        "대상 학습자와 반복 가능한 프로그램 포맷을 정의하고 4~6편의 회차 구성·제작 일정을 완성합니다.",
-        "포맷에 맞는 출연자를 발굴·섭외하고 회차별 출연 조건과 제작 일정을 조율합니다.",
-        "대본, 촬영, 편집, 제목, 썸네일과 숏폼 제작을 직접 수행하거나 사전 협의한 협업자를 구성해 최종 납품을 책임집니다.",
-        "교육 전문가의 표현·번역·학습 난이도 검수를 조율하고 내팝퀴즈 훈련팩으로 전환할 원천 자료를 제공합니다.",
-        "출처, 음악·영상 저작권, 출연자의 성명·초상·음성 이용 동의와 광고 표시 자료를 회차별로 정리합니다.",
-        "각 회차에 추적 가능한 CTA와 campaign/deep-link 식별자를 적용해 시청 이후 앱 진입과 학습 행동을 측정합니다.",
-        "성과 보고서에서 포맷 유지·수정·종료와 시즌 도급 또는 공동 IP 전환안을 제안합니다."
+        "계정과 이용권 정보가 시스템마다 다르게 표시되는 원인을 추적합니다.",
+        "변경이 발생하면 필요한 정보만 전달하고 누락과 중복을 검증하는 연동을 구현합니다."
       ],
       "requirements": [
-        "YouTube·TikTok 등 디지털 영상의 기획부터 공개까지 끝낸 포트폴리오가 있는 분",
-        "출연자의 강점을 발견해 반복 가능한 인터뷰·예능·교육 포맷으로 구체화할 수 있는 분",
-        "작은 예산에서 캐스팅, 촬영, 편집과 외부 협업자의 일정·품질을 끝까지 관리할 수 있는 분",
-        "조회수뿐 아니라 CTA, 앱 진입, 훈련 시작·완료와 구매를 콘텐츠 성과로 해석할 수 있는 분",
-        "저작권·초상권·광고 표시와 합의된 사용 범위를 제작 과정에서 기록할 수 있는 분",
-        "근무시간이 아니라 합의한 결과물·기한·검수 기준으로 독립적으로 프로젝트를 수행할 수 있는 분"
+        "데이터 연동과 접근 권한을 직접 설계하고 운영한 경험"
       ],
       "preferred": [
-        "웹예능, 인터뷰, 교육 또는 creator-led show의 파일럿·시즌 제작 경험",
-        "신인 출연자·전문가·교육 creator를 직접 발굴하고 섭외한 경험",
-        "한 촬영물을 본편·Shorts·Reels와 교육용 파생 콘텐츠로 재구성한 경험",
-        "에듀테크, 영어회화, 쉐도잉 또는 학습 콘텐츠 제작 경험",
-        "브랜디드 콘텐츠, 협찬 또는 creator revenue-share 프로젝트 경험",
-        "GA4·Firebase Analytics·YouTube Analytics 등으로 시청 이후 행동을 분석한 경험"
+        "권한 감사와 데이터 복구 경험"
       ],
       "kpi": [
-        "합의한 일정·예산 안에서 포맷 바이블과 4~6편 파일럿 납품",
-        "본편별 숏폼·훈련팩 원천·권리 증빙의 완결성",
-        "편당 제작기간·비용과 수정 횟수의 재현 가능한 기준선",
-        "영상 시청→앱 진입→훈련 시작→완료→재사용·구매 funnel 측정",
-        "복수 회차에서 재현되는 포맷 성과와 출연자·포맷 의존성 분석",
-        "종료·수정·시즌 도급·공동 IP 중 증거에 따른 다음 단계 제안"
+        "정보 불일치 건수와 복구 시간"
       ],
-      "techStack": ["YouTube", "TikTok", "Naepopquiz Studio", "Firebase Analytics"],
-      "toolStack": ["촬영·편집 도구", "YouTube Studio", "Notion", "Google Sheets", "AI 제작 보조 도구"],
-      "experienceTags": ["콘텐츠 PD", "웹예능", "인터뷰", "교육 콘텐츠", "출연자 섭외", "유튜브 제작", "숏폼"],
-      "technicalChallenges": [
-        "Primary · creator-supply — 반복 가능한 creator·출연자·전문가 콘텐츠 공급",
-        "Supporting · paid-learner-growth — 시청을 앱 진입·첫 발화·재사용·구매로 연결",
-        "Supporting · learning-content-lead — 교육 전문가 검수와 훈련팩 전환 조율",
-        "Guardrail · content-rights — 출처·저작권·초상·음성·광고 표시 증빙",
-        "Input · ai-business-model — 편당 제작비·출연료·감수비와 전환 가치 기준선 제공"
-      ]
+      "slug": "chief-information-officer",
+      "technicalChallenges": []
     },
     {
-      "num": 2,
-      "id": "founding-conversation-learning-scientist",
-      "slug": "founding-conversation-learning-scientist",
-      "title": "Founding Conversation Learning Scientist",
-      "team": "Learning Science & Product",
+      "id": "chief-technology-officer",
+      "title": "CTO · 기술 총괄",
+      "team": "Engineering",
       "status": "closed",
-      "employmentType": "유급 프로젝트 후 채용 검토",
-      "location": "협의",
-      "workMode": "하이브리드",
-      "seniority": "협의",
-      "experienceBand": "무관",
-      "hiringPeriodType": "until_filled",
-      "priority": "P1 - High",
-      "mission": "한국어 화자가 실제 상황에서 목적과 청자에 맞게 영어 대화를 구성하고 지속하도록 만드는 훈련·평가 시스템을 설계합니다.",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "앱과 웹에서 누구나 첫 말하기 훈련을 안정적으로 시작하도록 만듭니다.",
       "responsibilities": [
-        "관습·기능·목적·공감 대화와 발화 생성 난이도를 연결한 conversation capability model을 설계합니다.",
-        "쉐도잉에서 회상, 변형, 자기 경험 설명, 설득과 예측하지 못한 질문 대응으로 이어지는 훈련 progression을 만듭니다.",
-        "한국어 화자의 실제 발화를 관찰하고 인출, 담화 구성, 유창성, 상호작용과 불안 등 실패 원인을 분류합니다.",
-        "말하기 수행의 전이를 측정할 rubric, 평가 과제와 학습 전후 비교 기준을 구축합니다.",
-        "AI가 생성한 대화 과제와 피드백의 언어적 타당성, 교육 효과와 오판 위험을 검수합니다.",
-        "학습자 연구와 실험 결과를 제품 요구사항으로 바꾸고 founder·product·engineering과 우선순위를 결정합니다.",
-        "효과가 없는 훈련 가설을 증거로 종료하고 curriculum과 제품의 다음 실험을 설계합니다."
+        "첫 훈련이 중단되는 지점을 찾아 화면부터 서버까지 직접 수정합니다.",
+        "실제 기기에서 핵심 동작을 자동 검증하고 배포 실패 시 복구 절차를 설계합니다."
       ],
       "requirements": [
-        "응용언어학, 제2언어 습득, 영어교육 또는 학습과학을 실제 수업·연구·제품에 적용한 경험",
-        "한국어 화자의 말하기 오류를 관찰하고 원인을 구조적으로 진단할 수 있는 분",
-        "과업 중심 훈련, curriculum 또는 말하기 평가 rubric을 직접 설계하고 개선한 경험",
-        "학습자 인터뷰와 발화 증거를 교육 또는 제품 의사결정으로 전환하는 능력",
-        "영어 유창성과 별개로 자신의 가설을 측정 가능한 실험으로 만들 수 있는 분",
-        "AI 출력을 정답으로 수용하지 않고 언어적 타당성과 학습 효과를 독립적으로 검증할 수 있는 분"
+        "사용자 화면과 API를 구현하고 운영 장애를 해결한 경험"
       ],
       "preferred": [
-        "한국인 성인 학습자의 영어회화 수업·연구 또는 curriculum 운영 경험",
-        "에듀테크, 말하기 훈련 또는 consumer learning product 개발 경험",
-        "CEFR, ACTFL 등 말하기 proficiency framework와 수행평가 설계 경험",
-        "학습 실험, 질적 연구와 기초 통계 분석을 함께 수행한 경험",
-        "AI tutor, LLM feedback 또는 speech assessment 품질을 평가한 경험",
-        "초기 팀에서 연구 결과를 빠르게 prototype과 제품 결정으로 연결한 경험"
+        "Flutter와 클라우드 서비스 운영 경험"
       ],
       "kpi": [
-        "검증 가능한 conversation capability model과 발화 실패 taxonomy 구축",
-        "쉐도잉→회상→변형→자기 경험 설명→상호작용 훈련 prototype 운영",
-        "학습 전후 말하기 전이를 비교할 rubric과 평가 표본 구축",
-        "핵심 학습자 cohort의 발화 실패 원인과 개선 증거 도출",
-        "AI 대화 과제·피드백의 정확성 및 교육 효과 평가 기준 확립",
-        "학습 증거를 curriculum과 product roadmap 결정으로 반복 전환"
+        "첫 훈련 시작 성공률과 장애 복구 시간"
       ],
-      "techStack": ["Learning Analytics", "Speech Assessment", "LLM Evaluation"],
-      "toolStack": ["Research repository", "Annotation tools", "Notion", "Google Sheets", "AI research agents"],
-      "experienceTags": ["응용언어학", "제2언어 습득", "영어교육", "학습과학", "말하기 평가", "에듀테크"],
+      "slug": "chief-technology-officer",
       "technicalChallenges": [
-        "Primary · learning-content-lead — 실제 대화로 전이되는 학습·콘텐츠 설계",
-        "Supporting · first-speech-product-research — 첫 발화 실패 원인 관찰",
-        "Input · adaptive-shadowing-stream — 숙련도·오류·전이 신호 제공",
-        "Guardrail · llm-content-engineering — AI 과제와 피드백의 교육적 타당성 검수",
-        "콘텐츠 양이나 이용 시간이 아니라 낯선 상황에서 목적과 청자에 맞게 말하는 수행 전이를 검증합니다."
-      ]
-    },
-    {
-      "num": 1,
-      "id": "founding-growth-creator-partnerships",
-      "slug": "founding-growth-creator-partnerships",
-      "title": "Founding Growth & Creator Partnerships",
-      "team": "Growth & Partnerships",
-      "status": "closed",
-      "employmentType": "프로젝트 단기계약",
-      "location": "협의",
-      "workMode": "하이브리드",
-      "seniority": "주니어",
-      "experienceBand": "1-3년",
-      "hiringPeriodType": "until_filled",
-      "priority": "P0 - Critical",
-      "mission": "첫 유료 학습자가 내팝퀴즈를 발견해 첫 발화를 완료하고 다시 결제하는 경로와, 그 학습 경험을 반복 공급할 첫 크리에이터 파트너십을 직접 만듭니다.",
-      "responsibilities": [
-        "첫 anchor learner cohort를 정하고 고객 접촉부터 유입, 첫 발화, 재사용, 결제까지 funnel을 검증합니다.",
-        "채널과 메시지별 실험을 직접 설계·실행하고 CAC, activation, paid conversion, retention을 연결해 판단합니다.",
-        "교육·언어·콘텐츠 크리에이터를 발굴하고 개인화된 outreach, 미팅, 조건 협상, 계약과 pilot 운영을 책임집니다.",
-        "creator outreach부터 반복 공급, 학습자 선택 또는 구매까지 pipeline을 구축하고 운영합니다.",
-        "고객의 거절·이탈·사용 언어를 제품 결정에 필요한 증거로 정리해 founder와 주 단위로 결정합니다.",
-        "콘텐츠 출처, 사용 범위, 보상과 계약 기록을 지키며 권리·신뢰 위험을 즉시 escalation합니다.",
-        "AI를 조사·초안·분석 자동화에 활용하되 사람과의 접촉, 협상과 결과 검증은 직접 책임집니다."
-      ],
-      "requirements": [
-        "광고, 앱, 구독 서비스 또는 creator campaign에서 본인이 직접 획득·전환·계약 결과를 만든 증거가 있는 분",
-        "낯선 고객 또는 creator에게 직접 연락하고 거절 이유에 따라 target·message·offer를 바꿀 수 있는 분",
-        "노출과 조회가 아니라 acquisition, 첫 가치 경험, 결제와 재사용을 하나의 funnel로 볼 수 있는 분",
-        "작은 예산과 불완전한 데이터에서도 다음 실험과 중단 기준을 스스로 정할 수 있는 분",
-        "creator·partner의 조건을 협상하고 장기 신뢰를 해치지 않으면서 실행할 수 있는 분",
-        "founder의 가정을 그대로 수행하지 않고 고객 증거로 반론하고 대안을 제안할 수 있는 분"
-      ],
-      "preferred": [
-        "앱·구독 상품을 담당한 performance/growth marketing 실무 경험",
-        "에듀테크 또는 consumer subscription의 acquisition, CRM, lifecycle 경험",
-        "MCN·influencer marketing에서 creator sourcing, outreach, 협상과 campaign 성과를 소유한 경험",
-        "Meta Ads, Google Ads, TikTok Ads 또는 creator channel을 결제·retention까지 측정한 경험",
-        "초기 팀에서 직접 만들고, 팔고, 실패한 가설을 종료한 경험",
-        "AI를 활용해 반복 desk work를 줄이고 외부 접촉과 판단에 시간을 재배치한 경험"
-      ],
-      "kpi": [
-        "첫 anchor learner cohort와 검증된 problem/message 정의",
-        "acquisition→첫 발화→재사용→결제 funnel baseline 구축",
-        "반복 가능한 acquisition motion 1개 검증 또는 실패 channel의 증거 기반 종료",
-        "첫 creator cohort·content category 선정과 3~5명 규모 유급 pilot 운영",
-        "outreach→응답→미팅→계약→공급→학습자 사용 creator pipeline 구축",
-        "반복 outreach와 campaign operation의 founder 의존도 감소"
-      ],
-      "techStack": ["Meta Ads", "Google Ads", "TikTok Ads", "GA4", "Firebase Analytics"],
-      "toolStack": ["Notion", "Google Sheets", "CRM", "AI research agents"],
-      "experienceTags": ["에듀테크 앱", "구독 서비스", "퍼포먼스 마케팅", "크리에이터 파트너십", "소비자 앱"],
-      "technicalChallenges": [
-        "Primary · paid-learner-growth — 첫 유료 학습자 성장",
-        "Supporting · creator-supply — 콘텐츠 PD 파일럿의 creator 발굴·조건 협상 지원",
-        "Supporting · first-speech-product-research — 첫 발화 과정의 이탈과 고객 언어 관찰",
-        "Guardrail · content-rights — 출처·사용 범위·보상·계약 기록 준수",
-        "Input · ai-business-model — CAC·결제·해지·creator 비용 증거 제공",
-        "노출·설치 최적화가 아니라 첫 발화, 재사용과 결제까지 이어지는 attribution을 만듭니다."
+        "Primary · first-speech-product-research"
       ]
     },
     {
       "id": "chief-marketing-officer",
+      "title": "CMO · 마케팅 총괄",
+      "team": "Growth",
       "status": "closed",
-      "title": "CMO | 마케팅 총괄",
-      "team": "Growth & Partnerships",
       "employmentType": "근무 형태 추후 공개",
       "location": "근무지 추후 공개",
       "workMode": "근무 방식 추후 공개",
-      "mission": "내팝퀴즈에서 크리에이터와 교사가 만든 영어 학습 자료가 학습자의 첫 말하기 연습, 반복 학습, 유료 구독으로 이어지도록 창업자와 함께 마케팅을 이끕니다.",
+      "mission": "콘텐츠를 처음 발견한 사람이 말하기 훈련을 반복하고 구독하도록 돕습니다.",
       "responsibilities": [
-        "학습자·크리에이터·교사를 직접 만나 제품을 쓰는 상황을 파악하고, 그 가치를 랜딩·콘텐츠·캠페인에 반영합니다.",
-        "크리에이터와 교사가 다음 영상이나 수업에 사용할 자료를 제작·배포하고, 실제 학습 반응을 확인하는 파일럿을 운영합니다.",
-        "콘텐츠·검색·제휴·추천을 실험하고, 방문부터 첫 학습·재학습·유료 전환까지의 이탈 구간을 제품팀과 개선합니다.",
-        "채널별 비용과 성과를 비교해 예산 확대·수정·중단을 결정하고 근거를 공유합니다."
+        "사용자를 인터뷰하고 채널별 홍보물을 직접 제작해 유입 경로를 실험합니다.",
+        "소재별 성과 분석을 자동화하고 첫 훈련과 재방문 결과로 다음 실험을 정합니다."
       ],
       "requirements": [
-        "고객 인터뷰를 메시지나 캠페인으로 옮겨 직접 실행한 경험",
-        "작은 예산으로 초기 유입 채널을 검증하고 결과에 따라 방향을 바꾼 경험",
-        "크리에이터·교사·커뮤니티 운영자와 협업을 설계하고 운영한 경험",
-        "첫 사용·재방문·유료 전환을 측정하고 개선 근거를 설명할 수 있는 분",
-        "지원 접수 개시 시 직접 주도한 프로젝트 한 건과 본인의 판단·실행·성과를 제출해 주세요. 민감한 수치는 범위나 비율로 제시할 수 있습니다."
+        "직접 운영한 캠페인에서 유료 전환을 개선한 경험"
       ],
       "preferred": [
-        "구독형 앱, 교육 서비스 또는 크리에이터 플랫폼의 성장·파트너십 경험"
+        "구독 서비스 또는 해외 시장 진출 경험"
       ],
       "kpi": [
-        "첫 30일 — 사용자와 파트너를 만나 우선 고객군과 개선할 구간을 정합니다.",
-        "60일까지 — 파트너 파일럿에서 자료 준비·발행·첫 학습이 이어지는지 확인합니다.",
-        "90일까지 — 첫 학습·재학습·전환·비용을 비교해 반복 운영할 경로와 다음 분기 예산안을 제안합니다."
+        "첫 훈련 전환율과 유료 구독 전환율"
       ],
-      "num": 17,
-      "slug": "chief-marketing-officer"
+      "slug": "chief-marketing-officer",
+      "technicalChallenges": [
+        "Primary · paid-learner-growth"
+      ]
+    },
+    {
+      "id": "chief-operating-officer",
+      "title": "COO · 운영 총괄",
+      "team": "Operations",
+      "status": "closed",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "문의와 권리 신고가 접수부터 해결까지 빠짐없이 처리되도록 운영합니다.",
+      "responsibilities": [
+        "복잡한 신고를 직접 검토하고 이의제기 절차와 판단 기준을 정합니다.",
+        "반복 문의 분류를 자동화하고 사람의 판단이 필요한 사례를 담당자에게 연결합니다."
+      ],
+      "requirements": [
+        "서비스 운영 정책을 만들고 분쟁을 해결한 경험"
+      ],
+      "preferred": [
+        "창작물 권리 및 커뮤니티 운영 경험"
+      ],
+      "kpi": [
+        "문의 해결 시간과 재접수율"
+      ],
+      "slug": "chief-operating-officer",
+      "technicalChallenges": [
+        "Primary · content-rights"
+      ]
+    },
+    {
+      "id": "chief-financial-officer",
+      "title": "CFO · 재무 총괄",
+      "team": "Finance",
+      "status": "closed",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "구독 수입으로 AI 제작 비용과 크리에이터 보상을 지속할 수 있는지 검증합니다.",
+      "responsibilities": [
+        "실제 입금과 수수료를 대조하고 상품별 수익성을 분석합니다.",
+        "정산 차이 검출을 자동화하고 지급 전 검토 기준을 마련합니다."
+      ],
+      "requirements": [
+        "구독 매출과 변동 원가를 분석하고 결산한 경험"
+      ],
+      "preferred": [
+        "플랫폼 수익 배분 또는 해외 정산 경험"
+      ],
+      "kpi": [
+        "정산 차이와 상품별 공헌이익"
+      ],
+      "slug": "chief-financial-officer",
+      "technicalChallenges": [
+        "Primary · ai-business-model"
+      ]
+    },
+    {
+      "id": "head-of-conversation-training",
+      "title": "Head of Conversation Training · 회화 훈련 총괄",
+      "team": "Conversation Training",
+      "status": "closed",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "연습한 표현을 실제 대화에서 스스로 꺼내 쓰도록 훈련 과정을 설계합니다.",
+      "responsibilities": [
+        "대화와 발음 과제를 만들고 새로운 상황에서 표현을 바꿔 말할 수 있는지 평가합니다.",
+        "반복 훈련 결과 분석을 자동화하고 다음에 추천할 문장 선정 기준을 검증합니다."
+      ],
+      "requirements": [
+        "회화 과제를 설계하고 훈련 효과를 실험으로 검증한 경험"
+      ],
+      "preferred": [
+        "응용언어학 또는 발음 평가 연구 경험"
+      ],
+      "kpi": [
+        "단서 없이 표현을 회상하고 응용한 비율"
+      ],
+      "slug": "head-of-conversation-training",
+      "technicalChallenges": [
+        "Primary · learning-content-lead",
+        "Primary · multilingual-pronunciation",
+        "Primary · adaptive-shadowing-stream"
+      ]
+    },
+    {
+      "id": "head-of-creator-ecosystem",
+      "title": "Head of Creator Ecosystem · 크리에이터 생태계 총괄",
+      "team": "Creator Ecosystem",
+      "status": "closed",
+      "employmentType": "근무 형태 추후 공개",
+      "location": "근무지 추후 공개",
+      "workMode": "근무 방식 추후 공개",
+      "mission": "크리에이터가 직접 콘텐츠를 제작하고 꾸준히 수익을 얻도록 지원합니다.",
+      "responsibilities": [
+        "강사와 제작자를 발굴하고 첫 콘텐츠 제작부터 게시까지 함께 진행합니다.",
+        "제작 단계별 안내를 자동화하고 훈련 참여와 수익 분석을 바탕으로 후속 제작을 지원합니다."
+      ],
+      "requirements": [
+        "파트너를 직접 영입하고 활동을 지속하도록 지원한 경험"
+      ],
+      "preferred": [
+        "크리에이터 수익화 또는 영상 제작 경험"
+      ],
+      "kpi": [
+        "첫 게시 완료율과 후속 콘텐츠 게시율"
+      ],
+      "slug": "head-of-creator-ecosystem",
+      "technicalChallenges": [
+        "Primary · creator-supply"
+      ]
     }
   ],
   "common": {
@@ -810,5 +761,5 @@
       "장기적 ownership"
     ]
   },
-  "updatedDate": "2026-09-23"
+  "updatedDate": "2026-12-20"
 }
