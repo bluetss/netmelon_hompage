@@ -251,6 +251,9 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
 [data-company-page] {
  --company-display:clamp(1.875rem,1.5rem + 2vw,3.5rem);
  --company-card-title:clamp(1.625rem,1.25rem + 1.5vw,2.75rem);
+ --company-intro-top:clamp(0px,10svh - 56px,var(--company-space-lg));
+ --company-intro-side:clamp(8px,3vw,32px);
+ --company-intro-inset:calc(var(--company-space-md) + var(--company-intro-top));
  --company-card-inset:clamp(var(--company-space-md),5svh,var(--company-space-xl));
 }
 [data-company-page] main[data-study="b"] :is(#company,#app-preview) :is(#home-hero-lines,h2),
@@ -337,8 +340,9 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
    display:contents
  }
  [data-company-page] main.creator-page.company-stack-ready .creator-section[data-company-card] {
-   display:grid;align-content:center;gap:var(--company-space-sm);border:none;
-   padding-block:var(--company-card-inset);margin-top:0
+   display:grid;align-content:start;gap:var(--company-space-sm);border:none;
+   grid-template-columns:minmax(0,1fr);
+   padding-block:var(--company-intro-inset) var(--company-card-inset);margin-top:0
  }
  [data-company-page] main.creator-page .creator-section[data-company-card] > :is(p,h1,h2,ol,dl) {margin-block:0}
  [data-company-page] main.creator-page .creator-section[data-company-card] > p:empty {display:none}
@@ -392,3 +396,60 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
   padding-block:3px;row-gap:0
  }
 }
+
+/* Use the opening card's reading axis, including on short creator panels. */
+@media(max-width:767px){
+ [data-company-page] main[data-company-layout]:is(.announcement-main,[data-company-type="problem-list"],[data-company-type="editorial-list"],[data-company-type="careers"],[data-company-type="creator-guide"],[data-company-type="form"]) [data-company-card] {
+   --company-card-title:var(--company-display);
+   padding-inline:calc(var(--company-gutter) + var(--company-intro-side));
+   padding-block-start:var(--company-intro-inset);
+   align-content:start;
+ }
+ [data-company-page] .ir-policy-slide .ir-kicker {display:none}
+ [data-company-page] .ir-policy-slide .ir-slide-inner > .ir-title {margin-top:0}
+}
+
+/* Translated headlines may contain unspaced phrases and long compound words. */
+body[data-company-page][lang] main :is(h1,h2,h3,.hero-line,p,dt,dd,li,button,summary,label) {
+  min-inline-size:0;word-break:normal!important;overflow-wrap:anywhere!important;hyphens:auto
+}
+
+/* Screen captures follow physical frame coordinates in both writing directions. */
+body[dir="rtl"] :is(.voice-product,.product-demo,.demo-stage-media,.study-art) {direction:ltr}
+
+/* Keep the language control the same size in row and column navigation. */
+body[data-company-page] .site-header .site-nav select.lang-link {
+  appearance:none;
+  box-sizing:border-box;
+  display:block;
+  inline-size:112px;
+  block-size:44px;
+  min-block-size:44px;
+  max-block-size:44px;
+  flex:0 0 auto;
+  margin:0;
+  padding:0 28px 0 14px;
+  border:1px solid var(--npq-color-outline-variant);
+  border-radius:999px;
+  color:var(--npq-color-on-surface);
+  background-color:var(--npq-color-surface);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23778088' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  font-family:var(--npq-font-family-base);
+  font-size:var(--npq-type-title-small-font-size);
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:normal;
+  text-align:start;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  cursor:pointer;
+}
+body[data-company-page] .site-header .site-nav select.lang-link:hover {
+  border-color:var(--npq-color-on-surface);
+}
+@media(max-width:1200px){
+ body[data-company-page] .site-header .site-nav select.lang-link {margin:8px 12px}
+}
+body[data-company-page] .site-header.is-compact .site-nav select.lang-link {margin:8px 12px}

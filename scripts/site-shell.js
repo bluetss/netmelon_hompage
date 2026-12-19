@@ -41,6 +41,24 @@
   const downloadDropdown = document.querySelector(".download-dropdown");
   if (!header || !menuToggle || !nav) return;
   const english = document.documentElement.lang.startsWith('en');
+  const shell = header.querySelector('.shell');
+  let width = -1;
+  function fitNavigation() {
+    header.classList.remove('is-compact');
+    if (innerWidth <= 1200) return;
+    const children = [...shell.children].filter(el => getComputedStyle(el).display !== 'none');
+    const gap = parseFloat(getComputedStyle(shell).columnGap) || 0;
+    const needed = children.reduce((sum,el) => sum + Math.max(el.scrollWidth,el.getBoundingClientRect().width),0) + gap*(children.length-1);
+    header.classList.toggle('is-compact', needed > shell.clientWidth + 1);
+  }
+  new ResizeObserver(entries => {
+    const next = entries[0].contentRect.width;
+    if (Math.abs(next-width) < .5) return;
+    width=next;fitNavigation();
+  }).observe(shell);
+  document.fonts.ready.then(fitNavigation);
+  document.addEventListener('site:localized',fitNavigation);
+
   const route = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
   nav.querySelectorAll('a:not(.lang-link)').forEach(link => {
     const destination = new URL(link.href).pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';

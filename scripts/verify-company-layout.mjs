@@ -59,8 +59,17 @@ async function clickNavigation(selector) {
     const timer=setTimeout(()=>reject(Error('Navigation click timeout')),15000);
     events.set('Page.loadEventFired',()=>{clearTimeout(timer);events.delete('Page.loadEventFired');resolve();});
   });
-  await run('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
-  await run('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
+  if (selector === '.lang-link') {
+    await evaluate(`(() => {
+      const menu=document.querySelector('select.lang-link');
+      if(menu.options.length !== 76) throw Error('Website language choices missing');
+      menu.value = menu.value==='ko' ? 'en' : 'ko';
+      menu.dispatchEvent(new Event('change',{bubbles:true}));
+    })()`);
+  } else {
+    await run('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
+    await run('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
+  }
   await loaded;await settle();await waitForCareerContent();
 }
 async function historyBack() {
@@ -121,13 +130,27 @@ try {
         const token=name=>{const v=root.getPropertyValue('--npq-type-'+name+'-font-size').trim();if(!/^[0-9.]+(?:rem|px)$/.test(v))throw Error('Unresolved font token: '+name);return parseFloat(v)*(v.endsWith('rem')?parseFloat(root.fontSize):1)};
         const buttonRadius=parseFloat(root.getPropertyValue('--npq-radius-button'));
         if(!Number.isFinite(buttonRadius))throw Error('Unresolved button radius token');
+        const mobileIntro=innerWidth<768 && document.querySelector('main[data-company-layout]:is(.announcement-main,[data-company-type="problem-list"],[data-company-type="editorial-list"],[data-company-type="careers"],[data-company-type="creator-guide"],[data-company-type="form"])');
+        const introTitles=mobileIntro?cards.map(card=>card.querySelector('h1,h2')).filter(Boolean):[];
         const headings=[...document.querySelectorAll('[data-company-card] :is(h1,h2,h3)')];
         const badTypography=headings.filter(n=>{
           const nested=n.tagName==='H3'||n.matches('[data-company-component=item-title],.job-title,.company-row-title')||n.tagName==='H2'&&n.closest('.policy-content,.company-privacy-document,.job-row,.detail-section,.info-card,.structure-card,.contact-card,.ir-card,.ir-form-card');
           const role=nested?'title-large':innerWidth<768?'headline-small':'headline-large';
-          return Math.abs(parseFloat(getComputedStyle(n).fontSize)-token(role))>.2||getComputedStyle(n).fontFamily!==getComputedStyle(document.body).fontFamily;
+          const rem=parseFloat(root.fontSize);
+          const expected=introTitles.includes(n)?Math.min(3.5*rem,Math.max(1.875*rem,1.5*rem+.02*innerWidth)):token(role);
+          return Math.abs(parseFloat(getComputedStyle(n).fontSize)-expected)>.2||getComputedStyle(n).fontFamily!==getComputedStyle(document.body).fontFamily;
         }).length;
-        const badPadding=cards.filter(c=>Math.abs(parseFloat(getComputedStyle(c).paddingTop)-24)>1).length;
+        const badPadding=cards.filter(c=>{
+          if (!mobileIntro) return Math.abs(parseFloat(getComputedStyle(c).paddingTop)-24)>1;
+          const h=c.querySelector('h1,h2');
+          if (!h) return true;
+          const rect=h.getBoundingClientRect(),box=c.getBoundingClientRect();
+          const vars=getComputedStyle(c);
+          const top=parseFloat(vars.getPropertyValue('--company-space-md'))+
+            Math.min(parseFloat(vars.getPropertyValue('--company-space-lg')),Math.max(0,innerHeight*.1-56));
+          const side=Math.min(32,Math.max(16,innerWidth*.03))+Math.max(8,innerWidth*.03);
+          return Math.abs(rect.top-box.top-top)>1||Math.abs(rect.left-box.left-side)>1||getComputedStyle(h).textAlign!=='start';
+        }).length;
         const badControls=actions.filter(a=>Math.abs(parseFloat(getComputedStyle(a).fontSize)-token('title-small'))>.2||Math.abs(parseFloat(getComputedStyle(a).borderTopLeftRadius)-buttonRadius)>1).length;
         const stops=cards.map(c=>({actual:parseFloat(getComputedStyle(c).top),expected:Math.min(header.offsetHeight,innerHeight-c.offsetHeight),height:c.offsetHeight}));
         const badStops=stops.filter(s=>!Number.isFinite(s.actual)||Math.abs(s.actual-s.expected)>2);
@@ -230,7 +253,7 @@ try {
       await navigate(locale+'layout-missing-page');
       check(locale+'localized-404',await evaluate(`({ok:document.documentElement.lang==='${locale?'en':'ko'}'&&document.querySelectorAll('main').length===1&&document.querySelectorAll('[data-theme-open]').length===1&&!!document.querySelector('[data-company-layout]')})`));
       await navigate(locale+'install');
-      check(locale+'localized-install',await evaluate(`({ok:document.documentElement.lang==='${locale?'en':'ko'}'&&document.querySelector('.lang-link').getAttribute('href')==='${locale?'/install':'/en/install'}'})`));
+      check(locale+'localized-install',await evaluate(`({ok:document.documentElement.lang==='${locale?'en':'ko'}'&&document.querySelector('select.lang-link').value==='${locale?'en':'ko'}'&&document.querySelector('select.lang-link').options.length===76})`));
       await navigate(locale+'problems');
       check(locale+'proposal-preserved',await evaluate(`(()=>{const toggle=document.querySelector('[data-problem-application-toggle]');const details=toggle.closest('details');if(details&&!details.open)details.querySelector('summary').click();toggle.click();const panel=document.getElementById(toggle.getAttribute('aria-controls')),f=panel.querySelector('form'),name=f.querySelector('input[name=name]');name.value='Layout check';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));const error=!!f.querySelector('.problem-intake-status.error')?.textContent;toggle.click();toggle.click();return {ok:error&&name.value==='Layout check'&&!panel.hidden}})()`));
       await navigate(locale+'careers');

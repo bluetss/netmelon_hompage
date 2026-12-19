@@ -92,7 +92,7 @@ export function languageList(lang){
    const codes=regions[tag].split('+');
    const images=codes.slice(0,compact?2:codes.length).map(code=>{
      const name=countries.of(code.toUpperCase());
-     return `<img data-src="/images/language-flags/${code}.svg" width="18" height="14" alt="${name}" title="${name}">`;
+     return `<img data-region="${code}" data-src="/images/language-flags/${code}.svg" width="18" height="14" alt="${name}" title="${name}">`;
    });
    return `<span class="language-regions">${images.join('')}</span>`;
  }
@@ -108,7 +108,7 @@ export function languageList(lang){
    const flags=[training.includes(tag),policy.meaningSample.includes(code),policy.basicPlayback.includes(code),
      policy.advancedPlayback.includes(code)&&!policy.androidDebugOnly.includes(code)];
    const cells=flags.map(yes=>`<td aria-label="${yes?(ko?'지원':'Supported'):(ko?'미지원':'Unavailable')}">${yes?'✓':'—'}</td>`).join('');
-   return `<tr data-voice="${code}" data-search="${name} ${native} ${tag} ${regions[tag].split('+').map(code=>countries.of(code.toUpperCase())).join(' ')}"><th scope="row">${name}${regionMarks(tag)}</th>${cells}</tr>`;
+   return `<tr data-language="${tag}" data-voice="${code}" data-search="${name} ${native} ${tag} ${regions[tag].split('+').map(code=>countries.of(code.toUpperCase())).join(' ')}"><th scope="row">${name}${regionMarks(tag)}</th>${cells}</tr>`;
  }
  return `<button type="button" class="language-open" hidden aria-haspopup="dialog" aria-controls="language-options">
  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
@@ -116,7 +116,7 @@ export function languageList(lang){
  <dialog id="language-options" lang="${lang}" aria-label="${ko?'지원 언어':'Languages'}">
  <form method="dialog"><h3>${ko?'말하기 훈련 언어':'Speaking practice languages'}</h3><button aria-label="${ko?'닫기':'Close'}">×</button></form>
  <div class="language-summary">
- <ul class="training-languages">${training.map(code=>`<li>${regionMarks(code,true)}${names.of(code)}</li>`).join('')}</ul>
+ <ul class="training-languages">${training.map(code=>`<li data-language="${code}">${regionMarks(code,true)}${names.of(code)}</li>`).join('')}</ul>
  <p>${ko?'말하기 훈련을 지원하는 언어는 계속 추가될 예정입니다.':'More languages will be added for speaking practice.'}</p></div>
  <h3 id="language-title">${title}</h3>
  <input type="search" autocomplete="off" aria-label="${search}" placeholder="${search}">
