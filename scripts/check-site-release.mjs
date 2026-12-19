@@ -926,14 +926,7 @@ async function checkOpenProblemsAndCareers() {
   );
   const careersPayload = parseJson(await read("data/careers.ko.json"), "data/careers.ko.json") || {};
   const careerJobs = Array.isArray(careersPayload.jobs) ? careersPayload.jobs : [];
-  const rankedCareerJobs = careerJobs.slice().sort((left, right) => Number(left?.num || 0) - Number(right?.num || 0));
-  assert(rankedCareerJobs[0]?.id === "founding-growth-creator-partnerships", "Founding Growth must remain hiring priority 1.");
-  assert(rankedCareerJobs[1]?.id === "founding-conversation-learning-scientist", "Conversation Learning Scientist must remain hiring priority 2.");
-  assert(
-    Array.isArray(rankedCareerJobs[1]?.technicalChallenges)
-      && rankedCareerJobs[1].technicalChallenges.some((item) => /^Primary\s*·\s*learning-content-lead\b/.test(String(item || "").trim())),
-    "Conversation Learning Scientist must directly own only the learning-content-lead problem mapping.",
-  );
+  assert(careerJobs.filter(job => job.status === "closed").every(job => !/learning/i.test(job.title)), "Use Training in review titles.");
   const mappedJobs = (problem) => {
     return careerJobs.filter((job) => (Array.isArray(job?.technicalChallenges) ? job.technicalChallenges : []).some((item) => {
       const mappedId = String(item || "").trim().match(/^Primary\s*·\s*([a-z0-9]+(?:-[a-z0-9]+)*)\b/)?.[1];
@@ -941,9 +934,33 @@ async function checkOpenProblemsAndCareers() {
     }));
   };
   const expectedCareerOwners = {
-    "paid-learner-growth": ["founding-growth-creator-partnerships"],
-    "learning-content-lead": ["founding-conversation-learning-scientist"],
-    "creator-supply": ["conversation-content-producer-pd", "english-speaking-content-contributor"],
+    "llm-content-engineering": [
+      "chief-ai-officer"
+    ],
+    "first-speech-product-research": [
+      "chief-technology-officer"
+    ],
+    "paid-learner-growth": [
+      "chief-marketing-officer"
+    ],
+    "content-rights": [
+      "chief-operating-officer"
+    ],
+    "ai-business-model": [
+      "chief-financial-officer"
+    ],
+    "learning-content-lead": [
+      "head-of-conversation-training"
+    ],
+    "multilingual-pronunciation": [
+      "head-of-conversation-training"
+    ],
+    "adaptive-shadowing-stream": [
+      "head-of-conversation-training"
+    ],
+    "creator-supply": [
+      "head-of-creator-ecosystem"
+    ]
   };
   const careersRuntime = await read("scripts/careers-ko.js");
   const careersTemplate = (await read("careers.template.html")) + careersRuntime;
@@ -1004,7 +1021,7 @@ async function checkOpenProblemsAndCareers() {
     "careers runtime must bound Firestore loading and fall back to the staged JSON snapshot.",
   );
   const reviewJobs = careerJobs.filter((job) => job.status === "closed");
-  const approvedReviewIds = ["founding-growth-creator-partnerships", "founding-conversation-learning-scientist", "english-speaking-content-contributor", "conversation-content-producer-pd", "chief-marketing-officer"];
+  const approvedReviewIds = ["chief-ai-officer","chief-information-officer","chief-technology-officer","chief-marketing-officer","chief-operating-officer","chief-financial-officer","head-of-conversation-training","head-of-creator-ecosystem"];
   assert(JSON.stringify(reviewJobs.map((job) => job.id).sort()) === JSON.stringify(approvedReviewIds.slice().sort()), "Careers preview must preserve the user-approved closed review roles.");
   assert(actualCareerLinkCount === expectedCareerLinkCount, "problems.html must render careers actions only for directly owned Primary problems.");
   assert(payload.headline === "네트멜론이 내팝퀴즈를 통해 풀고 있는 문제들입니다.", "Open Problems preview headline regressed.");
@@ -1216,7 +1233,7 @@ async function checkLocaleRouteAndUiParity() {
   const englishIr = await read("en/ir.html");
   const englishProblems = await read("en/problems.html");
   assert(englishCareers.includes('id="list-view"') && englishCareers.includes('class="filters"'), "en/careers.html must preserve the careers list UI structure.");
-  const englishCareerIds = ["founding-growth-creator-partnerships", "founding-conversation-learning-scientist", "english-speaking-content-contributor", "conversation-content-producer-pd", "chief-marketing-officer"];
+  const englishCareerIds = ["chief-ai-officer","chief-information-officer","chief-technology-officer","chief-marketing-officer","chief-operating-officer","chief-financial-officer","head-of-conversation-training","head-of-creator-ecosystem"];
   const englishCareerData = parseJson(await read("data/careers.en.json"), "data/careers.en.json");
   assert(JSON.stringify(englishCareerData.jobs.map((job) => job.id).sort()) === JSON.stringify(englishCareerIds.slice().sort()), "English careers must preserve exactly the approved review roles.");
   assert(englishCareerData.jobs.every((job) => job.status === "closed"), "English review roles must remain closed.");
@@ -1230,8 +1247,14 @@ async function checkLocaleRouteAndUiParity() {
     assert(englishCareers.includes(`href="careers.html?job_id=${jobId}"`), `en/careers.html must link the ${jobId} list item to its detail route.`);
     assert(englishCareers.includes(`data-english-job-detail="${jobId}"`), `en/careers.html must render detail content for ${jobId}.`);
   }
-  assert(englishProblems.includes("careers.html?job_id=founding-conversation-learning-scientist"), "English Learning Content must link its approved role.");
-  assert(englishProblems.includes("careers.html?problem_id=creator-supply"), "English Creator Supply must link its two approved roles.");
+  for (const job of englishCareerData.jobs) {
+    assert(!/learning/i.test(job.title), "Use Training in English review titles.");
+    for (const id of job.primaryProblemIds) {
+      const detail = await read("en/problems/" + id + ".html");
+      const link = "careers.html?job_id=" + job.id;
+      assert(englishProblems.includes(link) && detail.includes(link), "Check English career link for " + id);
+    }
+  }
   assert(englishCareers.includes('scripts/careers-en.js'), "en/careers.html must load the English career detail router.");
   assert(englishCareersRuntime.includes('new URLSearchParams(window.location.search).get("job_id")'), "English career detail router must resolve job_id from the URL.");
   assert(englishIr.includes('id="ir-request-form"') && englishIr.includes('name="consent"'), "en/ir.html must preserve the IR request and consent structure.");

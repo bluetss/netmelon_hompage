@@ -153,6 +153,7 @@ function normalizeCareerJobs(payload) {
   if (!Array.isArray(raw)) return [];
 
   return raw
+    .filter(job => String(job?.status || "open").toLowerCase() !== "closed")
     .map((job, index) => ({
       id: String(job?.id || job?.num || index + 1).trim(),
       title: String(job?.title || "").trim(),
