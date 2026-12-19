@@ -926,7 +926,7 @@ async function checkOpenProblemsAndCareers() {
   );
   const careersPayload = parseJson(await read("data/careers.ko.json"), "data/careers.ko.json") || {};
   const careerJobs = Array.isArray(careersPayload.jobs) ? careersPayload.jobs : [];
-  assert(careerJobs.filter(job => job.status === "closed").every(job => !/learning/i.test(job.title)), "Use Training in review titles.");
+  assert(careerJobs.filter(job => job.status === "closed").every(job => job.title.startsWith("Head of ") && !/learning/i.test(job.title)), "Use Head of titles for review roles.");
   const mappedJobs = (problem) => {
     return careerJobs.filter((job) => (Array.isArray(job?.technicalChallenges) ? job.technicalChallenges : []).some((item) => {
       const mappedId = String(item || "").trim().match(/^Primary\s*·\s*([a-z0-9]+(?:-[a-z0-9]+)*)\b/)?.[1];
@@ -959,7 +959,7 @@ async function checkOpenProblemsAndCareers() {
       "head-of-conversation-training"
     ],
     "creator-supply": [
-      "head-of-creator-ecosystem"
+      "chief-marketing-officer"
     ]
   };
   const careersRuntime = await read("scripts/careers-ko.js");
@@ -1021,7 +1021,7 @@ async function checkOpenProblemsAndCareers() {
     "careers runtime must bound Firestore loading and fall back to the staged JSON snapshot.",
   );
   const reviewJobs = careerJobs.filter((job) => job.status === "closed");
-  const approvedReviewIds = ["chief-ai-officer","chief-information-officer","chief-technology-officer","chief-marketing-officer","chief-operating-officer","chief-financial-officer","head-of-conversation-training","head-of-creator-ecosystem"];
+  const approvedReviewIds = ["chief-ai-officer","chief-information-officer","chief-technology-officer","chief-marketing-officer","chief-operating-officer","chief-financial-officer","head-of-conversation-training"];
   assert(JSON.stringify(reviewJobs.map((job) => job.id).sort()) === JSON.stringify(approvedReviewIds.slice().sort()), "Careers preview must preserve the user-approved closed review roles.");
   assert(actualCareerLinkCount === expectedCareerLinkCount, "problems.html must render careers actions only for directly owned Primary problems.");
   assert(payload.headline === "네트멜론이 내팝퀴즈를 통해 풀고 있는 문제들입니다.", "Open Problems preview headline regressed.");
@@ -1233,7 +1233,7 @@ async function checkLocaleRouteAndUiParity() {
   const englishIr = await read("en/ir.html");
   const englishProblems = await read("en/problems.html");
   assert(englishCareers.includes('id="list-view"') && englishCareers.includes('class="filters"'), "en/careers.html must preserve the careers list UI structure.");
-  const englishCareerIds = ["chief-ai-officer","chief-information-officer","chief-technology-officer","chief-marketing-officer","chief-operating-officer","chief-financial-officer","head-of-conversation-training","head-of-creator-ecosystem"];
+  const englishCareerIds = ["chief-ai-officer","chief-information-officer","chief-technology-officer","chief-marketing-officer","chief-operating-officer","chief-financial-officer","head-of-conversation-training"];
   const englishCareerData = parseJson(await read("data/careers.en.json"), "data/careers.en.json");
   assert(JSON.stringify(englishCareerData.jobs.map((job) => job.id).sort()) === JSON.stringify(englishCareerIds.slice().sort()), "English careers must preserve exactly the approved review roles.");
   assert(englishCareerData.jobs.every((job) => job.status === "closed"), "English review roles must remain closed.");
@@ -1248,7 +1248,7 @@ async function checkLocaleRouteAndUiParity() {
     assert(englishCareers.includes(`data-english-job-detail="${jobId}"`), `en/careers.html must render detail content for ${jobId}.`);
   }
   for (const job of englishCareerData.jobs) {
-    assert(!/learning/i.test(job.title), "Use Training in English review titles.");
+    assert(koreanCareerData.jobs.some(item => item.id === job.id && item.title.startsWith(job.title + " · ")), "Review titles must match in both languages.");
     for (const id of job.primaryProblemIds) {
       const detail = await read("en/problems/" + id + ".html");
       const link = "careers.html?job_id=" + job.id;

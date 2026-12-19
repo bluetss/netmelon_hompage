@@ -6,7 +6,8 @@
   if (!listView || !detailViews.length) return;
 
   const renderRoute = () => {
-    const jobId = new URLSearchParams(window.location.search).get("job_id");
+    const requestedJobId = new URLSearchParams(window.location.search).get("job_id");
+    const jobId = requestedJobId === "head-of-creator-ecosystem" ? "chief-marketing-officer" : requestedJobId;
     const problemId = new URLSearchParams(window.location.search).get("problem_id");
     const rows = Array.from(document.querySelectorAll(".job-row"));
     rows.forEach((row) => {
