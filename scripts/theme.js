@@ -57,9 +57,6 @@
         });
       }
       apply();
-      const box=opener.getBoundingClientRect();
-      dialog.style.setProperty('--theme-left',Math.max(16,Math.min(box.left,innerWidth-336))+'px');
-      dialog.style.setProperty('--theme-top',Math.max(16,Math.min(box.bottom+8,innerHeight-360))+'px');
       for(const [i,button] of [...dialog.querySelectorAll('[data-theme-mode]')].entries())button.textContent=labels()[i];
       dialog.showModal();
     }
