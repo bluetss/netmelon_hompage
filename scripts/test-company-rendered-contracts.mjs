@@ -42,6 +42,20 @@ test('compiled legal JSON preserves exact source content except semantic view at
   }
 });
 
+test('Agent handoff is published and connected to both product locales',async()=>{
+  for(const prefix of ['', 'en/']){
+    const html=await readFile('dist/'+prefix+'products/naepopquiz.html','utf8');
+    const script=all(elements(html)).find(n=>n.tag==='script'&&n.attrs.type==='module'&&'data-agent-handoff-runtime' in n.attrs);
+    assert.ok(script,'Published module must survive asset fingerprinting');
+    const runtime=await readFile('dist'+script.attrs.src,'utf8');
+    assert.ok(runtime.includes('requestVideoFrameCallback'));
+    const scene=all(elements(html)).find(n=>n.attrs&&'data-agent-handoff' in n.attrs);
+    assert.ok(scene);
+    assert.ok(all(scene).some(n=>n.tag==='video'&&n.attrs['data-clip']==='/media/ko/agent-character.mp4'));
+    assert.ok(all(scene).some(n=>n.tag==='img'&&n.attrs.class==='agent-intro-mascot'));
+  }
+});
+
 test('release rejects missing, duplicated, swapped and disconnected media on both journeys',async()=>{
   for (const prefix of ['', 'en/']) {
     const home=await readFile('dist/'+prefix+'index.html','utf8');

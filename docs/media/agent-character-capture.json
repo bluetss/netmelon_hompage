@@ -30,10 +30,10 @@
   "seconds": 24.2,
   "bytes": 276035,
   "sha256": "50d0adb2ca870b2e234fb0d001c7f3bcd1c289781cd4d33d781958ddd61da595",
-  "posterSha256": "5b064234c751cfa1dabe930aef57bc5d100db54bc3e3130f4ccdee060b1b0be0",
+  "posterSha256": "276dee134b7759f4095b428634877f2c6d13436cfe567de1a134daf2105f0197",
   "characterAsset": "application/assets/images/npq_mascot_097.png",
   "poster": "docs/design/previews/media/ko/agent-character.webp",
-  "scope": "First product agent film and poster only; shared 6/13 ratio, card layout and outside mascot preserved pending user decision",
+  "scope": "First product agent film preserved; first-frame poster and approved external mascot handoff; shared 6/13 ratio and card layout unchanged",
   "accountVerification": {
     "role": "premium",
     "operationId": "4b88746f-3107-422f-b3af-355eacd963df",
@@ -62,5 +62,23 @@
       "sha256": "69a1ae9371fb17e958ed629a38ce20a393117b3d99e1f0c63249b67c51f0e010"
     }
   ],
-  "verifiedOutcome": "Actual saved training content and visible 훈련 시작 action; playback not started"
+  "verifiedOutcome": "Actual saved training content and visible 훈련 시작 action; playback not started",
+  "posterFrameSeconds": 0,
+  "mascotHandoff": {
+    "launchSeconds": 1.4,
+    "launcherSeconds": 1.72,
+    "arrivalSeconds": 2.12,
+    "nativeLauncher": {
+      "x": 951.5,
+      "y": 1909.5,
+      "width": 189
+    },
+    "nativeAgent": {
+      "x": 540,
+      "y": 1025,
+      "width": 357
+    },
+    "clock": "actual video currentTime; no independent timer",
+    "fadeEndSeconds": 1.84
+  }
 }

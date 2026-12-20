@@ -10,6 +10,7 @@ import {screens} from './company-screen-gallery.mjs';
 export async function prepareDesign(root,dist) {
   const source=join(root,'docs/design/previews');
   await copyFile(join(root,'scripts/product-chapters.js'),join(dist,'scripts/product-chapters.js'));
+  await copyFile(join(root,'scripts/agent-mascot-handoff.mjs'),join(dist,'scripts/agent-mascot-handoff.mjs'));
   await appendFile(join(dist,'styles/company-layout.css'),'\n'+await readFile(join(root,'styles/product-chapters.css'),'utf8'));
   const media=join(dist,'media/ko');
   await mkdir(media,{recursive:true});
@@ -70,7 +71,8 @@ export async function composeProductJourney(dist, pages, studioOrigin) {
     const chapters=productChapters(locale,studio,studioOrigin);
     const detail=source.replace(tour,()=>chapters)
       .replace('data-product-study="a"', 'data-product-chapters')
-      .replace('/scripts/product-study.js','/scripts/product-chapters.js');
+      .replace('/scripts/product-study.js','/scripts/product-chapters.js')
+      .replace('</head>','<script type="module" data-agent-handoff-runtime src="/scripts/agent-mascot-handoff.mjs"></script></head>');
     await writeFile(join(dist,product),addHeaderInstall(product,detail,{fixedProduct:true}));
     pages.find(p=>p.route===home).cards+=5;
     pages.find(p=>p.route===product).cards=(chapters.match(/data-company-card/g)||[]).length;
