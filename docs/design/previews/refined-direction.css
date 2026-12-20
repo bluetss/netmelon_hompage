@@ -571,7 +571,7 @@ body[data-company-page] .site-header .site-nav .site-theme-trigger {
 .agent-intro-mascot {
  position:absolute;inset-inline-start:calc(50% + 100px);inset-block-end:4%;
  width:clamp(100px,16vw,230px);height:auto;object-fit:contain;pointer-events:none;z-index:2;
- transform-origin:center;
+ transform-origin:center;opacity:0;
  filter:drop-shadow(0 14px 20px rgb(0 0 0 / .10))
 }
 @media(max-width:900px){
