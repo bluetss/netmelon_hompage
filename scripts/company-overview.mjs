@@ -7,7 +7,7 @@ export function overview(file, html, identity) {
   if (!file.startsWith("partials/")) html = html.replace(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/g, nav => {
     const anchors = [...nav.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
     if (!anchors.some(a=>!a.includes('class="lang-link"') && a.includes('/creators"'))) anchors.push('<a href="'+prefix+'/creators">'+t('크리에이터','Creators')+'</a>');
-    const ordered = ['company','product','problems','research','careers','creators','ir','announcement'].map(key=>anchors.find(a=>!a.includes('class="lang-link"') && (key==='product' ? /#naepopquiz-app|\/products\/naepopquiz/.test(a) : a.includes('/'+key+'"')))).filter(Boolean);
+    const ordered = ['company','research','problems','careers','creators','ir','announcement'].map(key=>anchors.find(a=>!a.includes('class="lang-link"') && (key==='product' ? /#naepopquiz-app|\/products\/naepopquiz/.test(a) : a.includes('/'+key+'"')))).filter(Boolean).map(a=>a.replace('>회사 공고</a>','>공고</a>'));
     return nav.replace(/(<nav[^>]*>)[\s\S]*<\/nav>/, '$1\n        '+[...ordered,...anchors.filter(a=>a.includes('class="lang-link"'))].join('\n        ')+'\n      </nav>');
   });
   if (page === 'index.html' || page === 'company.html') {

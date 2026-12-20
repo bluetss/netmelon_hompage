@@ -128,7 +128,7 @@ for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.
 }
 for (const prefix of ['', 'en/']) {
   const home = await readFile(path.join(DIST, prefix, 'index.html'), 'utf8');
-  assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
+  assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"'), 'Home must preserve the company introduction and Studio feature.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {
