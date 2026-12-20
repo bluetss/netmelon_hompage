@@ -2,18 +2,21 @@
   "source": "Actual Android Galaxy_A07_NPQ emulator-5572 agent screen",
   "captureDate": "2026-12-21",
   "actions": [
-    "Open Studio",
-    "Select Agent"
+    "Tap Home floating workspace icon",
+    "Restore last Agent mode with full-body character",
+    "Dismiss automatically opened keyboard"
   ],
   "generationRequests": 0,
   "paidCalls": 0,
   "audioIncluded": false,
-  "processing": "Remove OS status/navigation bars, resize to 648px wide, silent H264 recording; hold final captured frame for 3 seconds for readability",
-  "frames": 107,
-  "seconds": 7.13,
-  "bytes": 45624,
-  "sha256": "deca3eb4e2f65c596c915d6111ba77e643ad245368ce4667c21507d437987959",
+  "processing": "Remove OS status/navigation bars, resize to 648px wide, silent H264 recording at 30fps; hold final captured frame for 2 seconds for readability",
+  "frames": 314,
+  "seconds": 10.46,
+  "bytes": 205318,
+  "sha256": "fab1dab5031b37c41623f6d7235266cd0c1f33fc799421de309a385ea32eb54e",
   "characterAsset": "application/assets/images/npq_mascot_097.png",
   "poster": "docs/design/previews/media/ko/agent-character.webp",
-  "scope": "First product agent card only; existing homepage film preserved"
+  "scope": "First product agent card only; existing homepage film preserved",
+  "operationId": "4855ef3e-9343-44bd-bbb2-4fbb49ee636f",
+  "s26Provenance": "Not established; this published film is explicitly A07 footage"
 }
