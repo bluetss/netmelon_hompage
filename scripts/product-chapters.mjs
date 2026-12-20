@@ -2,7 +2,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen','agent-character');
 
 export function productChapters(locale,studio,studioOrigin){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -20,7 +20,7 @@ export function productChapters(locale,studio,studioOrigin){
  const chapters=[
  ['agent',t('훈련 에이전트','Training agent'),t('말하고 싶은 순간을 훈련 계획으로','Turn a real conversation into a training plan'),
  t('해외 출장에서 첫 회의를 앞두고 있나요? 훈련 에이전트에게 목표를 알려 주세요. 회의에서 쓸 표현을 준비하고, 훈련 기록을 보며 다시 말해 볼 문장을 골라 보세요.','Getting ready for a meeting abroad? Tell the training agent your goal. Prepare the phrases you’ll need and use your training history to choose what to say again.'),
- recording('agent','agent',t('훈련 에이전트와 목표에 맞는 훈련 계획 세우기','Planning a session with the training agent'))],
+ '<div class="agent-device-scene">'+recording('agent','agent-character',t('훈련 에이전트와 목표에 맞는 훈련 계획 세우기','Planning a session with the training agent'))+'<img class="agent-intro-mascot" src="/images/agent-mascot-full.webp" width="640" height="640" alt="" aria-hidden="true" loading="eager"></div>'],
  ['channel',t('스튜디오','Studio'),t('내가 만든 콘텐츠가 누군가의 훈련으로','Turn your content into someone else’s training'),
  t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
  recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio')),`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],

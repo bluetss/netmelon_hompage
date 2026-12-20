@@ -50,7 +50,7 @@ test('release rejects missing, duplicated, swapped and disconnected media on bot
     const reject=(changed,pattern)=>assert.throws(()=>checkMediaBindings(home,changed,prefix),pattern);
     reject(product.replace(/<video [^>]*challenge-room\.mp4[^>]*><\/video>/,''),/video count/);
     reject(product.replace('offline-play.mp4','lock-screen.mp4'),/offline-play source/);
-    reject(product.replace('data-recording','data-unbound'),/agent playback selector/);
+    reject(product.replace('data-recording','data-unbound'),/agent-character playback selector/);
     reject(product.replace('studio.mp4','offline-play.mp4'),/studio source/);
     reject(product.replace('watch-wear.mp4','watch-apple.mp4'),/watch-wear source/);
     reject(product.replace(/(car-bluetooth|tablet-classroom)\.mp4/g,
