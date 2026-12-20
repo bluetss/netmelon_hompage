@@ -2,7 +2,7 @@
   "source": "Actual Android Galaxy_S26_NPQ emulator-5578 agent screen",
   "captureDate": "2026-12-21",
   "appSourceSha": "463090c7264366a574aa432ddeebfee03f1ee2c5",
-  "operationId": "a7fd2649-6f24-4127-9795-7591f8b21ea6",
+  "operationId": "6f294390-e9e4-42d3-9076-384ad8f5f1ec",
   "buildMode": "profile",
   "nativeDisplay": {
     "width": 1080,
@@ -16,19 +16,51 @@
   },
   "actions": [
     "Tap Home floating workspace icon",
-    "Restore last Agent mode with full-body character",
-    "Dismiss the automatically opened system input toolbar with normal Back"
+    "Enter beginner English cafe ordering practice request with Korean meanings",
+    "Submit Agent request once",
+    "Observe Agent handoff to Studio content creation",
+    "Return to Agent and display actual training-start action",
+    "Dismiss system input toolbar"
   ],
-  "generationRequests": 0,
-  "paidCalls": 0,
+  "generationRequests": 1,
+  "paidCalls": null,
   "audioIncluded": false,
-  "processing": "Keep the entire native screen including top status bar and navigation area; proportional resize to 648x1404, silent H264 at 30fps; hold final captured frame for 2 seconds",
-  "frames": 306,
-  "seconds": 10.2,
-  "bytes": 145882,
-  "sha256": "6345007e52ac6036c4cd7b37c6d6ea21e1c1113160d334dde44b1ae044a3f357",
-  "posterSha256": "7fcda51316d4c24de0ed556821599863a4fb7a95b5feed120f14a579f4b77172",
+  "processing": "Keep entire native screen including top status/navigation area; resize to 648x1404, silent H264 30fps. First 12 seconds at actual speed; remaining captured wait at 6x. Omit uncaptured wait and tab-return gap, then show actual completed Agent screen for 7 seconds including a 2-second final-frame hold. Edited demonstration, not a latency measurement; no fabricated UI.",
+  "frames": 726,
+  "seconds": 24.2,
+  "bytes": 276035,
+  "sha256": "50d0adb2ca870b2e234fb0d001c7f3bcd1c289781cd4d33d781958ddd61da595",
+  "posterSha256": "5b064234c751cfa1dabe930aef57bc5d100db54bc3e3130f4ccdee060b1b0be0",
   "characterAsset": "application/assets/images/npq_mascot_097.png",
   "poster": "docs/design/previews/media/ko/agent-character.webp",
-  "scope": "First product agent film and poster; restore shared 6/13 media ratio; preserve card layout and other media"
+  "scope": "First product agent film and poster only; shared 6/13 ratio, card layout and outside mascot preserved pending user decision",
+  "accountVerification": {
+    "role": "premium",
+    "operationId": "4b88746f-3107-422f-b3af-355eacd963df",
+    "event": "identity_verified role=premium",
+    "result": "All tests passed",
+    "priorAttempt": "Google chooser wait timed out; failed completion preserved; selected account reused"
+  },
+  "agentSubmissions": 1,
+  "contentCreationRequests": 1,
+  "usage": {
+    "monthlyRemainingPercentBefore": 44.67,
+    "monthlyRemainingPercentAfter": 44.22,
+    "creditsRemainingPercentBefore": 0,
+    "creditsRemainingPercentAfter": 0,
+    "providerCalls": null,
+    "usd": null,
+    "unknownReason": "Provider-level call and monetary receipts not queried; UI Usage delta is not a dollar cost"
+  },
+  "rawCaptures": [
+    {
+      "name": "hp-s26-agent-plan-1.mp4",
+      "sha256": "265abf15ccd18214ba51356fba805e8b59c8291a9a19c8ee56329777c5ff5a2c"
+    },
+    {
+      "name": "hp-s26-agent-plan-clean-end.mp4",
+      "sha256": "69a1ae9371fb17e958ed629a38ce20a393117b3d99e1f0c63249b67c51f0e010"
+    }
+  ],
+  "verifiedOutcome": "Actual saved training content and visible 훈련 시작 action; playback not started"
 }
