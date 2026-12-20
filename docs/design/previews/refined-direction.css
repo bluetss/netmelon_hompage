@@ -502,7 +502,7 @@ body[data-company-page] .site-header .site-nav button.lang-link {
  color:var(--npq-color-on-surface);background:var(--npq-color-surface);
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer
 }
-body[data-company-page] .site-header .site-nav button.lang-link::after {content:'⌄';flex:none}
+body[data-company-page] .site-header .site-nav button.lang-link::after {content:none}
 body[data-company-page] .site-header.menu-open .site-nav button.lang-link {margin:auto 0 16px}
 
 .site-language-dialog {

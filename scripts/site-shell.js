@@ -68,11 +68,57 @@
     else link.removeAttribute('aria-current');
   });
 
+
+  let installFlight, flightTarget, flightVisibility;
+  function finishInstallFlight() {
+    installFlight?.cancel();installFlight=null;
+    if(flightTarget)flightTarget.style.visibility=flightVisibility;
+    flightTarget=null;
+  }
+  function visibleInstall(inMenu) {
+    return [...document.querySelectorAll('a.product-install-action')]
+      .filter(el=>el.classList.contains('menu-install')===inMenu)
+      .find(el=>{
+        const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+        return r.width>0&&r.height>0&&s.visibility!=='hidden'&&
+          r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+      });
+  }
+  function moveInstall(from,to) {
+    if(!from||!to||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const target=to.getBoundingClientRect();
+    if(!target.width||!target.height)return;
+    const clone=to.cloneNode(true);
+    clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');
+    clone.tabIndex=-1;
+    const style=getComputedStyle(to);
+    for(const property of ['background','color','border','borderRadius','font','letterSpacing','padding','boxShadow'])
+      clone.style[property]=style[property];
+    Object.assign(clone.style,{position:'fixed',left:target.left+'px',top:target.top+'px',
+      width:target.width+'px',height:target.height+'px',display:'inline-flex',
+      alignItems:'center',justifyContent:'center',boxSizing:'border-box',margin:'0',
+      zIndex:'200',pointerEvents:'none',textDecoration:'none',transformOrigin:'0 0'});
+    document.body.append(clone);
+    flightTarget=to;flightVisibility=to.style.visibility;to.style.visibility='hidden';
+    const animation=clone.animate([
+      {transform:'translate('+(from.left-target.left)+'px,'+(from.top-target.top)+'px) scale('+(from.width/target.width)+','+(from.height/target.height)+')'},
+      {transform:'translate(0,0) scale(1,1)'}
+    ],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+    installFlight=animation;
+    animation.finished.catch(()=>{}).then(()=>{
+      clone.remove();
+      if(installFlight===animation){to.style.visibility=flightVisibility;flightTarget=null;installFlight=null}
+    });
+  }
   const closeMenu = () => {
+    const wasOpen=header.classList.contains('menu-open');
+    const from=wasOpen?visibleInstall(true)?.getBoundingClientRect():null;
+    finishInstallFlight();
     header.classList.remove("menu-open");
     document.documentElement.classList.remove("company-menu-open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute('aria-label', english ? 'Open menu' : '메뉴 열기');
+    if(wasOpen)moveInstall(from,visibleInstall(false));
   };
 
   const closeDownloadMenu = () => {
@@ -88,10 +134,14 @@
   menuToggle.addEventListener("click", (event) => {
     event.stopPropagation();
     const isOpen = !header.classList.contains("menu-open");
+    if(!isOpen){closeMenu();return;}
+    const from=visibleInstall(false)?.getBoundingClientRect();
+    finishInstallFlight();
     closeDownloadMenu();
     header.classList.toggle("menu-open", isOpen);
     document.documentElement.classList.toggle("company-menu-open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+    moveInstall(from,visibleInstall(true));
     menuToggle.setAttribute('aria-label', isOpen ? (english ? 'Close menu' : '메뉴 닫기') : (english ? 'Open menu' : '메뉴 열기'));
   });
 
