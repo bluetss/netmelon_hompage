@@ -541,3 +541,7 @@ body[data-company-page] .site-header.menu-open .site-nav a.menu-install {
  font-size:var(--npq-type-title-small-font-size);font-weight:600;letter-spacing:-.015em
 }
 body[data-company-page] .site-header.menu-open .site-nav a.menu-install {align-self:start}
+
+/* Install actions contain their label only, including inside the mobile menu. */
+body[data-company-page] a.product-install-action::after,
+body[data-company-page] a.product-install-action::before {content:none;display:none}

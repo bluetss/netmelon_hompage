@@ -57,7 +57,7 @@
   const install=document.querySelector('a.product-install-action');
   if(install){
     const action=install.cloneNode(true);action.classList.add('menu-install');
-    action.removeAttribute('id');action.removeAttribute('data-company-action');menu.after(action);
+    action.removeAttribute('id');action.setAttribute('data-company-action','primary');menu.after(action);
   }
   if (!catalog[code]) return;
 
