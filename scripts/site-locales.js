@@ -53,7 +53,14 @@
   menu.addEventListener('click',()=>{
     dialog.showModal();search.value='';search.dispatchEvent(new Event('input'));search.focus();
   });
+
+  const theme=document.createElement('button');theme.type='button';
+  theme.className='web-theme-trigger site-theme-trigger';theme.setAttribute('data-theme-open','');
+  theme.setAttribute('aria-haspopup','dialog');
+  theme.setAttribute('aria-label',english?'Theme':'화면 테마');
+  link.before(theme);
   link.replaceWith(menu);
+
   const install=document.querySelector('a.product-install-action');
   if(install){
     const action=install.cloneNode(true);action.classList.add('menu-install');

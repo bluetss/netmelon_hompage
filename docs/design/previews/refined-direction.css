@@ -545,3 +545,25 @@ body[data-company-page] .site-header.menu-open .site-nav a.menu-install {align-s
 /* Install actions contain their label only, including inside the mobile menu. */
 body[data-company-page] a.product-install-action::after,
 body[data-company-page] a.product-install-action::before {content:none;display:none}
+
+body[data-company-page] .site-header .site-nav .site-theme-trigger {
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ border:1px solid var(--npq-color-outline-variant);border-radius:999px;
+ background:var(--npq-color-surface);color:var(--npq-color-on-surface)
+}
+.site-theme-trigger::before {
+ content:"";display:block;width:20px;height:20px;background:currentColor;
+ mask:url("/styles/icons/brightness_6.svg") center/contain no-repeat
+}
+@media(max-width:1200px){
+ body[data-company-page] .site-header.menu-open .site-nav .site-theme-trigger {margin:auto 0 12px}
+ body[data-company-page] .site-header.menu-open .site-nav button.lang-link {margin:0 0 16px}
+}
+@media(min-width:901px){
+ .web-theme-dialog {position:fixed;inset:auto;margin:0;left:var(--theme-left);top:var(--theme-top);width:320px}
+ .web-theme-dialog::backdrop {background:transparent}
+}
+@media(max-width:900px){
+ .web-theme-dialog {position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
