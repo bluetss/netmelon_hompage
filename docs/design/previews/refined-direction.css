@@ -576,5 +576,3 @@ body[data-company-page] .site-header .site-nav .site-theme-trigger {
 @media(max-width:900px){
  .agent-intro-mascot {inset-inline-start:calc(50% + 48px);inset-block-end:3%;width:clamp(88px,24vw,130px)}
 }
-
-#product-agent video.agent-film {aspect-ratio:720/1504}
