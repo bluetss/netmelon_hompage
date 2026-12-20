@@ -176,14 +176,12 @@ export function renderPublisherFooter(profile, locale = "ko") {
   return [
     "<div class=\"footer-brand\">",
     "  <strong class=\"footer-company-name\">Netmelon</strong>",
-    `  <p class="footer-copyright">${htmlEscape(profile.copyrightNotice)}</p>`,
-    `  <nav class="footer-links" aria-label="${htmlEscape(labels.footerLinks, true)}"><a href="${locale === "en" ? "/en/company-privacy" : "/company-privacy"}">${htmlEscape(labels.privacy)}</a><button type="button" class="web-theme-trigger" data-theme-open>${htmlEscape(labels.theme)}</button></nav>`,
     "</div>",
     `<section class="publisher-business" aria-label="${htmlEscape(labels.aria, true)}" data-publisher-profile-version="${htmlEscape(profile.sourceVersionId, true)}" data-publisher-profile-hash="${htmlEscape(profile.sourceHash, true)}">`,
     `  <p class="publisher-business-line">${item(labels.businessNumber, profile.businessRegistrationNumber)}${item(labels.representative, profile.representativeName)}</p>`,
-    `  <p class="publisher-business-line">${item(labels.hosting, profile.hostingProviderName)}${item(labels.mailOrder, profile.mailOrderRegistrationNumber, verifyLink)}${profile.customerSupportPhone ? item(labels.phone, profile.customerSupportPhone) : ""}</p>`,
+    `  <p class="publisher-business-line">${item(labels.hosting, profile.hostingProviderName)}${item(labels.mailOrder, profile.mailOrderRegistrationNumber, verifyLink)}</p>`,
     `  <p class="publisher-business-address">${registeredValue(publisherBusinessAddressForFooter(profile.businessAddress))}</p>`,
-    `  <p class="publisher-business-line">${[[labels.companyContact, "netmelon@netmelonai.com"], [labels.creatorContact, "creator@netmelonai.com"], [labels.supportContact, "support@netmelonai.com"]].map(([label, email]) => `<span class="publisher-business-item"><strong>${htmlEscape(label)}:</strong> <a href="mailto:${email}">${email}</a></span>`).join("")}</p>`,
+    `  <p class="footer-copyright" translate="no">© Netmelon Inc. All rights reserved.</p>`,
     "</section>",
   ].join("\n");
 }

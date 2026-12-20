@@ -32,6 +32,14 @@
   });
   window.addEventListener('pageshow', () => { menu.value = document.body.lang || (english ? 'en' : 'ko'); });
   link.replaceWith(menu);
+  const install=document.querySelector('a.product-install-action');
+  if(install){
+    const action=install.cloneNode(true);
+    action.className='product-install-action menu-install';
+    action.removeAttribute('id');
+    action.removeAttribute('data-company-action');
+    menu.after(action);
+  }
   if (!catalog[code]) return;
 
   const attributes = ['title','aria-label','placeholder','alt'];

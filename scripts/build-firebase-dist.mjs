@@ -156,6 +156,10 @@ async function injectPublicLinks(relativePath) {
     html=html.replace(header,englishShell.match(header)[0].replace(/<a class="lang-link"[^>]+>[^<]+<\/a>/,language));
   }
   html = addHeaderInstall(relativePath,html);
+  const footerShell=await readFile(path.join(ROOT,relativePath.startsWith('en/')?'en/index.html':'index.html'),'utf8');
+  const sharedFooter=footerShell.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
+  if(sharedFooter)html=html.replace(/<footer\b[\s\S]*?<\/footer>/,()=>sharedFooter);
+
   if (html.includes('class="site-header"')) {
     const themeHash = createHash('sha256').update(await readFile(path.join(ROOT, 'scripts/theme.js'))).digest('hex').slice(0, 16);
     if (!html.includes('src="/scripts/theme.js')) html = html.replace('<head>', `<head>\n  <script src="/scripts/theme.js?v=${themeHash}"></script>`);
@@ -163,8 +167,7 @@ async function injectPublicLinks(relativePath) {
     // Include legacy/detail shells while keeping every header free of appearance controls.
     html = html.replace(/<button\b[^>]*\bdata-theme-open\b[^>]*>[\s\S]*?<\/button>/g, '')
       .replace(/\s*<div class="shell footer-appearance">\s*<\/div>/g, '');
-    html = html.replace(/(<nav class="footer-links"[^>]*>[\s\S]*?)(<\/nav>)/,
-      `$1<button type="button" class="web-theme-trigger" data-theme-open>${label}</button>$2`);
+
   }
   html = html.replace(
     /(<a\b[^>]*\bdata-app-homepage-link\b[^>]*\bhref=")[^"]*(")/g,

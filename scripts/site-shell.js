@@ -70,6 +70,7 @@
 
   const closeMenu = () => {
     header.classList.remove("menu-open");
+    document.documentElement.classList.remove("company-menu-open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute('aria-label', english ? 'Open menu' : '메뉴 열기');
   };
@@ -89,6 +90,7 @@
     const isOpen = !header.classList.contains("menu-open");
     closeDownloadMenu();
     header.classList.toggle("menu-open", isOpen);
+    document.documentElement.classList.toggle("company-menu-open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute('aria-label', isOpen ? (english ? 'Close menu' : '메뉴 닫기') : (english ? 'Open menu' : '메뉴 열기'));
   });
@@ -105,6 +107,9 @@
 
   nav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeAllMenus);
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('.menu-install')) closeMenu();
   });
 
   if (downloadDropdown) {

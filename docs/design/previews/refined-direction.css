@@ -453,3 +453,52 @@ body[data-company-page] .site-header .site-nav select.lang-link:hover {
  body[data-company-page] .site-header .site-nav select.lang-link {margin:8px 12px}
 }
 body[data-company-page] .site-header.is-compact .site-nav select.lang-link {margin:8px 12px}
+
+/* Mobile company navigation is a full-height sheet with utility actions at its foot. */
+@media(max-width:1200px){
+ html.company-menu-open {overflow:hidden}
+ body[data-company-page] .site-header.menu-open {
+   position:fixed;inset:0;block-size:100dvh;z-index:100;
+   background:var(--npq-color-surface);overflow:hidden
+ }
+ body[data-company-page] .site-header.menu-open > .shell {
+   width:100%;max-width:none;height:100%;min-height:0;
+   padding:0 24px;display:block;position:relative
+ }
+ body[data-company-page] .site-header.menu-open .brand {
+   position:absolute;inset-block-start:20px;inset-inline-start:24px;
+   block-size:36px;max-inline-size:160px;z-index:2
+ }
+ body[data-company-page] .site-header.menu-open .brand img {max-height:32px;width:auto}
+ body[data-company-page] .site-header.menu-open .mobile-actions {
+   position:absolute;inset-block-start:14px;inset-inline-end:16px;z-index:3
+ }
+ body[data-company-page] .site-header.menu-open .mobile-actions .install-origin {display:none}
+ body[data-company-page] .site-header.menu-open .site-nav {
+   display:flex;position:absolute;inset:80px 24px 24px;
+   width:auto;max-height:none;height:auto;box-sizing:border-box;
+   flex-direction:column;flex-wrap:nowrap;align-items:stretch;
+   gap:0;padding:0;overflow-y:auto;border:0;border-radius:0;box-shadow:none;
+   background:transparent
+ }
+ body[data-company-page] .site-header.menu-open .site-nav > a:not(.lang-link) {
+   flex:none;padding:12px 0;min-height:48px;white-space:normal;
+   font-size:var(--npq-type-title-large-font-size);font-weight:600;
+   color:var(--npq-color-on-surface);text-decoration:none
+ }
+ body[data-company-page] .site-header.menu-open .site-nav select.lang-link {
+   margin: auto 0 16px;padding:0 22px 0 0;width:112px;
+   border:0;border-radius:0;background-color:transparent;
+   font-size:var(--npq-type-title-small-font-size);
+   flex-shrink:0
+ }
+ body[data-company-page] .site-header.menu-open .site-nav .menu-install {
+   flex:none;align-self:start;display:inline-flex;min-height:48px;
+   padding:0 18px;border:1px solid var(--npq-color-outline-variant);
+   border-radius:999px;font-size:var(--npq-type-title-small-font-size)
+ }
+}
+.site-nav .menu-install {display:none}
+.footer-row {grid-template-columns:minmax(0,1fr)}
+.footer-company-name {display:block}
+.footer-copyright {margin-top:20px}

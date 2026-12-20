@@ -646,10 +646,12 @@ async function checkCompanyFooterRoutes() {
       assert(!/[가-힣]/.test(footer), `${page.file} English footer contains Korean fallback text.`);
     }
     for (const email of ["netmelon@netmelonai.com", "creator@netmelonai.com", "support@netmelonai.com"]) {
-      assert(footer.includes(`href="mailto:${email}"`), `${page.file} footer is missing ${email}.`);
+      assert(!footer.includes(`href="mailto:${email}"`), `${page.file} footer must omit ${email}.`);
     }
     const privacyRoute = page.locale === "en" ? "/en/company-privacy" : "/company-privacy";
-    assert(footer.includes(`href="${privacyRoute}"`), `${page.file} footer is missing the company-site privacy route ${privacyRoute}.`);
+    assert(!footer.includes(`href="${privacyRoute}"`), `${page.file} footer must omit privacy link.`);
+    assert(!footer.includes('data-theme-open'), `${page.file} footer must omit theme action.`);
+    assert(footer.includes('© Netmelon Inc. All rights reserved.'), `${page.file} copyright missing.`);
 
     for (const route of appLegalRoutes) {
       assert(!footer.includes(`href="${route}"`), `${page.file} footer links to app legal route ${route}.`);
