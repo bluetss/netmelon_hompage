@@ -524,16 +524,17 @@
     },
     {
       "id": "chief-ai-officer",
-      "title": "CAIO · AI 총괄",
+      "title": "Head of AI · 인공지능 총괄",
       "team": "AI",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
       "location": "근무지 추후 공개",
       "workMode": "근무 방식 추후 공개",
-      "mission": "회화 콘텐츠를 만드는 AI의 품질과 비용을 책임집니다.",
+      "mission": "모든 콘텐츠의 생성과 사내 업무에 쓰이는 AI 모델과 에이전트의 품질·비용·안정성을 책임집니다.",
       "responsibilities": [
-        "같은 원문으로 모델별 번역과 퀴즈를 비교하고 오류를 재현합니다.",
-        "평가용 사례와 자동 검사를 만들고 모델 변경 전후의 품질과 원가를 검증합니다."
+        "단어 세트부터 리허설팩과 시험지까지 형식별로 LLM을 비교하고 생성 오류를 재현합니다.",
+        "평가용 사례와 자동 검사를 만들고 모델 변경 전후의 품질과 원가를 검증합니다.",
+        "업무용 에이전트를 직접 구현하고 실패 시 복구와 사람의 검토가 필요한 조건을 설계합니다."
       ],
       "requirements": [
         "LLM 평가 코드를 작성하고 생성 오류를 줄인 경험"
@@ -551,7 +552,7 @@
     },
     {
       "id": "chief-information-officer",
-      "title": "CIO · 정보 시스템 총괄",
+      "title": "Head of Information Systems · 정보 시스템 총괄",
       "team": "Information Systems",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
@@ -576,7 +577,7 @@
     },
     {
       "id": "chief-technology-officer",
-      "title": "CTO · 기술 총괄",
+      "title": "Head of Engineering · 기술 총괄",
       "team": "Engineering",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
@@ -603,34 +604,39 @@
     },
     {
       "id": "chief-marketing-officer",
-      "title": "CMO · 마케팅 총괄",
-      "team": "Growth",
+      "title": "Head of Marketing & Growth · 마케팅·성장 총괄",
+      "team": "Marketing & Growth",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
       "location": "근무지 추후 공개",
       "workMode": "근무 방식 추후 공개",
-      "mission": "콘텐츠를 처음 발견한 사람이 말하기 훈련을 반복하고 구독하도록 돕습니다.",
+      "mission": "사용자의 첫 훈련부터 유료 구독까지의 성장 전략과 크리에이터 영입·정착을 함께 책임집니다.",
       "responsibilities": [
         "사용자를 인터뷰하고 채널별 홍보물을 직접 제작해 유입 경로를 실험합니다.",
-        "소재별 성과 분석을 자동화하고 첫 훈련과 재방문 결과로 다음 실험을 정합니다."
+        "소재별 성과 분석을 자동화하고 첫 훈련과 재방문 결과로 다음 실험을 정합니다.",
+        "강사와 제작자를 발굴하고 첫 콘텐츠 제작부터 게시까지 함께 진행합니다.",
+        "제작 단계별 안내를 자동화하고 훈련 참여와 수익 분석을 바탕으로 후속 제작을 지원합니다."
       ],
       "requirements": [
         "직접 운영한 캠페인에서 유료 전환을 개선한 경험"
       ],
       "preferred": [
-        "구독 서비스 또는 해외 시장 진출 경험"
+        "구독 서비스 또는 해외 시장 진출 경험",
+        "파트너를 직접 영입하고 활동을 지속하도록 지원한 경험"
       ],
       "kpi": [
-        "첫 훈련 전환율과 유료 구독 전환율"
+        "첫 훈련 전환율과 유료 구독 전환율",
+        "첫 게시 완료율과 후속 콘텐츠 게시율"
       ],
       "slug": "chief-marketing-officer",
       "technicalChallenges": [
-        "Primary · paid-learner-growth"
+        "Primary · paid-learner-growth",
+        "Primary · creator-supply"
       ]
     },
     {
       "id": "chief-operating-officer",
-      "title": "COO · 운영 총괄",
+      "title": "Head of Operations · 운영 총괄",
       "team": "Operations",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
@@ -657,7 +663,7 @@
     },
     {
       "id": "chief-financial-officer",
-      "title": "CFO · 재무 총괄",
+      "title": "Head of Finance · 재무 총괄",
       "team": "Finance",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
@@ -684,19 +690,20 @@
     },
     {
       "id": "head-of-conversation-training",
-      "title": "Head of Conversation Training · 회화 훈련 총괄",
-      "team": "Conversation Training",
+      "title": "Head of Research · 연구 총괄",
+      "team": "Research",
       "status": "closed",
       "employmentType": "근무 형태 추후 공개",
       "location": "근무지 추후 공개",
       "workMode": "근무 방식 추후 공개",
-      "mission": "연습한 표현을 실제 대화에서 스스로 꺼내 쓰도록 훈련 과정을 설계합니다.",
+      "mission": "언어학과 인지과학을 바탕으로 어떤 콘텐츠와 훈련 방식이 실제 언어 능력을 높이는지 검증합니다.",
       "responsibilities": [
         "대화와 발음 과제를 만들고 새로운 상황에서 표현을 바꿔 말할 수 있는지 평가합니다.",
-        "반복 훈련 결과 분석을 자동화하고 다음에 추천할 문장 선정 기준을 검증합니다."
+        "반복 훈련 결과 분석을 자동화하고 다음에 추천할 문장 선정 기준을 검증합니다.",
+        "언어별 기억 유지와 표현 응용을 측정하는 실험을 설계하고 결과를 콘텐츠와 제품에 반영합니다."
       ],
       "requirements": [
-        "회화 과제를 설계하고 훈련 효과를 실험으로 검증한 경험"
+        "언어 습득이나 기억에 관한 실험을 직접 설계하고 데이터를 분석한 경험"
       ],
       "preferred": [
         "응용언어학 또는 발음 평가 연구 경험"
@@ -709,33 +716,6 @@
         "Primary · learning-content-lead",
         "Primary · multilingual-pronunciation",
         "Primary · adaptive-shadowing-stream"
-      ]
-    },
-    {
-      "id": "head-of-creator-ecosystem",
-      "title": "Head of Creator Ecosystem · 크리에이터 생태계 총괄",
-      "team": "Creator Ecosystem",
-      "status": "closed",
-      "employmentType": "근무 형태 추후 공개",
-      "location": "근무지 추후 공개",
-      "workMode": "근무 방식 추후 공개",
-      "mission": "크리에이터가 직접 콘텐츠를 제작하고 꾸준히 수익을 얻도록 지원합니다.",
-      "responsibilities": [
-        "강사와 제작자를 발굴하고 첫 콘텐츠 제작부터 게시까지 함께 진행합니다.",
-        "제작 단계별 안내를 자동화하고 훈련 참여와 수익 분석을 바탕으로 후속 제작을 지원합니다."
-      ],
-      "requirements": [
-        "파트너를 직접 영입하고 활동을 지속하도록 지원한 경험"
-      ],
-      "preferred": [
-        "크리에이터 수익화 또는 영상 제작 경험"
-      ],
-      "kpi": [
-        "첫 게시 완료율과 후속 콘텐츠 게시율"
-      ],
-      "slug": "head-of-creator-ecosystem",
-      "technicalChallenges": [
-        "Primary · creator-supply"
       ]
     }
   ],

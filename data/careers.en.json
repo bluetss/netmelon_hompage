@@ -3,16 +3,17 @@
   "jobs": [
     {
       "id": "chief-ai-officer",
-      "title": "Chief AI Officer (CAIO)",
+      "title": "Head of AI",
       "team": "AI",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Own the quality and cost of AI-generated conversation materials.",
+      "mission": "Own the quality, cost and reliability of AI models and agents across all content formats and internal operations.",
       "responsibilities": [
-        "Compare translations and quizzes across models and reproduce errors.",
-        "Build evaluation sets and check quality and cost before each model change."
+        "Compare LLMs across vocabulary sets, rehearsal packs and exams, and reproduce generation errors.",
+        "Build evaluation sets and check quality and cost before each model change.",
+        "Build internal agents and define when they should recover or request human review."
       ],
       "requirements": [
         "Experience writing LLM evaluations and reducing generation errors"
@@ -29,7 +30,7 @@
     },
     {
       "id": "chief-information-officer",
-      "title": "Chief Information Officer (CIO)",
+      "title": "Head of Information Systems",
       "team": "Information Systems",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
@@ -53,7 +54,7 @@
     },
     {
       "id": "chief-technology-officer",
-      "title": "Chief Technology Officer (CTO)",
+      "title": "Head of Engineering",
       "team": "Engineering",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
@@ -79,33 +80,38 @@
     },
     {
       "id": "chief-marketing-officer",
-      "title": "Chief Marketing Officer (CMO)",
-      "team": "Growth",
+      "title": "Head of Marketing & Growth",
+      "team": "Marketing & Growth",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Turn content discovery into repeat speaking practice and subscriptions.",
+      "mission": "Grow paid subscriptions from first practice and help creators join, publish and build an audience.",
       "responsibilities": [
         "Interview users, produce campaign materials and test acquisition channels.",
-        "Automate campaign analysis and choose experiments using first sessions and return visits."
+        "Automate campaign analysis and choose experiments using first sessions and return visits.",
+        "Recruit teachers and creators and guide them through their first publication.",
+        "Automate onboarding guidance and use practice and earnings data to support repeat publishing."
       ],
       "requirements": [
         "Experience improving paid conversion through campaigns you ran"
       ],
       "preferred": [
-        "Experience launching subscriptions or entering new markets"
+        "Experience launching subscriptions or entering new markets",
+        "Experience recruiting partners and sustaining their participation"
       ],
       "kpi": [
-        "First-session and paid subscription conversion"
+        "First-session and paid subscription conversion",
+        "First publication and repeat publishing rates"
       ],
       "primaryProblemIds": [
-        "paid-learner-growth"
+        "paid-learner-growth",
+        "creator-supply"
       ]
     },
     {
       "id": "chief-operating-officer",
-      "title": "Chief Operating Officer (COO)",
+      "title": "Head of Operations",
       "team": "Operations",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
@@ -131,7 +137,7 @@
     },
     {
       "id": "chief-financial-officer",
-      "title": "Chief Financial Officer (CFO)",
+      "title": "Head of Finance",
       "team": "Finance",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
@@ -157,19 +163,20 @@
     },
     {
       "id": "head-of-conversation-training",
-      "title": "Head of Conversation Training",
-      "team": "Conversation Training",
+      "title": "Head of Research",
+      "team": "Research",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Design practice that helps speakers recall and adapt expressions in conversation.",
+      "mission": "Use linguistics and cognitive science to identify which materials and practice methods improve real-world language skills.",
       "responsibilities": [
         "Write dialogue and pronunciation tasks and test transfer to unfamiliar situations.",
-        "Automate practice analysis and validate how the next sentence is selected."
+        "Automate practice analysis and validate how the next sentence is selected.",
+        "Run experiments on retention and transfer across languages and apply the findings to content and product design."
       ],
       "requirements": [
-        "Experience designing speaking tasks and testing their effectiveness"
+        "Experience designing and analysing experiments on language acquisition or memory"
       ],
       "preferred": [
         "Research in applied linguistics or pronunciation assessment"
@@ -181,32 +188,6 @@
         "learning-content-lead",
         "multilingual-pronunciation",
         "adaptive-shadowing-stream"
-      ]
-    },
-    {
-      "id": "head-of-creator-ecosystem",
-      "title": "Head of Creator Ecosystem",
-      "team": "Creator Ecosystem",
-      "status": "closed",
-      "employmentType": "Engagement type to be announced",
-      "location": "Location to be announced",
-      "workMode": "Work arrangement to be announced",
-      "mission": "Help creators publish consistently and earn from their work.",
-      "responsibilities": [
-        "Recruit teachers and creators and guide them through their first publication.",
-        "Automate onboarding guidance and use practice and earnings data to support repeat publishing."
-      ],
-      "requirements": [
-        "Experience recruiting partners and sustaining their participation"
-      ],
-      "preferred": [
-        "Experience with creator monetization or video production"
-      ],
-      "kpi": [
-        "First publication and repeat publishing rates"
-      ],
-      "primaryProblemIds": [
-        "creator-supply"
       ]
     }
   ]

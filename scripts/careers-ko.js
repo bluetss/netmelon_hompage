@@ -71,7 +71,8 @@
       const mobileApplyWrap = document.getElementById("mobile-apply-wrap");
 
       const params = new URLSearchParams(window.location.search);
-      const jobId = params.get("job_id");
+      const requestedJobId = params.get("job_id");
+      const jobId = requestedJobId === "head-of-creator-ecosystem" ? "chief-marketing-officer" : requestedJobId;
       const problemId = params.get("problem_id");
       const previewAllowed = ["company-dev.netmelonai.com", "app-dev.naepopquiz.com", "npq-company-dev.web.app", "localhost", "127.0.0.1"].includes(window.location.hostname) || /^npq-company-dev--[a-z0-9-]+\.web\.app$/.test(window.location.hostname);
 
