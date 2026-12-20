@@ -175,7 +175,7 @@ export function renderPublisherFooter(profile, locale = "ko") {
   const verifyLink = ` <a class="business-verify" href="${htmlEscape(profile.businessInfoVerificationUrl, true)}" target="_blank" rel="noopener noreferrer">${htmlEscape(labels.verify)}</a>`;
   return [
     "<div class=\"footer-brand\">",
-    "  <strong class=\"footer-company-name\">Netmelon</strong>",
+    `  <strong class="footer-company-name">${locale === "ko" ? "네트멜론" : "Netmelon"}</strong>`,
     "</div>",
     `<section class="publisher-business" aria-label="${htmlEscape(labels.aria, true)}" data-publisher-profile-version="${htmlEscape(profile.sourceVersionId, true)}" data-publisher-profile-hash="${htmlEscape(profile.sourceHash, true)}">`,
     `  <p class="publisher-business-line">${item(labels.businessNumber, profile.businessRegistrationNumber)}${item(labels.representative, profile.representativeName)}</p>`,
