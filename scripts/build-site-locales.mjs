@@ -27,7 +27,35 @@ export async function publishLanguages(root, dist) {
 
 // Start loading before the body can paint; the catalog is immutable and shared
 // by subsequent page visits. Release the gate on both success and failure.
+
+export function resolveSiteLanguage(tags, preferences) {
+  for (const input of preferences) {
+    if (!input) continue;
+    try {
+      const tag=Intl.getCanonicalLocales(input)[0];
+      if(tags.includes(tag))return tag;
+      const base=tag.split('-')[0];
+      if(base==='zh')return /Hant|TW|HK|MO/i.test(tag)?'zh-Hant':'zh-Hans';
+      const alias=base==='no'?'nb':base==='tl'?'fil':base;
+      if(tags.includes(alias))return alias;
+    } catch {}
+  }
+  return 'en';
+}
 export function languageBootstrap(script) {
   const catalog=JSON.parse(script.slice(script.indexOf('{'),script.lastIndexOf('}')+1));
-  return `<style id="site-language-gate">html[data-language-loading] body{visibility:hidden}</style><script>(()=>{const catalog=${JSON.stringify(catalog)};const code=new URLSearchParams(location.search).get('lang');if(!location.pathname.startsWith('/en')||!Object.hasOwn(catalog,code))return;document.documentElement.dataset.languageLoading='';window.siteLanguageReady=fetch(catalog[code]).then(r=>{if(!r.ok)throw Error('Language unavailable');return r.json()});window.siteLanguageReady.catch(()=>{delete document.documentElement.dataset.languageLoading});})();</script>`;
+  return `<style id="site-language-gate">html[data-language-loading] body{visibility:hidden}</style><script>(()=>{const catalog=${JSON.stringify(catalog)},tags=['ko','en',...Object.keys(catalog)],match=${resolveSiteLanguage.toString()};
+  const url=new URL(location.href),explicit=url.searchParams.get('lang');let saved;try{saved=localStorage.getItem('netmelon-language')}catch{}
+  const code=match(tags,[tags.includes(explicit)?explicit:null,(location.pathname==='/en'||location.pathname.startsWith('/en/'))?'en':null,tags.includes(saved)?saved:null,...(navigator.languages||[navigator.language])]);
+  const english=location.pathname.startsWith('/en');
+  if((code==='ko')===english || (!['ko','en'].includes(code)&&explicit!==code)){
+    if(code==='ko')url.pathname=url.pathname.slice(3)||'/';
+    else if(!english)url.pathname='/en'+(url.pathname==='/'?'/':url.pathname);
+    url.searchParams.set('lang',code);document.documentElement.dataset.languageLoading='';location.replace(url);return;
+  }
+  if(!catalog[code])return;
+  document.documentElement.dataset.languageLoading='';
+  window.siteLanguageReady=fetch(catalog[code]).then(r=>{if(!r.ok)throw Error('Language unavailable');return r.json()});
+  window.siteLanguageReady.catch(()=>{delete document.documentElement.dataset.languageLoading});
+  })();</script>`;
 }

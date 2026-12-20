@@ -128,7 +128,7 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (document.querySelector('.web-theme-dialog[open]')) return;
+    if (document.querySelector('.web-theme-dialog[open],.site-language-dialog[open]')) return;
     if (event.key === "Escape") {
       const open = header.classList.contains('menu-open');
       closeAllMenus();

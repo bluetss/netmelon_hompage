@@ -8,45 +8,64 @@
   const current = new URL(location.href);
   const requested = current.searchParams.get('lang');
   const code = english && Object.hasOwn(catalog, requested) ? requested : english ? 'en' : 'ko';
-  const menu = document.createElement('select');
-  menu.className = 'lang-link';
-  menu.dir = 'auto';
-  menu.setAttribute('aria-label', english ? 'Language' : '언어');
-  const names = {ku:'کوردی', wuu:'吴语', yue:'粵語', brx:'बड़ो', doi:'डोगरी', mni:'মৈতৈলোন্', kok:'कोंकणी', bho:'भोजपुरी',
-    mai:'मैथिली', la:'Latina', 'zh-Hans':'简体中文', 'zh-Hant':'繁體中文'};
-  for (const tag of ['ko','en',...Object.keys(catalog)]) {
-    const option = new Option(names[tag] || new Intl.DisplayNames([tag], {type:'language'}).of(tag), tag);
-    option.lang = tag;
-    option.selected = tag === code;
-    menu.add(option);
+
+  const menu=document.createElement('button');menu.type='button';
+  menu.className='lang-link';menu.setAttribute('aria-haspopup','dialog');
+  menu.setAttribute('aria-label',english?'Choose language':'언어 선택');
+  const tags=['ko','en',...Object.keys(catalog)];
+  const names={ku:'کوردی',wuu:'吴语',yue:'粵語',brx:'बड़ो',doi:'डोगरी',mni:'মৈতৈলোন্',kok:'कोंकणी',bho:'भोजपुरी',mai:'मैथिली',la:'Latina','zh-Hans':'简体中文','zh-Hant':'繁體中文'};
+  const name=tag=>names[tag]||new Intl.DisplayNames([tag],{type:'language'}).of(tag);
+  menu.textContent=name(code);
+  const dialog=document.createElement('dialog');dialog.className='site-language-dialog';
+  const top=document.createElement('header'),heading=document.createElement('h2'),close=document.createElement('button');
+  heading.textContent=english?'Choose language':'언어 선택';heading.id='site-language-title';
+  dialog.setAttribute('aria-labelledby',heading.id);
+  close.type='button';close.textContent='×';close.setAttribute('aria-label',english?'Close':'닫기');
+  top.append(heading,close);
+  const search=document.createElement('input');search.type='search';
+  search.placeholder=english?'Search languages':'언어 검색';search.setAttribute('aria-label',search.placeholder);
+  const list=document.createElement('div');list.className='site-language-options';
+  const display=new Intl.DisplayNames([code],{type:'language'});
+  for(const tag of tags){
+    const option=document.createElement('button');option.type='button';option.lang=tag;
+    option.textContent=name(tag);option.dataset.language=tag;
+    option.setAttribute('aria-pressed',String(tag===code));
+    option.dataset.search=(name(tag)+' '+display.of(tag)+' '+new Intl.DisplayNames(['en'],{type:'language'}).of(tag)+' '+tag).normalize('NFC').toLowerCase();
+    option.addEventListener('click',()=>{
+      try{localStorage.setItem('netmelon-language',tag)}catch{}
+      const target=new URL(english?(tag==='ko'?link.href:current.href):(tag==='ko'?current.href:link.href));
+      target.hash=current.hash;target.searchParams.set('lang',tag);
+      if(target.href===location.href)dialog.close();else location.assign(target);
+    });
+    list.append(option);
   }
-  menu.addEventListener('change', () => {
-    const destination = menu.value;
-    const switchRoute = english ? destination === 'ko' : destination !== 'ko';
-    const url = new URL(switchRoute ? link.href : current.href);
-    url.hash = current.hash;
-    if (destination === 'ko' || destination === 'en') url.searchParams.delete('lang');
-    else url.searchParams.set('lang', destination);
-    if (url.href === location.href) location.reload();
-    else location.assign(url);
+  const empty=document.createElement('p');empty.hidden=true;empty.setAttribute('role','status');
+  empty.textContent=english?'No matching languages.':'일치하는 언어가 없습니다.';
+  search.addEventListener('input',()=>{
+    const query=search.value.trim().normalize('NFC').toLowerCase();let count=0;
+    for(const option of list.children){option.hidden=!option.dataset.search.includes(query);if(!option.hidden)count++}
+    empty.hidden=count!==0;
   });
-  window.addEventListener('pageshow', () => { menu.value = document.body.lang || (english ? 'en' : 'ko'); });
+  dialog.append(top,search,list,empty);document.body.append(dialog);
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
+  dialog.addEventListener('close',()=>menu.focus({preventScroll:true}));
+  menu.addEventListener('click',()=>{
+    dialog.showModal();search.value='';search.dispatchEvent(new Event('input'));search.focus();
+  });
   link.replaceWith(menu);
   const install=document.querySelector('a.product-install-action');
   if(install){
-    const action=install.cloneNode(true);
-    action.className='product-install-action menu-install';
-    action.removeAttribute('id');
-    action.removeAttribute('data-company-action');
-    menu.after(action);
+    const action=install.cloneNode(true);action.classList.add('menu-install');
+    action.removeAttribute('id');action.removeAttribute('data-company-action');menu.after(action);
   }
   if (!catalog[code]) return;
 
   const attributes = ['title','aria-label','placeholder','alt'];
-  const ignored = 'script,style,code,pre,noscript,svg,[contenteditable],select.lang-link,[translate=no]';
+  const ignored = 'script,style,code,pre,noscript,svg,[contenteditable],button.lang-link,.site-language-dialog,[translate=no]';
   const translated = new WeakMap();
   function apply(messages) {
-    menu.value = code;
+    menu.textContent=name(code);
     function replace(node, key) {
       const text = key ? node.getAttribute(key) : node.data;
       if (!text || translated.get(node)?.[key] === text) return;
@@ -122,7 +141,7 @@
     return response.json();
   })).then(apply).catch(error => {
     delete document.documentElement.dataset.languageLoading;
-    menu.value = 'en';
+    menu.textContent=name('en');
     const message = document.createElement('p');
     message.setAttribute('role','alert');
     message.textContent = 'Could not load this language. Select it again to retry.';
