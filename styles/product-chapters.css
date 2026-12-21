@@ -135,10 +135,6 @@ video:is(.agent-film,.channel-film) {aspect-ratio:6/13}
  .chapter-intro {display:grid;min-width:0;gap:var(--company-space-md)}
  .chapter-actions {justify-content:flex-start}
 }
-@media(max-width:800px){
- #product-channel .chapter-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #product-channel .chapter-actions a {width:100%;padding-inline:4px}
-}
 
 /* Independent illustrations, not manufacturer renders. */
 .fold-frame {
@@ -283,7 +279,6 @@ video:is(.agent-film,.channel-film) {aspect-ratio:6/13}
 }
 .plan-credit {margin:0;padding-inline:var(--company-space-md);font-size:var(--npq-type-body-medium-font-size);line-height:1.55;word-break:keep-all;color:var(--company-ink)}
 
-#product-premium .plan-subscribe {justify-self:center;min-height:48px;padding-inline:var(--company-space-md)}
 #product-premium .plan-credit {padding-inline:var(--company-space-sm);text-wrap:pretty}
 @media(max-height:840px), (max-width:800px) {
  #product-premium .chapter-scene {gap:var(--company-space-xs)}

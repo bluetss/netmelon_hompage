@@ -28,7 +28,19 @@ test('Premium card keeps subscribe and guide together and removes the requested 
  for(const locale of ['ko','en']){
   const html=productChapters(locale,'','https://app-dev.naepopquiz.com');
   assert.ok(html.includes('href="/'+(locale==='en'?'en/':'')+'premium?lang='+locale+'"'));
+  const card=html.split('id="product-premium"')[1];
+  assert.ok(card.indexOf('data-company-action="secondary"')<card.indexOf('data-company-action="primary"'));
+  assert.equal(html.match(/class="chapter-actions company-action-pair"/g).length,2);
   assert.ok(!html.includes('스튜디오와 훈련 에이전트는 제공량을 공유'));
   assert.ok(!html.includes('Studio and the training agent share your allowance'));
  }
+});
+test('guide uses the shared paired actions and product benefit layout instead of a legal document',async()=>{
+ const guide=await loadPremiumGuide();
+ const html=premiumGuideBody('ko',guide.locales.ko);
+ assert.ok(html.includes('class="premium-guide"'));
+ assert.ok(html.includes('class="company-action-pair"'));
+ assert.ok(!html.includes('class="legal-page"'));
+ assert.equal(html.match(/class="premium-guide-benefit"/g).length,5);
+ assert.equal(html.match(/<svg /g).length,5);
 });

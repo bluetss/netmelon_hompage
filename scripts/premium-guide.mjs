@@ -44,9 +44,16 @@ export async function loadPremiumGuide(){
 
 export function premiumGuideBody(locale,items){
  const en=locale==='en',title=en?'Premium benefits':'프리미엄 안내',text=(ko,enText)=>en?enText:ko;
- return `<main class="legal-page"><article class="policy-content" data-premium-guide><h1>${title}</h1><p>${text('프리미엄을 구독하고 더 많은 기능으로 훈련에 몰입하세요.','Subscribe to Premium for more ways to focus on training.')}</p>`+
-  items.map(item=>`<section id="premium-${item.id}"><h2>${escape(item.title)}</h2><p>${escape(item.summary).replaceAll('\\n','<br>').replaceAll('\n','<br>')}</p></section>`).join('')+
-  `<div class="detail-actions"><a class="story-link" data-company-action="primary" href="https://app-dev.naepopquiz.com/billing">${text('프리미엄 구독하기','Subscribe to Premium')}</a><a class="story-link" data-company-action="secondary" href="/${en?'en/':''}products/naepopquiz?lang=${locale}#product-premium">${text('제품소개로 돌아가기','Back to product introduction')}</a></div></article></main>`;
+ const paths={
+  backgroundPlayback:'M4 14v-3a8 8 0 0 1 16 0v3 M4 13H3v6h4v-6H4 M20 13h1v6h-4v-6h3',
+  adFreePlayback:'M8 8h8v8H8z M4 4l16 16 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',
+  advancedVoiceModels:'M4 10v4 M8 6v12 M12 3v18 M16 7v10 M20 10v4',
+  studioAccess:'M4 20h16V8H4z M4 8l3-4h13 M8 8l3-4 M14 8l3-4 M10 12l5 3-5 3z',
+  offlinePackage:'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5'
+ };
+ return `<main class="premium-guide-page"><article class="premium-guide" data-premium-guide><header class="premium-guide-intro"><p class="premium-guide-label">${title}</p><h1>${text('프리미엄으로,<br>훈련에 더 몰입하세요.','More ways to focus.<br>More with Premium.')}</h1><p>${text('화면을 꺼도 광고 없이 듣고, 저장한 대화는 인터넷 없이도 따라 말하세요.','Listen ad-free with the screen off and shadow saved conversations offline.')}</p><div class="company-action-pair" data-company-component="action-group"><a class="story-link" data-company-action="secondary" href="/${en?'en/':''}products/naepopquiz?lang=${locale}#product-premium">${text('제품소개로 돌아가기','Back to product introduction')}</a><a class="story-link" data-company-action="primary" href="https://app-dev.naepopquiz.com/billing">${text('프리미엄 구독하기','Subscribe to Premium')}</a></div></header><div class="premium-guide-benefits">`+
+  items.map(item=>`<section class="premium-guide-benefit" id="premium-${item.id}">${paths[item.id]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[item.id]}"></path></svg>`:''}<h2 data-company-component="item-title">${escape(item.title)}</h2><p>${escape(item.summary).replaceAll('\\n','<br>').replaceAll('\n','<br>')}</p></section>`).join('')+
+  '</div></article></main>';
 }
 
 export async function generatePremiumGuide(dist){
