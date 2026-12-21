@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const info=await(await fetch(process.env.NPQ_BROWSER_CDP_ENDPOINT+'/json/version')).json();
 const ws=new WebSocket(info.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
 let i=0;const pending=new Map(),events=new Map(),results=[];
-ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}else events.get(m.method)?.(m)};
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(!p)return;pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}else events.get(m.method)?.(m)};
 const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++i;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params,sessionId}));setTimeout(()=>{if(pending.delete(id))reject(Error(method+' timeout'))},25000).unref()});
 const {sessionId}=await call('Target.attachToTarget',{targetId:process.env.NPQ_BROWSER_TARGET_ID,flatten:true});
 const run=(m,p={})=>call(m,p,sessionId),ev=async expression=>{const r=await run('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};let fixture;
