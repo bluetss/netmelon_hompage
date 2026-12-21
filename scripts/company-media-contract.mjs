@@ -8,7 +8,7 @@ import {elements} from './company-layout.mjs';
 // Playback selects the home tour and device faces by their position in the DOM.
 const tour = ['shadow','feed','studio','agent','languages'];
 const chapters = [
-  ['agent-character','agent'], ['studio','channel'],
+  ['agent-character','agent'], ['studio-personal','channel'],
   ['duo','devices','duo','cover'], ['duo-open','devices','duo','inside'],
   ['fold-cover','devices','fold','cover'], ['fold','devices','fold','inside'],
   ['watch-apple','watch','apple'], ['watch-wear','watch','galaxy'],

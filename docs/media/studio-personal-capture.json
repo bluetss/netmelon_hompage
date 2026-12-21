@@ -1,0 +1,81 @@
+{
+  "source": "Actual Android Galaxy_S26_NPQ emulator-5578 Studio creation and its own training screen",
+  "captureDate": "2026-12-21",
+  "appSourceSha": "463090c7264366a574aa432ddeebfee03f1ee2c5",
+  "operationId": "dc6c84e2-9277-4cfd-afc7-d6dbd6b0cda9",
+  "accountVerification": {
+    "role": "premium",
+    "operationId": "e480973a-ef42-4b61-9ff6-5579cbd7e7ba",
+    "event": "identity_verified role=premium",
+    "result": "All tests passed"
+  },
+  "consent": "User replied 진행해 to the explicit OpenAI/name-company example/one paid creation/S26 silent training capture question",
+  "nativeDisplay": {
+    "width": 1080,
+    "height": 2340,
+    "densityDpi": 420,
+    "fontScale": 1.0
+  },
+  "outputDisplay": {
+    "width": 648,
+    "height": 1404
+  },
+  "inputLanguage": "English; faithful practice version of the user-provided Korean example",
+  "input": "My name is Shin Seungwoo. Prepare my English interview for Samsung Electronics. Include a self-introduction using my name, motivation and teamwork. Add Korean meanings.",
+  "actions": [
+    "Create new Studio content",
+    "Choose English training and Korean meanings",
+    "Submit creation once",
+    "Observe completed private content",
+    "Open that content with 훈련하기",
+    "Confirm own-name/company line and Korean meaning",
+    "Use existing player controls: pause, Shadowing mode, meaning-only support and sentence text size28"
+  ],
+  "verifiedTitle": "Samsung Electronics Interview Practice: Teamwork and Motivation",
+  "verifiedEnglish": "My name is Shin Seungwoo. I’m excited to interview for a position at Samsung Electronics.",
+  "verifiedMeaning": "제 이름은 신승우입니다. 삼성전자에 지원해 면접을 보게 되어 기쁩니다.",
+  "creationRequests": 1,
+  "requestedModel": "gpt-6-luna",
+  "usage": {
+    "monthlyRemainingPercentBefore": 41.81,
+    "monthlyRemainingPercentAfter": 41.23,
+    "creditsRemainingPercentBefore": 0,
+    "creditsRemainingPercentAfter": 0,
+    "providerCalls": null,
+    "usd": null,
+    "unknownReason": "Provider-level call and billing receipts not queried; UI percentage is not a monetary cost"
+  },
+  "audioIncluded": false,
+  "audioVerified": false,
+  "processing": "Keep full native screen/status/navigation area; proportional648x1404 silent H26430fps. First12s at actual speed, next6s wait at3x, cut omitted completion wait to real saved-result/training-entry recording first8s, then hold actual final Shadowing screenshot for8s. Normal panel/support/mode/text-size adjustments between captures omitted. No fabricated UI; not a latency measurement.",
+  "frames": 900,
+  "seconds": 30.0,
+  "bytes": 406539,
+  "sha256": "169b12b8e18e6752f57d7b37218b759e0a37faccbb5e019c6be2a6a47e429603",
+  "posterSha256": "91d9b76d4e82ef80b0ebb662fb36b4a7e90989ae3b91970ceec92c5bbfb91b42",
+  "rawCaptures": [
+    {
+      "name": "hp-s26-studio-personal-create-approved.mp4",
+      "sha256": "b774f3657cace15e128414db89f7c250c11e5b970e116dd9cd7c9ff69445b5fc"
+    },
+    {
+      "name": "hp-s26-studio-personal-wait.mp4",
+      "sha256": "073e128dd4ffe09fcf3fa94227366dc5ee647652ef60211af6d79e38e69c3de0"
+    },
+    {
+      "name": "hp-s26-studio-personal-training.mp4",
+      "sha256": "3f360e515e855b0ec560b5fdc677e732fa880b293c79b35beb62eaa7c23aa1df"
+    },
+    {
+      "name": "hp-s26-studio-personal-final.png",
+      "sha256": "c17378bea1f76e7f724d2eaf49992f3d14a9faa8f4831e435350bf567975680f"
+    }
+  ],
+  "scope": "Product Studio card only; original homepage studio.mp4/webp and Agent film/handoff preserved",
+  "completion": {
+    "result": "passed",
+    "released": true,
+    "appDataCleared": false,
+    "emulatorStopped": false
+  }
+}

@@ -2,7 +2,7 @@ const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen','agent-character');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen','agent-character','studio-personal');
 
 export function productChapters(locale,studio,studioOrigin){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -23,7 +23,7 @@ export function productChapters(locale,studio,studioOrigin){
  '<div class="agent-device-scene" data-agent-handoff>'+recording('agent','agent-character',t('훈련 에이전트와 목표에 맞는 훈련 계획 세우기','Planning a session with the training agent'))+'<img class="agent-intro-mascot" src="/images/agent-mascot-full.webp" width="640" height="640" alt="" aria-hidden="true" loading="eager"></div>'],
  ['channel',t('스튜디오','Studio'),t('내 상황에 맞춘 콘텐츠로,<br>직접 말해 보세요.','Practice the words you need<br>for your own situation.'),
  t('자기소개부터 입사 면접, 해외 출장까지. 이름과 필요한 상황을 알려 주면 나만의 훈련 콘텐츠를 만들 수 있어요. 완성된 문장을 듣고 따라 말하며 실제 상황을 준비하세요.','From introducing yourself to job interviews and business trips, tell Studio your name and the situation you want to prepare for. Create your own training content, then listen and speak along to get ready.'),
- recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio')),`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
+ recording('channel','studio-personal',t('내 상황에 맞춘 영어 면접 콘텐츠를 만들고 훈련하는 모습','Creating a personal English interview conversation and practicing it')),`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
  ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접어도 펼쳐도, 내 페이스로 쉐도잉','Shadow at your own pace, folded or open'),
  t('접었을 때는 한 문장을 화면 가득 띄우고 따라 말해 보세요. 펼치면 옆에 있는 훈련 목록에서 다시 말하고 싶은 문장을 바로 고를 수 있어요.','Focus on one sentence in full screen on the cover display and say it aloud. Unfold your phone to pick a sentence to repeat from the list alongside it.'),
  `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
