@@ -12,6 +12,7 @@ export async function prepareDesign(root,dist) {
   await copyFile(join(root,'scripts/product-chapters.js'),join(dist,'scripts/product-chapters.js'));
   await copyFile(join(root,'scripts/agent-mascot-handoff.mjs'),join(dist,'scripts/agent-mascot-handoff.mjs'));
   await appendFile(join(dist,'styles/company-layout.css'),'\n'+await readFile(join(root,'styles/product-chapters.css'),'utf8'));
+  await appendFile(join(dist,'styles/company-layout.css'),'\n'+await readFile(join(root,'styles/premium-story.css'),'utf8'));
   const media=join(dist,'media/ko');
   await mkdir(media,{recursive:true});
   for(const key of [...Object.keys(screens),...deviceFilms]) for(const ext of ['webp','mp4']) {

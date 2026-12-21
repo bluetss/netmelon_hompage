@@ -8,11 +8,43 @@ pair below the message; mobile retains the below-comparison action group. The
 first-sign-up advanced-voice trial footnote remains.
 
 `/premium` and `/en/premium` use the company shell, typography, theme, locale
-controls and navigation. The full company content width replaces the narrow legal
-document treatment. Desktop pairs an editorial introduction/action column with
-five separated benefit rows and functional line icons. Mobile uses the same
-content in one column. Guidance is public and does not request an account or claim
-that the visitor already has Premium access.
+controls and navigation. Guidance is public and does not request an account or
+claim that the visitor already has Premium access.
+
+## Premium introduction, 2026-12-21
+
+The user approved benchmarking the actual desktop/mobile
+[YouTube Premium](https://www.youtube.com/premium) and
+[Music Premium](https://www.youtube.com/musicpremium) landing pages. Their observed
+sequence is a focused promise and subscription action, visual benefit chapters,
+membership comparison, repeated subscription entry and FAQ. The previous compact
+benefit list is replaced with the existing company card-transition composition.
+
+Ten cards: opening promise with real App screenshots, ad-free training, advanced
+voice access, lock-screen/background playback, offline training, personal Studio
+creation, the training agent, Free/Premium comparison and credits, FAQ, and a final
+subscription action. Desktop scenes pair the message with a large App recording;
+mobile stacks the same content with complete frames. The design uses existing
+company fonts, spacing, surfaces, device frames and paired action components.
+
+`premium-story.mjs` composes the page. `premium-comparison.mjs` supplies the exact
+same table and advanced-voice trial footnote to both the product card and this
+page. No additional subscription plan, price or full-Premium free trial is
+invented. Prices and billing periods remain on the App purchase screen.
+
+Existing silent captures `shadow`, `lock-screen`, `offline-play`,
+`studio-personal` and `agent-character` are reused; no new paid creation or native
+build is needed for this Web-only composition. The advanced-voice chapter uses
+the actual training screenshot as an illustration. It is not a new voice-quality
+test or an audio comparison. Studio capture provenance remains in
+`docs/media/studio-personal-capture.json`.
+
+`premium-story.js` starts only the film in the currently uncovered card, pauses
+covered/hidden films, preserves a manual pause, and defaults to captured posters
+under reduced motion. Each recording has a usable play/pause control. It uses
+existing scroll, resize, visibility, media and click events, with no polling,
+timers, background requests or new worker. The shared tall-card entry hold also
+applies to these chapters so a small viewport does not initially clip the copy.
 
 `scripts/premium-guide.mjs` reads the App's `PremiumBenefit` enum and its actual
 `title`/`summary` bindings in
@@ -34,5 +66,10 @@ company site with its next validated company build/deployment. The company guide
 does not change the existing independently authored Studio billing overview.
 
 Verification: exact App key/text parity, missing-binding rejection, escaped
-localized content, both product CTA destinations, removed sentence, generated
-page contracts, mobile/desktop action layout, public guide navigation and return.
+localized content, ten complete chapters, five films, shared table/trial reference,
+both product CTA destinations, removed sentence, page contracts, mobile/desktop
+action size and order, FAQ and return navigation. `verify-premium-guide.mjs`
+checks composition; `verify-premium-story-media.mjs` checks real decoded playback,
+manual pause/resume, stopping on departure, one active film and reduced motion.
+Both support the existing local artifact fixture or `--live` for actual staging.
+Optional screenshot timeouts are recorded separately from functional evidence.

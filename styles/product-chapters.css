@@ -264,26 +264,26 @@ video:is(.agent-film,.channel-film) {aspect-ratio:6/13}
 }
 #product-premium .chapter-scene::before {display:none}
 #product-premium .chapter-scene {grid-template-columns:minmax(0,1fr);gap:var(--company-space-sm)}
-#product-premium .plan-compare {
+:is(#product-premium,.premium-story-plan) .plan-compare {
  width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 var(--company-space-xs);
  color:var(--company-ink);font-size:var(--npq-type-body-medium-font-size);line-height:1.4;
 }
-#product-premium .plan-compare :is(th,td) {border:0;vertical-align:middle;padding:var(--company-space-xs) 3px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
-#product-premium .plan-compare th:first-child {width:48%;text-align:start;padding-inline-start:var(--company-space-sm);font-weight:600}
-#product-premium .plan-compare tbody :is(th,td) {background:color-mix(in srgb,var(--company-card-base) 63%,transparent)}
-#product-premium .plan-compare tbody th {border-radius:32px 0 0 32px}
-#product-premium .plan-compare tbody td:last-child {border-radius:0 32px 32px 0;background:var(--wash)}
+:is(#product-premium,.premium-story-plan) .plan-compare :is(th,td) {border:0;vertical-align:middle;padding:var(--company-space-xs) 3px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+:is(#product-premium,.premium-story-plan) .plan-compare th:first-child {width:48%;text-align:start;padding-inline-start:var(--company-space-sm);font-weight:600}
+:is(#product-premium,.premium-story-plan) .plan-compare tbody :is(th,td) {background:color-mix(in srgb,var(--company-card-base) 63%,transparent)}
+:is(#product-premium,.premium-story-plan) .plan-compare tbody th {border-radius:32px 0 0 32px}
+:is(#product-premium,.premium-story-plan) .plan-compare tbody td:last-child {border-radius:0 32px 32px 0;background:var(--wash)}
 .plan-check {
  display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;
  background:var(--company-ink);color:var(--company-card-base);font-weight:700
 }
 .plan-credit {margin:0;padding-inline:var(--company-space-md);font-size:var(--npq-type-body-medium-font-size);line-height:1.55;word-break:keep-all;color:var(--company-ink)}
 
-#product-premium .plan-credit {padding-inline:var(--company-space-sm);text-wrap:pretty}
+:is(#product-premium,.premium-story-plan) .plan-credit {padding-inline:var(--company-space-sm);text-wrap:pretty}
 @media(max-height:840px), (max-width:800px) {
  #product-premium .chapter-scene {gap:var(--company-space-xs)}
- #product-premium .plan-compare {border-spacing:0 4px}
- #product-premium .plan-compare :is(th,td) {padding-block:5px}
+ :is(#product-premium,.premium-story-plan) .plan-compare {border-spacing:0 4px}
+ :is(#product-premium,.premium-story-plan) .plan-compare :is(th,td) {padding-block:5px}
 }
 
 /* Only the clock and media player are published. Keep system notifications out of the crop. */

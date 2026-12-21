@@ -17,6 +17,7 @@
   const readingStages=new Map();
   const staged=['problem-list','editorial-list','careers','creator-guide','form'].includes(stack.dataset.companyType)
     || stack.hasAttribute('data-product-chapters')
+    || stack.hasAttribute('data-premium-story')
     || !!stack.querySelector('.announcement-layout');
   function positionStages(){
     const offsets=[];

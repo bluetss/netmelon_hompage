@@ -528,8 +528,8 @@
     {
       "route": "premium.html",
       "locale": "ko",
-      "pageType": "document",
-      "outerLayout": "document-card",
+      "pageType": "product",
+      "outerLayout": "section-stack",
       "contentSource": "scripts/premium-guide.mjs",
       "loading": "build-time",
       "motion": "restrained-with-static-fallback",
@@ -538,8 +538,8 @@
     {
       "route": "en/premium.html",
       "locale": "en",
-      "pageType": "document",
-      "outerLayout": "document-card",
+      "pageType": "product",
+      "outerLayout": "section-stack",
       "contentSource": "scripts/premium-guide.mjs",
       "loading": "build-time",
       "motion": "restrained-with-static-fallback",
