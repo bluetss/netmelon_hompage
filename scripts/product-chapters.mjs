@@ -82,9 +82,8 @@ export function productChapters(locale,studio,studioOrigin){
      return `<tr><th scope="row">${feature}</th><td${free==='*'?' aria-describedby="voice-trial-note"':''}>${free===true?yes:free||no}</td><td>${yes}</td></tr>`;
    }).join('')}</tbody>
  </table>
- <p class="plan-credit" id="voice-trial-note">* ${t('처음 가입한 분에 한해 고급 음성을 7일간 무료로 체험할 수 있어요.','Only first-time sign-ups can try advanced voices free for 7 days.')}</p>
- <p class="plan-credit">${t('스튜디오와 훈련 에이전트는 제공량을 공유해요. 유료 구독 중에는 크레딧을 더 살 수 있어요.','Studio and the training agent share your allowance each billing period. You can buy extra credits with a paid subscription.')}</p>`,
- `<a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
+ <p class="plan-credit" id="voice-trial-note">* ${t('처음 가입한 분에 한해 고급 음성을 7일간 무료로 체험할 수 있어요.','Only first-time sign-ups can try advanced voices free for 7 days.')}</p>`,
+ `<a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a><a class="story-link" data-company-action="secondary" href="/${locale==='en'?'en/':''}premium?lang=${locale}">${t('프리미엄 안내','Premium benefits')}</a>`],
  ];
  return chapters.map(([id,label,title,body,scene,actions],index)=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
  ${actions?'<div class="chapter-intro">':''}<div class="chapter-copy"><p>${label}</p><${index===0?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${index===0?'h1':'h2'}><p data-company-component="body">${body}</p></div>

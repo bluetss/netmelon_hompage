@@ -9,6 +9,7 @@ import {loadCompanyContracts} from './company-contracts.mjs';
 import {groupEvents} from './history-runtime.mjs';
 import {generateResearch} from './company-research.mjs';
 import {companyStagingRobots} from './company-staging-robots.mjs';
+import {generatePremiumGuide} from './premium-guide.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -212,6 +213,7 @@ await writeFile(
 
 const {splitProductPages} = await import('./split-product-pages.mjs');
 await splitProductPages(DIST);
+await generatePremiumGuide(DIST);
 const referenceShell = await readFile(path.join(DIST, 'index.html'), 'utf8');
 const englishShell = await readFile(path.join(DIST, 'en/index.html'), 'utf8');
 await writeFile(path.join(DIST, '404.html'), composeNotFound(referenceShell), 'utf8');

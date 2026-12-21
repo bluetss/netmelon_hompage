@@ -103,6 +103,7 @@ test('the plan comparison ends the product tour and limits credit purchases to P
       [2,2,1,2,2,2,2,2,2]);
     const marks=all(rows.at(-1)).filter(n=>n.tag==='span');
     assert.deepEqual(marks.map(n=>n.attrs['aria-label']),prefix?['Unavailable','Available']:['이용 불가','이용 가능']);
-    assert(html.includes(prefix?'with a paid subscription':'유료 구독 중'));
+    assert(!html.includes(prefix?'Studio and the training agent share your allowance':'스튜디오와 훈련 에이전트는 제공량을 공유'));
+    assert.equal(all(chapters[index]).filter(n=>n.attrs?.href==='/'+prefix+'premium?lang='+(prefix?'en':'ko')).length,1);
   }
 });
