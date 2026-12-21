@@ -66,9 +66,9 @@ export function productChapters(locale,studio,studioOrigin){
  ['premium',t('프리미엄','Premium'),t('프리미엄을 구독하고 더 많은 기능으로 훈련에 몰입하세요.','Subscribe to Premium for more ways to focus on training.'),
  t('화면을 꺼도 광고 없이 듣고, 저장한 대화는 인터넷 없이도 따라 말하세요.','Listen ad-free with the screen off and shadow saved conversations offline.'),
  premiumComparison(locale),
- `<a class="story-link" data-company-action="secondary" href="/${locale==='en'?'en/':''}premium?lang=${locale}">${t('프리미엄 안내','Premium benefits')}</a><a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
+ `<a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
  ];
  return chapters.map(([id,label,title,body,scene,actions],index)=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
  ${actions?'<div class="chapter-intro">':''}<div class="chapter-copy"><p>${label}</p><${index===0?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${index===0?'h1':'h2'}><p data-company-component="body">${body}</p></div>
- ${actions?`<div class="chapter-actions${['channel','premium'].includes(id)?' company-action-pair':''}" data-company-component="action-group">${actions}</div></div>`:''}<div class="chapter-scene">${scene}</div></section>`).join('');
+ ${actions?`<div class="chapter-actions${id==='channel'?' company-action-pair':''}" data-company-component="action-group">${actions}</div></div>`:''}<div class="chapter-scene">${scene}</div></section>`).join('');
 }

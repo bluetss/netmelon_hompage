@@ -92,6 +92,11 @@ test('the plan comparison ends the product tour and limits credit purchases to P
       const card=html.split('id="product-'+id+'"')[1].split('</section>')[0];
       assert(card.includes('<div class="chapter-copy"><p>'+label+'</p>'));
     }
+    const actions=all(chapters[index]).filter(n=>n.tag==='a');
+    assert.equal(actions.length,1);
+    assert.ok(actions[0].attrs.href.endsWith('/billing'));
+    assert.equal(all(chapters[index]).filter(n=>n.attrs?.class==='plan-check').length,11);
+    assert.equal(all(chapters[index]).filter(n=>n.tag==='svg'&&n.attrs['aria-hidden']==='true').length,11);
     const rows=all(chapters[index]).filter(n=>n.tag==='tr');
     assert.equal(rows.length,10);
     assert(html.includes('<th scope="row">'+(prefix?'Agent':'에이전트')+'</th>'));
@@ -104,6 +109,12 @@ test('the plan comparison ends the product tour and limits credit purchases to P
     const marks=all(rows.at(-1)).filter(n=>n.tag==='span');
     assert.deepEqual(marks.map(n=>n.attrs['aria-label']),prefix?['Unavailable','Available']:['이용 불가','이용 가능']);
     assert(!html.includes(prefix?'Studio and the training agent share your allowance':'스튜디오와 훈련 에이전트는 제공량을 공유'));
-    assert.equal(all(chapters[index]).filter(n=>n.attrs?.href==='/'+prefix+'premium?lang='+(prefix?'en':'ko')).length,1);
+    assert.equal(all(chapters[index]).filter(n=>n.attrs?.href==='/'+prefix+'premium?lang='+(prefix?'en':'ko')).length,0);
+  }
+});
+
+test('removed Premium guide pages and runtime are not published',async()=>{
+  for(const file of ['premium.html','en/premium.html','premium-guide-source.json','scripts/premium-story.js','styles/premium-story.css']){
+    await assert.rejects(readFile('dist/'+file,'utf8'),{code:'ENOENT'});
   }
 });

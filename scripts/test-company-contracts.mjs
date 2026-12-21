@@ -14,8 +14,8 @@ test('contract vocabulary rejects unknown keys, missing fields, unsupported rule
 });
 test('every declared source exists and English pages have Korean counterparts',async()=>{
   const {pages}=await loadCompanyContracts();
-  assert.equal(pages.size,53);
-  for(const route of ['premium.html','en/premium.html'])assert.equal(pages.get(route).contentSource,'scripts/premium-guide.mjs');
+  assert.equal(pages.size,51);
+  for(const route of ['premium.html','en/premium.html'])assert.equal(pages.has(route),false);
   assert.equal(pages.get('careers.html').loading,'bounded-data-request');
   assert.equal(pages.get('en/careers.html').loading,'build-time');
 });
