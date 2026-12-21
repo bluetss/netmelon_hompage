@@ -9,7 +9,6 @@ import {loadCompanyContracts} from './company-contracts.mjs';
 import {groupEvents} from './history-runtime.mjs';
 import {generateResearch} from './company-research.mjs';
 import {companyStagingRobots} from './company-staging-robots.mjs';
-import {generatePremiumGuide} from './premium-guide.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -84,7 +83,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["premium-story.js", "company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -213,7 +212,6 @@ await writeFile(
 
 const {splitProductPages} = await import('./split-product-pages.mjs');
 await splitProductPages(DIST);
-await generatePremiumGuide(DIST);
 const referenceShell = await readFile(path.join(DIST, 'index.html'), 'utf8');
 const englishShell = await readFile(path.join(DIST, 'en/index.html'), 'utf8');
 await writeFile(path.join(DIST, '404.html'), composeNotFound(referenceShell), 'utf8');

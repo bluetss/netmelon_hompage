@@ -13,7 +13,7 @@ export function premiumComparison(locale,{titleId="chapter-premium",trialId="voi
      [t('오프라인 저장','Offline saves'),false],
      [t('크레딧 구매','Credit packs'),false]
    ].map(([feature,free])=>{
-     const yes=`<span class="plan-check" role="img" aria-label="${t('이용 가능','Available')}">✓</span>`;
+     const yes=`<span class="plan-check" role="img" aria-label="${t('이용 가능','Available')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 9.5 17 19 7"></path></svg></span>`;
      const no=`<span role="img" aria-label="${t('이용 불가','Unavailable')}">—</span>`;
      return `<tr><th scope="row">${feature}</th><td${free==='*'?` aria-describedby="${trialId}"`:''}>${free===true?yes:free||no}</td><td>${yes}</td></tr>`;
    }).join('')}</tbody>
