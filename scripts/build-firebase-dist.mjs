@@ -9,6 +9,7 @@ import {loadCompanyContracts} from './company-contracts.mjs';
 import {groupEvents} from './history-runtime.mjs';
 import {generateResearch} from './company-research.mjs';
 import {companyStagingRobots} from './company-staging-robots.mjs';
+import {generatePremiumGuide} from './premium-guide.mjs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -83,7 +84,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["premium-story.js", "company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -156,6 +157,10 @@ async function injectPublicLinks(relativePath) {
     html=html.replace(header,englishShell.match(header)[0].replace(/<a class="lang-link"[^>]+>[^<]+<\/a>/,language));
   }
   html = addHeaderInstall(relativePath,html);
+  const footerShell=await readFile(path.join(ROOT,relativePath.startsWith('en/')?'en/index.html':'index.html'),'utf8');
+  const sharedFooter=footerShell.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
+  if(sharedFooter)html=html.replace(/<footer\b[\s\S]*?<\/footer>/,()=>sharedFooter);
+
   if (html.includes('class="site-header"')) {
     const themeHash = createHash('sha256').update(await readFile(path.join(ROOT, 'scripts/theme.js'))).digest('hex').slice(0, 16);
     if (!html.includes('src="/scripts/theme.js')) html = html.replace('<head>', `<head>\n  <script src="/scripts/theme.js?v=${themeHash}"></script>`);
@@ -163,8 +168,7 @@ async function injectPublicLinks(relativePath) {
     // Include legacy/detail shells while keeping every header free of appearance controls.
     html = html.replace(/<button\b[^>]*\bdata-theme-open\b[^>]*>[\s\S]*?<\/button>/g, '')
       .replace(/\s*<div class="shell footer-appearance">\s*<\/div>/g, '');
-    html = html.replace(/(<nav class="footer-links"[^>]*>[\s\S]*?)(<\/nav>)/,
-      `$1<button type="button" class="web-theme-trigger" data-theme-open>${label}</button>$2`);
+
   }
   html = html.replace(
     /(<a\b[^>]*\bdata-app-homepage-link\b[^>]*\bhref=")[^"]*(")/g,
@@ -209,6 +213,7 @@ await writeFile(
 
 const {splitProductPages} = await import('./split-product-pages.mjs');
 await splitProductPages(DIST);
+await generatePremiumGuide(DIST);
 const referenceShell = await readFile(path.join(DIST, 'index.html'), 'utf8');
 const englishShell = await readFile(path.join(DIST, 'en/index.html'), 'utf8');
 await writeFile(path.join(DIST, '404.html'), composeNotFound(referenceShell), 'utf8');

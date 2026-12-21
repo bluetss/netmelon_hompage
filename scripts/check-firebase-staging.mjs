@@ -77,8 +77,8 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
       assert(header.includes('class="install-origin"') && header.includes('product-install-action') && !header.includes('download-menu'), relativePath+' must use the shared install button');
     }
     assert(!header.includes('data-theme-open'), `${relativePath} appearance must not be in the header.`);
-    assert((markup.match(/data-theme-open/g) || []).length === 1, `${relativePath} must have one footer appearance control.`);
-    assert(/<nav class="footer-links"[^>]*>[\s\S]*?data-theme-open[\s\S]*?<\/nav>/.test(markup), `${relativePath} appearance must share the footer utility links.`);
+    assert((markup.match(/data-theme-open/g) || []).length === 0, `${relativePath} must omit appearance links.`);
+    assert(markup.includes('© Netmelon Inc. All rights reserved.'), `${relativePath} copyright missing.`);
   }
   if (!source.includes('id="ir-request-form"') && !source.includes('class="problem-application-form"')) continue;
   if (source.includes('class="problem-application-form"')) {
@@ -128,7 +128,7 @@ for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.
 }
 for (const prefix of ['', 'en/']) {
   const home = await readFile(path.join(DIST, prefix, 'index.html'), 'utf8');
-  assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"') && home.includes('/'+prefix+'products/naepopquiz'), 'Home must link to separate product details.');
+  assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"'), 'Home must preserve the company introduction and Studio feature.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {

@@ -348,18 +348,16 @@ function connectInstall(){
   }
   const from=slot.getBoundingClientRect(),to=dock.getBoundingClientRect();
   const ease=v=>v*v*(3-2*v);
-  const leave=ease(Math.min(1,t/.2));
-  const land=ease(Math.max(0,(t-.76)/.24));
-  const travel=ease(Math.max(0,Math.min(1,(t-.2)/.56)));
-  const width=from.width+(44-from.width)*leave+(Math.min(164,to.width)-44)*land;
+  const progress=ease(t);
+  const width=from.width+(Math.min(164,to.width)-from.width)*progress;
   const start=from.left+from.width/2;
-  const end=to.left+(getComputedStyle(dock).justifyContent==='center'?to.width/2:Math.min(164,to.width)/2);
-  const rail=document.documentElement.clientWidth-22;
-  const x=start+(rail-start)*leave+(end-rail)*land;
-  const y=from.top+(top-from.top)*leave+(Math.min(window.innerHeight-52,to.top)-top)*travel;
+  const centered=getComputedStyle(dock).justifyContent==='center';
+  const end=to.left+(centered?to.width/2:Math.min(164,to.width)/2);
+  const x=start+(end-start)*progress;
+  const y=from.top+(to.top-from.top)*progress;
   place(document.body);
-  link.style.setProperty('--install-scale',1-.76*(leave-land));
-  link.style.setProperty('--install-label',Math.max(0,1-4*(leave-land)));
+  link.style.setProperty('--install-scale',1);
+  link.style.setProperty('--install-label',1);
   link.style.setProperty('--install-x',(x-width/2)+'px');
   link.style.setProperty('--install-y',y+'px');
   link.style.setProperty('--install-width',width+'px');

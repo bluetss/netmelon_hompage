@@ -524,6 +524,26 @@
       "loading": "build-time",
       "motion": "restrained-with-static-fallback",
       "visualBaseline": "review-required"
+    },
+    {
+      "route": "premium.html",
+      "locale": "ko",
+      "pageType": "product",
+      "outerLayout": "section-stack",
+      "contentSource": "scripts/premium-guide.mjs",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/premium.html",
+      "locale": "en",
+      "pageType": "product",
+      "outerLayout": "section-stack",
+      "contentSource": "scripts/premium-guide.mjs",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
     }
   ]
 }

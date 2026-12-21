@@ -1,8 +1,9 @@
+import {premiumComparison} from './premium-comparison.mjs';
 const devices=[
  {model:'duo',name:'iPhone Duo',films:['duo','duo-open']},
  {model:'fold',name:'Galaxy Z Fold8',films:['fold-cover','fold']}
 ];
-export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen');
+export const deviceFilms=devices.flatMap(device=>device.films).concat('watch-apple','watch-wear','car-bluetooth','tablet-classroom','challenge-room','offline-play','lock-screen','agent-character','studio-personal');
 
 export function productChapters(locale,studio,studioOrigin){
  const t=(ko,en)=>locale==='ko'?ko:en;
@@ -20,10 +21,10 @@ export function productChapters(locale,studio,studioOrigin){
  const chapters=[
  ['agent',t('훈련 에이전트','Training agent'),t('말하고 싶은 순간을 훈련 계획으로','Turn a real conversation into a training plan'),
  t('해외 출장에서 첫 회의를 앞두고 있나요? 훈련 에이전트에게 목표를 알려 주세요. 회의에서 쓸 표현을 준비하고, 훈련 기록을 보며 다시 말해 볼 문장을 골라 보세요.','Getting ready for a meeting abroad? Tell the training agent your goal. Prepare the phrases you’ll need and use your training history to choose what to say again.'),
- recording('agent','agent',t('훈련 에이전트와 목표에 맞는 훈련 계획 세우기','Planning a session with the training agent'))],
- ['channel',t('스튜디오','Studio'),t('내가 만든 콘텐츠가 누군가의 훈련으로','Turn your content into someone else’s training'),
- t('스튜디오에서 만든 콘텐츠를 채널에 공개하세요. 게시물로 다음 훈련을 소개하고 댓글에서 구독자와 이야기를 이어 가세요.','Publish Studio content on your channel. Introduce the next session in a post and keep the conversation going in comments.'),
- recording('channel','studio',t('스튜디오에서 대화 콘텐츠 만들기','Creating a conversation in Studio')),`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
+ '<div class="agent-device-scene" data-agent-handoff>'+recording('agent','agent-character',t('훈련 에이전트와 목표에 맞는 훈련 계획 세우기','Planning a session with the training agent'))+'<img class="agent-intro-mascot" src="/images/agent-mascot-full.webp" width="640" height="640" alt="" aria-hidden="true" loading="eager"></div>'],
+ ['channel',t('스튜디오','Studio'),t('내 상황에 맞춘 콘텐츠로,<br>직접 말해 보세요.','Practice the words you need<br>for your own situation.'),
+ t('자기소개부터 입사 면접, 해외 출장까지. 이름과 필요한 상황을 알려 주면 나만의 훈련 콘텐츠를 만들 수 있어요. 완성된 문장을 듣고 따라 말하며 실제 상황을 준비하세요.','From introducing yourself to job interviews and business trips, tell Studio your name and the situation you want to prepare for. Create your own training content, then listen and speak along to get ready.'),
+ recording('channel','studio-personal',t('내 상황에 맞춘 영어 면접 콘텐츠를 만들고 훈련하는 모습','Creating a personal English interview conversation and practicing it')),`<a class="story-link" data-company-action="secondary" href="${locale==='en'?'/en':''}/creators">${t('크리에이터 안내','Creator guide')}</a>${studio}`],
  ['devices',t('최신 폴더블에서 만나는 내팝퀴즈','Naepopquiz on the latest foldables'),t('접어도 펼쳐도, 내 페이스로 쉐도잉','Shadow at your own pace, folded or open'),
  t('접었을 때는 한 문장을 화면 가득 띄우고 따라 말해 보세요. 펼치면 옆에 있는 훈련 목록에서 다시 말하고 싶은 문장을 바로 고를 수 있어요.','Focus on one sentence in full screen on the cover display and say it aloud. Unfold your phone to pick a sentence to repeat from the list alongside it.'),
  `<div class="fold-preview" role="group" aria-label="${t('기기별 앱 화면','App screens by device')}" tabindex="0">
@@ -64,29 +65,10 @@ export function productChapters(locale,studio,studioOrigin){
  recording('controls','lock-screen',t('잠금화면에서 훈련 재생 제어하기','Controlling playback from the lock screen'))],
  ['premium',t('프리미엄','Premium'),t('프리미엄을 구독하고 더 많은 기능으로 훈련에 몰입하세요.','Subscribe to Premium for more ways to focus on training.'),
  t('화면을 꺼도 광고 없이 듣고, 저장한 대화는 인터넷 없이도 따라 말하세요.','Listen ad-free with the screen off and shadow saved conversations offline.'),
- `<table class="plan-compare" aria-labelledby="chapter-premium">
-   <thead><tr><th scope="col">${t('앱 기능','App features')}</th><th scope="col">${t('무료','Free')}</th><th scope="col">${t('프리미엄','Premium')}</th></tr></thead>
-   <tbody>${[
-     [t('듣기·쉐도잉','Listening & shadowing'),true],
-     [t('기본 음성','Standard voices'),true],
-     [t('고급 음성','Advanced voices'),'*'],
-     [t('광고 없는 재생','Ad-free playback'),false],
-     [t('잠금화면 재생','Lock screen & background play'),false],
-     [t('스튜디오 콘텐츠 생성','Studio content creation'),false],
-     [t('에이전트','Agent'),false],
-     [t('오프라인 저장','Offline saves'),false],
-     [t('크레딧 구매','Credit packs'),false]
-   ].map(([feature,free])=>{
-     const yes=`<span class="plan-check" role="img" aria-label="${t('이용 가능','Available')}">✓</span>`;
-     const no=`<span role="img" aria-label="${t('이용 불가','Unavailable')}">—</span>`;
-     return `<tr><th scope="row">${feature}</th><td${free==='*'?' aria-describedby="voice-trial-note"':''}>${free===true?yes:free||no}</td><td>${yes}</td></tr>`;
-   }).join('')}</tbody>
- </table>
- <p class="plan-credit" id="voice-trial-note">* ${t('처음 가입한 분에 한해 고급 음성을 7일간 무료로 체험할 수 있어요.','Only first-time sign-ups can try advanced voices free for 7 days.')}</p>
- <p class="plan-credit">${t('스튜디오와 훈련 에이전트는 제공량을 공유해요. 유료 구독 중에는 크레딧을 더 살 수 있어요.','Studio and the training agent share your allowance each billing period. You can buy extra credits with a paid subscription.')}</p>`,
- `<a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
+ premiumComparison(locale),
+ `<a class="story-link" data-company-action="secondary" href="/${locale==='en'?'en/':''}premium?lang=${locale}">${t('프리미엄 안내','Premium benefits')}</a><a class="story-link plan-subscribe" data-company-action="primary" href="${studioOrigin}/billing">${t('프리미엄 구독하기','Subscribe to Premium')}</a>`],
  ];
  return chapters.map(([id,label,title,body,scene,actions],index)=>`<section class="product-chapter" id="product-${id}" data-company-card aria-labelledby="chapter-${id}">
  ${actions?'<div class="chapter-intro">':''}<div class="chapter-copy"><p>${label}</p><${index===0?'h1':'h2'} id="chapter-${id}" data-company-component="section-title">${title}</${index===0?'h1':'h2'}><p data-company-component="body">${body}</p></div>
- ${actions?`<div class="chapter-actions">${actions}</div></div>`:''}<div class="chapter-scene">${scene}</div></section>`).join('');
+ ${actions?`<div class="chapter-actions${['channel','premium'].includes(id)?' company-action-pair':''}" data-company-component="action-group">${actions}</div></div>`:''}<div class="chapter-scene">${scene}</div></section>`).join('');
 }

@@ -27,7 +27,13 @@ test('every published mailto anchor has exactly scoped edge opt-out markers',asy
       count++;
     }
   }
-  assert.ok(count>=150,'all public footer contacts must be covered');
+  assert.ok(count>0,'public page body contact links must remain covered');
+  for(const page of pages.filter(p=>p.cards>0)) {
+    const html=await readFile('dist/'+page.route,'utf8');
+    const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer,page.route+' footer missing');
+    assert.ok(!/href="(?:mailto:|tel:)/.test(footer),page.route+' footer contact must be removed');
+  }
 });
 test('adjacent contact anchors close one opt-out before opening the next',()=>{
   const first='<a href="mailto:first@example.invalid">First</a>';

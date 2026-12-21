@@ -25,3 +25,16 @@ test('each app meaning language has a complete, addressable website catalog', as
     assert.notEqual(messages['Company announcements'],'Company announcements',tag);
   }
 });
+
+test('first visit follows browser preference with supported locale matching',async()=>{
+ const {resolveSiteLanguage:resolve,languageBootstrap}=await import('./build-site-locales.mjs');
+ const tags=['ko','en','ja','zh-Hans','zh-Hant','nb','fil'];
+ for(const [input,want]of [
+  [['ko-KR'],'ko'],[['xx-XX','ja-JP'],'ja'],[['zh-TW'],'zh-Hant'],
+  [['zh-CN'],'zh-Hans'],[['zh-Hant-HK'],'zh-Hant'],[['no-NO'],'nb'],
+  [['tl-PH'],'fil'],[['xx-XX'],'en'],[['en','ko-KR'],'en']
+ ])assert.equal(resolve(tags,input),want);
+ const script=languageBootstrap('<script data-locales=\x27{"ja":"/locales/ja.json"}\x27></script>');
+ const source=script.match(/<script>([\s\S]*)<\/script>/)[1];
+ assert.doesNotThrow(()=>new Function(source));
+});

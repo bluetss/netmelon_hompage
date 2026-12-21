@@ -232,13 +232,7 @@ dialog.install-dialog .product-entry-buttons a[data-company-action] {width:100%;
 
 /* Reserve the same space before setup and after the link moves into the page. */
 .site-header .install-origin {display:flex;width:112px;height:46px;flex:none;align-items:center}
-[data-company-page] .site-header .install-origin a[data-company-action] {
- display:inline-flex;align-items:center;justify-content:center;flex:none;
- width:100%;min-width:0;height:46px;min-height:46px;margin:0;padding:0;border:0;
- border-radius:999px;white-space:nowrap;text-decoration:none;
- background:var(--npq-color-primary);color:var(--company-primary-action-foreground);
- font-weight:600;letter-spacing:-.015em
-}
+
 @media(min-width:1201px){
  body[data-company-page] .site-header .mobile-actions {
   display:flex;order:2;flex:0 0 112px;
@@ -453,3 +447,136 @@ body[data-company-page] .site-header .site-nav select.lang-link:hover {
  body[data-company-page] .site-header .site-nav select.lang-link {margin:8px 12px}
 }
 body[data-company-page] .site-header.is-compact .site-nav select.lang-link {margin:8px 12px}
+
+/* Mobile company navigation is a full-height sheet with utility actions at its foot. */
+@media(max-width:1200px){
+ html.company-menu-open {overflow:hidden}
+ body[data-company-page] .site-header.menu-open {
+   position:fixed;inset:0;block-size:100dvh;z-index:100;
+   background:var(--npq-color-surface);overflow:hidden
+ }
+ body[data-company-page] .site-header.menu-open > .shell {
+   width:100%;max-width:none;height:100%;min-height:0;
+   padding:0 24px;display:block;position:relative
+ }
+ body[data-company-page] .site-header.menu-open .brand {
+   position:absolute;inset-block-start:20px;inset-inline-start:24px;
+   block-size:36px;max-inline-size:160px;z-index:2
+ }
+ body[data-company-page] .site-header.menu-open .brand img {max-height:32px;width:auto}
+ body[data-company-page] .site-header.menu-open .mobile-actions {
+   position:absolute;inset-block-start:14px;inset-inline-end:16px;z-index:3
+ }
+ body[data-company-page] .site-header.menu-open .mobile-actions .install-origin {display:none}
+ body[data-company-page] .site-header.menu-open .site-nav {
+   display:flex;position:absolute;inset:80px 24px 24px;
+   width:auto;max-height:none;height:auto;box-sizing:border-box;
+   flex-direction:column;flex-wrap:nowrap;align-items:stretch;
+   gap:0;padding:0;overflow-y:auto;border:0;border-radius:0;box-shadow:none;
+   background:transparent
+ }
+ body[data-company-page] .site-header.menu-open .site-nav > a:not(.lang-link) {
+   flex:none;padding:12px 0;min-height:48px;white-space:normal;
+   font-size:var(--npq-type-title-large-font-size);font-weight:600;
+   color:var(--npq-color-on-surface);text-decoration:none
+ }
+ body[data-company-page] .site-header.menu-open .site-nav select.lang-link {
+   margin: auto 0 16px;padding:0 22px 0 0;width:112px;
+   border:0;border-radius:0;background-color:transparent;
+   font-size:var(--npq-type-title-small-font-size);
+   flex-shrink:0
+ }
+
+}
+.site-nav .menu-install {display:none}
+.footer-row {grid-template-columns:minmax(0,1fr)}
+.footer-company-name {display:block}
+.footer-copyright {margin-top:20px}
+
+/* One language trigger and one install action across header and navigation. */
+body[data-company-page] .site-header .site-nav button.lang-link {
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ flex:0 0 auto;box-sizing:border-box;width:112px;height:44px;min-height:44px;
+ padding:0 14px;border:1px solid var(--npq-color-outline-variant);border-radius:999px;
+ font:inherit;font-size:var(--npq-type-title-small-font-size);font-weight:500;
+ color:var(--npq-color-on-surface);background:var(--npq-color-surface);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer
+}
+body[data-company-page] .site-header .site-nav button.lang-link::after {content:none}
+body[data-company-page] .site-header.menu-open .site-nav button.lang-link {margin:auto 0 16px}
+
+.site-language-dialog {
+ width:min(560px,calc(100vw - 32px));max-height:min(720px,85dvh);
+ box-sizing:border-box;padding:24px;border:1px solid var(--npq-color-outline-variant);
+ border-radius:24px;background:var(--npq-color-surface);color:var(--npq-color-on-surface)
+}
+.site-language-dialog::backdrop {background:rgb(0 0 0 / .4)}
+.site-language-dialog>header {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.site-language-dialog h2 {margin:0;font-size:var(--npq-type-title-large-font-size)}
+.site-language-dialog>header button {border:0;background:transparent;color:inherit;font-size:28px;min-width:44px}
+.site-language-dialog input {
+ display:block;box-sizing:border-box;width:100%;margin:16px 0;padding:12px 16px;
+ border:1px solid var(--npq-color-outline-variant);border-radius:12px;
+ background:var(--npq-color-surface);color:inherit;font:inherit
+}
+.site-language-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.site-language-options button {
+ min-height:48px;padding:12px;text-align:start;font:inherit;
+ border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer
+}
+.site-language-options button[aria-pressed="true"] {background:var(--npq-color-primary-container);color:var(--npq-color-on-primary-container)}
+.site-language-options button:hover {background:var(--npq-color-surface-container)}
+.site-language-options button[hidden] {display:none}
+@media(max-width:900px){
+ .site-language-dialog {position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:85dvh;border-radius:24px 24px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+
+/* A single visual rule for both instances of the install action. */
+body[data-company-page] .site-header .install-origin a[data-company-action],
+body[data-company-page] .site-header.menu-open .site-nav a.menu-install {
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:112px;min-width:0;height:46px;min-height:46px;margin:0;padding:0;border:0;
+ border-radius:999px;white-space:nowrap;text-decoration:none;
+ background:var(--npq-color-primary);color:var(--company-primary-action-foreground);
+ font-size:var(--npq-type-title-small-font-size);font-weight:600;letter-spacing:-.015em
+}
+body[data-company-page] .site-header.menu-open .site-nav a.menu-install {align-self:start}
+
+/* Install actions contain their label only, including inside the mobile menu. */
+body[data-company-page] a.product-install-action::after {content:none;display:none}
+
+body[data-company-page] .site-header .site-nav .site-theme-trigger {
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ border:1px solid var(--npq-color-outline-variant);border-radius:999px;
+ background:var(--npq-color-surface);color:var(--npq-color-on-surface)
+}
+.site-theme-trigger::before {
+ content:"";display:block;width:20px;height:20px;background:currentColor;
+ mask:url("/styles/icons/brightness_6.svg") center/contain no-repeat
+}
+@media(max-width:1200px){
+ body[data-company-page] .site-header.menu-open .site-nav .site-theme-trigger {margin:auto 0 12px}
+ body[data-company-page] .site-header.menu-open .site-nav button.lang-link {margin:0 0 16px}
+}
+@media(min-width:901px){
+ .web-theme-dialog {position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 32px));height:fit-content}
+ .web-theme-dialog::backdrop {background:rgb(0 0 0 / .4)}
+}
+@media(max-width:900px){
+ .web-theme-dialog {position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+
+.agent-device-scene {position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.agent-intro-mascot {
+ position:absolute;inset-inline-start:calc(50% + 100px);inset-block-end:4%;
+ width:clamp(100px,16vw,230px);height:auto;object-fit:contain;pointer-events:none;z-index:2;
+ transform-origin:center;opacity:0;
+ filter:drop-shadow(0 14px 20px rgb(0 0 0 / .10))
+}
+@media(max-width:900px){
+ .agent-intro-mascot {inset-inline-start:calc(50% + 48px);inset-block-end:3%;width:clamp(88px,24vw,130px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .agent-intro-mascot {visibility:hidden}
+}

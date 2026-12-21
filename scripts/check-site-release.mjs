@@ -646,10 +646,12 @@ async function checkCompanyFooterRoutes() {
       assert(!/[가-힣]/.test(footer), `${page.file} English footer contains Korean fallback text.`);
     }
     for (const email of ["netmelon@netmelonai.com", "creator@netmelonai.com", "support@netmelonai.com"]) {
-      assert(footer.includes(`href="mailto:${email}"`), `${page.file} footer is missing ${email}.`);
+      assert(!footer.includes(`href="mailto:${email}"`), `${page.file} footer must omit ${email}.`);
     }
     const privacyRoute = page.locale === "en" ? "/en/company-privacy" : "/company-privacy";
-    assert(footer.includes(`href="${privacyRoute}"`), `${page.file} footer is missing the company-site privacy route ${privacyRoute}.`);
+    assert(!footer.includes(`href="${privacyRoute}"`), `${page.file} footer must omit privacy link.`);
+    assert(!footer.includes('data-theme-open'), `${page.file} footer must omit theme action.`);
+    assert(footer.includes('© Netmelon Inc. All rights reserved.'), `${page.file} copyright missing.`);
 
     for (const route of appLegalRoutes) {
       assert(!footer.includes(`href="${route}"`), `${page.file} footer links to app legal route ${route}.`);
@@ -814,8 +816,8 @@ async function checkSharedSiteShell() {
   const headerNavLabels = Array.from(headerNav.matchAll(/<a(?:\b|__)[^>]*>([\s\S]*?)<\/a>/gi))
     .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
   assert(
-    headerNavLabels.join("|") === "회사소개|제품소개|풀고 있는 문제|리서치|채용|크리에이터|IR|회사 공고|ENGLISH",
-    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 풀고 있는 문제, 리서치, 채용, 크리에이터, IR, 회사 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
+    headerNavLabels.join("|") === "회사소개|제품소개|리서치|풀고 있는 문제|채용|크리에이터|IR|공고|ENGLISH",
+    `partials/site-header.html global nav must be exactly 회사소개, 제품소개, 리서치, 풀고 있는 문제, 채용, 크리에이터, IR, 공고, ENGLISH. Current: ${headerNavLabels.join(", ")}`,
   );
 
   for (const route of forbiddenHeaderRoutes) {
@@ -1216,7 +1218,7 @@ async function checkProductionUrls() {
 
 async function checkLocaleRouteAndUiParity() {
   const englishPages = ["en/index.html", "en/company.html", "en/careers.html", "en/problems.html", "en/ir.html", "en/announcement.html"];
-  const expectedEnglishRoutes = ["/en/company", "/en#naepopquiz-app", "/en/research", "/en/problems", "/en/careers", "/en/ir", "/en/announcement"];
+  const expectedEnglishRoutes = ["/en/company", "/en/research", "/en/problems", "/en/careers", "/en/ir", "/en/announcement"];
   for (const file of englishPages) {
     const source = await read(file);
     for (const route of expectedEnglishRoutes) assert(source.includes(`href="${route}"`), `${file} is missing locale-safe route ${route}.`);

@@ -42,6 +42,20 @@ test('compiled legal JSON preserves exact source content except semantic view at
   }
 });
 
+test('Agent handoff is published and connected to both product locales',async()=>{
+  for(const prefix of ['', 'en/']){
+    const html=await readFile('dist/'+prefix+'products/naepopquiz.html','utf8');
+    const script=all(elements(html)).find(n=>n.tag==='script'&&n.attrs.type==='module'&&'data-agent-handoff-runtime' in n.attrs);
+    assert.ok(script,'Published module must survive asset fingerprinting');
+    const runtime=await readFile('dist'+script.attrs.src,'utf8');
+    assert.ok(runtime.includes('requestVideoFrameCallback'));
+    const scene=all(elements(html)).find(n=>n.attrs&&'data-agent-handoff' in n.attrs);
+    assert.ok(scene);
+    assert.ok(all(scene).some(n=>n.tag==='video'&&n.attrs['data-clip']==='/media/ko/agent-character.mp4'));
+    assert.ok(all(scene).some(n=>n.tag==='img'&&n.attrs.class==='agent-intro-mascot'));
+  }
+});
+
 test('release rejects missing, duplicated, swapped and disconnected media on both journeys',async()=>{
   for (const prefix of ['', 'en/']) {
     const home=await readFile('dist/'+prefix+'index.html','utf8');
@@ -50,8 +64,8 @@ test('release rejects missing, duplicated, swapped and disconnected media on bot
     const reject=(changed,pattern)=>assert.throws(()=>checkMediaBindings(home,changed,prefix),pattern);
     reject(product.replace(/<video [^>]*challenge-room\.mp4[^>]*><\/video>/,''),/video count/);
     reject(product.replace('offline-play.mp4','lock-screen.mp4'),/offline-play source/);
-    reject(product.replace('data-recording','data-unbound'),/agent playback selector/);
-    reject(product.replace('studio.mp4','offline-play.mp4'),/studio source/);
+    reject(product.replace('data-recording','data-unbound'),/agent-character playback selector/);
+    reject(product.replace('studio-personal.mp4','offline-play.mp4'),/studio-personal source/);
     reject(product.replace('watch-wear.mp4','watch-apple.mp4'),/watch-wear source/);
     reject(product.replace(/(car-bluetooth|tablet-classroom)\.mp4/g,
       name=>name.startsWith('car')?'tablet-classroom.mp4':'car-bluetooth.mp4'),/car-bluetooth source/);
@@ -89,6 +103,7 @@ test('the plan comparison ends the product tour and limits credit purchases to P
       [2,2,1,2,2,2,2,2,2]);
     const marks=all(rows.at(-1)).filter(n=>n.tag==='span');
     assert.deepEqual(marks.map(n=>n.attrs['aria-label']),prefix?['Unavailable','Available']:['이용 불가','이용 가능']);
-    assert(html.includes(prefix?'with a paid subscription':'유료 구독 중'));
+    assert(!html.includes(prefix?'Studio and the training agent share your allowance':'스튜디오와 훈련 에이전트는 제공량을 공유'));
+    assert.equal(all(chapters[index]).filter(n=>n.attrs?.href==='/'+prefix+'premium?lang='+(prefix?'en':'ko')).length,1);
   }
 });

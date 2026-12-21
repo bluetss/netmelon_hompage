@@ -97,6 +97,22 @@
 :root:not([data-theme="dark"]) [data-company-page] [data-company-layout] a:not([data-company-action]):not(.creator-contents a):not(.job-card):not(.job-row):not(.problem-card):not(.company-content-row a):hover {
   color: var(--npq-color-on-primary-container);
 }
+/* Studio and Premium use one paired-action component, including guide return. */
+[data-company-page] .company-action-pair[data-company-component="action-group"] {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;max-width:480px;gap:var(--company-space-xs);align-items:stretch;
+}
+[data-company-page] .company-action-pair[data-company-component="action-group"] > [data-company-action] {
+  width:100%;min-width:0;min-height:48px;margin:0;padding:12px var(--company-space-sm);
+}
+@media(max-width:1100px) {
+  [data-company-page] .company-action-pair[data-company-component="action-group"] > [data-company-action] {min-height:calc(var(--company-space-xl) + var(--company-space-sm));}
+}
+@media(max-width:800px) {
+  [data-company-page] .company-action-pair {margin-inline:auto;}
+  [data-company-page] .company-action-pair[data-company-component="action-group"] > [data-company-action] {padding-inline:4px;}
+}
+
 [data-company-page] [data-company-component="action-group"] {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
 }

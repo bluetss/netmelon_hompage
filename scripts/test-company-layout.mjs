@@ -69,7 +69,7 @@ test('all published HTML screens share the layout; verification files are exclud
     const walk=node=>{nodes.push(node);node.children.forEach(walk);};
     walk(elements(html));
     assert.equal(nodes.filter(n=>n.attrs&&'data-company-layout' in n.attrs).length, 1, page.route);
-    assert.equal(nodes.filter(n=>n.attrs&&'data-theme-open' in n.attrs).length, 1, page.route);
+    assert.equal(nodes.filter(n=>n.attrs&&'data-theme-open' in n.attrs).length, 0, page.route);
     const cssPath = html.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1];
     assert.ok(cssPath, page.route);
     assert.ok((await readFile('dist' + cssPath, 'utf8')).includes('--company-content-width'), page.route);
