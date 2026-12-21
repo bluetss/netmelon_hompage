@@ -16,6 +16,7 @@
   // do we move its top up far enough to read the bottom before the next card.
   const readingStages=new Map();
   const staged=['problem-list','editorial-list','careers','creator-guide','form'].includes(stack.dataset.companyType)
+    || stack.hasAttribute('data-product-chapters')
     || !!stack.querySelector('.announcement-layout');
   function positionStages(){
     const offsets=[];
