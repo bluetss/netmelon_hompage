@@ -7,6 +7,10 @@ and Premium use the same `company-action-pair` component: equal-width columns,
 pair below the message; mobile retains the below-comparison action group. The
 first-sign-up advanced-voice trial footnote remains.
 
+Stacked action groups are centred as a whole at widths up to 800px and in
+portrait orientation, including 900–930px tablet/browser windows. This matches
+the chapter layout breakpoint. Wide landscape keeps message-aligned actions.
+
 `/premium` and `/en/premium` use the company shell, typography, theme, locale
 controls and navigation. Guidance is public and does not request an account or
 claim that the visitor already has Premium access.

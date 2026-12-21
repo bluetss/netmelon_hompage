@@ -131,6 +131,9 @@ video:is(.agent-film,.channel-film) {aspect-ratio:6/13}
 .chapter-intro {display:contents}
 .chapter-actions {display:flex;gap:var(--company-space-xs);justify-content:center;order:1;flex-wrap:wrap}
 .chapter-actions a {min-width:0;white-space:normal;text-align:center}
+@media(max-width:800px),(orientation:portrait) {
+ .chapter-actions.company-action-pair {justify-self:center;margin-inline:auto;}
+}
 @media(min-width:801px) and (orientation:landscape) {
  .chapter-intro {display:grid;min-width:0;gap:var(--company-space-md)}
  .chapter-actions {justify-content:flex-start}
