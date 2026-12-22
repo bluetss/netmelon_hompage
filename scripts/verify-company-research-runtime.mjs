@@ -32,7 +32,7 @@ try{
   reads=0;await navigate('https://company-dev.netmelonai.com/'+(locale==='en'?'en/':'')+'research');
   await waitFor("document.querySelector('main').dataset.researchVersion");
   check(locale+'-published-update',await evaluate("document.querySelector('.research-paper .company-row-description').textContent==='CMS publication <safe> & complete'"));
-  check(locale+'-inventory',await evaluate("document.querySelectorAll('[data-research-paper]').length===59&&document.querySelectorAll('[data-company-card]').length===10&&document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')"));
+  check(locale+'-inventory',await evaluate("document.querySelectorAll('[data-research-paper]').length===60&&document.querySelectorAll('[data-company-card]').length===10&&document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')"));
   const type=await evaluate("(()=>{const read=s=>getComputedStyle(document.querySelector(s)).fontSize;return {title:read('.research-paper .company-row-title'),body:read('.research-paper .company-row-description'),meta:read('.research-paper .company-row-meta')}})()");
   check(locale+'-row-tokens',type.title==='22px'&&type.body==='16px'&&type.meta==='12px',type);
   await run('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
@@ -44,7 +44,7 @@ try{
  }
  mode='failure';reads=0;await navigate('https://company-dev.netmelonai.com/research');
  await waitFor("document.querySelector('.company-research-status:not([hidden]) button')");
- check('failed-update-preserves-content',await evaluate("document.querySelectorAll('[data-research-paper]').length===59&&!!document.querySelector('.company-research-status').textContent"));
+ check('failed-update-preserves-content',await evaluate("document.querySelectorAll('[data-research-paper]').length===60&&!!document.querySelector('.company-research-status').textContent"));
  mode='updated';await evaluate("document.querySelector('.company-research-status button').click()");
  await waitFor("document.querySelector('main').dataset.researchVersion");
  check('explicit-retry-recovers',reads===2&&await evaluate("document.querySelector('.company-research-status')===null||document.querySelector('.company-research-status').hidden"),{reads});

@@ -35,6 +35,14 @@
           "id": "paper-9b98df1c2db776c5",
           "title": "Developing a New Shadowing Procedure for Listening Vocabulary: Selective Shadowing",
           "url": "https://eric.ed.gov/?id=EJ1499392"
+        },
+        {
+          "application": "Sentence, set, and training-list repetition and shadowing let users practise the same expressions repeatedly. These features differ from the study’s 4/3/2 self-produced speeches; the study does not establish Naepopquiz’s effect on fluency.",
+          "conclusion": "In a study of 24 high-intermediate ESL students, repeating a topic in 4-, 3-, and 2-minute speeches produced fluency gains that persisted on posttests. The repetition group with delayed testing retained gains after four weeks and showed transfer to other topics. The study did not directly test shadowing or speaking confidence.",
+          "date": "2011.06",
+          "id": "paper-de-jong-perfetti-2011",
+          "title": "Fluency Training in the ESL Classroom: An Experimental Study of Fluency Development and Proceduralization",
+          "url": "https://doi.org/10.1111/j.1467-9922.2010.00620.x"
         }
       ],
       "title": "Shadowing, listening, and speaking"
@@ -532,11 +540,11 @@
   "intro": "We review research on language acquisition and speaking, and show how the methods studied are used in Naepopquiz.",
   "lifecycleStatus": "published",
   "locale": "en",
-  "publishedAt": "2026-12-14T05:30:08.966476+00:00",
+  "publishedAt": "2026-12-22T18:45:39.141890+00:00",
   "schemaId": "npq.company_research.v1",
   "siteId": "company",
-  "sourceHash": "7fd214b3662bc7a210aa08a487996c1fbad681d603466512632f6fd1c5b4decd",
-  "sourceVersionId": "research_en_000000000001_7fd214b3662bc7a210aa08a487996c1fbad681d603466512632f6fd1c5b4decd",
+  "sourceHash": "1dd48570f8fbf0d8018a37ede917bf255a922660c9e8b44ab52c208b3ec209e5",
+  "sourceVersionId": "research_en_000000000002_1dd48570f8fbf0d8018a37ede917bf255a922660c9e8b44ab52c208b3ec209e5",
   "title": "How can we make speaking training more effective?",
   "webLabel": "Explore the web app"
 }
