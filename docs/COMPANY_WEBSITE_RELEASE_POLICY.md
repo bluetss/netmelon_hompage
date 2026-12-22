@@ -1,6 +1,26 @@
 # 회사 홈페이지 staging·운영 배포 정책
 
+## 현재 적용 기준 — 2026-12-23
+
+- 회사 통합 대상은 `integration/company-homepage-preview`다. 운영 `main`, GitHub Pages,
+  DNS 및 production traffic은 별도 exact 승인 전 변경하지 않는다.
+- 회사 staging은 `https://company-dev.netmelonai.com`, App 및 통합 Studio는 각각
+  `https://app-dev.naepopquiz.com/`, `https://app-dev.naepopquiz.com/studio`다.
+  별도 Studio 저장소/호스트를 제품 대상으로 사용하지 않는다. 과거 인증 callback은
+  이 문서의 URL 정리와 별개로 보존한다.
+- 최신 사용자 결정에 따라 테마는 데스크톱 헤더의 언어 선택 왼쪽, 모바일 전체 화면
+  메뉴의 언어 선택 위에 둔다. 푸터에 테마/개인정보 링크를 다시 추가하지 않는다.
+  접수면에서 필요한 개인정보 안내와 법률 게시 경계는 별개다.
+- `scripts/build-firebase-dist.mjs`의 현재 공개 산출물 빌드는 staging 전용이다.
+  이 산출물을 운영으로 그대로 복사하거나 raw source를 현대화된 게시본과 같다고
+  간주하지 않는다. 운영 산출물·origin·접수 설정·rollback을 먼저 결속한다.
+- 아래 날짜별 기록은 과거 증거다. 최신 기준과 충돌하는 UI/호스트 지시는 재적용하지 않는다.
+  현재 검증과 출시 미완료 항목은 [출시 준비 점검](RELEASE_READINESS_20261223.md)을 따른다.
+
 ## 배포 경계
+
+### 과거 테마 결정 (2026-10-06; 현재 배치 위치는 위 기준으로 대체)
+
 
 2026-10-06 웹 테마: 기존 앱 light/dark 색상 정본을 생성해 활성 테마에
 연결한다. 기본 system, 명시적 light/dark 우선이며 origin별
@@ -31,8 +51,8 @@ Firebase staging에는 저장소 root가 아니라 `dist/` 공개 산출물만 �
 | 환경 | 회사 홈페이지 | 앱 랜딩 링크 | Studio 링크 | 공개 인입 API | 데이터 |
 | --- | --- | --- | --- | --- | --- |
 | local | local server | local preview 또는 명시한 staging origin | 명시한 staging origin | 기본 disabled | local snapshot 또는 명시한 staging source |
-| staging | `https://company-dev.netmelonai.com` | `https://app-dev.naepopquiz.com` | `https://studio-dev.naepopquiz.com` | staging 전용 public-intake Cloud Run | OIDC core를 통한 staging 저장소 |
-| production | `https://netmelonai.com` | `https://naepopquiz.com` | `https://studio.naepopquiz.com` | production 전용 public-intake Cloud Run | OIDC core를 통한 production 저장소 |
+| staging | `https://company-dev.netmelonai.com` | `https://app-dev.naepopquiz.com` | `https://app-dev.naepopquiz.com/studio` | staging 전용 public-intake Cloud Run | OIDC core를 통한 staging 저장소 |
+| production | `https://netmelonai.com` | `https://naepopquiz.com` | 운영 통합 Studio 경로 확정 필요 | production 전용 public-intake Cloud Run | OIDC core를 통한 production 저장소 |
 
 회사 홈페이지의 앱·Studio 링크는 빌드 환경 설정으로 resolve한다. staging 산출물에 production 교차 사이트 origin이 있거나 production 산출물에 `*-dev`, staging `web.app` origin이 있으면 배포 검사를 실패시킨다. CMS 문구에 환경별 절대 URL을 저장하지 않는다.
 
