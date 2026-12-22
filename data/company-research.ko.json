@@ -37,12 +37,12 @@
           "url": "https://eric.ed.gov/?id=EJ1499392"
         },
         {
+          "application": "문장·세트·훈련리스트 반복과 쉐도잉으로 같은 표현을 여러 번 연습할 수 있습니다. 논문의 4→3→2분 직접 말하기 절차와는 다르며, 앱의 유창성 향상 효과를 이 연구로 입증한 것은 아닙니다.",
+          "conclusion": "영어를 제2언어로 사용하는 중상급 학생 24명의 실험에서 같은 주제를 4분·3분·2분으로 반복해 말한 집단은 사후 검사에서도 유창성 개선을 유지했습니다. 지연 검사를 받은 반복 집단은 4주 뒤와 다른 주제에서도 개선을 보였습니다. 쉐도잉이나 말하기 자신감을 직접 검증한 연구는 아닙니다.",
+          "date": "2011.06",
           "id": "paper-de-jong-perfetti-2011",
           "title": "Fluency Training in the ESL Classroom: An Experimental Study of Fluency Development and Proceduralization",
-          "date": "2011.06",
-          "url": "https://doi.org/10.1111/j.1467-9922.2010.00620.x",
-          "conclusion": "영어를 제2언어로 사용하는 중상급 학생 24명의 실험에서 같은 주제를 4분·3분·2분으로 반복해 말한 집단은 사후 검사에서도 유창성 개선을 유지했습니다. 지연 검사를 받은 반복 집단은 4주 뒤와 다른 주제에서도 개선을 보였습니다. 쉐도잉이나 말하기 자신감을 직접 검증한 연구는 아닙니다.",
-          "application": "문장·세트·훈련리스트 반복과 쉐도잉으로 같은 표현을 여러 번 연습할 수 있습니다. 논문의 4→3→2분 직접 말하기 절차와는 다르며, 앱의 유창성 향상 효과를 이 연구로 입증한 것은 아닙니다."
+          "url": "https://doi.org/10.1111/j.1467-9922.2010.00620.x"
         }
       ],
       "title": "쉐도잉·듣기·말하기"
@@ -538,9 +538,13 @@
   "implementationTitle": "내팝퀴즈 앱에는 이렇게 구현되어 있어요",
   "installLabel": "앱 설치",
   "intro": "네트멜론은 언어 습득과 말하기 훈련에 관한 연구를 검토하고, 연구에서 다룬 방법을 내팝퀴즈에 어떻게 적용했는지 소개합니다.",
+  "lifecycleStatus": "published",
   "locale": "ko",
+  "publishedAt": "2026-12-22T18:44:35.533921+00:00",
   "schemaId": "npq.company_research.v1",
   "siteId": "company",
+  "sourceHash": "80c80aae19aa18bffc16cde59c370e897dfa2970a339a2ebb3af4936a79e7298",
+  "sourceVersionId": "research_ko_000000000002_80c80aae19aa18bffc16cde59c370e897dfa2970a339a2ebb3af4936a79e7298",
   "title": "말하기 훈련을 더 효과적으로 만드는 방법을 연구합니다.",
   "webLabel": "웹 둘러보기"
 }
