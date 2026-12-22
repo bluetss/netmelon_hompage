@@ -1,5 +1,37 @@
 # 말하기 훈련 연구와 내팝퀴즈 구현 체크리스트
 
+## 2026-12-23 반복 말하기 연구 추가
+
+한영 리서치 원고의 `쉐도잉·듣기·말하기`에 de Jong·Perfetti (2011),
+[Fluency Training in the ESL Classroom](https://doi.org/10.1111/j.1467-9922.2010.00620.x)를 추가했다.
+현행 원고는 60편이며, 아래 59편의 최초 점검·번호·집계는 과거 근거로 보존한다.
+
+- 연구: 중상급 ESL 학생 24명, 같은 주제를 4→3→2분으로 직접 말하기.
+  반복 조건의 사후 유창성 개선과, 지연 검사를 받은 집단의 4주 유지·다른 주제 전이를 보고한다.
+  쉐도잉이나 자기효능감의 직접 검증으로 해석하지 않는다.
+- 부분 대응: App `application/lib/features/shadowing/widgets/training_repeat_sheet.dart`의
+  문장·세트·리스트 반복 선택과
+  `application/lib/features/shadowing/application/training_shadowing_application_boundary.dart`의
+  반복 소비 경로. 기존 쉐도잉으로 같은 표현을 여러 번 연습할 수 있다.
+  이 기능 확인은 논문의 4/3/2 절차 구현 또는 앱의 효과 검증을 의미하지 않는다.
+- 원고: Server `functions/content_spec/company_research_seed.{ko,en}.json`과
+  회사 홈페이지 `data/company-research.{ko,en}.json`, 생성된 한영 `research.html`.
+  수정된 홈페이지 원고에서는 과거 게시의 hash/version/status/date를 제거했다.
+  새 게시 영수증을 만들거나 기존 게시 내용을 새 원고의 증거로 재사용하지 않는다.
+- 게시 경계: 페이지는 공개 CMS 응답으로 갱신된다. 소스 push/Hosting 배포만으로
+  이미 게시된 CMS 원고는 갱신되지 않는다. 실제 노출에는 정상 CMS 편집·게시와 재조회가 필요하다.
+  기존 초기화 도구는 편집된 게시물을 덮지 않는 도구이며 이번 갱신에 실행하지 않는다.
+- telemetry: 기존 논문 목록과 앱 적용 표의 읽기 항목만 추가한다. 새 CTA·수집·이벤트는 없다.
+- 검증: `npm run check`, `npm run check:layout`(26건), secret·diff 검사 통과.
+  Server 기존 `.venv`의 `functions/tests/test_company_research.py` 9건 통과.
+  관리 Windows Chrome의 로컬 산출물/합성 CMS 응답으로 한영 60편, 글꼴 토큰,
+  모바일 넘침 없음, resize 추가 조회 없음, 실패 시 내용 보존·명시 재시도 복구 12개 판정 통과.
+  캡처 호출은 시간 초과되어 캡처 없는 동일 DOM 판정으로 분리 확인했다.
+  이는 실제 CMS 게시 또는 운영 화면의 노출 검증이 아니다.
+  `check:design-tokens`는 기존 `scripts/theme.js`와 App 정본 불일치로 실패했으며
+  이번 변경에서 해당 공통 테마를 수정하지 않았다.
+
+
 회사 홈페이지의 [한국어 리서치 목록](../research.html) 59편을 같은 주제와 순서로 대조했습니다. 아래 논문별 판정은 최초 코드 점검 기준입니다. 그 이후 다섯 과제의 구현과 기기 검증은 [작업 목표와 완료 기준](#연구-연계-훈련의-작업-목표와-완료-기준)에 기록합니다. 앱 기능 검증과 학습 효과 평가는 각각의 근거를 사용합니다.
 
 - App 기준 SHA `6d90478bbdba0ca29db88a4994fa91f279692099`

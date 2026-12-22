@@ -10,9 +10,9 @@ for(const locale of ['ko','en'])test('research '+locale+' retains all papers, co
  const actions=nodes.find(node=>node.attrs?.class==='research-actions');
  assert.equal(all(actions).filter(node=>'data-install-dock' in (node.attrs||{})).length,1);
  assert.equal(all(actions).filter(node=>node.tag==='a').length,0);
- assert.equal(data.categories.length,8);assert.equal(nodes.filter(n=>n.attrs?.['data-research-paper']).length,59);
+ assert.equal(data.categories.length,8);assert.equal(nodes.filter(n=>n.attrs?.['data-research-paper']).length,60);
  assert.equal(nodes.filter(n=>n.attrs?.['data-company-card']!==undefined).length,10);
- assert.equal(nodes.filter(n=>n.tag==='tr').length,67);
+ assert.equal(nodes.filter(n=>n.tag==='tr').length,68);
  for(const category of data.categories)for(const paper of category.papers){assert.ok(html.includes(paper.id));assert.ok(html.includes(paper.conclusion.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));assert.ok(paper.application)}
  const source='<html><head></head><body><header class="site-header"></header><main class="research-main" data-research-composed="true">'+html+'</main></body></html>';
  const composed=composeCompanyPage(source,'research.html',null,{pageType:'document',loading:'build-time',outerLayout:'section-stack'});
