@@ -3,13 +3,13 @@
   "jobs": [
     {
       "id": "chief-ai-officer",
-      "title": "Head of AI",
+      "title": "Applied AI Engineer",
       "team": "AI",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Own the quality, cost and reliability of AI models and agents across all content formats and internal operations.",
+      "mission": "Reproduce content generation errors and improve models and agents to balance accuracy, latency and cost.",
       "responsibilities": [
         "Compare LLMs across vocabulary sets, rehearsal packs and exams, and reproduce generation errors.",
         "Build evaluation sets and check quality and cost before each model change.",
@@ -30,13 +30,13 @@
     },
     {
       "id": "chief-information-officer",
-      "title": "Head of Information Systems",
+      "title": "Business Systems Engineer",
       "team": "Information Systems",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Connect product and business systems so teams can rely on consistent records.",
+      "mission": "Connect account and billing systems and detect missed or duplicate subscription updates after payment.",
       "responsibilities": [
         "Trace inconsistencies in account and subscription records.",
         "Build event-driven integrations that detect missed and duplicate updates."
@@ -54,13 +54,13 @@
     },
     {
       "id": "chief-technology-officer",
-      "title": "Head of Engineering",
+      "title": "Product Engineer",
       "team": "Engineering",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Make the first speaking session reliable across mobile and web.",
+      "mission": "Reproduce interruptions in the first speaking session on mobile and web, then fix the interface and server code.",
       "responsibilities": [
         "Trace failed first sessions and fix client and server code.",
         "Automate device tests and design recovery for failed releases."
@@ -80,13 +80,13 @@
     },
     {
       "id": "chief-marketing-officer",
-      "title": "Head of Marketing & Growth",
+      "title": "Growth Marketer, Creator Partnerships",
       "team": "Marketing & Growth",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Grow paid subscriptions from first practice and help creators join, publish and build an audience.",
+      "mission": "Launch content with creators and test which channels bring people back to practise and subscribe.",
       "responsibilities": [
         "Interview users, produce campaign materials and test acquisition channels.",
         "Automate campaign analysis and choose experiments using first sessions and return visits.",
@@ -111,13 +111,13 @@
     },
     {
       "id": "chief-operating-officer",
-      "title": "Head of Operations",
+      "title": "Service Operations Specialist",
       "team": "Operations",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Own support requests and rights reports from intake through resolution.",
+      "mission": "Resolve support requests and content rights reports from intake to closure and automate recurring triage tasks.",
       "responsibilities": [
         "Review complex reports and define decision and appeal procedures.",
         "Automate triage and route sensitive cases to a human reviewer."
@@ -137,13 +137,13 @@
     },
     {
       "id": "chief-financial-officer",
-      "title": "Head of Finance",
+      "title": "Financial Analyst, Revenue & Payouts",
       "team": "Finance",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Assess whether subscription revenue can sustain AI costs and creator payouts.",
+      "mission": "Reconcile cash receipts and creator payouts, then calculate product margins after AI generation costs.",
       "responsibilities": [
         "Reconcile receipts and fees and model margins by product.",
         "Automate discrepancy checks and define controls before payout approval."
@@ -163,13 +163,13 @@
     },
     {
       "id": "head-of-conversation-training",
-      "title": "Head of Research",
+      "title": "Research Scientist, Language & Cognition",
       "team": "Research",
       "status": "closed",
       "employmentType": "Engagement type to be announced",
       "location": "Location to be announced",
       "workMode": "Work arrangement to be announced",
-      "mission": "Use linguistics and cognitive science to identify which materials and practice methods improve real-world language skills.",
+      "mission": "Test whether people can use practised expressions without prompts in new situations and apply the findings to the next training session.",
       "responsibilities": [
         "Write dialogue and pronunciation tasks and test transfer to unfamiliar situations.",
         "Automate practice analysis and validate how the next sentence is selected.",

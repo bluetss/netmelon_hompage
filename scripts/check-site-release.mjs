@@ -928,7 +928,7 @@ async function checkOpenProblemsAndCareers() {
   );
   const careersPayload = parseJson(await read("data/careers.ko.json"), "data/careers.ko.json") || {};
   const careerJobs = Array.isArray(careersPayload.jobs) ? careersPayload.jobs : [];
-  assert(careerJobs.filter(job => job.status === "closed").every(job => job.title.startsWith("Head of ") && !/learning/i.test(job.title)), "Use Head of titles for review roles.");
+  assert(careerJobs.filter(job => job.status === "closed").every(job => !/head of |총괄|learning/i.test(job.title)), "Use hands-on job titles for review roles.");
   const mappedJobs = (problem) => {
     return careerJobs.filter((job) => (Array.isArray(job?.technicalChallenges) ? job.technicalChallenges : []).some((item) => {
       const mappedId = String(item || "").trim().match(/^Primary\s*·\s*([a-z0-9]+(?:-[a-z0-9]+)*)\b/)?.[1];
