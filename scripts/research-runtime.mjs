@@ -45,8 +45,8 @@ if(main){
    const data=await response.json();validateResearch(data);
    if(data.locale!==language||data.lifecycleStatus!=='published'||!/^[a-f0-9]{64}$/.test(data.sourceHash||''))throw Error('Published research mismatch');
    if(!main.isConnected)return;
-   if(data.sourceHash!==main.dataset.researchHash){
-    main.innerHTML=renderResearch(data);main.dataset.researchHash=data.sourceHash;
+   if(publishedQuery.has('revision')||data.sourceHash!==main.dataset.researchHash){
+    main.innerHTML=renderResearch(data,{includeRehearsal:!publishedQuery.has('revision')});main.dataset.researchHash=data.sourceHash;
     installPicker();
     main.dispatchEvent(new CustomEvent('company:content-updated',{bubbles:true}));
    }

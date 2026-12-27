@@ -55,7 +55,7 @@ function exercise(product,simulateRefresh){
     dialog.querySelector('.install-dialog-back').click();
     return {responsive,jumped,open,closed:!dialog.open,header:link.parentElement===origin,
       topics:links.length===8&&links.every(a=>document.getElementById(a.hash.slice(1))),
-      applications:document.querySelectorAll('.paper-use').length===60,
+      applications:document.querySelectorAll('.paper-use').length===62,
       fits:document.documentElement.scrollWidth<=innerWidth};
   }
   const card=document.querySelector('.demo-track');

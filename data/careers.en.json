@@ -173,13 +173,15 @@
       "responsibilities": [
         "Write dialogue and pronunciation tasks and test transfer to unfamiliar situations.",
         "Automate practice analysis and validate how the next sentence is selected.",
-        "Run experiments on retention and transfer across languages and apply the findings to content and product design."
+        "Run experiments on retention and transfer across languages and apply the findings to content and product design.",
+        "Compare rereading a script with responding to a scene partner without the script under the same time limit. Measure next-day verbatim recall separately from adapting a phrase to an unfamiliar question."
       ],
       "requirements": [
         "Experience designing and analysing experiments on language acquisition or memory"
       ],
       "preferred": [
-        "Research in applied linguistics or pronunciation assessment"
+        "Research in applied linguistics or pronunciation assessment",
+        "Experience studying line memorization or scene rehearsal with actors or acting coaches"
       ],
       "kpi": [
         "Unaided recall and transfer rates"

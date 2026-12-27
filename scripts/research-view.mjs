@@ -23,11 +23,33 @@ const fields = new Map([
  ['ai',['Human–AI Interaction','llm-content-engineering','도움을 받아 만든 표현을 스스로 말할 수 있으려면 어떤 훈련이 필요할까요?','What helps people use AI-assisted expressions independently?']],
  ['scheduling',['Adaptive Scheduling','adaptive-shadowing-stream','훈련 기록을 바탕으로 다음에 말해 볼 표현과 시점을 어떻게 정할까요?','How can training history inform what to revisit and when?']]
 ]);
-export function renderResearch(data) {
+// Editorial reading for the rehearsal topic. Keep published CMS snapshots intact.
+function rehearsalPapers(en) {
+ return [
+  {
+   id:'actor-recall-strategies', date:'2026',
+   title:en?'A Study on Line Memorization Strategies Based on Cognitive Theories of Memory':'인지심리학의 기억 이론에 기반한 대사 암기 전략 연구',
+   url:'https://kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003366431',
+   conclusion:en?'Kim reviewed five strategies for recalling lines, including exploring meaning and varying the rehearsal context. This review did not measure how quickly actors memorized a script.':'김규진은 대사의 의미를 찾고 연습 환경을 바꾸는 등 다섯 가지 암기 전략을 문헌에서 정리했습니다. 암기 시간이 얼마나 줄어드는지는 이 연구에서 측정하지 않았습니다.',
+   application:en?'Research question for Rehearsal Packs · After equal preparation time, can speakers answer a different question without seeing their lines?':'리허설팩 연구 질문 · 같은 시간 동안 연습한 뒤 상대의 질문이 달라져도 대본 없이 답할 수 있을까요?',
+  },
+  {
+   id:'actor-dialogue-movement', date:'2001.09',
+   title:'Learning dialogue with and without movement',
+   url:'https://pubmed.ncbi.nlm.nih.gov/11716055/',
+   conclusion:en?'In two experiments, people without acting training remembered more dialogue when they paired speech with directed movements. The experiments tested recall of the script.':'두 실험에서 연기 경험이 없는 참가자들은 말로만 연습할 때보다 지시에 따라 움직이며 말했을 때 대사를 더 많이 기억했습니다. 실험은 대본의 내용을 얼마나 기억했는지 평가했습니다.',
+   application:en?'Research question · Does acting out a scene help speakers recall their lines the next day when they only hear their partner?':'리허설팩 연구 질문 · 장면에 맞춰 행동하며 연습하면 다음 날 상대의 말만 듣고도 내 대사를 더 잘 떠올릴까요?',
+  },
+ ];
+}
+export function renderResearch(data, {includeRehearsal = true} = {}) {
  validateResearch(data);
  const en=data.locale==='en';
  const toc=data.categories.map(c=>`<a href="#${esc(c.id)}">${esc(c.title)}</a>`).join('');
- const chapters=data.categories.map(c=>{
+ const existing = new Set(data.categories.flatMap(c=>c.papers.flatMap(p=>[p.id,p.url])));
+ const additions = includeRehearsal ? rehearsalPapers(en).filter(p=>!existing.has(p.id)&&!existing.has(p.url)) : [];
+ const chapters=data.categories.map(category=>{
+  const c=category.id==='speech'?{...category,papers:[...category.papers,...additions]}:category;
   const [name,problem,ko,english]=fields.get(c.id)||[];
   const papers=c.papers.map(p=>`<li class="research-paper company-content-row" data-company-component="content-item" data-research-paper="${esc(p.id)}">
 ${contentRowBody({title:p.title,description:p.conclusion,descriptionClass:'research-summary',href:p.url,meta:p.date?[{text:p.date,className:'research-meta'}]:[]})}
