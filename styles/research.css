@@ -227,3 +227,55 @@ main.research-main .research-archive .archive-grid {
  }
  .archive-grid .research-summary {margin-block:.5rem;line-height:1.6}
 }
+
+/* Research index and publication typography */
+.research-archive .research-intro h1,
+.archive-grid .research-section h2 {text-wrap:balance}
+.archive-grid .research-section small {
+  display:block;font-weight:600;letter-spacing:.065em;
+  font-size:var(--npq-type-label-medium-font-size);text-transform:uppercase;
+}
+.archive-grid .research-section h2 sup {
+  display:inline-block;vertical-align:middle;position:static;
+  padding:.15em .6em;border-radius:2em;line-height:1.4;
+  background:color-mix(in srgb,var(--npq-color-primary) 13%,transparent);
+  color:var(--npq-color-on-surface);font-variant-numeric:tabular-nums;
+  letter-spacing:normal;font-weight:600;
+}
+.archive-grid .research-paper .research-meta {
+  font-variant-numeric:tabular-nums;letter-spacing:.04em;font-weight:600;
+}
+.archive-grid .research-paper h3 a {
+  text-decoration-color:color-mix(in srgb,currentColor 25%,transparent);
+  text-underline-offset:.18em;text-decoration-skip-ink:auto;
+}
+.archive-grid .research-paper h3 a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+.archive-grid .research-section>p,.archive-grid .research-paper .research-summary {
+  text-wrap:pretty;line-height:1.65;
+}
+.archive-grid :lang(ko):is(.research-summary,.research-section>p,.paper-use) {word-break:keep-all}
+@media(max-width:899px){
+  .archive-grid nav:has(.research-picker) {
+    border:0;background:var(--npq-color-surface);
+    box-shadow:0 1px 0 var(--npq-color-outline-variant);
+    padding-block:.5rem;
+  }
+  .archive-grid .research-picker {
+    padding-inline:.875rem .625rem;gap:.5rem;min-width:0;
+    border-radius:.875rem;background:var(--npq-color-surface-container);
+  }
+  .archive-grid .research-picker select {
+    height:46px;font-size:var(--npq-type-body-medium-font-size);
+    text-overflow:ellipsis;
+  }
+  .archive-grid .research-picker:focus-within {outline:2px solid var(--npq-color-primary)}
+  .archive-grid .research-section h2 {margin-top:.375rem}
+  .research-archive .archive-grid .research-paper .paper-use {
+    border:0;position:relative;padding-inline-start:.875rem;
+    font-size:var(--npq-type-body-small-font-size);line-height:1.6;
+  }
+  .archive-grid .paper-use::before {
+    content:"";position:absolute;inset-inline-start:0;inset-block:.22em;
+    width:3px;border-radius:1rem;background:var(--npq-color-primary);
+  }
+}
