@@ -38,7 +38,19 @@ function exercise(product,simulateRefresh){
     dispatchEvent(new Event('scroll'));
   };
   const dock=()=>document.querySelector('[data-install-dock]');
-  const card=document.querySelector(product?'.demo-track':'.research-actions');
+  if(!product){
+    const links=[...document.querySelectorAll('.archive-grid nav a')];
+    links.at(-1).click();
+    link.click();
+    const dialog=document.querySelector('#app-install-dialog');
+    const open=dialog.open;
+    dialog.querySelector('.install-dialog-back').click();
+    return {open,closed:!dialog.open,header:link.parentElement===origin,
+      topics:links.length===8&&links.every(a=>document.getElementById(a.hash.slice(1))),
+      applications:document.querySelectorAll('.paper-use').length===60,
+      fits:document.documentElement.scrollWidth<=innerWidth};
+  }
+  const card=document.querySelector('.demo-track');
   const result={};
   scroll(card.getBoundingClientRect().top+scrollY+(product?200:-80));
   result.moved=link.parentElement===dock();
