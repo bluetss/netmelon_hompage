@@ -36,3 +36,11 @@ test('reject partial, duplicate or draft content before changing the document',(
   assert.throws(()=>publishedProfile({...snapshot,coreValues:[...snapshot.coreValues,snapshot.coreValues[0]]},'ko',0));
   assert.throws(()=>publishedProfile({...snapshot,identity:{}},'ko',0));
 });
+test('legacy English overview cannot replace the bundled introduction or mask a new incomplete release',()=>{
+  const legacy={...route,sourceVersionId:'mvc_v0_2',publishedAt:'2026-07-10T08:49:53.081000+00:00',
+    fields:fields.filter(field=>field.fieldPath!=='identity.companyIntroBody')};
+  assert.equal(translate(legacy),null);
+  assert.throws(()=>translate({...legacy,sourceVersionId:'next'}));
+  assert.throws(()=>translate({...legacy,publishedAt:'2026-07-11T00:00:00Z'}));
+  assert.equal(translate({...legacy,fields}).copy[1],snapshot.identity.companyIntroBody);
+});
