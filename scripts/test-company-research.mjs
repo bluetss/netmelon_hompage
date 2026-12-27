@@ -7,16 +7,16 @@ import {elements,composeCompanyPage} from './company-layout.mjs';
 const all=node=>[node,...node.children.flatMap(all)];
 for(const locale of ['ko','en'])test('research '+locale+' retains all papers, conclusions and application links from the data source',async()=>{
  const data=JSON.parse(await readFile('data/company-research.'+locale+'.json','utf8'));const html=renderResearch(data);const nodes=all(elements(html));
- const actions=nodes.find(node=>node.attrs?.class==='research-actions');
- assert.equal(all(actions).filter(node=>'data-install-dock' in (node.attrs||{})).length,1);
- assert.equal(all(actions).filter(node=>node.tag==='a').length,0);
- assert.equal(data.categories.length,8);assert.equal(nodes.filter(n=>n.attrs?.['data-research-paper']).length,60);
- assert.equal(nodes.filter(n=>n.attrs?.['data-company-card']!==undefined).length,10);
- assert.equal(nodes.filter(n=>n.tag==='tr').length,68);
+ const links=nodes.filter(n=>n.tag==='a'&&n.attrs.href?.startsWith('#'));
+ assert.deepEqual(links.map(n=>n.attrs.href),data.categories.map(c=>'#'+c.id));
+ assert.equal(nodes.filter(n=>n.attrs?.class==='paper-use').length,62);
+ assert.equal(data.categories.length,8);assert.equal(nodes.filter(n=>n.attrs?.['data-research-paper']).length,62);
+ assert.equal(nodes.filter(n=>n.attrs?.['data-company-card']!==undefined).length,1);
+ assert.equal(nodes.filter(n=>n.tag==='table').length,0);
  for(const category of data.categories)for(const paper of category.papers){assert.ok(html.includes(paper.id));assert.ok(html.includes(paper.conclusion.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));assert.ok(paper.application)}
  const source='<html><head></head><body><header class="site-header"></header><main class="research-main" data-research-composed="true">'+html+'</main></body></html>';
  const composed=composeCompanyPage(source,'research.html',null,{pageType:'document',loading:'build-time',outerLayout:'section-stack'});
- assert.equal(composed.cards,10);assert.equal(all(elements(composed.html)).filter(n=>n.attrs?.['data-company-card']!==undefined).length,10);
+ assert.equal(composed.cards,1);assert.equal(all(elements(composed.html)).filter(n=>n.attrs?.['data-company-card']!==undefined).length,1);
  assert.ok(!html.includes(String.fromCharCode(92)+'n'));
 });
 test('research text is escaped and unsafe bibliography links are rejected',async()=>{
@@ -28,4 +28,19 @@ test('shared list title and metadata never turn CMS copy into markup',()=>{
  const html=contentRowBody({title:'<script>x</script>',description:'<b>body</b>',meta:['<img>'],href:'https://doi.org/example'});
  assert.ok(!html.includes('<script>'));assert.ok(html.includes('company-row-main'));assert.ok(html.includes('company-row-description'));assert.ok(html.includes('company-row-meta'));
  assert.throws(()=>contentRowBody({title:'x',href:'javascript:alert(1)'}));
+});
+
+test('rehearsal reading preserves pinned editions and avoids duplicate CMS citations',async()=>{
+ const data=JSON.parse(await readFile('data/company-research.ko.json','utf8'));
+ const original=JSON.stringify(data);
+ const url='https://pubmed.ncbi.nlm.nih.gov/11716055/';
+ assert.ok(renderResearch(data).includes(url));
+ assert.ok(!renderResearch(data,{includeRehearsal:false}).includes(url));
+ assert.equal(JSON.stringify(data),original);
+ data.categories.find(c=>c.id==='speech').papers.push({
+  id:'cms-movement',title:'대화와 움직임',url,conclusion:'연구 요약',application:'대화 연습',
+ });
+ const html=renderResearch(data);
+ assert.ok(html.includes('cms-movement'));
+ assert.ok(!html.includes('actor-dialogue-movement'));
 });

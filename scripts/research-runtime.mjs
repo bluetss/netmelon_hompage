@@ -1,6 +1,36 @@
 import {renderResearch,validateResearch} from './research-view.mjs';
 const main=document.querySelector('main.research-main');
 if(main){
+ // Keep the anchor list usable before hydration and after CMS replacement.
+ let tracking;
+ function installPicker(){
+  tracking?.abort();
+  const nav=main.querySelector('.archive-grid nav');
+  if(!nav||nav.querySelector('select'))return;
+  const sections=[...main.querySelectorAll('.research-section')];
+  const select=document.createElement('select');
+  select.setAttribute('aria-label',nav.getAttribute('aria-label'));
+  for(const a of nav.querySelectorAll('a'))select.add(new Option(a.textContent,a.hash));
+  select.addEventListener('change',()=>{
+   const link=[...nav.querySelectorAll('a')].find(a=>a.hash===select.value);
+   link?.click();
+  });
+  const label=document.createElement('label');
+  label.className='research-picker';
+  label.append(nav.getAttribute('aria-label'),select);
+  nav.append(label);
+  const sync=()=>{
+   const edge=nav.getBoundingClientRect().bottom+16;
+   const current=sections.filter(section=>section.getBoundingClientRect().top<=edge).at(-1)||sections[0];
+   if(current)select.value='#'+current.id;
+  };
+  sync();
+  tracking=new AbortController();
+  const options={passive:true,signal:tracking.signal};
+  window.addEventListener('scroll',sync,options);
+  window.addEventListener('resize',sync,options);
+ }
+ installPicker();
  const language=document.documentElement.lang.startsWith('en')?'en':'ko';
  const revision=new URLSearchParams(location.search).get('revision');
  const publishedQuery=new URLSearchParams({locale:language});
@@ -15,8 +45,9 @@ if(main){
    const data=await response.json();validateResearch(data);
    if(data.locale!==language||data.lifecycleStatus!=='published'||!/^[a-f0-9]{64}$/.test(data.sourceHash||''))throw Error('Published research mismatch');
    if(!main.isConnected)return;
-   if(data.sourceHash!==main.dataset.researchHash){
-    main.innerHTML=renderResearch(data);main.dataset.researchHash=data.sourceHash;
+   if(publishedQuery.has('revision')||data.sourceHash!==main.dataset.researchHash){
+    main.innerHTML=renderResearch(data,{includeRehearsal:!publishedQuery.has('revision')});main.dataset.researchHash=data.sourceHash;
+    installPicker();
     main.dispatchEvent(new CustomEvent('company:content-updated',{bubbles:true}));
    }
    main.dataset.researchVersion=data.sourceVersionId;
