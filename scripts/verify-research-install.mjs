@@ -38,7 +38,27 @@ function exercise(product,simulateRefresh){
     dispatchEvent(new Event('scroll'));
   };
   const dock=()=>document.querySelector('[data-install-dock]');
-  const card=document.querySelector(product?'.demo-track':'.research-actions');
+  if(!product){
+    const links=[...document.querySelectorAll('.archive-grid nav a')];
+    const picker=document.querySelector('.research-picker select');
+    const mobile=innerWidth<900;
+    const responsive=picker?.options.length===links.length&&
+      !!picker.offsetWidth===mobile&&!!links[0].offsetWidth!==mobile;
+    if(mobile){
+      picker.selectedIndex=links.length-1;
+      picker.dispatchEvent(new Event('change'));
+    }else links.at(-1).click();
+    const jumped=location.hash===links.at(-1).hash;
+    link.click();
+    const dialog=document.querySelector('#app-install-dialog');
+    const open=dialog.open;
+    dialog.querySelector('.install-dialog-back').click();
+    return {responsive,jumped,open,closed:!dialog.open,header:link.parentElement===origin,
+      topics:links.length===8&&links.every(a=>document.getElementById(a.hash.slice(1))),
+      applications:document.querySelectorAll('.paper-use').length===60,
+      fits:document.documentElement.scrollWidth<=innerWidth};
+  }
+  const card=document.querySelector('.demo-track');
   const result={};
   scroll(card.getBoundingClientRect().top+scrollY+(product?200:-80));
   result.moved=link.parentElement===dock();
@@ -62,9 +82,9 @@ function exercise(product,simulateRefresh){
 }
 try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
- for(const width of [390,820,1440])for(const prefix of ['','en/'])for(const route of ['research','products/naepopquiz']){
+ for(const width of [390,820,1440])for(const prefix of ['','en/'])for(const route of process.argv.includes('--research-only')?['research']:['research','products/naepopquiz']){
   await run('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
-  await navigate(prefix+route);
+  await navigate(prefix+route+'?lang='+(prefix?'en':'ko'));
   if(route==='research')await evaluate(`new Promise((resolve,reject)=>{
     const main=document.querySelector('main');
     if(main.dataset.researchVersion)return resolve();
