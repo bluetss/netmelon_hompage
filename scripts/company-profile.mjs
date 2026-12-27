@@ -9,6 +9,12 @@ function english(data){
   if(data.targetLocale!=='en')throw Error('Unexpected language');
   const route=data.routes.find(item=>item.routeId==='company.overview');
   if(!route)return null;
+  // The bundled v0.2 copy supersedes this legacy translation of the same
+  // revision. Its route timestamp is later than the source snapshot and
+  // it predates companyIntroBody. Never mix its six values with the new five.
+  if(route.sourceVersionId==='mvc_v0_2' &&
+     Date.parse(route.publishedAt)===Date.parse('2026-07-10T08:49:53.081Z') &&
+     !route.fields.some(field=>field.fieldPath==='identity.companyIntroBody'))return null;
   const identity={}, values=new Map();
   for(const field of route.fields){
     const match=/^coreValues\.(.+)\.(title|body)$/.exec(field.fieldPath);
@@ -60,6 +66,7 @@ function connect(heading){
       if(response.status===404 && ['127.0.0.1','localhost'].includes(location.hostname))return;
       if(!response.ok)throw Error('Company publication HTTP '+response.status);
       const profile=publishedProfile(await response.json(),locale,Number(heading.dataset.published));
+      main.querySelector('.company-profile-status')?.remove();
       if(!profile||!main.isConnected)return;
       const nodes=[heading,main.querySelector('.overview-copy'),main.querySelector('#company-detail-mission'),main.querySelector('#company-detail-vision')];
       const grid=main.querySelector('.company-core-value-grid');
@@ -87,7 +94,7 @@ function connect(heading){
       retry.textContent=locale==='en'?'Try again':'다시 불러오기';
       retry.addEventListener('click',()=>{status.remove();void refresh()},{once:true});
       status.append(retry);
-      main.querySelector('.overview-copy').append(status);
+      main.querySelector('.overview-copy').after(status);
     }finally{clearTimeout(timer)}
   }
   function start(){
