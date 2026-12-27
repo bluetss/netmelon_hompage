@@ -6,23 +6,80 @@ if(main){
  function installPicker(){
   tracking?.abort();
   const nav=main.querySelector('.archive-grid nav');
-  if(!nav||nav.querySelector('select'))return;
+  if(!nav||nav.querySelector('.research-picker')||!window.HTMLDialogElement?.prototype.showModal)return;
   const sections=[...main.querySelectorAll('.research-section')];
-  const select=document.createElement('select');
-  select.setAttribute('aria-label',nav.getAttribute('aria-label'));
-  for(const a of nav.querySelectorAll('a'))select.add(new Option(a.textContent,a.hash));
-  select.addEventListener('change',()=>{
-   const link=[...nav.querySelectorAll('a')].find(a=>a.hash===select.value);
-   link?.click();
-  });
-  const label=document.createElement('label');
-  label.className='research-picker';
-  label.append(nav.getAttribute('aria-label'),select);
-  nav.append(label);
+  const links=[...nav.querySelectorAll('a')];
+  const title=nav.getAttribute('aria-label');
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='research-picker';
+  trigger.setAttribute('aria-haspopup','dialog');
+  const value=document.createElement('span');
+  trigger.append(title,value);
+  const sheet=document.createElement('dialog');
+  sheet.className='research-sheet';
+  sheet.setAttribute('aria-label',title);
+  const header=document.createElement('div');
+  header.className='research-sheet-header';
+  const close=document.createElement('button');
+  close.type='button';
+  close.textContent='×';
+  close.setAttribute('aria-label',document.documentElement.lang.startsWith('en')?'Close':'닫기');
+  close.onclick=()=>sheet.close();
+  header.append(title,close);
+  const list=document.createElement('div');
+  list.className='research-sheet-list';
+  sheet.append(header,list);
+  const rows=new Map();
+  for(const link of links){
+   const section=sections.find(item=>'#'+item.id===link.hash);
+   if(!section)continue;
+   const row=document.createElement('button');
+   row.type='button';
+   const count=document.createElement('span');
+   count.textContent=section.querySelectorAll('.research-paper').length;
+   row.append(link.textContent,count);
+   row.onclick=()=>{
+    sheet.close();
+    link.click();
+   };
+   rows.set(section,row);
+   list.append(row);
+  }
+  if(!rows.size)return;
+  nav.append(trigger);
+  main.append(sheet);
+  let active;
   const sync=()=>{
+   if(!trigger.getClientRects().length){
+    if(sheet.open)sheet.close();
+    return;
+   }
    const edge=nav.getBoundingClientRect().bottom+16;
    const current=sections.filter(section=>section.getBoundingClientRect().top<=edge).at(-1)||sections[0];
-   if(current)select.value='#'+current.id;
+   if(active===current||!rows.has(current))return;
+   rows.get(active)?.removeAttribute('aria-current');
+   active=current;
+   rows.get(active).setAttribute('aria-current','location');
+   value.textContent=rows.get(active).firstChild.textContent;
+  };
+  trigger.onclick=()=>{
+   sync();
+   trigger.focus({preventScroll:true});
+   sheet.showModal();
+   rows.get(active)?.focus();
+  };
+  sheet.addEventListener('click',event=>{
+   if(event.target===sheet&&event.clientY<sheet.getBoundingClientRect().top)sheet.close();
+  });
+  let start;
+  header.onpointerdown=event=>{
+   if(event.target!==header)return;
+   header.setPointerCapture(event.pointerId);
+   start=event.clientY;
+  };
+  header.onpointerup=event=>{
+   if(header.hasPointerCapture(event.pointerId)&&event.clientY-start>56)sheet.close();
   };
   sync();
   tracking=new AbortController();

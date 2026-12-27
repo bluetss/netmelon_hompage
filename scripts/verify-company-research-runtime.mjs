@@ -27,20 +27,35 @@ const check=(name,ok,details={})=>{checks.push({name,ok,...details});if(!ok)thro
 const waitFor=expression=>evaluate("new Promise((resolve,reject)=>{const ready=()=>("+expression+");if(ready()){resolve();return}const observer=new MutationObserver(()=>{if(ready()){clearTimeout(timer);observer.disconnect();resolve()}});const timer=setTimeout(()=>{observer.disconnect();reject(Error('UI state timeout'))},10000);observer.observe(document.documentElement,{attributes:true,childList:true,subtree:true})})");
 try{
  await run('Page.enable');
- await run('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await run('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const locale of ['ko','en']){
+  await run('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   reads=0;await navigate('https://company-dev.netmelonai.com/'+(locale==='en'?'en/':'')+'research');
   await waitFor("document.querySelector('main').dataset.researchVersion");
   check(locale+'-published-update',await evaluate("document.querySelector('.research-paper .company-row-description').textContent==='CMS publication <safe> & complete'"));
   check(locale+'-inventory',await evaluate("document.querySelectorAll('[data-research-paper]').length===62&&document.querySelectorAll('.archive-grid nav a').length===8&&document.querySelectorAll('.paper-use').length===62&&document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')"));
+  check(locale+'-desktop-links',await evaluate("!document.querySelector('.research-picker').offsetWidth&&!!document.querySelector('.archive-grid nav a').offsetWidth"));
   const type=await evaluate("(()=>{const read=s=>getComputedStyle(document.querySelector(s)).fontSize;return {title:read('.research-paper .company-row-title'),body:read('.research-paper .company-row-description'),meta:read('.research-paper .company-row-meta')}})()");
   check(locale+'-row-tokens',type.title==='22px'&&type.body==='16px'&&type.meta==='12px',type);
   await run('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
-  await run('Page.captureScreenshot',{format:'jpeg',quality:1});
+  if(!process.env.NPQ_SKIP_SCREENSHOTS)await run('Page.captureScreenshot',{format:'jpeg',quality:1});
   await new Promise(resolve=>setTimeout(resolve,300));
   check(locale+'-single-read-on-resize',reads===1,{reads});
   check(locale+'-mobile-overflow',await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
-  await writeFile('/tmp/company-research-'+locale+'-mobile.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  check(locale+'-open-sheet',await evaluate(`(()=>{
+   const trigger=document.querySelector('.research-picker');
+   trigger.click();
+   const sheet=document.querySelector('.research-sheet');
+   const rows=[...sheet.querySelectorAll('.research-sheet-list button')];
+   return trigger.offsetWidth>0&&sheet.open&&Math.abs(sheet.getBoundingClientRect().bottom-innerHeight)<2
+    &&rows.length===8&&rows.filter(row=>row.hasAttribute('aria-current')).length===1
+    &&rows.reduce((sum,row)=>sum+Number(row.lastChild.textContent),0)===62;
+  })()`));
+  await evaluate("document.querySelector('.research-sheet-header button').click()");
+  check(locale+'-close-sheet',await evaluate("!document.querySelector('dialog.research-sheet').open&&document.activeElement.matches('.research-picker')"));
+  await evaluate("document.querySelector('.research-picker').click();document.querySelectorAll('.research-sheet-list button')[2].click()");
+  check(locale+'-topic-navigation',await evaluate("location.hash==='#memory'&&!document.querySelector('.research-sheet').open"));
+  if(!process.env.NPQ_SKIP_SCREENSHOTS)await writeFile('/tmp/company-research-'+locale+'-mobile.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
  }
  mode='failure';reads=0;await navigate('https://company-dev.netmelonai.com/research');
  await waitFor("document.querySelector('.company-research-status:not([hidden]) button')");
@@ -50,4 +65,4 @@ try{
  check('explicit-retry-recovers',reads===2&&await evaluate("document.querySelector('.company-research-status')===null||document.querySelector('.company-research-status').hidden"),{reads});
  console.log(JSON.stringify({scope:'local-artifact-synthetic-publication',checks}));
 }catch(error){process.exitCode=1;checks.push({error:error.message});console.error(error.message)}
-finally{await artifact.complete();await run('Emulation.clearDeviceMetricsOverride');await run('Network.setBlockedURLs',{urls:[]});ws.close();await writeFile('/tmp/company-research-runtime-results.json',JSON.stringify({scope:'local-artifact-synthetic-publication',sourceCommit:release.sourceCommit,sourceDirty:release.sourceDirty,checks,fixture:artifact.receipt},null,2))}
+finally{await run('Emulation.setFocusEmulationEnabled',{enabled:false});await artifact.complete();await run('Emulation.clearDeviceMetricsOverride');await run('Network.setBlockedURLs',{urls:[]});ws.close();await writeFile('/tmp/company-research-runtime-results.json',JSON.stringify({scope:'local-artifact-synthetic-publication',sourceCommit:release.sourceCommit,sourceDirty:release.sourceDirty,checks,fixture:artifact.receipt},null,2))}
