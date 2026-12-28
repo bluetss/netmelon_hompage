@@ -435,13 +435,16 @@
         }
       };
 
+      const intakeMode = job => previewAllowed && String(job.status).toLowerCase() === "closed" ? job.previewIntake : null;
       const selectListedJobs = (fallbackJobs, publicJobs) => {
-        const previewJobs = previewAllowed ? fallbackJobs.filter(job => String(job.status || 'open').toLowerCase() === 'closed') : [];
+        if (!previewAllowed) return publicJobs;
+        const previewJobs = fallbackJobs.filter(job => window.CompanyCareerIntake.label(intakeMode(job)));
         return previewJobs.length ? previewJobs : publicJobs;
       };
 
       const fetchData = async () => {
-        const firestoreResult = Promise.race([
+        // The preview catalog and common fields belong to the same release.
+        const firestoreResult = previewAllowed ? null : Promise.race([
           fetchJobsFromFirestore(),
           new Promise((resolve) => {
             window.setTimeout(() => {
@@ -540,7 +543,7 @@
         const right = document.createElement("div");
         right.className = "job-side company-row-meta";
         right.appendChild(createMetaChip(job.team, "team"));
-        right.appendChild(createMetaChip(window.CompanyCareerIntake.label(job.previewIntake) || job.employmentType));
+        right.appendChild(createMetaChip(window.CompanyCareerIntake.label(intakeMode(job)) || job.employmentType));
 
         const arrow = document.createElement("span");
         arrow.className = "job-arrow";
@@ -627,7 +630,7 @@
         setDetailSection(detailRequirements, job.requirements);
         setDetailSection(detailPreferred, job.preferred);
         setDetailSection(detailKpi, job.kpi);
-        const mode = previewAllowed && !acceptingApplications ? job.previewIntake : null;
+        const mode = intakeMode(job);
         const intake = window.CompanyCareerIntake;
         if (intake.label(mode)) {
           intake.render(detailMission.parentElement, mode, job.title);
@@ -737,7 +740,7 @@
             jobList.appendChild(createJobRow(job));
           });
 
-          jobCount.textContent = String(filtered.length);
+          jobCount.textContent = window.CompanyCareerIntake.summary(filtered.map(intakeMode));
           emptyState.hidden = filtered.length !== 0;
         };
 
@@ -770,6 +773,7 @@
         renderListHero({...seed,headline:readBuildTimeCompanySource()?.recruitingOneLiner || seed.headline});
         const listed = selectListedJobs(seed.jobs || [], (seed.jobs || []).filter(job => String(job.status || 'open').toLowerCase() !== 'closed'));
         const jobs = problemId ? listed.filter(job => mappedPrimaryProblemIds(job).includes(problemId)) : listed;
+        jobCount.textContent = window.CompanyCareerIntake.summary(jobs.map(intakeMode));
         for (const job of jobs) {
           const row = createJobRow(job);
           row.removeAttribute('href'); row.removeAttribute('aria-label');

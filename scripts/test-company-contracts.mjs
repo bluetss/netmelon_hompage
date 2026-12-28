@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {runInNewContext} from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {loadCompanyContracts,validateSchema,componentRole} from './company-contracts.mjs';
 import {composeCompanyPage,elements,annotateDocumentContent} from './company-layout.mjs';
@@ -48,6 +49,21 @@ test('career template and generated page share exactly one runtime; no hidden se
   const runtime=await readFile('scripts/careers-ko.js','utf8');
   assert.match(runtime,/completeDataLoad\(false\)/);
   assert.match(runtime,/careers-skeleton/);
+});
+test('career counts describe only the visible roles, separating hiring, pool and profiles',async()=>{
+  const source=await readFile('scripts/career-intake.js','utf8');
+  for (const lang of ['ko','en']) {
+    const window={};
+    runInNewContext(source,{window,document:{documentElement:{lang}}});
+    const {summary}=window.CompanyCareerIntake;
+    const {jobs}=JSON.parse(await readFile('data/careers.'+lang+'.json','utf8'));
+    const modes=jobs.map(job=>job.previewIntake).filter(Boolean);
+    assert.equal(summary(modes),lang==='ko'?'채용 중 4개 · 인재풀 2개 · 포지션 소개 1개':'Hiring 4 · Talent pool 2 · Role overview 1');
+    assert.equal(summary(['profile']),lang==='ko'?'포지션 소개 1개':'Role overview 1');
+    assert.equal(summary(['pool']),lang==='ko'?'인재풀 1개':'Talent pool 1');
+    assert.equal(summary([]),lang==='ko'?'포지션 0개':'0 positions');
+    assert.equal(summary([null]),lang==='ko'?'포지션 1개':'1 position');
+  }
 });
 test('composition contracts do not change query, identity, source body or form binding',()=>{
   const html='<html><head></head><body><header class="site-header"></header><main><section><form id="same"><input name="email"><a href="/careers?job_id=exact#detail">Exact</a></form><script>const raw="<h2>Do not annotate</h2>"</script></section></main></body></html>';

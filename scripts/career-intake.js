@@ -6,6 +6,18 @@
     : { until_filled: "채용 시까지", pool: "상시 인재풀 등록", profile: "포지션 소개" };
   const mailbox = "netmelon@netmelonai.com";
   const label = mode => Object.hasOwn(labels, mode) ? labels[mode] : "";
+  function summary(modes) {
+    if (!modes.length || !modes.every(label)) {
+      return en ? `${modes.length} ${modes.length === 1 ? "position" : "positions"}` : `포지션 ${modes.length}개`;
+    }
+    const names = en
+      ? { until_filled: "Hiring", pool: "Talent pool", profile: "Role overview" }
+      : { until_filled: "채용 중", pool: "인재풀", profile: "포지션 소개" };
+    return Object.entries(names).flatMap(([mode, name]) => {
+      const count = modes.filter(value => value === mode).length;
+      return count ? [en ? `${name} ${count}` : `${name} ${count}개`] : [];
+    }).join(" · ");
+  }
   const element = (tag, text) => {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -61,5 +73,5 @@
     privacy.href = en ? "/en/company-privacy" : "/company-privacy";
     block.append(privacy);
   }
-  window.CompanyCareerIntake = { label, render };
+  window.CompanyCareerIntake = { label, render, summary };
 })();
