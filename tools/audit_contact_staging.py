@@ -55,8 +55,9 @@ for route in ["/", "/en/", "/creators", "/en/creators"]:
         assert "creator@netmelonai.com" in mail_links(contact)
         assert "netmelon@netmelonai.com" not in mail_links(contact)
         guide = re.search(r"<main\b[\s\S]*?</main>", html).group()
-        studio_links = re.findall(r'href="([^"]*/studio)"', guide)
-        assert studio_links and set(studio_links) == {"https://app-dev.naepopquiz.com/studio"}, route
+        studio_path = "/en/studio" if route == "/en/creators" else "/studio"
+        studio_links = re.findall(r'href="([^"]*/studio(?:[?#][^"]*)?)"', guide)
+        assert studio_links and set(studio_links) == {manifest["origins"]["studio"] + studio_path}, route
     rows.append({"route": route, "status": 200, "contactLinksPassed": True})
 result = {"origin": origin, "sourceSha": args.source_sha, "rows": rows,
           "publicIntakeConfigured": False, "remoteDataWrites": 0}
