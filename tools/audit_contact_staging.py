@@ -26,32 +26,37 @@ def mail_links(html):
     return links
 
 
-def read(path):
-    request = urllib.request.Request(origin + path, headers={
+def read(path, *, host=origin):
+    request = urllib.request.Request(host + path, headers={
         "User-Agent": "Mozilla/5.0", "Cache-Control": "no-cache"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        assert response.status == 200
+        assert response.status == 200 and response.geturl().rstrip("/") == (host + path).rstrip("/"), path
         return response.read(2_000_000).decode(), response.headers
 
 
-manifest, _ = read("/release-manifest.json")
-manifest = json.loads(manifest)
-assert manifest["sourceCommit"] == args.source_sha
-assert manifest["environment"] == "staging"
-assert manifest["hostingSite"] == "npq-company-dev"
-assert manifest["sourceDirty"] is False
-assert manifest["publicIntakeConfigured"] is False
+for host in ("https://npq-company-dev.web.app", origin):
+    raw, _ = read("/release-manifest.json", host=host)
+    manifest = json.loads(raw)
+    assert manifest["sourceCommit"] == args.source_sha, host
+    assert manifest["environment"] == "staging"
+    assert manifest["hostingSite"] == "npq-company-dev"
+    assert manifest["sourceDirty"] is False
+    assert manifest["publicIntakeConfigured"] is False
+    assert manifest["origins"]["studio"] == "https://app-dev.naepopquiz.com"
 rows = []
 for route in ["/", "/en/", "/creators", "/en/creators"]:
     html, headers = read(route)
     assert "noindex" in headers.get("X-Robots-Tag", "")
     footer = re.search(r"<footer\b[\s\S]*?</footer>", html).group()
-    for mailbox in ["netmelon", "creator", "support"]:
-        assert f"{mailbox}@netmelonai.com" in mail_links(footer)
+    # The shared publisher footer omits contact links. Partnership mail stays in the guide.
+    assert not mail_links(footer) and not re.search(r'href="tel:', footer), route
     if "creators" in route:
         contact = html.split('id="contact"', 1)[1].split("</section>", 1)[0]
         assert "creator@netmelonai.com" in mail_links(contact)
         assert "netmelon@netmelonai.com" not in mail_links(contact)
+        guide = re.search(r"<main\b[\s\S]*?</main>", html).group()
+        studio_links = re.findall(r'href="([^"]*/studio)"', guide)
+        assert studio_links and set(studio_links) == {"https://app-dev.naepopquiz.com/studio"}, route
     rows.append({"route": route, "status": 200, "contactLinksPassed": True})
 result = {"origin": origin, "sourceSha": args.source_sha, "rows": rows,
           "publicIntakeConfigured": False, "remoteDataWrites": 0}
