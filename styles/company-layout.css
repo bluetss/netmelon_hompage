@@ -122,6 +122,11 @@
 [data-company-page] [data-company-card] .creator-layout { gap: var(--company-space-xl); }
 [data-company-page] [data-company-card] .creator-contents { top: calc(var(--company-header-height, var(--header-offset)) + var(--company-space-md)); }
 [data-company-page] [data-company-card] :is(.research-section,.research-actions,.creator-section) { scroll-margin-top: calc(var(--company-header-height, var(--header-offset)) + var(--company-space-md)); }
+@media (max-width:899px) {
+  [data-company-page] .research-main .archive-grid:has(.research-picker) .research-section {
+    scroll-margin-top: calc(var(--company-header-height, 68px) + var(--research-picker-height, 62px) + 8px);
+  }
+}
 [data-company-page] [data-company-card] .research-intro { margin-bottom: 0; }
 [data-company-page] .company-card > .research-section { margin-top: var(--company-space-lg); padding-top: var(--company-space-lg); }
 [data-company-page] .site-footer { position: relative; z-index: 2; padding-block: var(--company-space-xl); }

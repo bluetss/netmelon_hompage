@@ -42,6 +42,7 @@ if(main){
    row.onclick=()=>{
     sheet.close();
     link.click();
+    sync();
    };
    rows.set(section,row);
    list.append(row);
@@ -81,11 +82,20 @@ if(main){
   header.onpointerup=event=>{
    if(header.hasPointerCapture(event.pointerId)&&event.clientY-start>56)sheet.close();
   };
-  sync();
+  const resize=()=>{
+   if(trigger.getClientRects().length){
+    main.style.setProperty('--research-picker-height',nav.offsetHeight+'px');
+   }else{
+    main.style.removeProperty('--research-picker-height');
+   }
+   sync();
+  };
+  resize();
   tracking=new AbortController();
   const options={passive:true,signal:tracking.signal};
   window.addEventListener('scroll',sync,options);
-  window.addEventListener('resize',sync,options);
+  window.addEventListener('resize',resize,options);
+  window.addEventListener('hashchange',sync,options);
  }
  installPicker();
  const language=document.documentElement.lang.startsWith('en')?'en':'ko';

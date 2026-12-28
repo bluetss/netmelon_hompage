@@ -32,7 +32,10 @@
       row.style.display = row.hidden ? "none" : "";
     });
     const count = document.getElementById("job-count");
-    if (count) count.textContent = String(rows.filter((row) => !row.hidden).length);
+    if (count) {
+      const modes = rows.filter(row => !row.hidden).map(row => previewAllowed ? row.dataset.intake : null);
+      count.textContent = window.CompanyCareerIntake.summary(modes);
+    }
     const selected = detailViews.find((view) => view.dataset.englishJobDetail === jobId);
     listView.hidden = Boolean(selected);
     detailViews.forEach((view) => {

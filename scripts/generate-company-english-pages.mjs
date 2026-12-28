@@ -581,7 +581,7 @@ function renderCareersPage(source, jobs) {
     '          <label class="sr-only" for="team-filter">Team filter</label><select id="team-filter" disabled><option>All teams</option></select>',
     '          <label class="sr-only" for="type-filter">Employment type filter</label><select id="type-filter" disabled><option>All types</option></select>',
     '        </div>',
-    `        <p class="job-count"><strong id="job-count">${jobs.length}</strong> positions</p><div class="job-list" id="job-list">`,
+    `        <p class="job-count"><span id="job-count" role="status">${jobs.length} positions</span></p><div class="job-list" id="job-list">`,
     ...jobs.map((job) => `          ${renderCareerListItem(job)}`),
     '        </div>',
     '        <section class="list-info" aria-label="Applicant privacy and hiring process">',

@@ -54,7 +54,19 @@ try{
   await evaluate("document.querySelector('.research-sheet-header button').click()");
   check(locale+'-close-sheet',await evaluate("!document.querySelector('dialog.research-sheet').open&&document.activeElement.matches('.research-picker')"));
   await evaluate("document.querySelector('.research-picker').click();document.querySelectorAll('.research-sheet-list button')[2].click()");
-  check(locale+'-topic-navigation',await evaluate("location.hash==='#memory'&&!document.querySelector('.research-sheet').open"));
+  const landing=await evaluate(`(()=>{
+   const section=document.getElementById('memory');
+   const picker=document.querySelector('.research-picker');
+   const selected=document.querySelector('.research-sheet-list button[aria-current]');
+   const top=section.getBoundingClientRect().top;
+   return {hash:location.hash,closed:!document.querySelector('.research-sheet').open,
+    selected:selected===document.querySelectorAll('.research-sheet-list button')[2],
+    label:picker.querySelector('span').textContent===selected?.firstChild.textContent,
+    top,bottom:picker.parentElement.getBoundingClientRect().bottom,height:innerHeight,
+    margin:getComputedStyle(section).scrollMarginTop,behavior:getComputedStyle(document.documentElement).scrollBehavior};
+  })()`);
+  check(locale+'-topic-navigation',landing.hash==='#memory'&&landing.closed&&landing.selected&&landing.label
+    &&landing.top>=landing.bottom-1&&landing.top<landing.height,landing);
   if(!process.env.NPQ_SKIP_SCREENSHOTS)await writeFile('/tmp/company-research-'+locale+'-mobile.png',Buffer.from((await run('Page.captureScreenshot',{format:'png'})).data,'base64'));
  }
  mode='failure';reads=0;await navigate('https://company-dev.netmelonai.com/research');
