@@ -129,6 +129,12 @@ for (const relativePath of ["products/naepopquiz.html", "en/products/naepopquiz.
 for (const prefix of ['', 'en/']) {
   const home = await readFile(path.join(DIST, prefix, 'index.html'), 'utf8');
   assert(home.includes('id="home-hero-lines"') && home.includes('id="naepopquiz-studio"'), 'Home must preserve the company introduction and Studio feature.');
+  const guide = await readFile(path.join(DIST, prefix, 'creators.html'), 'utf8');
+  const article = guide.match(/<article class="creator-document"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+  const actions = [...article.matchAll(/<a\b[^>]*class="creator-button[^"]*"[^>]*href="([^"]+)"/g)];
+  const studio = expectedAppLandingOrigin + '/' + prefix + 'studio';
+  assert(actions.length === 3 && actions[0][1] === studio && actions[1][1] === studio &&
+    actions[2][1].startsWith('mailto:creator@netmelonai.com?'), prefix + 'Creator actions must preserve locale, staging host and partnership address.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {

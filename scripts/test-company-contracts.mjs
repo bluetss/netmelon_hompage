@@ -65,6 +65,35 @@ test('career counts describe only the visible roles, separating hiring, pool and
     assert.equal(summary([null]),lang==='ko'?'포지션 1개':'1 position');
   }
 });
+test('creator guides keep the same destinations and distinguish discovery, sales and revenue sharing',async()=>{
+  const ids=['discovery','content','announcements','business-model','management','challenges','ownership','how-it-works','faq','contact'];
+  for(const prefix of ['', 'en/']) {
+    const html=await readFile(prefix+'creators.html','utf8');
+    const nodes=all(elements(html));
+    const guide=nodes.find(n=>n.attrs?.class==='creator-document');
+    const toc=nodes.find(n=>n.attrs?.class==='creator-contents');
+    const sections=guide.children.filter(n=>n.tag==='section');
+    assert.deepEqual(sections.slice(1).map(n=>n.attrs.id),ids);
+    assert.deepEqual(all(toc).filter(n=>n.tag==='a').map(n=>n.attrs.href),ids.map(id=>'#'+id));
+    const body=node=>html.slice(node.openEnd,node.endStart).replace(/<[^>]+>/g,' ');
+    const text=id=>body(sections.find(n=>n.attrs.id===id));
+    const intro=body(sections[0]);
+    assert.match(intro,prefix?/new students/i:/새로운 고객/);
+    assert.match(intro,prefix?/approved channels/i:/수익화 승인/);
+    assert.match(intro,prefix?/eligible shadowing time/i:/유효 쉐도잉 시간/);
+    assert.match(text('discovery'),prefix?/search.*QR code/i:/검색.*QR 코드/);
+    assert.match(text('content'),prefix?/YouTube.*books.*PDF.*own app.*other platforms/i:/유튜브.*책.*PDF.*직접 만든 앱.*다른 플랫폼/);
+    assert.match(text('announcements'),prefix?/external site.*registration link/i:/외부 판매처.*신청 링크/);
+    assert.match(text('business-model'),prefix?/paying members.*free promotional periods.*excluded/i:/유료 회원.*무료 프로모션.*제외/);
+    assert.match(text('ownership'),prefix?/payment history.*challenge room permissions/i:/결제 내역.*챌린지룸 권한/);
+    const buttons=all(guide).filter(n=>n.tag==='a');
+    assert.equal(buttons.filter(n=>n.attrs.class.split(' ').includes('primary')).length,1);
+    assert.deepEqual(buttons.map(n=>n.attrs.href),[
+      'https://naepopquiz.com/'+prefix+'studio','https://naepopquiz.com/'+prefix+'studio',
+      'mailto:creator@netmelonai.com?subject=Creator%20partnership'
+    ]);
+  }
+});
 test('composition contracts do not change query, identity, source body or form binding',()=>{
   const html='<html><head></head><body><header class="site-header"></header><main><section><form id="same"><input name="email"><a href="/careers?job_id=exact#detail">Exact</a></form><script>const raw="<h2>Do not annotate</h2>"</script></section></main></body></html>';
   const result=composeCompanyPage(html,'careers.html',null,{pageType:'careers',loading:'bounded-data-request',outerLayout:'section-stack'});

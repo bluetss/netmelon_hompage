@@ -29,12 +29,15 @@ const evaluate=async expression=>{
 const base='https://company-dev.netmelonai.com';
 async function navigate(route){const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Load timeout')),60000);events.set('Page.loadEventFired',()=>{clearTimeout(t);events.delete('Page.loadEventFired');resolve()})});await run('Page.enable');await run('Page.navigate',{url:base+'/'+route});await loaded;await evaluate('document.fonts.ready')}
 const live=process.argv.includes('--live');
+const creatorsOnly=process.argv.includes('--creators');
 const fixture=live?null:await installArtifactFixture(run,events);
 try{
  await run('Emulation.setFocusEmulationEnabled',{enabled:true});
  for(const [width,height] of [[320,640],[1440,900],[390,844],[820,1180]]){
   await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
-  for(const path of width===320?['','company']:['','company','problems','research','careers','creators','ir','announcement']){
+  const paths=creatorsOnly?['creators','en/creators']:
+    width===320?['','company']:['','company','problems','research','careers','creators','ir','announcement'];
+  for(const path of paths){
     await navigate(path);
     const info=await evaluate(`(async()=>{
       await new Promise(r=>setTimeout(r,140));
@@ -87,8 +90,14 @@ try{
         if(!title?.width||!meta?.width)continue;
         check(title.right<=meta.left+1||title.bottom<=meta.top+1||meta.bottom<=title.top+1,'metadata overlaps text');
       }
-      if(document.querySelector('.creator-layout')){
-        check(cards.length===(innerWidth<768?8:1),'creator count');
+      const guide=document.querySelector('.creator-layout');
+      if(guide){
+        const sections=[...guide.querySelectorAll('.creator-document > .creator-section')];
+        const menu=[...guide.querySelectorAll('.creator-contents a')];
+        check(menu.length>0&&sections.length===menu.length+1&&sections[0].querySelector('h1')&&
+          menu.every((link,i)=>link.hash==='#'+sections[i+1].id),'creator section order');
+        const expected=innerWidth<768?sections:[guide.parentElement];
+        check(cards.length===expected.length&&expected.every((section,i)=>section===cards[i]),'creator cards');
         for(const card of cards.slice(1)){
           await move(scrollY+card.getBoundingClientRect().top-header+100);
           check(Math.abs(card.getBoundingClientRect().top-header)<=1,'creator '+card.id);
