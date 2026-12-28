@@ -211,7 +211,8 @@ main.research-main .research-archive .archive-grid {
    text-align:end;cursor:pointer;
  }
 
- .archive-grid .research-section {scroll-margin-top:calc(var(--company-header-height,68px) + 72px)}
+ /* Navigate to the topic immediately when the sheet closes. */
+ html:has(.research-main .research-picker) {scroll-behavior:auto}
  main.research-main .research-archive .archive-grid .research-section h2 {
    font-size:var(--npq-type-headline-small-font-size) !important;line-height:1.25 !important;
    margin-block:.25rem .5rem;letter-spacing:-.025em;
