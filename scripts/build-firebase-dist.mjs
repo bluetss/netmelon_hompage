@@ -83,7 +83,7 @@ const topLevelFiles = [
   "translations.json",
 ];
 const htmlDirectories = ["announcements", "en", "problems"];
-const runtimeScripts = ["company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
+const runtimeScripts = ["company-story.mjs", "company-profile.mjs", "history-runtime.mjs", "research-runtime.mjs", "research-view.mjs", "company-content-row.mjs", "card-stack.js", "career-intake.js", "careers-en.js", "careers-ko.js", "creator-guide.js", "install-dialog.js", "ir-intake.js", "problem-intake.js", "site-shell.js", "theme.js"];
 
 async function copyFile(relativePath) {
   const source = path.join(ROOT, relativePath);
@@ -274,7 +274,7 @@ for (const relativePath of htmlFiles) {
   if (relativePath === 'careers.html') {
     // Build-owned public snapshot supplies geometry, never a successful live result.
     const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data/careers.ko.json'), 'utf8'));
-    const fields = ['id','slug','status','title','mission','team','employmentType','techStack','requiredStack','toolStack','preferredStack','experienceTags','technicalChallenges'];
+    const fields = ['id','slug','status','previewIntake','title','mission','team','employmentType','techStack','requiredStack','toolStack','preferredStack','experienceTags','technicalChallenges'];
     const seed = serializeLayoutSeed({...snapshot,jobs:(snapshot.jobs || []).map(job => Object.fromEntries(fields.filter(key => key in job).map(key => [key,job[key]])))});
     pageSource = pageSource.replace('</head>', `<script type="application/json" id="company-technology">${JSON.stringify(technologies("ko"))}</script><script type="application/json" id="careers-layout-seed">${seed}</script></head>`);
   }

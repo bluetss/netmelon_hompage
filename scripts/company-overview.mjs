@@ -35,19 +35,6 @@ export function overview(file, html, identity) {
       t('네트멜론은 외국어로 직접 말하고 싶은 사람들을 위해 음성 기술과 개인별 훈련 추천, 콘텐츠 제작 도구를 개발합니다. 내팝퀴즈 구독을 중심으로 크리에이터와 함께 다양한 언어권에 훈련 콘텐츠를 제공하는 사업을 키워갑니다.', 'Netmelon develops speech technology, personalized recommendations and creation tools for people who want to speak another language. Our growth strategy combines Naepopquiz subscriptions with creator partnerships to reach more language communities.') + '</p>');;
   }
   if (page === 'creators.html') {
-    const explanations = [
-      ['content','예를 들어 여행 영상에서 주문하는 장면을 골라 짧은 회화장으로 만들어 보세요. 구독자가 영상에서 들은 대화를 직접 말해 볼 수 있습니다.','Turn the ordering scene from a travel video into a short dialogue so viewers can say the lines themselves.'],
-      ['challenges','예를 들어 이번 주에는 카페에서 주문하기, 다음 주에는 메뉴 바꿔 주문하기처럼 하나의 주제를 여러 미션으로 나눠 보세요.','Build a series of challenges around one theme. Start with ordering at a café and follow up with changing an order.'],
-      ['announcements','유튜브 영상 설명란과 SNS에는 훈련 링크를, 내팝퀴즈 채널에는 강좌 신청 링크를 올려 보세요. 영상을 본 구독자가 직접 훈련해 보고 다음 강좌를 찾을 수 있습니다.','Share a training link in your video description or social post and add your course registration link to your Naepopquiz channel. Viewers can try the material before they sign up.'],
-      ['management','채널 이름과 소개, 사진, 외부 링크를 정리해 누가 만든 자료인지 알리세요. 공동 작업이나 운영자 변경이 필요할 때에는 소유권 이전 절차와 수신 계정을 확인한 뒤 진행하세요.','Keep your channel name, description, photo and external links up to date so viewers know who created the material. Before transferring ownership, review the transfer procedure and the receiving account.'],
-      ['how-it-works','먼저 권리를 가진 짧은 자료 한 편으로 시작해 보세요. 등록한 콘텐츠를 직접 열어 뜻·해설과 훈련 흐름을 확인한 뒤, 실제 구독자에게 링크를 공유하는 순서로 진행하면 됩니다.','Start with one short piece of material you have the right to use. Open it yourself to check the explanations and training flow, then share the link with your audience.'],
-      ['faq','기존 채널을 계속 운영하면서 내팝퀴즈를 훈련 공간으로 연결할 수 있습니다. 아래 질문에서 등록 자료와 공유 방식에 관한 안내를 확인하세요.','Keep running your existing channel while using Naepopquiz as a training space. The questions below explain how materials and sharing work.'],
-      ['contact','콘텐츠 제작은 스튜디오에서 시작하세요. 크리에이터 협업이나 수익화 조건이 궁금하다면 채널과 만들고 싶은 콘텐츠의 종류를 간단히 적어 문의해 주세요.','Start creating in Studio. For partnership or monetization questions, describe your channel and the kind of training material you want to share.'],
-    ];
-    for (const [id, ko, english] of explanations) {
-      const pattern = new RegExp('(<section class="creator-section" id="'+id+'"><h2>.*?</h2>)(?:<p class="creator-context">.*?</p>)?');
-      html = html.replace(pattern, '$1<p class="creator-context">'+(en?english:ko)+'</p>');
-    }
     if (!html.includes('scripts/creator-guide.js')) html=html.replace('</body>', '<script src="/scripts/creator-guide.js" defer></script></body>');
     html = html.replace(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/, '');
     if (!file.startsWith("partials/")) html = html.replace(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/, nav => nav.replaceAll(' class="is-current"', '').replace(/(<a)( href="(?:\/en)?\/creators")/, '$1 class="is-current"$2'));

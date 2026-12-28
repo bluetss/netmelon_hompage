@@ -1242,6 +1242,11 @@ async function checkLocaleRouteAndUiParity() {
   const koreanCareerData = parseJson(await read("data/careers.ko.json"), "data/careers.ko.json");
   for (const job of englishCareerData.jobs) {
     const korean = koreanCareerData.jobs.find((item) => item.id === job.id);
+    const expectedMode = {
+      "chief-information-officer": "pool", "chief-operating-officer": "pool",
+      "chief-financial-officer": "profile",
+    }[job.id] || "until_filled";
+    assert(job.previewIntake === expectedMode && korean?.previewIntake === expectedMode, "Invalid intake mode for " + job.id);
     const primary = (korean?.technicalChallenges || []).map((item) => String(item).trim().match(/^Primary\s*·\s*([a-z0-9]+(?:-[a-z0-9]+)*)\b/)?.[1]).filter(Boolean).sort();
     assert(JSON.stringify(primary) === JSON.stringify((job.primaryProblemIds || []).slice().sort()), "KO/EN primary problem mappings must agree for " + job.id);
   }
@@ -1296,6 +1301,14 @@ async function checkCreatorHierarchy() {
     assert(product.includes('id="naepopquiz-studio"'), prefix + 'Studio must be a feature inside the app product.');
     assert(!product.includes('id="official-documents"'), prefix + 'Company product introduction must omit the documentation section.');
     assert(!/<article[^>]*id="naepopquiz-studio"/.test(home), prefix + 'Studio must not be a separate product article.');
+    const creatorText = guide.match(/<article class="creator-document">([\s\S]*?)<\/article>/)?.[1]?.replace(/<[^>]*>/g, " ");
+    assert(creatorText && !/\bNPQ\b|에스크로|escrow/i.test(creatorText), prefix + "creator copy must avoid internal terms and marketplace jargon.");
+    for (const term of (prefix ? ["Reply", "comments", "Channel ownership transfer", "subscribers"] : ["답글", "댓글", "채널 소유권 이전", "구독자"])) {
+      assert(creatorText.includes(term), prefix + "creator guide missing community benefit " + term);
+    }
+    assert(creatorText.includes(prefix ? "eligible shadowing time" : "유효 쉐도잉 시간") &&
+      creatorText.includes(prefix ? "Approved channels" : "수익화 승인"), prefix + "creator revenue copy must state eligibility and basis.");
+    assert(guide.includes('href="https://naepopquiz.com/studio"') && guide.includes('href="mailto:creator@netmelonai.com'), prefix + "creator guide needs Studio and partnership links.");
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     assert(!breadcrumb, prefix + "creator breadcrumb removed");
     assert(guide.includes('class="is-current" href="' + href + '"'), prefix + "guide must mark Products current using the home section URL.");
