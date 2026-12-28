@@ -178,8 +178,8 @@ async function injectPublicLinks(relativePath) {
     (_match, start, route, end) => `${start}${resolvedWebOrigins.appLanding}${route}${end}`,
   );
   html = html.replace(
-    /(<a\b[^>]*\bhref=")(?:https:\/\/studio\.naepopquiz\.com\/?|https:\/\/naepopquiz\.com\/studio\/?)"/g,
-    `$1${resolvedWebOrigins.studio}/studio"`,
+    /(<a\b[^>]*\bhref=")(?:https:\/\/studio\.naepopquiz\.com\/?|https:\/\/naepopquiz\.com\/(en\/)?studio\/?)"/g,
+    (_, start, locale = '') => `${start}${resolvedWebOrigins.studio}/${locale}studio"`,
   );
   await writeFile(target, html, "utf8");
 }

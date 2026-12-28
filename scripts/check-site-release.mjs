@@ -1308,7 +1308,7 @@ async function checkCreatorHierarchy() {
     }
     assert(creatorText.includes(prefix ? "eligible shadowing time" : "유효 쉐도잉 시간") &&
       creatorText.includes(prefix ? "Approved channels" : "수익화 승인"), prefix + "creator revenue copy must state eligibility and basis.");
-    assert(guide.includes('href="https://naepopquiz.com/studio"') && guide.includes('href="mailto:creator@netmelonai.com'), prefix + "creator guide needs Studio and partnership links.");
+    assert(guide.includes('href="https://naepopquiz.com/' + prefix + 'studio"') && guide.includes('href="mailto:creator@netmelonai.com'), prefix + "creator guide needs localized Studio and partnership links.");
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     assert(!breadcrumb, prefix + "creator breadcrumb removed");
     assert(guide.includes('class="is-current" href="' + href + '"'), prefix + "guide must mark Products current using the home section URL.");
