@@ -5,6 +5,23 @@
   const detailViews = Array.from(document.querySelectorAll("[data-english-job-detail]"));
   if (!listView || !detailViews.length) return;
 
+  const previewAllowed = ["company-dev.netmelonai.com", "app-dev.naepopquiz.com", "npq-company-dev.web.app", "localhost", "127.0.0.1"].includes(window.location.hostname) || /^npq-company-dev--[a-z0-9-]+\.web\.app$/.test(window.location.hostname);
+  if (previewAllowed) {
+    const intake = window.CompanyCareerIntake;
+    for (const row of document.querySelectorAll(".job-row[data-intake]")) {
+      const mode = row.dataset.intake;
+      const id = new URL(row.href).searchParams.get("job_id");
+      const view = detailViews.find(item => item.dataset.englishJobDetail === id);
+      if (!view || !intake.label(mode)) continue;
+      const chip = document.createElement("span");
+      chip.className = "meta-chip";
+      chip.textContent = intake.label(mode);
+      row.querySelector(".job-side").prepend(chip);
+      view.querySelector(".detail-side").replaceChildren();
+      intake.render(view.querySelector(".detail-side"), mode, view.querySelector("h1").textContent);
+    }
+  }
+
   const renderRoute = () => {
     const requestedJobId = new URLSearchParams(window.location.search).get("job_id");
     const jobId = requestedJobId === "head-of-creator-ecosystem" ? "chief-marketing-officer" : requestedJobId;

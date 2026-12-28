@@ -524,6 +524,7 @@
     },
     {
       "id": "chief-ai-officer",
+      "previewIntake": "until_filled",
       "title": "Applied AI Engineer · AI 응용 엔지니어",
       "team": "AI",
       "status": "closed",
@@ -552,6 +553,7 @@
     },
     {
       "id": "chief-information-officer",
+      "previewIntake": "pool",
       "title": "Business Systems Engineer · 업무 시스템 엔지니어",
       "team": "Information Systems",
       "status": "closed",
@@ -577,6 +579,7 @@
     },
     {
       "id": "chief-technology-officer",
+      "previewIntake": "until_filled",
       "title": "Product Engineer · 제품 엔지니어",
       "team": "Engineering",
       "status": "closed",
@@ -604,6 +607,7 @@
     },
     {
       "id": "chief-marketing-officer",
+      "previewIntake": "until_filled",
       "title": "Growth Marketer, Creator Partnerships · 그로스 마케터·크리에이터 제휴",
       "team": "Marketing & Growth",
       "status": "closed",
@@ -636,6 +640,7 @@
     },
     {
       "id": "chief-operating-officer",
+      "previewIntake": "pool",
       "title": "Service Operations Specialist · 서비스 운영 담당자",
       "team": "Operations",
       "status": "closed",
@@ -663,6 +668,7 @@
     },
     {
       "id": "chief-financial-officer",
+      "previewIntake": "profile",
       "title": "Financial Analyst, Revenue & Payouts · 매출·정산 분석가",
       "team": "Finance",
       "status": "closed",
@@ -690,6 +696,7 @@
     },
     {
       "id": "head-of-conversation-training",
+      "previewIntake": "until_filled",
       "title": "Research Scientist, Language & Cognition · 언어·인지 연구원",
       "team": "Research",
       "status": "closed",

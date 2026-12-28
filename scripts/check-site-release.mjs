@@ -1242,6 +1242,11 @@ async function checkLocaleRouteAndUiParity() {
   const koreanCareerData = parseJson(await read("data/careers.ko.json"), "data/careers.ko.json");
   for (const job of englishCareerData.jobs) {
     const korean = koreanCareerData.jobs.find((item) => item.id === job.id);
+    const expectedMode = {
+      "chief-information-officer": "pool", "chief-operating-officer": "pool",
+      "chief-financial-officer": "profile",
+    }[job.id] || "until_filled";
+    assert(job.previewIntake === expectedMode && korean?.previewIntake === expectedMode, "Invalid intake mode for " + job.id);
     const primary = (korean?.technicalChallenges || []).map((item) => String(item).trim().match(/^Primary\s*·\s*([a-z0-9]+(?:-[a-z0-9]+)*)\b/)?.[1]).filter(Boolean).sort();
     assert(JSON.stringify(primary) === JSON.stringify((job.primaryProblemIds || []).slice().sort()), "KO/EN primary problem mappings must agree for " + job.id);
   }

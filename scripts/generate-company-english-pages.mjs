@@ -501,7 +501,7 @@ function renderCompanyPage(source) {
 }
 
 function renderCareerListItem(job) {
-  return `<a class="job-row company-content-row" data-primary-problems="${htmlEscape((job.primaryProblemIds || []).join(" "), true)}" href="careers.html?job_id=${encodeURIComponent(job.id)}"><div class="job-main company-row-main"><h2 class="job-title company-row-title">${htmlEscape(job.title)}</h2><p class="job-mission company-row-description">${htmlEscape(job.mission)}</p></div><div class="job-side company-row-meta"><span class="meta-chip team">${htmlEscape(job.team)}</span><span class="job-arrow">→</span></div></a>`;
+  return `<a class="job-row company-content-row" data-intake="${htmlEscape(job.previewIntake, true)}" data-primary-problems="${htmlEscape((job.primaryProblemIds || []).join(" "), true)}" href="careers.html?job_id=${encodeURIComponent(job.id)}"><div class="job-main company-row-main"><h2 class="job-title company-row-title">${htmlEscape(job.title)}</h2><p class="job-mission company-row-description">${htmlEscape(job.mission)}</p></div><div class="job-side company-row-meta"><span class="meta-chip team">${htmlEscape(job.team)}</span><span class="job-arrow">→</span></div></a>`;
 }
 
 function renderCareerSection(title, items) {
@@ -581,7 +581,7 @@ function renderCareersPage(source, jobs) {
     '          <label class="sr-only" for="team-filter">Team filter</label><select id="team-filter" disabled><option>All teams</option></select>',
     '          <label class="sr-only" for="type-filter">Employment type filter</label><select id="type-filter" disabled><option>All types</option></select>',
     '        </div>',
-    `        <p class="job-count"><strong id="job-count">${jobs.length}</strong> review positions</p><div class="job-list" id="job-list">`,
+    `        <p class="job-count"><strong id="job-count">${jobs.length}</strong> positions</p><div class="job-list" id="job-list">`,
     ...jobs.map((job) => `          ${renderCareerListItem(job)}`),
     '        </div>',
     '        <section class="list-info" aria-label="Applicant privacy and hiring process">',
@@ -592,6 +592,7 @@ function renderCareersPage(source, jobs) {
     "    </section>",
     ...jobs.map(renderCareerDetail),
     "  </main>",
+    '  <script src="../scripts/career-intake.js" defer></script>',
     '  <script src="../scripts/careers-en.js" defer></script>',
   ].join("\n");
   return pageShell({ head, headerActive: "careers", main });

@@ -3,6 +3,7 @@
   "jobs": [
     {
       "id": "chief-ai-officer",
+      "previewIntake": "until_filled",
       "title": "Applied AI Engineer",
       "team": "AI",
       "status": "closed",
@@ -30,6 +31,7 @@
     },
     {
       "id": "chief-information-officer",
+      "previewIntake": "pool",
       "title": "Business Systems Engineer",
       "team": "Information Systems",
       "status": "closed",
@@ -54,6 +56,7 @@
     },
     {
       "id": "chief-technology-officer",
+      "previewIntake": "until_filled",
       "title": "Product Engineer",
       "team": "Engineering",
       "status": "closed",
@@ -80,6 +83,7 @@
     },
     {
       "id": "chief-marketing-officer",
+      "previewIntake": "until_filled",
       "title": "Growth Marketer, Creator Partnerships",
       "team": "Marketing & Growth",
       "status": "closed",
@@ -111,6 +115,7 @@
     },
     {
       "id": "chief-operating-officer",
+      "previewIntake": "pool",
       "title": "Service Operations Specialist",
       "team": "Operations",
       "status": "closed",
@@ -137,6 +142,7 @@
     },
     {
       "id": "chief-financial-officer",
+      "previewIntake": "profile",
       "title": "Financial Analyst, Revenue & Payouts",
       "team": "Finance",
       "status": "closed",
@@ -163,6 +169,7 @@
     },
     {
       "id": "head-of-conversation-training",
+      "previewIntake": "until_filled",
       "title": "Research Scientist, Language & Cognition",
       "team": "Research",
       "status": "closed",

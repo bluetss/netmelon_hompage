@@ -437,8 +437,7 @@
 
       const selectListedJobs = (fallbackJobs, publicJobs) => {
         const previewJobs = previewAllowed ? fallbackJobs.filter(job => String(job.status || 'open').toLowerCase() === 'closed') : [];
-        const previewIds = new Set(previewJobs.flatMap(job => [String(job.id || ''),String(job.slug || '')]).filter(Boolean));
-        return [...previewJobs,...publicJobs.filter(job => !previewIds.has(String(job.id || '')) && !previewIds.has(String(job.slug || '')))];
+        return previewJobs.length ? previewJobs : publicJobs;
       };
 
       const fetchData = async () => {
@@ -541,7 +540,7 @@
         const right = document.createElement("div");
         right.className = "job-side company-row-meta";
         right.appendChild(createMetaChip(job.team, "team"));
-        right.appendChild(createMetaChip(job.employmentType));
+        right.appendChild(createMetaChip(window.CompanyCareerIntake.label(job.previewIntake) || job.employmentType));
 
         const arrow = document.createElement("span");
         arrow.className = "job-arrow";
@@ -628,12 +627,19 @@
         setDetailSection(detailRequirements, job.requirements);
         setDetailSection(detailPreferred, job.preferred);
         setDetailSection(detailKpi, job.kpi);
+        const mode = previewAllowed && !acceptingApplications ? job.previewIntake : null;
+        const intake = window.CompanyCareerIntake;
+        if (intake.label(mode)) {
+          intake.render(detailMission.parentElement, mode, job.title);
+          detailMaterials.closest("section").hidden = mode !== "until_filled";
+          detailProcess.closest("section").hidden = mode !== "until_filled";
+        }
         setDetailSection(detailMaterials, data.common.materials || []);
         setDetailSection(detailProcess, data.common.process || []);
 
         detailSideInfo.innerHTML = "";
         [
-          ...(!acceptingApplications ? ["현재 지원을 받지 않습니다."] : []),
+          ...(intake.label(mode) ? [intake.label(mode)] : !acceptingApplications ? ["현재 지원을 받지 않습니다."] : []),
           `직군: ${job.team}`,
           `고용형태: ${job.employmentType}`,
           `근무지: ${job.location || "-"}`,
