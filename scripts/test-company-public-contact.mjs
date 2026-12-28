@@ -41,3 +41,21 @@ test('adjacent contact anchors close one opt-out before opening the next',()=>{
   const result=composeCompanyPage(shell(first+second),'example.html');
   assert.ok(result.html.includes('First</a><!--/email_off--><!--email_off--><a href="mailto:second@example.invalid"'));
 });
+
+test('Korean and English IR forms share the short intake and material choices', async () => {
+  const script = await readFile('scripts/ir-intake.js', 'utf8');
+  for (const path of ['ir.html', 'en/ir.html']) {
+    const html = await readFile('dist/' + path, 'utf8');
+    const nodes = walk(elements(html));
+    const form = nodes.find(n => n.tag === 'form' && n.attrs.id === 'ir-request-form');
+    assert.equal(form.attrs.method, 'post');
+    const fields = walk(form).filter(n => n.attrs.name);
+    assert.deepEqual(fields.filter(n => n.attrs.name === 'requested_material').map(n => n.attrs.value),
+      ['IR Deck', 'Financial Model', 'IR Deck + Financial Model']);
+    assert.deepEqual([...new Set(fields.filter(n => Object.hasOwn(n.attrs, 'required')).map(n => n.attrs.name))],
+      ['requested_material', 'name', 'email', 'investor_type', 'consent']);
+    const scripts = nodes.filter(n => n.tag === 'script' && n.attrs.src?.startsWith('/assets/site.'));
+    const loaded = await Promise.all(scripts.map(n => readFile('dist' + n.attrs.src, 'utf8')));
+    assert.equal(loaded.filter(s => s === script).length, 1, path);
+  }
+});
