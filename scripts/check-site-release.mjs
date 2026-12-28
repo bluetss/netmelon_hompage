@@ -1301,6 +1301,11 @@ async function checkCreatorHierarchy() {
     assert(product.includes('id="naepopquiz-studio"'), prefix + 'Studio must be a feature inside the app product.');
     assert(!product.includes('id="official-documents"'), prefix + 'Company product introduction must omit the documentation section.');
     assert(!/<article[^>]*id="naepopquiz-studio"/.test(home), prefix + 'Studio must not be a separate product article.');
+    const creatorText = guide.match(/<article class="creator-document">([\s\S]*?)<\/article>/)?.[1]?.replace(/<[^>]*>/g, " ");
+    assert(creatorText && !/\bNPQ\b|소유권 이전|에스크로|ownership transfer|escrow/i.test(creatorText), prefix + "creator copy must avoid internal terms and transfer procedures.");
+    assert(creatorText.includes(prefix ? "eligible shadowing time" : "유효 쉐도잉 시간") &&
+      creatorText.includes(prefix ? "Approved channels" : "수익화 승인"), prefix + "creator revenue copy must state eligibility and basis.");
+    assert(guide.includes('href="https://naepopquiz.com/studio"') && guide.includes('href="mailto:creator@netmelonai.com'), prefix + "creator guide needs Studio and partnership links.");
     const breadcrumb = guide.match(/<nav class="creator-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     assert(!breadcrumb, prefix + "creator breadcrumb removed");
     assert(guide.includes('class="is-current" href="' + href + '"'), prefix + "guide must mark Products current using the home section URL.");
