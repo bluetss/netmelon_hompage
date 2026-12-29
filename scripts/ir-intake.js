@@ -13,6 +13,24 @@
   let pending = false, done = false, lastBody = "", key = "";
   let retryFailed = false, exhausted = false;
 
+  // Only an explicit field error is actionable by editing the address.
+  function invalidAddress(receipt) {
+    const issues = Array.isArray(receipt) ? receipt : receipt?.detail;
+    return Array.isArray(issues) && issues.length > 0 && issues.every(issue => {
+      const path = issue?.loc;
+      return Array.isArray(path) && (path.length === 1 || path.length === 2 && path[0] === "body")
+        && path.at(-1) === "email"
+        && ["value_error", "string_pattern_mismatch", "string_too_long", "string_too_short"].includes(issue.type);
+    });
+  }
+  function showAddressError() {
+    status.className = "ir-status error";
+    status.textContent = t("이메일 주소를 확인해 주세요.", "Please check your email address.");
+    label.textContent = initial;
+    email.setAttribute("aria-invalid", "true");
+    email.setAttribute("aria-describedby", status.id);
+    email.focus();
+  }
   function contactLink() {
     const link = document.createElement("a");
     link.href = "mailto:netmelon@netmelonai.com?subject=" + encodeURIComponent(t("네트멜론 투자 문의", "Netmelon investor inquiry"));
@@ -43,11 +61,7 @@
     if (event.submitter !== submit || submit.value !== "agree") return;
     const address = email.value.trim();
     if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
-      status.className = "ir-status error";
-      status.textContent = t("이메일 주소를 확인해 주세요.", "Please check your email address.");
-      email.setAttribute("aria-invalid", "true");
-      email.setAttribute("aria-describedby", status.id);
-      email.focus();
+      showAddressError();
       return;
     }
     const payload = {
@@ -73,7 +87,7 @@
     status.replaceChildren();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
-    let checkStatus = false, waiting = false;
+    let checkStatus = false, waiting = false, addressRejected = false;
     let failure = t("확인 메일 발송 여부를 확인하지 못했습니다. 받은편지함을 확인해 주세요.",
       "We couldn't confirm whether the email was sent. Please check your inbox.");
     try {
@@ -88,7 +102,9 @@
         const minutes = Math.max(1, Math.ceil(Number(receipt?.retryAfterSeconds || response.headers.get("Retry-After") || 60) / 60));
         failure = t(minutes + "분 뒤에 다시 보내 주세요.", "Try again in " + minutes + " min.");
       } else if ([400, 413, 422].includes(response.status)) {
-        failure = t("접수되지 않았습니다. 이메일 주소를 확인해 주세요.", "We couldn't accept your inquiry. Check your email address.");
+        addressRejected = response.status !== 413 && invalidAddress(receipt);
+        if (addressRejected) return;
+        failure = t("문의를 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.", "We couldn't accept your inquiry. Please try again later.");
       } else if (receipt?.receiptDelivery === "failed") {
         retryFailed = receipt.retryAllowed === true;
         exhausted = !retryFailed;
@@ -121,7 +137,8 @@
       pending = false;
       grid.inert = false;
       submit.disabled = done || exhausted;
-      status.focus();
+      if (addressRejected) showAddressError();
+      else status.focus();
     }
   });
   submit.disabled = false;

@@ -105,7 +105,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
   }
 });
 
-async function intakeFixture(apiBase='https://intake.invalid') {
+async function intakeFixture(apiBase='https://intake.invalid', lang='ko') {
   const events = {}, calls = [];
   const email = {value: 'investor@example.invalid', validity:{valid:true},
     addEventListener(name, listener){events[name]=listener;},
@@ -113,7 +113,8 @@ async function intakeFixture(apiBase='https://intake.invalid') {
     focus(){this.focused=true;}};
   const label = {textContent: '문의하기'};
   const submit = {value: 'agree', disabled: true, querySelector(){return label;}};
-  const status = {replaceChildren(){this.textContent='';}, focus(){}, append(){}};
+  const status = {id:'ir-request-status', replaceChildren(){this.textContent='';this.link=null;},
+    focus(){this.focused=true;}, append(node){this.link=node;}};
   const grid = {replaceWith(node){this.replacement=node;}};
   const form = {
     elements:{email,website:{value:''}},
@@ -123,16 +124,16 @@ async function intakeFixture(apiBase='https://intake.invalid') {
   };
   const replies = [];
   runInNewContext(await readFile('scripts/ir-intake.js','utf8'), {
-    document:{documentElement:{lang:'ko'}, getElementById:id=>id=== 'ir-request-form'?form:status, createElement:()=>({})},
-    window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:'/ir'},
-    crypto:{randomUUID:()=> 'example-key'}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
+    document:{documentElement:{lang}, getElementById:id=>id=== 'ir-request-form'?form:status, createElement:()=>({})},
+    window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:lang==='ko'?'/ir':'/en/ir'},
+    crypto:{randomUUID:()=> 'example-key-'+calls.length}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
     fetch:async(url,opts)=>{
       calls.push({url, key:opts.headers['Idempotency-Key'], value:JSON.parse(opts.body)});
       const {status,body}=replies.shift();
       return {ok:status<300,status,json:async()=>body};
     }
   });
-  return {submit, status, email, grid, calls, replies, label, trap:form.elements.website,
+  return {submit, status, email, grid, calls, replies, label, input:events.input, trap:form.elements.website,
     click:(submitter=submit)=>events.submit({preventDefault(){},submitter})};
 }
 
@@ -149,6 +150,58 @@ test('IR rejects bot and invalid submissions locally and keeps the address for c
   assert.equal(f.email.value,'incomplete');
   assert.equal(f.email['aria-invalid'],'true');
   assert.match(f.status.textContent,/이메일 주소/);
+});
+
+test('IR does not blame the address for an obsolete intake schema or other request rejection', async () => {
+  const legacy = ['investorType','name','ndaPreference','organization','phone','requestNote','requestedMaterial','title']
+    .map(field=>({type:'missing',loc:[field],input:'private-data'}));
+  for (const lang of ['ko','en']) {
+    const f=await intakeFixture(undefined,lang);
+    for (const [status,body] of [[422,legacy],[400,{error:'consent is required'}],[413,null],[422,{}],
+      [422,[...legacy,{type:'value_error',loc:['email']}]], [422,[{type:'missing',loc:['email']}]]]) {
+      f.replies.push({status,body});
+      await f.click();
+      assert.equal(f.email.value,'investor@example.invalid');
+      assert.equal(f.email['aria-invalid'],undefined);
+      assert.equal(f.status.className,'ir-status error');
+      assert.match(f.status.textContent,lang==='ko'?/다시 시도/:/try again later/);
+      assert.doesNotMatch(f.status.textContent,/이메일 주소|email address|private-data|consent is required/i);
+      assert.match(f.status.link.href,/^mailto:/);
+      assert.equal(f.submit.disabled,false);
+      assert.equal(f.grid.inert,false);
+    }
+    assert.ok(f.calls.every(c=>c.key===f.calls[0].key));
+    assert.deepEqual(Object.keys(f.calls[0].value).sort(),['consent','email','landingPath','locale','sourcePage','website']);
+    f.replies.push({status:200,body:{leadId:'one',receiptDelivery:'sent',userEmailSent:true}});
+    await f.click();
+    assert.equal(f.calls.at(-1).key,f.calls[0].key);
+    assert.ok(f.grid.hidden);
+    assert.equal(f.status.className,'ir-status success');
+  }
+});
+
+test('IR focuses the preserved email only for an explicit address error, then accepts a correction', async () => {
+  for (const lang of ['ko','en']) {
+    const f=await intakeFixture(undefined,lang);
+    const body=lang==='ko'?[{type:'value_error',loc:['email']}]
+      :{detail:[{type:'string_too_long',loc:['body','email']}]};
+    f.replies.push({status:422,body});
+    await f.click();
+    assert.equal(f.email['aria-invalid'],'true');
+    assert.equal(f.email['aria-describedby'],f.status.id);
+    assert.equal(f.email.focused,true);
+    assert.ok(!f.status.focused && !f.status.link);
+    assert.equal(f.email.value,'investor@example.invalid');
+    assert.match(f.status.textContent,lang==='ko'?/이메일 주소/:/email address/);
+    f.email.value='updated@example.invalid';
+    f.input();
+    assert.equal(f.email['aria-invalid'],undefined);
+    assert.equal(f.status.textContent,'');
+    f.replies.push({status:200,body:{leadId:'two',receiptDelivery:'sent',userEmailSent:true}});
+    await f.click();
+    assert.notEqual(f.calls[0].key,f.calls[1].key);
+    assert.equal(f.status.className,'ir-status success');
+  }
 });
 
 test('offline IR fallback replaces the whole entry with a live email link', async () => {
