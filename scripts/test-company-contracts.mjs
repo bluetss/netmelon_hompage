@@ -66,7 +66,8 @@ test('career counts describe only the visible roles, separating hiring, pool and
   }
 });
 test('creator guides keep the same destinations and distinguish discovery, sales and revenue sharing',async()=>{
-  const ids=['discovery','content','announcements','business-model','management','challenges','ownership','how-it-works','faq','contact'];
+  const ids=['eligibility','application','business-model','payouts','support','faq',
+    'discovery','content','how-it-works','announcements','management','challenges','ownership','contact'];
   for(const prefix of ['', 'en/']) {
     const html=await readFile(prefix+'creators.html','utf8');
     const nodes=all(elements(html));
@@ -75,23 +76,55 @@ test('creator guides keep the same destinations and distinguish discovery, sales
     const sections=guide.children.filter(n=>n.tag==='section');
     assert.deepEqual(sections.slice(1).map(n=>n.attrs.id),ids);
     assert.deepEqual(all(toc).filter(n=>n.tag==='a').map(n=>n.attrs.href),ids.map(id=>'#'+id));
+    const links=node=>all(node).filter(n=>n.tag==='a').map(n=>n.attrs.href);
+    assert.deepEqual(links(nodes.find(n=>n.attrs?.class==='creator-index')),ids.map(id=>'#'+id));
+    assert.deepEqual(links(nodes.find(n=>n.attrs?.class==='creator-quick')),['#eligibility','#application','#payouts','#support']);
+    for (const href of links(guide).filter(href=>href.startsWith('#'))) {
+      const target=nodes.filter(n=>n.attrs?.id===href.slice(1));
+      assert.equal(target.length,1,href);
+      assert.equal(target[0].attrs.tabindex,'-1',href);
+    }
+    for (const section of sections.slice(1)) {
+      assert.equal(section.children[0].tag,'h2');
+      assert.equal(section.attrs['aria-labelledby'],section.children[0].attrs.id);
+      const next=section.children.find(n=>n.attrs.class==='creator-related');
+      assert.ok(links(next).includes('#creator-topics'));
+      assert.ok(links(next).some(href=>href!=='#creator-topics'&&href!=='#'+section.attrs.id));
+    }
     const body=node=>html.slice(node.openEnd,node.endStart).replace(/<[^>]+>/g,' ');
     const text=id=>body(sections.find(n=>n.attrs.id===id));
     const intro=body(sections[0]);
     assert.match(intro,prefix?/new students/i:/새로운 고객/);
     assert.match(intro,prefix?/approved channels/i:/수익화 승인/);
     assert.match(intro,prefix?/eligible shadowing time/i:/유효 쉐도잉 시간/);
+    assert.match(intro,prefix?/publish for free without applying/i:/신청하지 않아도.*무료로 게시/);
+    assert.match(text('eligibility'),prefix?/regardless of nationality.*South Korea and the US.*Japan and Thailand are under review.*country of residence.*Sole proprietors and companies.*country of registration.*Payouts open separately/i:/국적 제한이 없.*한국과 미국.*일본과 태국은 검토 중.*개인은 거주 국가.*개인사업자와 법인은 등록 국가.*지급은 국가별로 별도/);
+    assert.match(text('application'),prefix?/Channel management.*terms.*business registration.*tax residence.*secure form.*does not guarantee/i:/채널 관리.*약관.*사업자 등록.*세무상 거주.*보안 양식.*보장되지는/);
+    assert.match(text('payouts'),prefix?/App Store.*Google Play.*costs and reserves.*KRW 100,000.*taxes and fees.*carry over.*holds/i:/App Store.*Google Play.*비용과 준비금.*세금.*수수료.*10만 원.*이월.*보류/);
+    assert.match(text('support'),prefix?/Creator earnings.*appeal instructions.*Never send ID documents or account numbers/i:/크리에이터 수익.*이의제기 절차.*신분증이나 계좌번호를 넣지/);
+    assert.match(text('faq'),prefix?/AI.*rights.*refunds/i:/AI.*권리.*환불/);
+    assert.ok(all(sections.find(n=>n.attrs.id==='faq')).filter(n=>n.tag==='details'&&n.children[0].tag==='summary').length>=7);
+    assert.doesNotMatch(body(guide),/\b(?:NPQ|ledger|thresholds? for fraud)\b|원장|부정 탐지|\d+\s*%|매월\s*\d+일/i);
     assert.match(text('discovery'),prefix?/search.*QR code/i:/검색.*QR 코드/);
     assert.match(text('content'),prefix?/YouTube.*books.*PDF.*own app.*other platforms/i:/유튜브.*책.*PDF.*직접 만든 앱.*다른 플랫폼/);
     assert.match(text('announcements'),prefix?/external site.*registration link/i:/외부 판매처.*신청 링크/);
     assert.match(text('business-model'),prefix?/paying members.*free promotional periods.*excluded/i:/유료 회원.*무료 프로모션.*제외/);
     assert.match(text('ownership'),prefix?/payment history.*challenge room permissions/i:/결제 내역.*챌린지룸 권한/);
-    const buttons=all(guide).filter(n=>n.tag==='a');
+    const buttons=all(guide).filter(n=>n.tag==='a' && n.attrs.class?.split(' ').includes('creator-button'));
     assert.equal(buttons.filter(n=>n.attrs.class.split(' ').includes('primary')).length,1);
     assert.deepEqual(buttons.map(n=>n.attrs.href),[
       'https://naepopquiz.com/'+prefix+'studio','https://naepopquiz.com/'+prefix+'studio',
       'mailto:creator@netmelonai.com?subject=Creator%20partnership'
     ]);
+    const resources=all(guide).filter(n=>n.attrs?.['data-app-info-path']);
+    const destinations=new Set(['community-guidelines','copyright','support'].map(slug=>'/'+prefix+slug));
+    assert.deepEqual(new Set(resources.map(n=>n.attrs['data-app-info-path'])),destinations);
+    for(const link of resources) {
+      assert.equal(link.attrs.href,'https://naepopquiz.com'+link.attrs['data-app-info-path']);
+      if(prefix && !link.attrs.href.endsWith('/support')) assert.match(body(link),/in Korean/);
+    }
+    assert.deepEqual(links(guide).filter(href=>!href.startsWith('#')).sort(),
+      [...buttons,...resources].map(n=>n.attrs.href).sort());
   }
 });
 test('composition contracts do not change query, identity, source body or form binding',()=>{

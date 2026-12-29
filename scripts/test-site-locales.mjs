@@ -84,12 +84,18 @@ test('each app meaning language has a complete, addressable website catalog', as
   const assets = await publishLanguages(process.cwd(),dir);
   const catalog = JSON.parse(assets.slice(assets.indexOf('{'),assets.lastIndexOf('}')+1));
   const guide = await creatorMessages();
+  const threshold = guide.find(key=>key.includes('KRW 100,000'));
+  assert.ok(threshold, 'The creator guide must identify the minimum net payout in KRW');
   assert.deepEqual(['ko','en',...Object.keys(catalog)].sort(),translationPreferences.toSorted());
   assert.equal(new Set(translationPreferences).size,76);
   assert.equal((await readdir(path.join(dir,'locales'))).length,74);
   for (const [tag,asset] of Object.entries(catalog)) {
     const messages = JSON.parse(await readFile(path.join(dir,asset),'utf8'));
     assert.deepEqual(Object.keys(messages).sort(),sources.toSorted(),tag);
+    const minimum = messages[threshold];
+    assert.match(minimum,/KRW|ウォン|韩元|韓元|韓圜/u,tag+' payout currency');
+    assert.equal(minimum.replace(/\D/g,''),'100000',tag+' payout threshold');
+    assert.notEqual(minimum,threshold,tag+' translated payout help');
     for (const key of guide) {
       const copy = messages[key];
       assert.doesNotMatch(copy, /\bNPQ\b|[<>]|&#\d+;|\SName$/u, tag+' '+key);

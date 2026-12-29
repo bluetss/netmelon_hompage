@@ -135,6 +135,10 @@ for (const prefix of ['', 'en/']) {
   const studio = expectedAppLandingOrigin + '/' + prefix + 'studio';
   assert(actions.length === 3 && actions[0][1] === studio && actions[1][1] === studio &&
     actions[2][1].startsWith('mailto:creator@netmelonai.com?'), prefix + 'Creator actions must preserve locale, staging host and partnership address.');
+  const helpPaths = new Set(['support', 'copyright', 'community-guidelines'].map(slug => '/' + prefix + slug));
+  const helpLinks = [...article.matchAll(/<a\b[^>]*data-app-info-path="([^"]+)"[^>]*href="([^"]+)"/g)];
+  assert(helpLinks.every(([, route, url]) => helpPaths.has(route) && url === expectedAppLandingOrigin + route) &&
+    new Set(helpLinks.map(([, route]) => route)).size === helpPaths.size, prefix + 'Creator help must link to localized staging documents and support.');
 }
 
 for (const relativePath of files.filter((name) => name.endsWith(".html") || name.endsWith(".js"))) {
