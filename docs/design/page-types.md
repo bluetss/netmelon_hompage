@@ -18,6 +18,7 @@
 - 데이터/CMS snapshot과 승인된 한국어·영어 본문은 콘텐츠 정본이다. 공통 구성기는 본문을 다시 쓰지 않는다.
 - `inject-company-source.mjs`: template와 snapshot 결합. 채용 동작은 `careers-ko.js` 단일 파일.
 - `generate-creators.mjs`: 기존 공통 `overview`로 최종 크리에이터 본문·목차·내비게이션까지 출력한다. 후처리를 기다려 잘못된 헤더를 내보내지 않는다.
+  - 안내를 기획하거나 수정하기 전에 [UGC·Billing 사전 확인 절차](../CREATOR_GUIDE_PREFLIGHT.ko.md)를 따른다. 아래 내용과 당시 링크 확인 결과는 변경 전 비교에 사용한다.
   - 한영 안내는 검색·공유로 수강생을 만나는 과정부터 설명한다. 교재·강좌의 외부 판매와 승인 채널의 프리미엄 수익 배분을 구분하고 유료 회원의 유효 쉐도잉 시간과 무료 프로모션 제외 조건을 명시한다. 판매량이나 수익을 보장하지 않는다.
   - 도입부 뒤에 목차 순서대로 섹션을 생성하며 기존 `#business-model`과 `#ownership` 등 공개 링크를 유지한다. 768px 미만에서는 각 섹션이 순서대로 한 카드가 된다. 관리 Chrome에서 `verify-company-card-stops.mjs --creators`로 한영을 함께 검사한다.
   - 스튜디오 진입 경로는 한국어 `/studio`, 영어 `/en/studio`를 사용한다. 스테이징 빌드에서는 두 경로 모두 `app-dev.naepopquiz.com`으로 연결한다.

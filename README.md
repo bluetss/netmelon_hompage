@@ -159,6 +159,8 @@ Company and App tabs use the exact App `assets/images/topAppBar_icon.svg`, cente
 
 ## Creator page (2026-11-06)
 
+This section records the original design. Before changing the guide or its translations and links, follow the [current UGC and Billing review procedure](docs/CREATOR_GUIDE_PREFLIGHT.ko.md).
+
 `/creators` and `/en/creators` describe existing-material reuse, learning support languages, shadowing, quiz assignments, challenge-room management, channel links/announcements, historical-content announcement updates, and NPQ channel ownership transfer. Edit `scripts/generate-creators.mjs` and `styles/creators.css`; `npm run build` regenerates both pages and the menu. Staging compilation resolves Studio to the existing unified staging origin. The example announcement is explicitly illustrative. No new telemetry, identifier, form, newsletter subscription, entitlement grant or automatic publication is added; existing navigation and mailto are sufficient for this static information page. No view/sales attribution is claimed.
 
 Creator information architecture: `/creators` and `/en/creators` are product-specific guides beneath Products → Naepopquiz. They are linked from the app and Studio sections, not global company navigation. Breadcrumbs show the product context. Existing direct URLs remain valid; no new telemetry or data collection is needed for this navigation correction.

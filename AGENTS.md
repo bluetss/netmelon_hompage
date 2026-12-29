@@ -8,6 +8,9 @@ This file applies repo-wide to the Netmelon public homepage.
 
 ## Core Rules
 
+- `npq_homepage`는 매 작업을 시작하기 전에 [크리에이터 안내 사전 확인 절차](docs/CREATOR_GUIDE_PREFLIGHT.ko.md)를 따른다.
+  `npq_ugc`의 법률문서·약관·번역·실제 홈페이지 게시 상태와 `npq_billing`의 수익화 정책·구현 변경을 먼저 대조한다.
+  신청 대상, 정산, 링크와 번역에 미치는 영향을 기록하고 게시 전에는 그 사이 달라진 근거를 확인한다.
 - Keep the site static unless a runtime change is explicitly requested.
 - Never commit credentials, cookies, access tokens, private keys, or raw user data.
 - Preserve Korean and English public-source parity.
