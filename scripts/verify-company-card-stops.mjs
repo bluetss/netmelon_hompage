@@ -102,13 +102,83 @@ try{
           await move(scrollY+card.getBoundingClientRect().top-header+100);
           check(Math.abs(card.getBoundingClientRect().top-header)<=1,'creator '+card.id);
         }
+        const follow=async(selector,id)=>{
+          const link=guide.querySelector(selector);
+          if(!link?.offsetWidth){check(false,'missing link '+selector);return;}
+          await new Promise((resolve,reject)=>{
+            const timeout=setTimeout(()=>reject(Error('Missing fragment '+id)),4000);
+            window.addEventListener('hashchange',()=>{clearTimeout(timeout);resolve()},{once:true});
+            link.click();
+          });
+          const target=document.getElementById(id);
+          const y=target.getBoundingClientRect().top;
+          check(location.hash==='#'+id && document.activeElement===target && y>=header-1 && y<innerHeight-40,'readable '+id);
+          if(innerWidth>=768){
+            const current=guide.querySelector('.creator-contents [aria-current="location"]');
+            const bounds=current?.getBoundingClientRect();
+            check(current?.hash===location.hash && bounds.top>=header-1 && bounds.bottom<=innerHeight+1,'visible index '+id);
+          }
+        };
+        if(${creatorsOnly}){
+          check(!!guide.querySelector('.creator-quick'),'creator quick topics');
+          await follow('.creator-quick a[href="#payouts"]','payouts');
+          await follow('#payouts .creator-related a[href="#support"]','support');
+          if(innerWidth<768){
+            await follow('#support .creator-back','creator-topics');
+            await follow('.creator-index a[href="#faq"]','faq');
+          }else{
+            await follow('.creator-contents a[href="#ownership"]','ownership');
+            await follow('.creator-contents a[href="#faq"]','faq');
+          }
+          const answer=guide.querySelector('#faq a[href="#payouts"]');
+          answer.closest('details').querySelector('summary').click();
+          await follow('#faq details[open] a[href="#payouts"]','payouts');
+        }
       }
       check(document.documentElement.scrollWidth<=innerWidth+1,'overflow');
       return {count:cards.length,errors};
     })()`);
     console.log(width,path,JSON.stringify(info));
     if(info.errors.length)process.exitCode=1;
+    if(creatorsOnly && (width===820 || width===390)){
+      const next=width===820?390:820;
+      await run('Emulation.setDeviceMetricsOverride',{width:next,height,mobile:next<600,deviceScaleFactor:1});
+      const kept=await evaluate(`(async()=>{
+        const guide=document.querySelector('.creator-layout');
+        const switched=()=>innerWidth===${next} && guide.parentElement.hasAttribute('data-company-card')===(innerWidth>=768);
+        if(!switched())await new Promise((resolve,reject)=>{
+          const timeout=setTimeout(()=>{observer.disconnect();reject(Error('Card layout did not switch'));},4000);
+          const observer=new MutationObserver(()=>{
+            if(switched()){clearTimeout(timeout);observer.disconnect();resolve();}
+          });
+          observer.observe(guide.parentElement,{attributes:true,attributeFilter:['data-company-card']});
+        });
+        const section=guide.querySelector('#payouts[data-creator-selected]');
+        const title=section?.querySelector('h2').getBoundingClientRect();
+        return location.hash==='#payouts' && title?.top>=document.querySelector('.site-header').getBoundingClientRect().bottom-1 &&
+          title.bottom<=innerHeight && (innerWidth<768 || guide.querySelector('.creator-contents [aria-current]')?.hash==='#payouts');
+      })()`);
+      console.log(width,'to',next,path,'payout heading in view',kept);
+      if(!kept)process.exitCode=1;
+      await run('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
+    }
   }
+ }
+ // A narrow desktop window can have a classic scrollbar. Its arrival must
+ // not push a bookmarked heading underneath the fixed site header.
+ if(creatorsOnly){
+   await run('Emulation.setDeviceMetricsOverride',{width:320,height:720,mobile:false,deviceScaleFactor:1});
+   for(const [path,lang,topic] of [['creators','ko','payouts'],['en/creators','en','faq']]){
+     await navigate(path+'?lang='+lang+'#'+topic);
+     const visible=await evaluate(`(async()=>{
+       await new Promise(resolve=>setTimeout(resolve,140));
+       const heading=document.querySelector('.creator-section:target h2')?.getBoundingClientRect();
+       return document.documentElement.lang==='${lang}' && location.hash==='#${topic}' &&
+         heading?.top>=document.querySelector('.site-header').getBoundingClientRect().bottom-1 && heading.bottom<=innerHeight;
+     })()`);
+     console.log(path,topic,'direct link heading in view',visible);
+     if(!visible)process.exitCode=1;
+   }
  }
 }finally{
  if(fixture)await fixture.complete();

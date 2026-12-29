@@ -388,9 +388,12 @@
 
 /* A keyboard reader and reduced-motion reader use the same normal document flow.
    No sticky layer may cover the focused link or field in an earlier card. */
+/* A direct help link must also reach a previous card without a sticky overlay. */
+[data-company-page] [data-company-type="creator-guide"]:has(.creator-layout :target) [data-company-card],
 [data-company-page].company-keyboard-navigation .company-stack-ready [data-company-card] {
   position: relative; top: auto; margin-bottom: 0;
 }
+[data-company-page] [data-company-type="creator-guide"]:has(.creator-layout :target)::after,
 [data-company-page].company-keyboard-navigation [data-company-layout]::after { height: 0; }
 @media(prefers-reduced-motion:reduce) {
   [data-company-page] .company-stack-ready [data-company-card] { position: relative; top: auto; margin-bottom: 0; }
