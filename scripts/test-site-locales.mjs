@@ -3,7 +3,78 @@ import assert from 'node:assert/strict';
 import {readFile, mkdtemp, rm, readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
+import {runInNewContext} from 'node:vm';
 import {publishLanguages} from './build-site-locales.mjs';
+
+const origin='https://company-dev.netmelonai.com';
+const route=tag=>tag==='ko'?'/creators':'/en/creators';
+async function guidePage(from, {title='',published='',messages}={}) {
+  const script=await readFile('scripts/site-locales.js','utf8');
+  const location=new URL(origin+route(from)+(messages?'?lang=ja':'')+'#business-model');
+  const choices=new Map();
+  const link={href:origin+route(from==='ko'?'en':'ko'),before(){},replaceWith(){}};
+  const titleText={nodeType:3,data:title};
+  const nodes={
+    'a.lang-link':link,
+    'meta[property="og:title"]':{content:published},
+    title:{nodeType:1,childNodes:[titleText],closest(){},matches(){},getAttribute(){}}
+  };
+  const document={
+    currentScript:{dataset:{locales:JSON.stringify({ja:'/locales/ja.json'})}},
+    documentElement:{lang:from,dataset:{}},body:{append(){}},
+    get title(){return titleText.data;},set title(value){titleText.data=value;},
+    querySelector:selector=>nodes[selector],querySelectorAll:()=>[],getElementById(){},dispatchEvent(){},
+    createElement:()=>({
+      dataset:{},append(){},setAttribute(){},
+      addEventListener(type,callback){
+        if(type==='click'&&this.dataset.language)choices.set(this.dataset.language,callback);
+      }
+    })
+  };
+  const window={siteLanguageReady:Promise.resolve(messages)};
+  await runInNewContext(script,{URL,location,document,Intl,window,Event,
+    Node:{TEXT_NODE:3,ELEMENT_NODE:1},MutationObserver:class{observe(){}}
+  });
+  return {location,choices,document};
+}
+
+test('language changes keep the guide section selected after the page opened',async()=>{
+  for(const [from,to] of [['ko','en'],['en','ko'],['en','ja']]){
+    const {location,choices}=await guidePage(from);
+    let destination;
+    location.assign=url=>{destination=new URL(url);};
+    location.hash='#ownership';
+    choices.get(to)();
+    assert.equal(destination.href,origin+route(to)+'?lang='+to+'#ownership');
+  }
+});
+
+test('the translated title keeps browser labels and leaves unrelated titles alone',async()=>{
+  const published='Naepopquiz for creators';
+  const messages={[published]:'クリエイターのためのNaepopquiz'};
+  for (const prefix of ['', '[Work] ']) {
+    const {document}=await guidePage('en',{title:prefix+published,published,messages});
+    assert.equal(document.title,prefix+messages[published]);
+  }
+  const {document}=await guidePage('en',{title:'Another page',published,messages});
+  assert.equal(document.title,'Another page');
+});
+
+async function creatorMessages(){
+  const html=await readFile('en/creators.html','utf8');
+  const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const guide=html.match(/<div class="creator-layout">([\s\S]+?)<\/article>/)?.[1];
+  assert.ok(title&&guide);
+  const strings=[title,...guide.split(/<[^>]+>/),...[...guide.matchAll(/aria-label="([^"]+)"/g)].map(m=>m[1])];
+  const messages=strings.map(text=>text.trim().replace(/\s+/g,' ')
+    .replaceAll('&lt;','<').replaceAll('&quot;','"').replaceAll('&amp;','&')).filter(Boolean);
+  return [...new Set(messages)];
+}
+
+test('creator guide text and menu labels have source keys for every published language',async()=>{
+  const catalog=new Set(JSON.parse(await readFile('data/site-locales/en.json','utf8')));
+  assert.deepEqual((await creatorMessages()).filter(message=>!catalog.has(message)),[]);
+});
 
 test('each app meaning language has a complete, addressable website catalog', async t => {
   const dir = await mkdtemp(path.join(tmpdir(),'company-languages-'));
@@ -12,12 +83,18 @@ test('each app meaning language has a complete, addressable website catalog', as
   const sources = JSON.parse(await readFile('data/site-locales/en.json','utf8'));
   const assets = await publishLanguages(process.cwd(),dir);
   const catalog = JSON.parse(assets.slice(assets.indexOf('{'),assets.lastIndexOf('}')+1));
+  const guide = await creatorMessages();
   assert.deepEqual(['ko','en',...Object.keys(catalog)].sort(),translationPreferences.toSorted());
   assert.equal(new Set(translationPreferences).size,76);
   assert.equal((await readdir(path.join(dir,'locales'))).length,74);
   for (const [tag,asset] of Object.entries(catalog)) {
     const messages = JSON.parse(await readFile(path.join(dir,asset),'utf8'));
     assert.deepEqual(Object.keys(messages).sort(),sources.toSorted(),tag);
+    for (const key of guide) {
+      const copy = messages[key];
+      assert.doesNotMatch(copy, /\bNPQ\b|[<>]|&#\d+;|\SName$/u, tag+' '+key);
+      if (key.includes('Naepopquiz')) assert.ok(copy.includes('Naepopquiz'),tag+' '+key);
+    }
     for(const key of ['About','Products','Research','Careers','Creators','Company announcements','Open problems','Get the app','Language','My thoughts into words.']) {
       assert.ok(messages[key]?.trim(),tag+' '+key);
     }

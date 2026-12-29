@@ -34,7 +34,8 @@
     option.addEventListener('click',()=>{
       try{localStorage.setItem('netmelon-language',tag)}catch{}
       const target=new URL(english?(tag==='ko'?link.href:current.href):(tag==='ko'?current.href:link.href));
-      target.hash=current.hash;target.searchParams.set('lang',tag);
+      // The guide updates the selected section with history.replaceState.
+      target.hash=location.hash;target.searchParams.set('lang',tag);
       if(target.href===location.href)dialog.close();else location.assign(target);
     });
     list.append(option);
@@ -130,7 +131,13 @@
     for (const el of document.querySelectorAll('dialog[lang="en"]')) el.lang = code;
     if (messages.Language) menu.setAttribute('aria-label',messages.Language);
     const title = document.querySelector('title');
-    if (title) visit(title);
+    // Tab managers can add a prefix before the catalog loads. Translate only
+    // the published title, keeping the prefix and any page-specific title.
+    const published = document.querySelector('meta[property="og:title"]')?.content;
+    if (published && document.title.endsWith(' '+published) &&
+        !Object.hasOwn(messages,document.title) && Object.hasOwn(messages,published)) {
+      document.title = document.title.slice(0,-published.length) + messages[published];
+    } else if (title) visit(title);
     new MutationObserver(records => {
       for (const record of records) {
         if (record.type === 'childList') record.addedNodes.forEach(visit);
