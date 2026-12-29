@@ -22,10 +22,9 @@
   if (!apiBase) {
     // An offline artifact cannot accept or confirm an inquiry.
     form.addEventListener("submit", event => event.preventDefault());
-    grid.hidden = true;
     const contact = contactLink();
     contact.className = "button primary";
-    submit.replaceWith(contact);
+    grid.replaceWith(contact);
     status.textContent = "netmelon@netmelonai.com";
     return;
   }
@@ -40,7 +39,7 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (pending || done || form.elements.website.value) return;
-    // Consent is given by the labelled submit action, including keyboard submission.
+    // Keep consent bound to the submit control and its visible notice, including keyboard submission.
     if (event.submitter !== submit || submit.value !== "agree") return;
     const address = email.value.trim();
     if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {

@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMPANY_ASSET_RENDER_SLOTS } from "./company-asset-slots.mjs";
 import { PUBLISHER_PROFILE_MARKER, normalizePublisherProfile, renderPublisherFooter } from "./publisher-profile.mjs";
+import { irLead, irRequest } from "./ir-request.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1287,7 +1288,12 @@ async function checkCreatorHierarchy() {
     assert((home.match(/id="home-hero-lines"/g) || []).length === 1, prefix + "single home introduction required");
     assert((company.match(/class="company-core-value-card"/g) || []).length === 5, prefix + "five core values required");
     assert(!problems.includes("customer-problems"), prefix + "removed section must remain absent");
-    assert(ir.includes("data-business") && ir.includes('id="ir-request-form"'), prefix + "business and IR contact required");
+    const locale = prefix ? "en" : "ko";
+    assert(ir.includes(irRequest(locale)) && !ir.includes("data-business") &&
+      ir.split('id="ir-request-form"').length === 2, prefix + "one email-only IR contact required");
+    for (const meta of ["description", "og:description", "twitter:description"]) {
+      assert(ir.includes('"' + meta + '" content="' + irLead[locale] + '"'), prefix + "IR preview " + meta);
+    }
     for (const [name, source] of [["home", home], ["guide", guide]]) {
       const nav = source.match(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
       assert(nav.includes('href="' + href + '"'), prefix + name + " must link to creators in company navigation.");

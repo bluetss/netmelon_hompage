@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {irLead, irRequest} from './ir-request.mjs';
 import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -599,8 +600,7 @@ function renderCareersPage(source, jobs) {
 }
 
 function renderIrPage(source) {
-  const identity = source.identity;
-  const description = plainText(identity.irOneLiner || "IR materials are shared after request review.");
+  const description = irLead.en;
   const schema = pageSchema(source, {
     type: "WebPage",
     id: "ir",
@@ -617,21 +617,8 @@ function renderIrPage(source) {
   });
   const main = [
     '  <main class="ir-main">',
-    '    <section class="ir-flow" aria-label="IR request overview">',
-    '      <article class="ir-slide ir-request-slide" id="ir-request"><div class="ir-slide-inner ir-request-grid">',
-    `        <section class="ir-card"><h1 class="ir-title wide">${htmlEscape(description)}</h1><p class="ir-subtitle">Enter your email address. Reply to our confirmation with your contact details and our CEO will contact you directly.</p></section>`,
-    '        <section class="ir-form-card" aria-label="Investor inquiry"><h2>Investor inquiry</h2>',
-    '          <form id="ir-request-form" method="post" novalidate>',
-    '            <div class="ir-form-grid">',
-    '              <label class="ir-field full"><span>Email address</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>',
-    '              <p class="ir-consent" id="ir-consent">We use your email address and the details you send in your reply to respond to your inquiry. <a target="_blank" rel="noopener" href="/en/company-privacy">Privacy Policy</a></p>',
-    '              <label class="intake-honeypot" aria-hidden="true"><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>',
-    '            </div>',
-    '            <div class="ir-form-actions"><button type="submit" name="consent" value="agree" aria-describedby="ir-consent" disabled class="button primary"><span class="ir-submit-label">Agree and send confirmation email</span><span class="ir-submit-spinner" aria-hidden="true"></span></button></div>',
-    '            <p class="ir-status" id="ir-request-status" role="status" tabindex="-1" aria-live="polite"></p>',
-    '          </form>',
-    '        </section></div>',
-    "      </article>",
+    '    <section class="ir-flow">',
+    '      ' + irRequest('en'),
     '      <article class="ir-slide ir-policy-slide" id="ir-policy"><div class="ir-slide-inner"><p class="ir-kicker">IR Policy</p><h2 class="ir-title wide">Materials are shared in stages after review.</h2><div class="ir-policy-grid"><section class="ir-card"><h3>Scope</h3><p>Detailed materials are shared after the requester and purpose have been reviewed.</p></section><section class="ir-card"><h3>Response</h3><p>If the materials require a non-disclosure agreement, we’ll explain the next steps by email.</p></section><section class="ir-card"><h3>Personal information</h3><p>Submitted information is used only for request review, follow-up contact, and internal request records.</p></section></div></div></article>',
     "    </section>",
     "  </main>",

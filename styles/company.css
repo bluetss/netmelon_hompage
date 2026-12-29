@@ -1959,8 +1959,7 @@ body.ir-request-page {
   line-height: 1.72;
 }
 
-.ir-request-page .ir-hero-grid,
-.ir-request-page .ir-request-grid {
+.ir-request-page .ir-hero-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -1979,8 +1978,7 @@ body.ir-request-page {
   flex-wrap: wrap;
 }
 
-.ir-request-page .ir-card,
-.ir-request-page .ir-form-card {
+.ir-request-page .ir-card {
   border: 1px solid var(--npq-color-outline-variant);
   border-radius: 20px;
   background: color-mix(in srgb, var(--npq-color-surface-bright) 92%, transparent);
@@ -1992,8 +1990,7 @@ body.ir-request-page {
 }
 
 .ir-request-page .ir-card h2,
-.ir-request-page .ir-card h3,
-.ir-request-page .ir-form-card h3 {
+.ir-request-page .ir-card h3 {
   margin: 0;
 }
 
@@ -2053,105 +2050,6 @@ body.ir-request-page {
   line-height: 1.6;
 }
 
-.ir-request-page .ir-form-card {
-  padding: 22px;
-  display: grid;
-  gap: 14px;
-}
-
-.ir-request-page .ir-form-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-
-.ir-request-page .ir-field {
-  display: grid;
-  gap: 7px;
-}
-
-.ir-request-page .ir-field.full {
-  grid-column: 1 / -1;
-}
-
-.ir-request-page .intake-honeypot {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  clip-path: inset(50%) !important;
-  white-space: nowrap !important;
-  pointer-events: none !important;
-}
-
-.ir-request-page .ir-field span {
-  font-size: var(--npq-type-home-label-font-size);
-  color: var(--npq-color-on-surface-variant);
-  font-weight: var(--npq-weight-semibold);
-  line-height: var(--npq-type-home-label-line-height);
-  letter-spacing: var(--npq-type-home-label-letter-spacing);
-}
-
-.ir-request-page .ir-field input,
-.ir-request-page .ir-field select,
-.ir-request-page .ir-field textarea {
-  width: 100%;
-  border: 1px solid var(--npq-color-outline-variant);
-  border-radius: 10px;
-  padding: 11px 12px;
-  font: inherit;
-  color: var(--npq-color-on-surface);
-  background: var(--npq-color-surface-bright);
-}
-
-.ir-request-page .ir-field textarea {
-  min-height: 108px;
-  resize: vertical;
-}
-
-.ir-request-page .ir-field input:focus,
-.ir-request-page .ir-field select:focus,
-.ir-request-page .ir-field textarea:focus {
-  outline: 2px solid color-mix(in srgb, var(--npq-color-primary) 25%, transparent);
-  border-color: var(--npq-color-outline-variant);
-}
-
-.ir-request-page .ir-consent {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  margin: 0;
-  grid-column: 1 / -1;
-  color: var(--npq-color-on-surface-variant);
-  font-size: var(--npq-type-home-label-font-size);
-  line-height: var(--npq-type-home-label-line-height);
-  letter-spacing: var(--npq-type-home-label-letter-spacing);
-}
-
-.ir-request-page .ir-consent a {
-  display: inline-block;
-  max-width: 100%;
-  text-decoration: underline;
-  color: inherit;
-}
-
-.ir-request-page .ir-form-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.ir-request-page .ir-status {
-  margin: 0;
-  color: var(--npq-color-on-primary-container);
-  font-size: var(--npq-type-home-label-font-size);
-  line-height: var(--npq-type-home-label-line-height);
-  letter-spacing: var(--npq-type-home-label-letter-spacing);
-}
-
-.ir-request-page .ir-status.error {
-  color: var(--npq-color-error);
 }
 
 .ir-request-page .ir-policy-grid {
@@ -2192,17 +2090,7 @@ body.ir-request-page {
   }
 
   .ir-request-page .ir-hero-grid,
-  .ir-request-page .ir-request-grid,
-  .ir-request-page .ir-policy-grid,
-  .ir-request-page .ir-form-grid {
+  .ir-request-page .ir-policy-grid {
     grid-template-columns: 1fr;
   }
 }
-
-#ir-request-form [hidden] { display: none; }
-#ir-request-form .ir-field { min-width: 0; align-content: start; }
-#ir-request-form [aria-invalid] { border-color: var(--npq-color-error); }
-#ir-request-form small { color: var(--npq-color-error); }
-#ir-request-form .ir-status:not(:empty) { margin-top: 16px; overflow-wrap: anywhere; }
-#ir-request-form .ir-status a { text-decoration: underline; color: inherit; }
-#ir-request-form .ir-status.success { color: var(--npq-color-on-surface); font: inherit; }

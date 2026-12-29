@@ -118,6 +118,22 @@ try {
         const header=document.querySelector('.site-header');
         const actions=[...document.querySelectorAll('[data-company-action]')].filter(visible);
         const overflow=document.documentElement.scrollWidth-innerWidth;
+        const ir=document.querySelector('#ir-request-form');
+        const badIrEntry=(()=>{
+          if(!ir)return false;
+          if(!ir.querySelector('.ir-entry'))return !ir.querySelector('a[href^="mailto:"]');
+          const input=ir.elements.email, field=input.closest('.ir-field').getBoundingClientRect();
+          const action=ir.querySelector('[type=submit]').getBoundingClientRect();
+          const notice=ir.querySelector('#ir-consent').getBoundingClientRect();
+          const stacked=innerWidth<=600;
+          const title=document.querySelector('#ir-title'), lead=document.querySelector('#ir-request .ir-subtitle');
+          const aligned=innerWidth<768 ? Math.abs(title.getBoundingClientRect().left-lead.getBoundingClientRect().left)<1
+                                       : getComputedStyle(title).textAlign==='center';
+          return !aligned || ir.elements.website.getClientRects().length>0 || getComputedStyle(input).borderTopWidth!=='0px'
+            || notice.top<action.bottom+12 || (innerWidth>=768 && ir.clientWidth>40*parseFloat(getComputedStyle(document.documentElement).fontSize)+1)
+            || (stacked ? action.top<field.bottom+8 || Math.abs(field.width-action.width)>1
+                        : Math.abs(action.top+action.height/2-field.top-field.height/2)>1);
+        })();
         const badCards=cards.filter(c=>getComputedStyle(c).position!=='sticky'||c.offsetHeight<innerHeight-header.offsetHeight-2).length;
         const smallActions=actions.filter(a=>a.getBoundingClientRect().height<47).length;
         const narrowCards=cards.filter(c=>Math.abs(c.getBoundingClientRect().width-document.querySelector('[data-company-layout]').getBoundingClientRect().width)>2).length;
@@ -154,10 +170,10 @@ try {
         const badControls=actions.filter(a=>Math.abs(parseFloat(getComputedStyle(a).fontSize)-token('title-small'))>.2||Math.abs(parseFloat(getComputedStyle(a).borderTopLeftRadius)-buttonRadius)>1).length;
         const stops=cards.map(c=>({actual:parseFloat(getComputedStyle(c).top),expected:Math.min(header.offsetHeight,innerHeight-c.offsetHeight),height:c.offsetHeight}));
         const badStops=stops.filter(s=>!Number.isFinite(s.actual)||Math.abs(s.actual-s.expected)>2);
-        return {overflow,cards:cards.length,badCards,narrowCards,badTypography,badPadding,badControls,badCreatorStudioActions,badCoreValueGrid,badContentSurfaces,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
+        return {overflow,cards:cards.length,badCards,badIrEntry,narrowCards,badTypography,badPadding,badControls,badCreatorStudioActions,badCoreValueGrid,badContentSurfaces,badStops:badStops.length,stopDetails:badStops.slice(0,2),header:header.offsetHeight,smallActions,invalidImages,visibility:document.visibilityState,ready:document.querySelector('[data-company-layout]').classList.contains('company-stack-ready')};
       })()`);
       results.push({route:page.route,width,height,...result});
-      if(result.overflow>1||result.badCards||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badCreatorStudioActions||result.badCoreValueGrid||result.badContentSurfaces||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
+      if(result.overflow>1||result.badCards||result.badIrEntry||result.narrowCards||result.badTypography||result.badPadding||result.badControls||result.badCreatorStudioActions||result.badCoreValueGrid||result.badContentSurfaces||result.badStops||result.smallActions||result.invalidImages||!result.ready)failures.push(results.at(-1));
     }
     console.log(JSON.stringify({route:page.route,checked:viewports.length,failures:failures.filter(f=>f.route===page.route)}));
   }

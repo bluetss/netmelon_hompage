@@ -4,6 +4,7 @@ import {readFile, mkdtemp, rm, readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
+import {irRequest} from './ir-request.mjs';
 import {publishLanguages} from './build-site-locales.mjs';
 
 const origin='https://company-dev.netmelonai.com';
@@ -83,6 +84,9 @@ test('each app meaning language has a complete, addressable website catalog', as
   const sources = JSON.parse(await readFile('data/site-locales/en.json','utf8'));
   const assets = await publishLanguages(process.cwd(),dir);
   const catalog = JSON.parse(assets.slice(assets.indexOf('{'),assets.lastIndexOf('}')+1));
+  const ir = [...irRequest('en').matchAll(/>([^<>]+)</gu)].map(match=>match[1].trim()).filter(Boolean);
+  assert.equal(ir.length,5, 'IR title, lead, action, notice and privacy link');
+  assert.ok(!sources.some(key=>/Making speaking training more efficient|Our growth strategy combines/.test(key)));
   const guide = await creatorMessages();
   const threshold = guide.find(key=>key.includes('KRW 100,000'));
   assert.ok(threshold?.includes('before taxes and fees'), 'Use the confirmed balance before deductions');
@@ -95,6 +99,12 @@ test('each app meaning language has a complete, addressable website catalog', as
   for (const [tag,asset] of Object.entries(catalog)) {
     const messages = JSON.parse(await readFile(path.join(dir,asset),'utf8'));
     assert.deepEqual(Object.keys(messages).sort(),sources.toSorted(),tag);
+    for (const key of [...ir,'Email']) {
+      assert.ok(messages[key]?.trim(),tag+' missing IR '+key);
+      if (key !== 'Email' && key !== 'Contact us' && key !== 'Privacy Policy') {
+        assert.notEqual(messages[key],key,tag+' untranslated IR '+key);
+      }
+    }
     const minimum = messages[threshold];
     assert.match(minimum,/KRW|ウォン|韩元|韓元|韓圜/u,tag+' payout currency');
     assert.equal(minimum.replace(/\D/g,''),'100000',tag+' payout threshold');

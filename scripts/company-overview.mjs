@@ -1,3 +1,5 @@
+import {irRequest} from './ir-request.mjs';
+
 // Shared final rendering for the Korean templates and English snapshots.
 export function overview(file, html, identity) {
   const en = file.startsWith('en/');
@@ -30,9 +32,7 @@ export function overview(file, html, identity) {
       t('외국어에 많은 시간과 비용을 들여도 대화할 때 원하는 표현이 떠오르지 않을 수 있습니다. 네트멜론은 말하기를 어렵게 만드는 문제를 기술로 해결합니다.', 'Even after years of study, the right words can be hard to find in conversation. At Netmelon, we use technology to help people say what they mean in another language.') + '</p>');
   }
   if (page === 'ir.html') {
-    html = html.replace(/(?:<p class="ir-kicker">[^<]*<\/p>\s*)?<h1[^>]*>.*?<\/h1>(?:<p class="ir-subtitle" data-business>.*?<\/p>)?/,
-      '<h1 class="ir-title wide">' + t('말하기 훈련의 시간과 비용을 줄이는 기술', 'Making speaking training more efficient') + '</h1><p class="ir-subtitle" data-business>' +
-      t('네트멜론은 외국어로 직접 말하고 싶은 사람들을 위해 음성 기술과 개인별 훈련 추천, 콘텐츠 제작 도구를 개발합니다. 내팝퀴즈 구독을 중심으로 크리에이터와 함께 다양한 언어권에 훈련 콘텐츠를 제공하는 사업을 키워갑니다.', 'Netmelon develops speech technology, personalized recommendations and creation tools for people who want to speak another language. Our growth strategy combines Naepopquiz subscriptions with creator partnerships to reach more language communities.') + '</p>');;
+    html = html.replace(/<article\b[^>]*\bid="ir-request"[^>]*>[\s\S]*?<\/article>/, irRequest(en ? 'en' : 'ko'));
   }
   if (page === 'creators.html') {
     if (!html.includes('scripts/creator-guide.js')) html=html.replace('</body>', '<script src="/scripts/creator-guide.js" defer></script></body>');

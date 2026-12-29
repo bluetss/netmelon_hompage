@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {composeCompanyPage,elements} from './company-layout.mjs';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
+import {irLead,irRequest} from './ir-request.mjs';
 import {languageBootstrap} from './build-site-locales.mjs';
 const shell=body=>'<html><head></head><body><header class="site-header"></header><main><section>'+body+'</section></main><footer><a href="mailto:contact@example.invalid">Contact</a></footer></body></html>';
 const walk=node=>[node,...node.children.flatMap(walk)];
@@ -44,6 +45,17 @@ test('adjacent contact anchors close one opt-out before opening the next',()=>{
   assert.ok(result.html.includes('First</a><!--/email_off--><!--email_off--><a href="mailto:second@example.invalid"'));
 });
 
+test('IR has a single invitation and matching search and social previews', async () => {
+  for (const [locale, path] of [['ko','ir.html'],['en','en/ir.html']]) {
+    const html = await readFile(path,'utf8');
+    assert.ok(html.includes(irRequest(locale)));
+    assert.equal(html.match(/<h1\b/g)?.length, 1);
+    assert.equal(html.split('<body')[1].split(irLead[locale]).length, 2);
+    assert.equal(html.split('<body')[0].split(irLead[locale]).length, 5);
+    assert.doesNotMatch(html, /data-business|동의하고 확인 메일 받기|말하기 훈련의 시간과 비용|Making speaking training more efficient/);
+  }
+});
+
 test('Korean and English IR forms request only an email and bind consent to the submit action', async () => {
   const script = await readFile('scripts/ir-intake.js', 'utf8');
   for (const path of ['ir.html', 'en/ir.html']) {
@@ -57,7 +69,14 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.equal(email.attrs.type, 'email');
     assert.equal(email.attrs.autocomplete, 'email');
     assert.ok(Object.hasOwn(email.attrs, 'required'));
+    assert.equal(email.attrs.placeholder, path.startsWith('en/') ? 'Email' : '이메일 주소');
+    assert.equal(email.attrs['aria-label'],email.attrs.placeholder);
+    assert.equal(form.attrs['aria-labelledby'], 'ir-title');
+    assert.equal(nodes.filter(n => n.tag === 'h1' && n.attrs.id === 'ir-title').length, 1);
     assert.equal(trap.attrs.tabindex, '-1');
+    assert.ok(Object.hasOwn(trap.attrs,'hidden'));
+    assert.equal(trap.attrs['aria-hidden'], 'true');
+    assert.equal(fields.filter(n => n.tag === 'input' && !Object.hasOwn(n.attrs, 'hidden')).length, 1);
     assert.equal(action.tag, 'button');
     assert.equal(action.attrs.type, 'submit');
     assert.equal(action.attrs.value, 'agree');
@@ -86,14 +105,16 @@ test('Korean and English IR forms request only an email and bind consent to the 
   }
 });
 
-async function intakeFixture() {
+async function intakeFixture(apiBase='https://intake.invalid') {
   const events = {}, calls = [];
   const email = {value: 'investor@example.invalid', validity:{valid:true},
-    addEventListener(name, listener){events[name]=listener;}, removeAttribute(){}};
-  const label = {textContent: '동의하고 확인 메일 받기'};
+    addEventListener(name, listener){events[name]=listener;},
+    setAttribute(name,value){this[name]=value;}, removeAttribute(name){delete this[name];},
+    focus(){this.focused=true;}};
+  const label = {textContent: '문의하기'};
   const submit = {value: 'agree', disabled: true, querySelector(){return label;}};
   const status = {replaceChildren(){this.textContent='';}, focus(){}, append(){}};
-  const grid = {};
+  const grid = {replaceWith(node){this.replacement=node;}};
   const form = {
     elements:{email,website:{value:''}},
     addEventListener(name, listener){events[name]=listener;},
@@ -103,7 +124,7 @@ async function intakeFixture() {
   const replies = [];
   runInNewContext(await readFile('scripts/ir-intake.js','utf8'), {
     document:{documentElement:{lang:'ko'}, getElementById:id=>id=== 'ir-request-form'?form:status, createElement:()=>({})},
-    window:{__NPQ_IR_API_BASE__:'https://intake.invalid'}, location:{pathname:'/ir'},
+    window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:'/ir'},
     crypto:{randomUUID:()=> 'example-key'}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
     fetch:async(url,opts)=>{
       calls.push({url, key:opts.headers['Idempotency-Key'], value:JSON.parse(opts.body)});
@@ -111,9 +132,32 @@ async function intakeFixture() {
       return {ok:status<300,status,json:async()=>body};
     }
   });
-  return {submit, status, email, grid, calls, replies, label,
+  return {submit, status, email, grid, calls, replies, label, trap:form.elements.website,
     click:(submitter=submit)=>events.submit({preventDefault(){},submitter})};
 }
+
+test('IR rejects bot and invalid submissions locally and keeps the address for correction', async () => {
+  const f=await intakeFixture();
+  f.trap.value='bot';
+  await f.click();
+  assert.equal(f.calls.length,0);
+  f.trap.value='';
+  f.email.value='incomplete';
+  await f.click();
+  assert.equal(f.calls.length,0);
+  assert.equal(f.email.focused,true);
+  assert.equal(f.email.value,'incomplete');
+  assert.equal(f.email['aria-invalid'],'true');
+  assert.match(f.status.textContent,/이메일 주소/);
+});
+
+test('offline IR fallback replaces the whole entry with a live email link', async () => {
+  const f=await intakeFixture('');
+  assert.match(f.grid.replacement.href,/^mailto:netmelon@netmelonai\.com\?subject=/);
+  assert.equal(f.grid.replacement.textContent,'이메일로 문의하기');
+  await f.click();
+  assert.equal(f.calls.length,0);
+});
 
 test('IR keeps one consented request and limits a retry to a definitive failure', async () => {
   const f=await intakeFixture();
