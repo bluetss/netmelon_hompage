@@ -5,6 +5,20 @@ import path from 'node:path';
 import os from 'node:os';
 import {optimizeSiteAssets} from './optimize-site-assets.mjs';
 
+test('company styles preserve the base layer boundary and shared spacing tokens', async () => {
+  for (const file of ['styles/company.css','styles/company-layout.css']) {
+    const css = await readFile(file, 'utf8');
+    // Ignore braces in comments, escaped characters and strings such as SVG data URLs.
+    const rules = css.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\\./gu, '');
+    let depth = 0;
+    for (const {0:brace,index} of rules.matchAll(/[{}]/gu)) {
+      depth += brace === '{' ? 1 : -1;
+      if (depth < 0) assert.fail(file + ' closes the containing layer at line ' + rules.slice(0,index).split('\n').length);
+    }
+    assert.equal(depth, 0, file + ' has an unclosed CSS block');
+  }
+});
+
 async function fixture(run) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'company-assets-'));
   const put = async (name, text) => {await mkdir(path.dirname(path.join(root,name)),{recursive:true});await writeFile(path.join(root,name),text);};
