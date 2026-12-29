@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {composeCompanyPage,elements} from './company-layout.mjs';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
+import {languageBootstrap} from './build-site-locales.mjs';
 const shell=body=>'<html><head></head><body><header class="site-header"></header><main><section>'+body+'</section></main><footer><a href="mailto:contact@example.invalid">Contact</a></footer></body></html>';
 const walk=node=>[node,...node.children.flatMap(walk)];
 test('public contact opt-out preserves exact address, subject, text and form bindings without wrapping raw scripts',()=>{
@@ -61,7 +62,20 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.equal(action.attrs.type, 'submit');
     assert.equal(action.attrs.value, 'agree');
     assert.equal(action.attrs['aria-describedby'], 'ir-consent');
-    assert.ok(walk(form).some(n => n.tag === 'a' && n.attrs.href.endsWith('/company-privacy')));
+    const policy = walk(form).find(n => n.attrs.id === 'ir-consent').children.find(n => n.tag === 'a');
+    const english = path.startsWith('en/');
+    assert.equal(policy.attrs.href, english ? '/en/company-privacy' : '/company-privacy?lang=ko');
+    assert.equal(policy.attrs.target, '_blank');
+    assert.equal(policy.attrs.rel, 'noopener');
+    const bootstrap = languageBootstrap('<script data-locales=\'{}\'></script>').match(/<script>([\s\S]*?)<\/script>/)[1];
+    for (const saved of [null, english ? 'ko' : 'en']) {
+      const href = new URL(policy.attrs.href, 'https://company-dev.netmelonai.com').href;
+      runInNewContext(bootstrap, {
+        URL, location: {href, pathname:new URL(href).pathname, replace:()=>assert.fail('IR privacy changed language')},
+        navigator:{languages:[english ? 'ko-KR' : 'en-US']}, localStorage:{getItem:()=>saved},
+        document:{documentElement:{dataset:{}}}
+      });
+    }
     assert.doesNotMatch(html + script, /IR_CEO_CONTACT_EMAIL|requestedMaterial|financialModelLink|deckLink/);
     const disclosure = await readFile('dist/' + path.replace('ir.html','company-privacy.html'),'utf8');
     assert.match(disclosure, path.startsWith('en/') ? /When you reply/ : /확인 메일에 답장/);
