@@ -98,10 +98,14 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.doesNotMatch(html + script, /IR_CEO_CONTACT_EMAIL|requestedMaterial|financialModelLink|deckLink/);
     const disclosure = await readFile('dist/' + path.replace('ir.html','company-privacy.html'),'utf8');
     assert.match(disclosure, path.startsWith('en/') ? /When you reply/ : /확인 메일에 답장/);
-    assert.doesNotMatch(disclosure, /투자 주체 유형|investor type, requested materials/);
+    assert.match(disclosure, english ? /form linked in the email.*investor type, requested materials/ : /메일의 회신 양식.*투자자 유형, 요청 자료/);
+    assert.ok(!form.children.some(n => n.attrs?.name === 'investor_type'));
     const scripts = nodes.filter(n => n.tag === 'script' && n.attrs.src?.startsWith('/assets/site.'));
     const loaded = await Promise.all(scripts.map(n => readFile('dist' + n.attrs.src, 'utf8')));
     assert.equal(loaded.filter(s => s === script).length, 1, path);
+    const reply = await readFile('scripts/ir-reply.js', 'utf8');
+    assert.equal(loaded.filter(s => s === reply).length, 1, path);
+    assert.ok(loaded.indexOf(reply)<loaded.indexOf(script), 'Handle the private link before the public form');
   }
 });
 
@@ -232,7 +236,8 @@ test('IR keeps one consented request and limits a retry to a definitive failure'
   assert.equal(f.calls[0].key,f.calls[1].key);
   assert.equal(f.calls[1].value.retryFailed,true);
   assert.ok(f.grid.hidden && f.submit.hidden);
-  assert.match(f.status.textContent,/답장/);
+  assert.equal(f.status.textContent,'확인 메일을 보냈습니다. 메일함을 확인해 주세요.');
+  assert.doesNotMatch(f.status.textContent,/example\.invalid|서명|직함/);
 });
 
 test('IR never treats pending, unknown or exhausted mail as success',async()=>{
@@ -248,4 +253,85 @@ test('IR never treats pending, unknown or exhausted mail as success',async()=>{
   }
   assert.ok(f.submit.disabled);
   assert.ok(f.calls.every(c=>c.value.retryFailed===undefined && c.key===f.calls[0].key));
+});
+
+test('IR status waits for a verified reply and ignores an unrelated tab or an early link preview', async () => {
+  const {webcrypto}=await import('node:crypto');
+  const storage=new Map(), calls=[], grid={}, title={}, lead={};
+  const status={
+    replaceChildren(node){this.pill=node;}, setAttribute(){}, removeAttribute(){},
+    append(node){this.recovery=node;},
+  };
+  const panel={querySelector(selector){return {
+    h1:title,'.ir-subtitle':lead,'#ir-request-form':{querySelector:()=>grid},
+  }[selector];}};
+  const win=Object.assign(new EventTarget(),{__NPQ_IR_API_BASE__:'https://intake.invalid'});
+  const doc=Object.assign(new EventTarget(),{
+    documentElement:{lang:'ko'},hidden:false,createElement:()=>new EventTarget(),
+    getElementById:id=>id==='ir-request'?{querySelector:()=>panel}:status,
+  });
+  const channels=[];
+  class Channel extends EventTarget {
+    constructor(name){super();this.name=name;channels.push(this);}
+    close(){this.closed=true;}
+  }
+  const ctx={
+    document:doc,window:win,history:{},location:{pathname:'/ir',hash:''},
+    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+    BroadcastChannel:Channel,crypto:webcrypto,TextEncoder,AbortController,setTimeout,clearTimeout,
+    fetch:(url,opts)=>new Promise(resolve=>calls.push({url,opts,answer:state=>resolve({ok:true,json:async()=>({state})})})),
+  };
+  runInNewContext(await readFile('scripts/ir-reply.js','utf8'),ctx);
+  const id='ir_'+'3'.repeat(40);
+  const callStarted=new Promise(resolve=>{
+    const request=ctx.fetch;
+    ctx.fetch=(url,opts)=>{const promise=request(url,opts);resolve();return promise;};
+  });
+  win.netmelonIrConfirmed(id,'c'.repeat(36),true);
+  await callStarted;
+  const settle=()=>new Promise(resolve=>setImmediate(resolve));
+  assert.equal(grid.hidden,true);
+  assert.equal(title.textContent,'확인 메일을 보냈습니다.');
+  assert.equal(lead.textContent,'메일함을 확인해 주세요.');
+  assert.equal(status.pill.textContent,'회신 대기 중');
+  assert.equal(calls[0].url,'/ir/progress');
+  const payload=JSON.parse(calls[0].opts.body);
+  assert.equal(payload.watch,true);
+  assert.match(payload.proof,/^[0-9a-f]{64}$/);
+  assert.equal(payload.leadId,id);
+  assert.doesNotMatch(storage.get('netmelon.ir.pending'),/@|c{36}|reply=/);
+  const channel=channels[0];
+  assert.ok(channel.name.endsWith(id));
+  channel.dispatchEvent(new MessageEvent('message',{data:'opened'}));
+  calls[0].answer('waiting');
+  await settle();
+  assert.equal(calls.length,1,'timeout cannot start another watch');
+  channel.dispatchEvent(new MessageEvent('message',{data:'submitted'}));
+  assert.equal(calls.length,2);
+  assert.equal(JSON.parse(calls[1].opts.body).watch,false);
+  assert.equal(status.pill.textContent,'회신 대기 중','message cannot make a success');
+  calls[1].answer('received');
+  await settle();
+  assert.doesNotMatch(title.textContent,/완료/);
+  win.dispatchEvent(new Event('blur'));
+  win.dispatchEvent(new Event('focus'));
+  doc.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(calls.length,3);
+  calls[2].answer('completed');
+  await settle();
+  assert.equal(title.textContent,'투자 문의가 완료되었습니다.');
+  assert.equal(status.pill.textContent,'회신 완료');
+  assert.equal(storage.size,0);
+  assert.ok(channel.closed);
+  win.dispatchEvent(new Event('focus'));
+  assert.equal(calls.length,3);
+});
+
+test('IR company Hosting forwards only reply status to the existing core',async()=>{
+  const config=JSON.parse(await readFile('firebase.json','utf8'));
+  const hosts=[config.hosting].flat();
+  const routes=hosts.flatMap(host=>host.rewrites||[]).filter(rule=>rule.source.startsWith('/ir/'));
+  assert.deepEqual(routes.map(r=>r.source),['/ir/progress']);
+  assert.equal(routes[0].run.serviceId,'naepopquiz-flask-server-dev');
+  assert.equal(routes[0].run.region,'us-central1');
 });
