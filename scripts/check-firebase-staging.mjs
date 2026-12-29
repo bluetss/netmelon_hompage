@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { runInNewContext } from "node:vm";
 import { readFile, readdir, stat } from "node:fs/promises";
 import {checkMediaBindings,checkMediaFiles,checkRoomCovers} from './company-media-contract.mjs';
 import path from "node:path";
@@ -102,7 +103,13 @@ for (const relativePath of files.filter((name) => name.endsWith(".html"))) {
 }
 
 if (!expectedApiBase) {
-  assert(runtimeConfig.includes('if (location.hostname === "company-dev.netmelonai.com") window.__NPQ_PROBLEM_INTAKE_API_BASE__ = "https://npq-public-intake-dwg6e75nqq-uc.a.run.app"'), "Missing host-bound staging proposal endpoint");
+  for (const hostname of ['company-dev.netmelonai.com', 'netmelonai.com', 'npq-company-dev.web.app', 'localhost']) {
+    const window = {};
+    runInNewContext(runtimeConfig, {location: {hostname}, window}, {timeout: 1000});
+    const expected = hostname === 'company-dev.netmelonai.com' ? 'https://npq-public-intake-dwg6e75nqq-uc.a.run.app' : undefined;
+    assert(window.__NPQ_PROBLEM_INTAKE_API_BASE__ === expected, 'Incorrect host-bound staging proposal endpoint');
+    assert(window.__NPQ_IR_API_BASE__ === expected, 'Incorrect host-bound staging IR endpoint');
+  }
 }
 const manifest = JSON.parse(await readFile(path.join(DIST, "release-manifest.json"), "utf8"));
 const companyPrivacy = await readFile(path.join(DIST, "company-privacy.html"), "utf8");
@@ -112,6 +119,7 @@ assert(privacyContact.includes('href="/company-privacy"'), "Privacy contact page
 assert(manifest.schemaId === "npq.company_site_release.v1", "release manifest schema is invalid.");
 assert(manifest.environment === "staging", "release manifest must target staging.");
 assert(manifest.hostingSite === "npq-company-dev", "release manifest has the wrong hosting site.");
+assert(manifest.stagingIrFallback === !expectedApiBase, "release manifest IR state is inconsistent.");
 assert(manifest.publicIntakeConfigured === Boolean(expectedApiBase), "release manifest intake state is inconsistent.");
 assert(manifest.origins?.company === "https://company-dev.netmelonai.com", "release manifest company origin is invalid.");
 assert(manifest.origins?.appLanding === expectedAppLandingOrigin, "release manifest app landing origin is invalid.");

@@ -2061,7 +2061,7 @@ body.ir-request-page {
 
 .ir-request-page .ir-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -2116,43 +2116,22 @@ body.ir-request-page {
   border-color: var(--npq-color-outline-variant);
 }
 
-.ir-request-page .ir-check {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
+.ir-request-page .ir-consent {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  margin: 0;
+  grid-column: 1 / -1;
   color: var(--npq-color-on-surface-variant);
   font-size: var(--npq-type-home-label-font-size);
   line-height: var(--npq-type-home-label-line-height);
-  padding: 10px 12px;
-  border: 1px solid var(--npq-color-outline-variant);
-  border-radius: 10px;
-  background: var(--npq-color-surface-bright);
-  cursor: pointer;
   letter-spacing: var(--npq-type-home-label-letter-spacing);
 }
 
-.ir-request-page .ir-check input[type="checkbox"] {
-  width: 18px;
-  min-width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  margin: 1px 0 0;
-  padding: 0;
-  border: 1px solid var(--npq-color-outline-variant);
-  border-radius: 4px;
-  background: var(--npq-color-surface-bright);
-  accent-color: var(--primary);
-  cursor: pointer;
-}
-
-.ir-request-page .ir-check input[type="checkbox"]:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--npq-color-primary) 35%, transparent);
-  outline-offset: 2px;
-}
-
-.ir-request-page .ir-check span {
-  display: block;
-  color: var(--npq-color-on-surface-variant);
+.ir-request-page .ir-consent a {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: underline;
+  color: inherit;
 }
 
 .ir-request-page .ir-form-actions {
@@ -2220,47 +2199,10 @@ body.ir-request-page {
   }
 }
 
-/* IR material selection shares the site's form colors and type scale. */
 #ir-request-form [hidden] { display: none; }
-#ir-request-form .ir-materials {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  gap: 6px;
-  font-size: var(--npq-type-home-label-font-size);
-}
-.ir-materials legend { padding: 0 0 8px; font-weight: var(--npq-weight-semibold); }
-.ir-materials label {
-  position: relative;
-  display: grid;
-  cursor: pointer;
-}
-.ir-materials input { position: absolute; opacity: 0; }
-.ir-materials span {
-  display: grid; place-items: center; text-align: center;
-  min-height: 44px; padding: 6px; border-radius: 10px;
-  border: 1px solid var(--npq-color-outline-variant);
-  background: var(--npq-color-surface-bright);
-  overflow-wrap: anywhere; word-break: keep-all;
-}
-.ir-materials input:checked + span {
-  background: var(--npq-color-primary-container);
-  color: var(--npq-color-on-primary-container);
-  border-color: var(--npq-color-primary);
-  font-weight: var(--npq-weight-semibold);
-}
-.ir-materials input:focus-visible + span { outline: 2px solid var(--npq-color-primary); }
 #ir-request-form .ir-field { min-width: 0; align-content: start; }
-#ir-request-form textarea { min-height: 4.5em; }
 #ir-request-form [aria-invalid] { border-color: var(--npq-color-error); }
 #ir-request-form small { color: var(--npq-color-error); }
-#ir-request-form .ir-check { flex-wrap: wrap; }
-#ir-request-form .ir-check span { flex: 1; }
-#ir-request-form .ir-check small { flex-basis: 100%; }
 #ir-request-form .ir-status:not(:empty) { margin-top: 16px; overflow-wrap: anywhere; }
 #ir-request-form .ir-status a { text-decoration: underline; color: inherit; }
 #ir-request-form .ir-status.success { color: var(--npq-color-on-surface); font: inherit; }

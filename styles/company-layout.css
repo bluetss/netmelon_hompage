@@ -597,6 +597,21 @@
     grid-area: 1 / 1;
   }
   [data-company-page] [data-company-layout] .company-content-row.announcement-item .announcement-item-arrow { grid-row: 1; }
+  /* Keep the email action near the top on a single-column screen. */
+  [data-company-page] [data-company-layout] [data-company-card] .ir-request-grid {
+    row-gap: var(--company-space-md);
+  }
+  [data-company-page] [data-company-layout] [data-company-card] .ir-request-grid > .ir-card {
+    display: contents;
+  }
+  [data-company-page] [data-company-layout] .ir-request-grid .ir-subtitle {
+    margin-top: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  [data-company-page] [data-company-layout] .ir-request-grid [data-business] {
+    order: 1;
+  }
   [data-company-page] [data-company-layout] [data-company-card] .ir-request-grid > .ir-form-card {
     padding-top: var(--company-space-md);
     border-top: 1px solid var(--company-reading-rule);

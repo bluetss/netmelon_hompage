@@ -25,7 +25,7 @@ const comparison = process.argv.includes('--local-comparison');
 const environment = String(process.env.COMPANY_SITE_ENV || "staging").trim();
 const rawApiBase = String(process.env.COMPANY_PUBLIC_INTAKE_API_BASE || "").trim();
 const apiBase = rawApiBase.replace(/\/+$/, "");
-const stagingProposals = environment === "staging" && !comparison && !apiBase;
+const hostBoundIntake = environment === "staging" && !comparison && !apiBase;
 const appLandingOverride = String(process.env.COMPANY_APP_LANDING_ORIGIN || "").trim().replace(/\/+$/, "");
 const sourceCommitOverride = String(process.env.COMPANY_SOURCE_COMMIT || "").trim().toLowerCase();
 const WEB_ORIGINS_BY_ENVIRONMENT = Object.freeze({
@@ -206,7 +206,9 @@ await copyFile(path.join("data", "careers.ko.json"));
 await writeFile(
   path.join(DIST, "scripts", "runtime-config.js"),
   `window.__NPQ_PUBLIC_INTAKE_API_BASE__ = ${JSON.stringify(apiBase)};\n` +
-  (stagingProposals ? 'if (location.hostname === "company-dev.netmelonai.com") window.__NPQ_PROBLEM_INTAKE_API_BASE__ = "https://npq-public-intake-dwg6e75nqq-uc.a.run.app";\n' : ''),
+  (hostBoundIntake ? 'if (location.hostname === "company-dev.netmelonai.com") {\n' +
+    '  window.__NPQ_PROBLEM_INTAKE_API_BASE__ = "https://npq-public-intake-dwg6e75nqq-uc.a.run.app";\n' +
+    '  window.__NPQ_IR_API_BASE__ = window.__NPQ_PROBLEM_INTAKE_API_BASE__;\n}\n' : ''),
   "utf8",
 );
 
@@ -329,7 +331,8 @@ const manifest = {
   sourceCommit: sourceCommitOverride || gitValue(["rev-parse", "HEAD"], "unknown"),
   sourceDirty: Boolean(gitValue(["status", "--porcelain"], "")),
   builtAt: new Date().toISOString(),
-  stagingProposalFallback: stagingProposals,
+  stagingProposalFallback: hostBoundIntake,
+  stagingIrFallback: hostBoundIntake,
   publicIntakeConfigured: Boolean(apiBase),
   origins: resolvedWebOrigins,
   assetOptimization,
@@ -348,4 +351,4 @@ await writeFile(
 );
 
 console.log(`Built Firebase company staging artifact at ${DIST}`);
-console.log(`Public intake: ${apiBase || "disabled"}`);
+console.log(`Public intake: ${apiBase || (hostBoundIntake ? "company-dev only (IR and proposals)" : "disabled")}`);

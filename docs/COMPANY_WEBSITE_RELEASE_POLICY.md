@@ -16,6 +16,10 @@
 - 최신 사용자 결정에 따라 테마는 데스크톱 헤더의 언어 선택 왼쪽, 모바일 전체 화면
   메뉴의 언어 선택 위에 둔다. 푸터에 테마/개인정보 링크를 다시 추가하지 않는다.
   접수면에서 필요한 개인정보 안내와 법률 게시 경계는 별개다.
+- IR 문의는 한영 양식 모두 이메일 한 칸과 개인정보 이용에 동의하는 발송 버튼을 사용한다.
+  소속, 이름, 직함, 연락처는 확인 메일에 답장으로 받는다. 회사 개인정보 안내 초안의
+  해당 수집 항목도 두 단계를 구분한다. 보유 기간과 법률 게시 상태를 이 변경으로 바꾸지 않는다.
+  홈페이지에서 자료를 제공하거나 대표의 이메일 주소를 공개하지 않는다.
 - `scripts/build-firebase-dist.mjs`의 현재 공개 산출물 빌드는 staging 전용이다.
   이 산출물을 운영으로 그대로 복사하거나 raw source를 현대화된 게시본과 같다고
   간주하지 않는다. 운영 산출물·origin·접수 설정·rollback을 먼저 결속한다.
@@ -63,9 +67,18 @@ Firebase staging에는 저장소 root가 아니라 `dist/` 공개 산출물만 �
 
 세 staging custom domain은 Firebase ownership과 `CERT_ACTIVE` 확인 뒤 단기 검수 기간에만 Cloudflare Proxy와 Access를 사용할 수 있다. Firebase 기본 `npq-company-dev.web.app`, `npq-landing-dev.web.app`, `npq-studio-dev.web.app`은 Cloudflare를 우회하므로 동일한 접근 통제를 받는다고 간주하지 않는다. 기본 origin의 staging 산출물에는 비밀, 사용자 데이터 또는 관리자 기능을 포함하지 않고 `noindex`를 유지한다. production custom domain은 기본적으로 `DNS only`로 Firebase Hosting CDN에 직접 연결하며, 홈페이지 Proxy는 public-intake 또는 core API의 DDoS 방어를 대체하지 않는다.
 
-로컬·staging build가 기존 제품 핵심 Cloud Run 주소로 fallback하면 안 된다. 공개 인입
-API base가 없으면 IR과 문제 해결 방안 form만 비활성 안내를 표시하고 정적 페이지는 계속
-제공한다. 브라우저는 429·503이나 연결 실패를 자동 재시도하지 않는다.
+로컬·staging build에서 제품 핵심 Cloud Run 주소를 직접 쓰지 않는다. 명시 API 설정이
+없을 때 staging 산출물의 IR과 문제 제안은 `company-dev.netmelonai.com`에서만 등록된
+격리 접수 서비스를 사용한다. 로컬 비교본 및 다른 호스트에서는 이 주소를 주입하지 않는다.
+메일 문의 링크만 있을 때 웹 접수 성공을 표시하지 않는다.
+
+IR의 실제 동작에는 회사 사이트와 격리 접수 서비스, core의 이메일 단일 필드 계약,
+하이웍스 발신·회신 주소 및 인증된 수신 이벤트 전달이 함께 필요하다. Server의
+`docs/PUBLIC_WEBSITE_INTAKE_PROTECTION.md`에서 수신 연결과 복구 조건을 확인한다.
+회사 사이트를 빌드해도 메일 연결이나 공용 인입 제어 상태가 바뀌지 않는다.
+브라우저는 429·503이나 연결 실패를 자동 재시도하지 않는다. 같은 문의의 재확인에는
+기존 요청 키를 쓴다. 서버가 명시적으로 재전송을 허용한 확정 실패에만 사용자가
+한 번 더 보낼 수 있다. SMTP 수락이 확인되지 않으면 발송 완료로 표시하지 않는다.
 
 홈페이지는 격리 public-intake URL만 안다. Firestore·SMTP가 있는 core URL과 내부 경로를
 브라우저에 직접 연결하지 않는다. 격리 서비스는 body·origin·rate·전역 상한을 통과한
