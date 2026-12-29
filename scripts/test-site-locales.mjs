@@ -85,7 +85,10 @@ test('each app meaning language has a complete, addressable website catalog', as
   const catalog = JSON.parse(assets.slice(assets.indexOf('{'),assets.lastIndexOf('}')+1));
   const guide = await creatorMessages();
   const threshold = guide.find(key=>key.includes('KRW 100,000'));
-  assert.ok(threshold, 'The creator guide must identify the minimum net payout in KRW');
+  assert.ok(threshold?.includes('before taxes and fees'), 'Use the confirmed balance before deductions');
+  const guidance = guide.filter(key=>/^(Only the owner of|Check the list of open countries|Choose your channel in|Select your country and payee|Review the monetization terms|After applying, verify|If required consent|Confirmed earnings stay|A report alone|There is no fixed rate|Before closing your account|We confirm Premium payments|Only eligible training during)/.test(key));
+  assert.equal(guidance.length,13);
+  assert.ok(!sources.some(key=>/The current policy covers applications from|Your available balance must reach KRW|costs and reserves|proportion of (?:all )?eligible|partnership email below to ask about channel monetization/i.test(key)));
   assert.deepEqual(['ko','en',...Object.keys(catalog)].sort(),translationPreferences.toSorted());
   assert.equal(new Set(translationPreferences).size,76);
   assert.equal((await readdir(path.join(dir,'locales'))).length,74);
@@ -96,6 +99,7 @@ test('each app meaning language has a complete, addressable website catalog', as
     assert.match(minimum,/KRW|ウォン|韩元|韓元|韓圜/u,tag+' payout currency');
     assert.equal(minimum.replace(/\D/g,''),'100000',tag+' payout threshold');
     assert.notEqual(minimum,threshold,tag+' translated payout help');
+    for (const key of guidance) assert.notEqual(messages[key],key,tag+' translated creator guidance');
     for (const key of guide) {
       const copy = messages[key];
       assert.doesNotMatch(copy, /\bNPQ\b|[<>]|&#\d+;|\SName$/u, tag+' '+key);

@@ -30,11 +30,39 @@
 - 검토할 때는 교재 주문·결제가 외부 판매처에서 진행된다는 점, 수익화 승인과 유료 회원의
   유효 쉐도잉 시간, 무료 프로모션 제외, 개인 기록과 권한의 이전 범위를 확인한다.
   스튜디오는 앱의 표시 언어 선택을 따르며 회사 홈페이지가 해당 설정을 변경하지 않는다.
-- 참여·신청·정산·문의 안내에서 추가된 영문 문구 33개를 74개 표시 언어에 등록한다.
-  같은 신청 시점과 이월 문구를 본문과 FAQ에 사용한다. 새 번역은 초안이며
-  `scripts/test-site-locales.mjs`에서 세금과 본인 부담 수수료 공제 후 지급 기준인
-  100,000원과 원화 표기를 모든 언어에서 대조한다. 영문 경로를 사용하더라도
-  수익화 신청 대상과 공개 법률문서의 제공 언어가 달라지지 않는다.
+- 크리에이터 안내는 `scripts/generate-creators.mjs`에서 국·영문을 함께 작성한다.
+  한국어 제품 문구는 '훈련'으로 통일하고, 74개 추가 언어에도 같은 신청·정산 조건을 반영한다.
+  번역은 검토용 초안이며 신청 화면의 약관이나 개인정보 동의를 대신하지 않는다.
+
+### 크리에이터 신청 안내 검토 기준
+
+아래 조건과 버전은 2026-12-30 대조 당시의 기록이다. 다음 작업에서는
+[크리에이터 안내 사전 확인 절차](CREATOR_GUIDE_PREFLIGHT.ko.md)에 따라 UGC 게시본과 Billing의 최신 변경을 먼저 확인한다.
+
+- 일반 채널 개설·공개와 수익화 신청을 구분한다. 현재 소유자가 채널별로 신청한다.
+  개인은 거주국, 개인사업자와 법인은 등록국을 기준으로 신청하고 세무상 거주국을 별도로 신고한다.
+  수익을 받을 명의와 채널 신청 권한은 별개다.
+- 국가 목록은 신청 시점의 프로그램, 시행 중인 국가별 약관, 서류 접수 조건을 따른다.
+  앱 채널 관리와 웹 스튜디오 내 채널의 수익화 신청 화면으로 안내한다.
+  국가 코드나 약관 초안만으로 접수나 지급을 공지하지 않는다.
+- 수취인별 이월액을 포함한 확정 잔액이 세금·수수료 공제 전 100,000원 이상이면
+  금액 기준을 충족한다. 기준 미달액은 이월한다. 공제 후 입금액에 기준을 다시 적용하지 않는다.
+  본문과 FAQ는 같은 문구를 사용한다. 약관 재동의, 채널 이전, 이의제기와 탈퇴 안내도 함께 확인한다.
+- 2026-12-30 대조한 Server `69e0a935b3a609884a99f62dd64776207ea764c9`의
+  `docs/CREATOR_MONETIZATION_SELF_SERVICE_POLICY_AND_PLAN.ko.md`,
+  `docs/CREATOR_MONETIZATION_AND_PAYOUT_POLICY.md`,
+  `functions/utils/creator_monetization_service.py`, `creator_payout_onboarding.py`,
+  `creator_revenue_payout_review.py` 및 `creator_revenue_payouts.py`를 따른다.
+  App `7531cb36de8a`의 `creator_enrollment_panel.dart`와
+  Web `3611984a169a`의 `CreatorMonetizationPanel.tsx`에서 실제 선택 순서를 확인한다.
+- `scripts/test-company-contracts.mjs`는 두 원본의 소유자·신청 조건과 공제 전 금액을 검사한다.
+  `scripts/test-site-locales.mjs`는 각 번역본의 금액, 원화 표기, 새 문구 등록을 검사한다.
+
+### IR 개인정보 안내 링크
+
+한국어 IR 양식은 `/company-privacy?lang=ko`를 연다. 원본 언어는 URL에 명시해 새 탭에서
+브라우저 언어나 저장된 선호 언어로 바뀌지 않도록 한다. 영어는 `/en/company-privacy`를 사용한다.
+`scripts/test-company-public-contact.mjs`에서 반대 언어의 브라우저와 저장 설정을 대조한다.
 
 ## 번역 출처 및 검토 범위
 
