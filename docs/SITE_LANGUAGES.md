@@ -58,7 +58,9 @@
 - `scripts/test-company-contracts.mjs`는 두 원본의 소유자·신청 조건과 공제 전 금액을 검사한다.
   `scripts/test-site-locales.mjs`는 각 번역본의 금액, 원화 표기, 새 문구 등록을 검사한다.
 
-### IR 개인정보 안내 링크
+### IR 문의와 개인정보 안내 링크
+
+`scripts/ir-request.mjs`가 두 언어의 문의 화면을 생성한다. 첫 카드에는 대표가 직접 연락한다는 안내와 이메일 입력란만 두고, 확인 메일 회신 방법은 발송 성공 시 안내한다. `scripts/test-site-locales.mjs`에서 74개 추가 언어의 제목, 안내, 입력란 이름, 버튼, 개인정보 이용 안내와 링크 문구를 검사한다.
 
 한국어 IR 양식은 `/company-privacy?lang=ko`를 연다. 원본 언어는 URL에 명시해 새 탭에서
 브라우저 언어나 저장된 선호 언어로 바뀌지 않도록 한다. 영어는 `/en/company-privacy`를 사용한다.
