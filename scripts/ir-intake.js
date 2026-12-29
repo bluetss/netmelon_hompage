@@ -6,6 +6,7 @@
   const t = (ko, english) => en ? english : ko;
   const apiBase = String(window.__NPQ_PUBLIC_INTAKE_API_BASE__ || window.__NPQ_IR_API_BASE__ || "").trim().replace(/\/+$/, "");
   const grid = form.querySelector(".ir-form-grid");
+  if (grid.hidden) return;
   const email = form.elements.email;
   const submit = form.querySelector('button[name="consent"]');
   const label = submit.querySelector(".ir-submit-label");
@@ -121,11 +122,11 @@
       if (!response.ok || !receipt?.leadId || receipt.receiptDelivery !== "sent" || receipt.userEmailSent !== true) throw new Error();
       done = true;
       status.className = "ir-status success";
-      status.textContent = t(address + " 주소로 확인 메일을 보냈습니다. 소속, 이름, 직함, 연락처를 적어 답장해 주세요. 이메일 서명에 모두 있다면 그대로 보내셔도 됩니다.",
-        "We sent an email to " + address + ". Reply with your organization, name, job title and preferred contact details. Your email signature is enough if it includes all four.");
+      status.textContent = t("확인 메일을 보냈습니다. 메일함을 확인해 주세요.", "We sent you an email. Please check your inbox.");
       grid.hidden = true;
       submit.hidden = true;
       form.reset();
+      window.netmelonIrConfirmed?.(receipt.leadId, key, receipt.replyForm === true);
       lastBody = key = "";
     } catch {
       status.className = waiting ? "ir-status" : "ir-status error";

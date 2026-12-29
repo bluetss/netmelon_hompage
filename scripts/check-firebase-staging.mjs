@@ -38,6 +38,7 @@ assert(!files.some((name) => name.endsWith(".template.html")), "Templates must n
 assert(!files.some((name) => name.startsWith("scripts/") && ![
   "scripts/careers-en.js",
   "scripts/problem-intake.js",
+  "scripts/ir-reply.js",
   "scripts/ir-intake.js",
   "scripts/runtime-config.js",
   "scripts/site-shell.js",
