@@ -382,3 +382,17 @@ test('IR duplicate contact stops without claiming another email was sent',async(
  await f.click();
  assert.equal(f.calls.length,1);
 });
+
+test('IR ordinary navigation clears a stale email-entry flag without changing unrelated history',async()=>{
+ const history={state:{irReply:true,keep:'existing'},replaceState(value,_title,path){this.state=value;this.path=path;}};
+ const window=Object.assign(new EventTarget(),{});
+ runInNewContext(await readFile('scripts/ir-reply.js','utf8'),{
+   history,window,location:{pathname:'/ir',search:'?lang=ko',hash:''},
+   document:{getElementById:()=>({querySelector:()=>({})}),documentElement:{lang:'ko'}},
+   sessionStorage:{getItem:()=>null},
+ });
+ assert.equal(history.state.irReply,false);
+ assert.equal(history.state.keep,'existing');
+ assert.equal(history.path,'/ir?lang=ko');
+ assert.equal(typeof window.netmelonIrConfirmed,'function');
+});
