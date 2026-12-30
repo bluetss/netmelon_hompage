@@ -17,9 +17,9 @@ export const irQuestions = [
   ],
   [
     "내팝퀴즈는 어떤 제품인가요?",
-    "쉐도잉 중심 언어 훈련 에이전트 앱입니다. 듣기·쉐도잉·퀴즈를 개인별 훈련 계획으로 연결합니다.",
+    "쉐도잉 중심 언어 훈련 에이전트 앱입니다. 쉐도잉 등을 개인별 훈련 계획으로 연결합니다.",
     "What is Naepopquiz?",
-    "A shadowing-first language training app with a personal training agent. It brings listening, shadowing, and quizzes together with personalized training plans.",
+    "A shadowing-first language training app with a personal training agent. It connects shadowing and other training activities through personalized training plans.",
     "제품",
     "Product"
   ],
@@ -104,7 +104,7 @@ const irShortAnswers = [
 ];
 function irSummary(locale) {
   const en=locale==='en';
-  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><table><thead><tr><th scope="col">${en?'Question':'질문'}</th><th scope="col">${en?'Answer':'답변'}</th></tr></thead><tbody>${irQuestions.map((row,i)=>`<tr><th scope="row">${row[en?2:0]}</th><td>${irShortAnswers[i][en?1:0]}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><dl class="ir-summary-list">${irQuestions.map((row,i)=>`<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${irShortAnswers[i][en?1:0]}</dd></div>`).join('')}</dl></div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
