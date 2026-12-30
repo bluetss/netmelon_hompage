@@ -104,7 +104,7 @@ const irShortAnswers = [
 ];
 function irSummary(locale) {
   const en=locale==='en';
-  return `<div class="ir-summary"><h1 class="ir-title wide">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><dl class="ir-summary-list">${irQuestions.map((row,i)=>`<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${irShortAnswers[i][en?1:0]}</dd></div>`).join('')}</dl></div>`;
+  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><dl class="ir-summary-list">${irQuestions.map((row,i)=>`<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${irShortAnswers[i][en?1:0]}</dd></div>`).join('')}</dl></div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
