@@ -13,9 +13,14 @@
   const en = location.pathname.startsWith('/en/') || !document.documentElement.lang.toLowerCase().startsWith('ko');
   const t = (ko, english) => en ? english : ko;
   const api = String(window.__NPQ_PUBLIC_INTAKE_API_BASE__ || window.__NPQ_IR_API_BASE__ || '').replace(/\/+$/, '');
-  const path = en ? '/en/ir?lang=en' : '/ir?lang=ko';
   const panel = card.querySelector('.ir-request-panel');
   if (incoming) {
+    document.documentElement.dataset.irReply = '';
+    document.title = t('네트멜론에 회신하기', 'Reply to Netmelon');
+    document.querySelector('meta[name="robots"]')?.setAttribute('content','noindex,nofollow');
+    const logo = document.querySelector('.site-header .company-brand-logo')?.cloneNode(true);
+    if (logo) panel.before(logo);
+    panel.replaceChildren();
     card.querySelector('.ir-summary')?.remove();
     // Email links open the form itself, without the eight investor overview cards.
     document.querySelectorAll('.ir-question-slide').forEach(section => {section.hidden = true;});
@@ -182,9 +187,8 @@
   function expired() {
     panel.className = 'ir-slide-inner ir-request-panel';
     panel.innerHTML = `<h1 data-company-component="section-title" class="ir-title">${t('회신 링크를 다시 확인해 주세요.', 'Check your reply link.')}</h1>
-      <p data-company-component="lead" class="ir-subtitle">${t('링크가 만료되었거나 유효하지 않습니다. 새 확인 메일을 받아 주세요.', 'This link is invalid or has expired. Request a new email.')}</p>
-      <a class="button primary ir-restart" href="${path}">${t('확인 메일 다시 받기', 'Request a new email')}</a>`;
-    panel.querySelector('a').addEventListener('click',forget);
+      <p data-company-component="lead" class="ir-subtitle">${t('링크가 만료되었거나 유효하지 않습니다. 최근 받은 확인 메일의 링크를 열어 주세요.', 'This link is invalid or has expired. Open the link in your latest confirmation email.')}</p>
+      <a class="button primary ir-restart" href="mailto:netmelon@netmelonai.com">${t('이메일로 연락하기', 'Contact us by email')}</a>`;
   }
 
   function acknowledge(state) {
@@ -203,7 +207,7 @@
       const check = document.createElement('button');
       check.className = 'button secondary ir-restart';
       check.textContent = t('회신 상태 확인','Check reply status');
-      check.addEventListener('click', mountReply, {once:true});
+      check.addEventListener('click', () => openReply(), {once:true});
       panel.append(check);
     }
     if (completed) {
@@ -215,8 +219,50 @@
       channel?.close();
     }
   }
+  async function requestReply(payload) {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),20000);
+    try {
+      const response = await fetch(api + '/ir/form-replies', {
+        method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', signal:controller.signal,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify({token,...payload}),
+      });
+      return {response,data:await response.json()};
+    } finally { clearTimeout(timer); }
+  }
+  async function openReply(retry = false) {
+    panel.className = 'ir-request-panel';
+    const message = document.createElement('p');
+    message.setAttribute('role','status');
+    message.textContent = t('확인 중…','Checking…');
+    panel.replaceChildren(message);
+    const retryButton = document.createElement('button');
+    retryButton.className = 'button primary ir-restart';
+    retryButton.textContent = t('다시 시도','Try again');
+    let retryDelivery = false;
+    try {
+      const {response,data} = await requestReply(retry ? {retryFailed:true} : {});
+      if (response.status===410 || response.status===400 || response.status===422) return expired();
+      if (response.status===429) {
+        const wait=Math.max(1,Math.ceil((Number(data.retryAfterSeconds)||60)/60));
+        message.textContent=t(wait+'분 뒤에 다시 시도해 주세요.', 'Please try again in '+wait+' min.');
+      } else {
+        if (!response.ok) throw Error();
+        if (data.state==='waiting' && !retry) return mountReply();
+        if (data.state==='received' && data.retryAllowed===true) {
+          retryDelivery=true;
+          message.textContent=t('회신은 저장됐지만 메일을 보내지 못했습니다.', 'Your reply was saved, but the email could not be sent.');
+        } else if (['completed','received'].includes(data.state)) return acknowledge(data.state);
+        else throw Error();
+      }
+    } catch {
+      panel.replaceChildren(message);
+      message.textContent=t('회신 상태를 확인하지 못했습니다. 다시 시도해 주세요.', 'We couldn’t check your reply. Please try again.');
+    }
+    retryButton.addEventListener('click',()=>openReply(retryDelivery),{once:true});
+    panel.append(retryButton);
+  }
   function mountReply() {
-    document.title = t('투자 문의 회신 | 네트멜론', 'Reply to Netmelon | Investor relations');
     panel.className = 'ir-slide-inner ir-request-grid';
     const material = (value, label, selected='') =>
       `<label><input type="radio" name="requested_material" value="${value}" required ${selected}><span>${label}</span></label>`;
@@ -264,7 +310,7 @@
     const grid = form.querySelector('.ir-form-grid');
     const send = form.querySelector('button');
     const message = form.querySelector('.ir-status');
-    let busy = false, action = 'open', saved = null;
+    let busy = false, action = 'send', saved = null;
     function institution() {
       const personal = ['Angel','Other'].includes(fields.investor_type.value);
       for (const input of [fields.organization,fields.title]) {
@@ -295,7 +341,7 @@
         consent:fields.consent.checked};
     }
     const labels = {
-      open:t('링크 다시 확인','Check link again'), send:t('회신하기','Send reply'),
+      send:t('회신하기','Send reply'),
       check:t('회신 상태 확인','Check reply status'), retry:t('다시 시도','Try again'),
     };
     function failure(text) {
@@ -314,15 +360,8 @@
       send.disabled = grid.inert = true;
       send.textContent = submitting ? t('보내는 중…','Sending…') : t('확인 중…','Checking…');
       message.textContent = '';
-      const controller = new AbortController();
-      const timer = setTimeout(()=>controller.abort(),20000);
       try {
-        const response = await fetch(api + '/ir/form-replies', {
-          method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', signal:controller.signal,
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({token,...(submitting?{details:saved,retryFailed:action==='retry'}:{})}),
-        });
-        const data = await response.json();
+        const {response,data} = await requestReply(submitting ? {details:saved,retryFailed:action==='retry'} : {});
         if (response.status===410 && data.state==='expired') return expired();
         if (response.status===429) {
           const wait = Math.max(1,Math.ceil((Number(data.retryAfterSeconds)||60)/60));
@@ -358,10 +397,8 @@
         acknowledge(data.state);
       } catch {
         if (submitting) action='check';
-        failure(action==='open' ? t('링크를 확인하지 못했습니다. 다시 시도해 주세요.', 'We couldn’t check this link. Please try again.')
-          : t('회신 여부를 확인하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.', 'We couldn’t confirm your reply. Your entries are still here.'));
+        failure(t('회신 여부를 확인하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.', 'We couldn’t confirm your reply. Your entries are still here.'));
       } finally {
-        clearTimeout(timer);
         busy = false;
         send.disabled = false;
         grid.inert = action !== 'send';
@@ -369,12 +406,12 @@
       }
     }
     form.addEventListener('submit', event=>{event.preventDefault();perform();});
-    perform();
+    send.disabled = false;
   }
 
   if (incoming || history.state?.irReply) {
     if (!api || !/^[A-Za-z0-9_-]{70}$/.test(token)) expired();
-    else mountReply();
+    else openReply();
     return;
   }
   window.netmelonIrConfirmed = (leadId,key,linked) => {

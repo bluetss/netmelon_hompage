@@ -45,7 +45,9 @@ export function resolveSiteLanguage(tags, preferences) {
 export function languageBootstrap(script) {
   const catalog=JSON.parse(script.slice(script.indexOf('{'),script.lastIndexOf('}')+1));
   return `<style id="site-language-gate">html[data-language-loading] body{visibility:hidden}</style><script>(()=>{const catalog=${JSON.stringify(catalog)},tags=['ko','en',...Object.keys(catalog)],match=${resolveSiteLanguage.toString()};
-  const url=new URL(location.href),explicit=url.searchParams.get('lang');let saved;try{saved=localStorage.getItem('netmelon-language')}catch{}
+  const url=new URL(location.href),explicit=url.searchParams.get('lang');
+  if(['/ir','/ir/','/ir.html','/en/ir','/en/ir/','/en/ir.html'].includes(url.pathname)&&url.hash.startsWith('#reply='))document.documentElement.dataset.irReply='';
+  let saved;try{saved=localStorage.getItem('netmelon-language')}catch{}
   const code=match(tags,[tags.includes(explicit)?explicit:null,(location.pathname==='/en'||location.pathname.startsWith('/en/'))?'en':null,tags.includes(saved)?saved:null,...(navigator.languages||[navigator.language])]);
   const english=location.pathname.startsWith('/en');
   if((code==='ko')===english || (!['ko','en'].includes(code)&&explicit!==code)){
