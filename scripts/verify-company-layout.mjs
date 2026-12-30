@@ -127,7 +127,10 @@ try {
           const dock=ir.closest('.ir-contact-dock');
           const dialog=document.querySelector('#ir-consent-dialog');
           const lead=document.querySelector('#ir-title');
-          return !dock || !dialog?.querySelector('#ir-consent') || !lead ||
+          const deck=ir.closest('.ir-main');
+          const trailingSpace=deck && getComputedStyle(deck,'::after');
+          return !dock || !deck || (trailingSpace.content!=='none' && parseFloat(trailingSpace.height)>0) ||
+            !dialog?.querySelector('#ir-consent') || !lead ||
             document.querySelector('.ir-flow > [data-company-card]')?.id!=='ir-request' ||
             document.querySelectorAll('#ir-request-form').length!==1 ||
             ir.elements.website.getClientRects().length>0 || getComputedStyle(input).borderTopWidth!=='0px' ||
