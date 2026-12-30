@@ -73,7 +73,7 @@
 <article class="ir-slide ir-question-slide" id="ir-question-8"><div class="ir-slide-inner"><p class="ir-question" data-company-component="eyebrow">Who is it for?</p><h2 class="ir-title wide">People worldwide who want to use another language, with applications in schools and workplaces.</h2></div></article><article class="ir-slide ir-request-slide" id="ir-request">
         <div class="ir-slide-inner ir-final-inner"><div class="ir-summary"><h2 class="ir-title wide">Netmelon at a glance</h2><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody><tr><th scope="row">What is Netmelon?</th><td>Language technology for self-expression</td></tr><tr><th scope="row">What problem are you solving?</th><td>Turning familiar expressions into usable skills</td></tr><tr><th scope="row">What is Naepopquiz?</th><td>A shadowing-first language training app with a personal agent</td></tr><tr><th scope="row">What makes it different?</th><td>Discovery, creation, training, and review in one flow</td></tr><tr><th scope="row">What does the training agent do?</th><td>Training recommendations and plans tailored to each user</td></tr><tr><th scope="row">How does the content grow?</th><td>Content created and shared by users and creators</td></tr><tr><th scope="row">How does the business make money?</th><td>Premium subscriptions and additional credits</td></tr><tr><th scope="row">Who is it for?</th><td>Language training for individuals, schools, and workplaces</td></tr></tbody></table></div><div class="ir-request-panel">
           <p class="ir-subtitle" id="ir-title">Leave your email address and our CEO will contact you directly.</p>
-          <form id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
+          <form data-ir-contact-only="true" id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
             <div class="ir-form-grid">
               <div class="ir-entry">
                 <label class="ir-field">
@@ -84,12 +84,20 @@
                   <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" aria-label="Email" placeholder="Email" required>
                 </label>
                 <input type="text" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
-                <button type="submit" name="consent" value="agree" aria-describedby="ir-consent" disabled class="button primary"><span class="ir-submit-label">Contact</span></button>
+                <button type="submit" name="consent" value="agree" disabled class="button primary"><span class="ir-submit-label">Contact</span></button>
               </div>
-              <p class="ir-consent" id="ir-consent">By submitting, you agree we can use your email address and any replies to handle your inquiry. <a target="_blank" rel="noopener" href="/en/company-privacy">Privacy Policy</a></p>
+
             </div>
             <p class="ir-status" id="ir-request-status" role="status" tabindex="-1" aria-live="polite"></p>
           </form>
+          <dialog class="ir-consent-dialog" id="ir-consent-dialog" aria-labelledby="ir-consent-title">
+            <div class="ir-consent-heading"><h2 id="ir-consent-title">Personal information</h2><button type="button" data-ir-cancel aria-label="Close">×</button></div>
+            <dl><dt>Information collected</dt><dd>Email address</dd>
+            <dt>Purpose</dt><dd>Responding to your contact request</dd>
+            <dt>Retention</dt><dd>Until your request and any follow-up discussions are concluded.</dd></dl>
+            <p class="ir-consent" id="ir-consent">You may decline. We need your consent to accept the request. <a target="_blank" rel="noopener" href="/en/company-privacy">Privacy Policy</a></p>
+            <button class="button primary" type="button" data-ir-agree>Agree and send</button>
+          </dialog>
         </div></div>
       </article>
     </section>

@@ -80,8 +80,10 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.equal(action.tag, 'button');
     assert.equal(action.attrs.type, 'submit');
     assert.equal(action.attrs.value, 'agree');
-    assert.equal(action.attrs['aria-describedby'], 'ir-consent');
-    const policy = walk(form).find(n => n.attrs.id === 'ir-consent').children.find(n => n.tag === 'a');
+    assert.equal(action.attrs['aria-describedby'], undefined);
+    assert.equal(form.attrs['data-ir-contact-only'],'true');
+    assert.ok(nodes.some(n=>n.tag==='dialog'&&n.attrs.id==='ir-consent-dialog'));
+    const policy = nodes.find(n => n.attrs.id === 'ir-consent').children.find(n => n.tag === 'a');
     const english = path.startsWith('en/');
     assert.equal(policy.attrs.href, english ? '/en/company-privacy' : '/company-privacy?lang=ko');
     assert.equal(policy.attrs.target, '_blank');
@@ -109,7 +111,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
   }
 });
 
-async function intakeFixture(apiBase='https://intake.invalid', lang='ko') {
+async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contactOnly=false) {
   const events = {}, calls = [];
   const email = {value: 'investor@example.invalid', validity:{valid:true},
     addEventListener(name, listener){events[name]=listener;},
@@ -120,7 +122,10 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko') {
   const status = {id:'ir-request-status', replaceChildren(){this.textContent='';this.link=null;},
     focus(){this.focused=true;}, append(node){this.link=node;}};
   const grid = {replaceWith(node){this.replacement=node;}};
+  const dialog={showModal(){this.open=true;},close(){this.open=false;},querySelector:selector=>({addEventListener:(_event,fn)=>{events[selector]=fn;}}),addEventListener(){}};
   const form = {
+    dataset:{irContactOnly:contactOnly?'true':'false'},
+    requestSubmit:submitter=>events.submit({preventDefault(){},submitter}),
     elements:{email,website:{value:''}},
     addEventListener(name, listener){events[name]=listener;},
     querySelector(selector){return selector === '.ir-form-grid' ? grid : submit;},
@@ -128,7 +133,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko') {
   };
   const replies = [];
   runInNewContext(await readFile('scripts/ir-intake.js','utf8'), {
-    document:{documentElement:{lang}, getElementById:id=>id=== 'ir-request-form'?form:status, createElement:()=>({})},
+    document:{documentElement:{lang}, getElementById:id=>id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({})},
     window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:lang==='ko'?'/ir':'/en/ir'},
     crypto:{randomUUID:()=> 'example-key-'+calls.length}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
     fetch:async(url,opts)=>{
@@ -137,7 +142,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko') {
       return {ok:status<300,status,json:async()=>body};
     }
   });
-  return {submit, status, email, grid, calls, replies, label, input:events.input, trap:form.elements.website,
+  return {submit, status, email, grid, calls, replies, label, dialog, agree:()=>events['[data-ir-agree]'](), cancel:()=>events['[data-ir-cancel]'](), input:events.input, trap:form.elements.website,
     click:(submitter=submit)=>events.submit({preventDefault(){},submitter})};
 }
 
@@ -345,4 +350,30 @@ test('IR reconciles a lost response once with the original key and no resend fla
   assert.deepEqual(f.calls[0].value,f.calls[1].value);
   assert.equal(f.status.className,'ir-status success');
   assert.ok(f.grid.hidden);
+});
+
+test('IR contact waits for consent, cancellation preserves email, then completes without reply tracking',async()=>{
+ const f=await intakeFixture('https://intake.invalid','ko',true);
+ await f.click();
+ assert(f.dialog.open);
+ assert.equal(f.calls.length,0);
+ f.cancel();
+ assert(!f.dialog.open&&f.email.value);
+ await f.click();
+ f.replies.push({status:200,body:{leadId:'one',receiptDelivery:'sent',userEmailSent:true}});
+ await f.agree();
+ assert.equal(f.calls.length,1);
+ assert(f.calls[0].value.contactOnly&&f.calls[0].value.consent);
+ assert.equal(f.status.textContent,'메일이 접수되었습니다. 메일을 확인해 주세요.');
+ assert(f.grid.hidden);
+});
+test('IR duplicate contact stops without claiming another email was sent',async()=>{
+ const f=await intakeFixture('https://intake.invalid','ko',true);
+ await f.click();
+ f.replies.push({status:200,body:{alreadyReceived:true,userEmailSent:false}});
+ await f.agree();
+ assert.equal(f.status.textContent,'이미 접수된 메일입니다.');
+ assert(f.grid.hidden);
+ await f.click();
+ assert.equal(f.calls.length,1);
 });

@@ -11,6 +11,16 @@
   const submit = form.querySelector('button[name="consent"]');
   const label = submit.querySelector(".ir-submit-label");
   const initial = label.textContent;
+  const contactOnly = form.dataset?.irContactOnly === 'true';
+  const consentDialog = contactOnly ? document.getElementById('ir-consent-dialog') : null;
+  let approvedEmail = '';
+  consentDialog?.querySelector('[data-ir-agree]').addEventListener('click', () => {
+    approvedEmail = email.value.trim();
+    consentDialog.close();
+    return form.requestSubmit(submit);
+  });
+  consentDialog?.querySelector('[data-ir-cancel]').addEventListener('click', () => consentDialog.close());
+  consentDialog?.addEventListener('close', () => submit.focus({preventScroll:true}));
   let pending = false, done = false, lastBody = "", key = "";
   let retryFailed = false, exhausted = false;
 
@@ -65,10 +75,16 @@
       showAddressError();
       return;
     }
+    if (contactOnly && approvedEmail !== address) {
+      if (!consentDialog?.showModal) return;
+      consentDialog.showModal();
+      return;
+    }
     const payload = {
       email: address, consent: event.submitter.value === "agree", locale: en ? "en" : "ko",
       sourcePage: location.pathname, landingPath: location.pathname, website: "",
     };
+    if (contactOnly) payload.contactOnly = true;
     const body = JSON.stringify(payload);
     if (lastBody !== body) {
       retryFailed = exhausted = false;
@@ -111,6 +127,16 @@
         }
         if (!attempt) label.textContent = t("접수 확인 중…", "Confirming your inquiry…");
       }
+      if (contactOnly && response.ok && receipt?.alreadyReceived === true) {
+        done = true;
+        grid.hidden = true;
+        submit.hidden = true;
+        form.reset();
+        status.className = "ir-status";
+        status.textContent = t("이미 접수된 메일입니다.", "This email has already been received.");
+        lastBody = key = "";
+        return;
+      }
       checkStatus = ["pending", "unknown"].includes(receipt?.receiptDelivery);
       if (response.status === 429) {
         const minutes = Math.max(1, Math.ceil(Number(receipt?.retryAfterSeconds || response.headers.get("Retry-After") || 60) / 60));
@@ -135,11 +161,13 @@
       if (!response.ok || !receipt?.leadId || receipt.receiptDelivery !== "sent" || receipt.userEmailSent !== true) throw new Error();
       done = true;
       status.className = "ir-status success";
-      status.textContent = t("확인 메일을 보냈습니다. 메일함을 확인해 주세요.", "We sent you an email. Please check your inbox.");
+      status.textContent = contactOnly
+        ? t("메일이 접수되었습니다. 메일을 확인해 주세요.", "Your request has been received. Please check your email.")
+        : t("확인 메일을 보냈습니다. 메일함을 확인해 주세요.", "We sent you an email. Please check your inbox.");
       grid.hidden = true;
       submit.hidden = true;
       form.reset();
-      window.netmelonIrConfirmed?.(receipt.leadId, key, receipt.replyForm === true);
+      if (!contactOnly) window.netmelonIrConfirmed?.(receipt.leadId, key, receipt.replyForm === true);
       lastBody = key = "";
     } catch {
       status.className = waiting ? "ir-status" : "ir-status error";
