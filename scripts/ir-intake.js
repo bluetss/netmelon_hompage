@@ -11,6 +11,11 @@
   const submit = form.querySelector('button[name="consent"]');
   const label = submit.querySelector(".ir-submit-label");
   const initial = label.textContent;
+  function action(state, text) {
+    if (submit.dataset) submit.dataset.state = state;
+    submit.setAttribute?.("aria-busy", String(state === "sending"));
+    label.textContent = text;
+  }
   const contactOnly = form.dataset?.irContactOnly === 'true';
   const consentDialog = contactOnly ? document.getElementById('ir-consent-dialog') : null;
   let approvedEmail = '';
@@ -100,7 +105,7 @@
     pending = true;
     grid.inert = true;
     submit.disabled = true;
-    label.textContent = t("보내는 중…", "Sending…");
+    action("sending", t("보내는 중…", "Sending…"));
     status.replaceChildren();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45000);
@@ -125,13 +130,12 @@
         } catch (error) {
           if (attempt || controller.signal.aborted || !navigator.onLine) throw error;
         }
-        if (!attempt) label.textContent = t("접수 확인 중…", "Confirming your inquiry…");
+        if (!attempt) action("sending", t("접수 확인 중…", "Confirming your inquiry…"));
       }
       if (contactOnly && response.ok && receipt?.alreadyReceived === true) {
         done = true;
-        grid.hidden = true;
-        submit.hidden = true;
-        form.reset();
+        email.readOnly = true;
+        action("received", t("이미 접수됨", "Already received"));
         status.className = "ir-status";
         status.textContent = t("이미 접수된 메일입니다.", "This email has already been received.");
         lastBody = key = "";
@@ -164,16 +168,21 @@
       status.textContent = contactOnly
         ? t("메일이 접수되었습니다. 메일을 확인해 주세요.", "Your request has been received. Please check your email.")
         : t("확인 메일을 보냈습니다. 메일함을 확인해 주세요.", "We sent you an email. Please check your inbox.");
-      grid.hidden = true;
-      submit.hidden = true;
-      form.reset();
+      if (contactOnly) {
+        email.readOnly = true;
+        action("success", t("접수 성공", "Received"));
+      } else {
+        grid.hidden = true;
+        submit.hidden = true;
+        form.reset();
+      }
       if (!contactOnly) window.netmelonIrConfirmed?.(receipt.leadId, key, receipt.replyForm === true);
       lastBody = key = "";
     } catch {
       status.className = waiting ? "ir-status" : "ir-status error";
       status.textContent = (navigator.onLine ? failure : t("인터넷 연결을 확인하고 다시 보내 주세요.", "Check your connection and retry.")) + " ";
       if (!waiting) status.append(contactLink());
-      label.textContent = exhausted ? initial : checkStatus ? t("발송 상태 확인", "Check delivery status") : t("다시 시도", "Try again");
+      action("error", exhausted ? initial : checkStatus ? t("발송 상태 확인", "Check delivery status") : t("다시 시도", "Try again"));
     } finally {
       clearTimeout(timeout);
       pending = false;
