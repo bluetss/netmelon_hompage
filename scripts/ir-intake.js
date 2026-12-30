@@ -18,6 +18,15 @@
   }
   const contactOnly = form.dataset?.irContactOnly === 'true';
   const consentDialog = contactOnly ? document.getElementById('ir-consent-dialog') : null;
+  const confirmation = t("메일이 접수되었습니다. 메일을 확인해 주세요.", "Your request has been received. Please check your email.");
+  const lead = contactOnly && document.getElementById('ir-title');
+  if (lead) {
+    const copy = document.createElement('span');
+    copy.textContent = lead.textContent;
+    lead.replaceChildren(copy);
+    lead.dataset.alternate = confirmation;
+    lead.setAttribute('aria-live', 'polite');
+  }
   // Keep the same input, dialog and request state throughout the public deck.
   const deck = contactOnly && form.closest?.('.ir-main');
   if (deck && !deck.querySelector('.ir-email-entry')) {
@@ -175,14 +184,14 @@
       }
       if (!response.ok || !receipt?.leadId || receipt.receiptDelivery !== "sent" || receipt.userEmailSent !== true) throw new Error();
       done = true;
-      status.className = "ir-status success";
-      status.textContent = contactOnly
-        ? t("메일이 접수되었습니다. 메일을 확인해 주세요.", "Your request has been received. Please check your email.")
-        : t("확인 메일을 보냈습니다. 메일함을 확인해 주세요.", "We sent you an email. Please check your inbox.");
       if (contactOnly) {
+        lead.dataset.alternate = lead.textContent;
+        lead.firstElementChild.textContent = confirmation;
         email.readOnly = true;
         action("success", t("접수 성공", "Received"));
       } else {
+        status.className = "ir-status success";
+        status.textContent = t("확인 메일을 보냈습니다. 메일함을 확인해 주세요.", "We sent you an email. Please check your inbox.");
         grid.hidden = true;
         submit.hidden = true;
         form.reset();
@@ -200,7 +209,7 @@
       grid.inert = false;
       submit.disabled = done || exhausted;
       if (addressRejected) showAddressError();
-      else status.focus();
+      else if (!done || !contactOnly || status.textContent) status.focus();
     }
   });
   submit.disabled = false;
