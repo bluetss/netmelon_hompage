@@ -1001,3 +1001,36 @@
 @media(max-width:920px) {
  .ir-consent-dialog { position:fixed; inset:auto 0 0; margin:0; width:100%; max-width:none; max-height:90dvh; border-radius:var(--npq-radius-card) var(--npq-radius-card) 0 0; padding-bottom:max(var(--company-space-md),env(safe-area-inset-bottom)); }
 }
+
+/* IR summary uses readable body tokens and a compact, shared final card. */
+#ir-request .ir-summary { margin-bottom: var(--company-space-md); }
+#ir-request .ir-summary :is(th,td) {
+ padding-block: var(--company-space-xs);
+ font-size: var(--npq-type-title-medium-font-size);
+ line-height: var(--npq-type-body-large-line-height);
+ vertical-align: middle; word-break: normal; overflow-wrap: break-word;
+}
+#ir-request .ir-summary th[scope=row] { width: 40%; font-weight: var(--npq-weight-medium); color: var(--npq-color-on-surface-variant); }
+#ir-request .ir-summary th[scope=col]:first-child { width: 40%; }
+#ir-request .ir-summary thead th { font-size: var(--npq-type-label-large-font-size); color: var(--npq-color-on-surface-variant); }
+#ir-request .ir-summary td { font-weight: var(--npq-weight-semibold); }
+#ir-request-form .ir-action-spinner, #ir-request-form .ir-action-check { display:none; flex-shrink:0; }
+#ir-request-form button[data-state=sending] .ir-action-spinner { display:block; animation:ir-action-spin .85s linear infinite; }
+#ir-request-form button:is([data-state=success],[data-state=received]) .ir-action-check { display:block; }
+#ir-request-form button:is([data-state=success],[data-state=received]):disabled { opacity:1; cursor:default; }
+#ir-request-form input[readonly] { opacity:1; }
+@keyframes ir-action-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+ #ir-request-form button[data-state=sending] .ir-action-spinner { animation:none; }
+}
+@media(max-width:600px) {
+ #ir-request .ir-summary :is(th,td) { padding:var(--company-space-xs) 0; font-size:var(--npq-type-body-large-font-size); line-height:1.4; }
+ #ir-request .ir-summary th[scope=row] { padding-right:var(--company-space-sm); }
+ #ir-request .ir-summary thead th { font-size:var(--npq-type-label-large-font-size); }
+ #ir-request .ir-summary .ir-title { margin-bottom:var(--company-space-sm); }
+ #ir-request .ir-request-panel .ir-subtitle { font-size:var(--npq-type-body-medium-font-size); line-height:var(--npq-type-body-medium-line-height); }
+ #ir-request-form { margin-top:var(--company-space-sm); }
+ #ir-request-form .ir-entry { grid-template-columns:minmax(0,1fr) auto; gap:var(--company-space-xs); }
+ #ir-request-form .ir-field { padding-inline:var(--company-space-xs); }
+ #ir-request-form button { width:auto; min-width:6rem; padding-inline:var(--company-space-sm); min-height:50px; }
+}

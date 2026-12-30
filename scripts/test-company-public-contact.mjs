@@ -118,7 +118,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contact
     setAttribute(name,value){this[name]=value;}, removeAttribute(name){delete this[name];},
     focus(){this.focused=true;}};
   const label = {textContent: '문의하기'};
-  const submit = {value: 'agree', disabled: true, querySelector(){return label;}};
+  const submit = {dataset:{},value: 'agree', disabled: true, querySelector(){return label;}};
   const status = {id:'ir-request-status', replaceChildren(){this.textContent='';this.link=null;},
     focus(){this.focused=true;}, append(node){this.link=node;}};
   const grid = {replaceWith(node){this.replacement=node;}};
@@ -365,7 +365,10 @@ test('IR contact waits for consent, cancellation preserves email, then completes
  assert.equal(f.calls.length,1);
  assert(f.calls[0].value.contactOnly&&f.calls[0].value.consent);
  assert.equal(f.status.textContent,'메일이 접수되었습니다. 메일을 확인해 주세요.');
- assert(f.grid.hidden);
+ assert(!f.grid.hidden&&!f.submit.hidden);
+ assert.equal(f.submit.dataset.state,'success');
+ assert.equal(f.label.textContent,'접수 성공');
+ assert(f.email.readOnly&&f.submit.disabled);
 });
 test('IR duplicate contact stops without claiming another email was sent',async()=>{
  const f=await intakeFixture('https://intake.invalid','ko',true);
@@ -373,7 +376,9 @@ test('IR duplicate contact stops without claiming another email was sent',async(
  f.replies.push({status:200,body:{alreadyReceived:true,userEmailSent:false}});
  await f.agree();
  assert.equal(f.status.textContent,'이미 접수된 메일입니다.');
- assert(f.grid.hidden);
+ assert(!f.grid.hidden&&!f.submit.hidden);
+ assert.equal(f.submit.dataset.state,'received');
+ assert.equal(f.label.textContent,'이미 접수됨');
  await f.click();
  assert.equal(f.calls.length,1);
 });
