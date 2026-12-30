@@ -1134,3 +1134,28 @@
 .ir-contact-dock #ir-title::before,
 .ir-contact-dock #ir-title > span { grid-area:1 / 1; }
 .ir-contact-dock #ir-title::before { content:attr(data-alternate); visibility:hidden; }
+
+/* Mail entry uses the existing IR endpoint without the public navigation. */
+html[data-ir-reply] .ir-request-page :is(.site-header,.site-footer,.ir-question-slide,.ir-contact-dock),
+html[data-ir-reply] #ir-request:not(.ir-email-entry) { display:none !important; }
+html[data-ir-reply] .ir-request-page { padding:0; background:var(--npq-color-surface); }
+html[data-ir-reply] #ir-request.ir-email-entry {
+ position:static; display:block; margin:0 auto; min-height:100svh;
+ max-width:44rem; padding:var(--company-space-lg) var(--company-gutter);
+ border:0; background:transparent;
+}
+#ir-request.ir-email-entry .company-brand-logo {
+ display:block; width:8rem; height:auto; margin-bottom:var(--company-space-lg);
+}
+#ir-request.ir-email-entry .ir-request-grid {
+ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--company-space-md);
+}
+#ir-request.ir-email-entry .ir-card { padding:0; }
+#ir-request.ir-email-entry .ir-title {
+ font-size:var(--npq-type-headline-medium-font-size);
+ line-height:var(--npq-type-headline-medium-line-height);
+ margin:0 0 var(--company-space-xs); text-align:start;
+}
+#ir-request.ir-email-entry .ir-subtitle { margin:0; text-align:start; word-break:keep-all; }
+#ir-request.ir-email-entry .ir-request-panel { text-align:start; max-width:none; }
+#ir-request.ir-email-entry #ir-reply-form { padding:0; border:0; background:transparent; }

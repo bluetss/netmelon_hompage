@@ -402,3 +402,27 @@ test('IR ordinary navigation clears a stale email-entry flag without changing un
  assert.equal(history.path,'/ir?lang=ko');
  assert.equal(typeof window.netmelonIrConfirmed,'function');
 });
+
+test('Email link waits for server validation before constructing any reply fields',async()=>{
+ const source=await readFile('scripts/ir-reply.js','utf8');
+ for (const state of ['expired','completed','received','unexpected','waiting']) {
+   let release, markup='';
+   const field={value:'VC',closest:()=>({}),addEventListener(){}};
+   const form={elements:{investor_type:field,organization:field,title:field},querySelector:()=>({}),addEventListener(){}};
+   const panel={replaceChildren(){markup='';},append(){},querySelector:q=>q==='form'?form:{setAttribute(){},focus(){},addEventListener(){}},
+     set innerHTML(value){markup=value;}};
+   const card={classList:{add(){}},scrollIntoView(){},querySelector:s=>s==='.ir-request-panel'?panel:null};
+   const el=()=>({setAttribute(){},addEventListener(){},append(){}});
+   const document={getElementById:()=>card,documentElement:{lang:'ko',dataset:{}},
+     querySelector:()=>null,querySelectorAll:()=>[],createElement:el};
+   const window=Object.assign(new EventTarget(),{__NPQ_IR_API_BASE__:'https://example.invalid'});
+   runInNewContext(source,{document,window,history:{replaceState(){}},
+     location:{hash:'#reply='+'a'.repeat(70),pathname:'/ir',search:''},atob,AbortController,setTimeout,clearTimeout,
+     fetch:(_url,options)=>{assert.deepEqual(Object.keys(JSON.parse(options.body)),['token']);
+       return new Promise(resolve=>{release=resolve;});}});
+   assert.doesNotMatch(markup,/<form/);
+   release({ok:state!=='expired',status:state==='expired'?410:200,json:async()=>({state})});
+   await new Promise(resolve=>setImmediate(resolve));
+   assert.equal(markup.includes('id="ir-reply-form"'),state==='waiting',state);
+ }
+});

@@ -1,6 +1,6 @@
 (() => {
   const stack=document.querySelector('[data-company-layout]');
-  if(!stack)return;
+  if(!stack || document.documentElement.hasAttribute('data-ir-reply'))return;
   const guide=stack.querySelector('.creator-layout');
   const compactGuide=matchMedia('(max-width:767px)');
   function collectCards(){
