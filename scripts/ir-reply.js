@@ -15,7 +15,12 @@
   const api = String(window.__NPQ_PUBLIC_INTAKE_API_BASE__ || window.__NPQ_IR_API_BASE__ || '').replace(/\/+$/, '');
   const path = en ? '/en/ir?lang=en' : '/ir?lang=ko';
   const panel = card.querySelector('.ir-request-panel');
-  if (incoming || history.state?.irReply) card.querySelector('.ir-summary')?.remove();
+  if (incoming || history.state?.irReply) {
+    card.querySelector('.ir-summary')?.remove();
+    // Email links open the form itself, without the eight investor overview cards.
+    document.querySelectorAll('.ir-question-slide').forEach(section => {section.hidden = true;});
+    card.classList.add('ir-email-entry');
+  }
   const storageKey = 'netmelon.ir.pending';
   const channelName = id => 'netmelon.ir.reply:' + id;
   const channelFor = id => {
@@ -269,6 +274,9 @@
       }
     }
     institution();
+    panel.querySelector('#ir-reply-title').setAttribute('tabindex','-1');
+    panel.querySelector('#ir-reply-title').focus({preventScroll:true});
+    card.scrollIntoView({block:'start',behavior:'instant'});
     fields.investor_type.addEventListener('change',institution);
     const value = name => fields[name].disabled ? '' : fields[name].value.trim();
     function collect() {

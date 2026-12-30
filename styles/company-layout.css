@@ -1048,3 +1048,6 @@
  #ir-request { padding-bottom:var(--company-space-sm); }
  #ir-request-form button { width:8rem; min-width:8rem; padding-inline:var(--company-space-xs); }
 }
+
+.ir-question-slide[hidden] { display:none !important; }
+#ir-request.ir-email-entry .ir-final-inner { padding-top:0; }
