@@ -973,7 +973,7 @@
  #ir-request .ir-summary :is(th,td) { padding: var(--company-space-sm) var(--company-space-xs); font-size: var(--npq-type-body-medium-font-size); }
 }
 
-[data-company-page] .ir-question-slide .ir-question {
+[data-company-page] .ir-slide .ir-question {
   margin: 0 0 var(--company-space-sm);
   color: var(--npq-color-on-surface-variant);
   font-size: var(--npq-type-label-large-font-size);
@@ -1027,7 +1027,6 @@
  #ir-request .ir-summary :is(th,td) { padding:var(--company-space-xs) 0; font-size:var(--npq-type-body-large-font-size); line-height:1.4; }
  #ir-request .ir-summary th[scope=row] { padding-right:var(--company-space-sm); }
  #ir-request .ir-summary thead th { font-size:var(--npq-type-label-large-font-size); }
- #ir-request .ir-summary .ir-title { margin-bottom:var(--company-space-sm); }
  :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { font-size:var(--npq-type-body-medium-font-size); line-height:var(--npq-type-body-medium-line-height); }
  #ir-request-form { margin-top:var(--company-space-sm); }
  #ir-request-form .ir-entry { grid-template-columns:minmax(0,1fr) auto; gap:var(--company-space-xs); }
@@ -1052,14 +1051,13 @@
 #ir-request.ir-email-entry .ir-final-inner { padding-top:0; }
 
 /* Share available height between the eight rows without shrinking wrapped copy. */
-#ir-request:has(.ir-summary) { align-content:stretch; padding-top:var(--company-space-md); }
+#ir-request:has(.ir-summary) { align-content:stretch; }
 #ir-request:has(.ir-summary) .ir-final-inner {
  display:grid; grid-template-columns:minmax(0,1fr); margin-block:0;
 }
 #ir-request .ir-summary {
- display:grid; grid-template-rows:auto 1fr; max-width:56rem; margin-inline:auto;
+ display:grid; grid-template-rows:auto 1fr;
 }
-#ir-request .ir-summary .ir-title { margin:0 0 var(--company-space-sm); }
 #ir-request .ir-summary-list {
  display:grid; grid-template-columns:minmax(0,1fr); margin:0;
 }

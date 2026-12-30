@@ -52,6 +52,7 @@ test('IR has a single invitation and matching search and social previews', async
     assert.equal(html.match(/id="ir-request-form"/g)?.length, 1);
     assert.equal(html.match(/class="ir-slide ir-question-slide"/g)?.length, 8);
     assert.equal(html.match(/<h1\b/g)?.length, 1);
+    assert.equal(html.match(/class="ir-question" data-company-component="eyebrow"/g)?.length, 9);
     assert.equal(html.split('<body')[1].split(irLead[locale]).length, 2);
     assert.equal(html.split('<body')[0].split(irLead[locale]).length, 5);
     assert.doesNotMatch(html, /data-business|동의하고 확인 메일 받기|말하기 훈련의 시간과 비용|Making speaking training more efficient/);
