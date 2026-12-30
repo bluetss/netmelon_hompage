@@ -87,17 +87,30 @@
     label.textContent = t("보내는 중…", "Sending…");
     status.replaceChildren();
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 45000);
     let checkStatus = false, waiting = false, addressRejected = false;
     let failure = t("확인 메일 발송 여부를 확인하지 못했습니다. 받은편지함을 확인해 주세요.",
       "We couldn't confirm whether the email was sent. Please check your inbox.");
     try {
-      const response = await fetch(apiBase + "/ir/requests", {
+      const requestOptions = {
         method: "POST", credentials: "omit", signal: controller.signal,
         headers: {"Content-Type": "application/json", "Idempotency-Key": key},
         body: retryFailed ? JSON.stringify({...payload, retryFailed: true}) : body,
-      });
-      const receipt = await response.json().catch(() => null);
+      };
+      let response, receipt;
+      // One bounded reconciliation of the same inquiry, never a new request key.
+      // Remove retryFailed so a response lost after SMTP acceptance cannot resend mail.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          response = await fetch(apiBase + "/ir/requests", attempt
+            ? {...requestOptions, body} : requestOptions);
+          receipt = await response.json().catch(() => null);
+          if (receipt || ![502, 503, 504].includes(response.status)) break;
+        } catch (error) {
+          if (attempt || controller.signal.aborted || !navigator.onLine) throw error;
+        }
+        if (!attempt) label.textContent = t("접수 확인 중…", "Confirming your inquiry…");
+      }
       checkStatus = ["pending", "unknown"].includes(receipt?.receiptDelivery);
       if (response.status === 429) {
         const minutes = Math.max(1, Math.ceil(Number(receipt?.retryAfterSeconds || response.headers.get("Retry-After") || 60) / 60));

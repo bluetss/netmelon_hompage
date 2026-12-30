@@ -335,3 +335,14 @@ test('IR company Hosting forwards only reply status to the existing core',async(
   assert.equal(routes[0].run.serviceId,'naepopquiz-flask-server-dev');
   assert.equal(routes[0].run.region,'us-central1');
 });
+
+test('IR reconciles a lost response once with the original key and no resend flag',async()=>{
+  const f=await intakeFixture();
+  f.replies.push({status:502,body:null},{status:200,body:{leadId:'one',receiptDelivery:'sent',userEmailSent:true}});
+  await f.click();
+  assert.equal(f.calls.length,2);
+  assert.equal(f.calls[0].key,f.calls[1].key);
+  assert.deepEqual(f.calls[0].value,f.calls[1].value);
+  assert.equal(f.status.className,'ir-status success');
+  assert.ok(f.grid.hidden);
+});
