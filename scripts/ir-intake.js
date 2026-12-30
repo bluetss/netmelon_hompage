@@ -130,12 +130,12 @@
         } catch (error) {
           if (attempt || controller.signal.aborted || !navigator.onLine) throw error;
         }
-        if (!attempt) action("sending", t("접수 확인 중…", "Confirming your inquiry…"));
+        if (!attempt) action("sending", t("확인 중…", "Checking…"));
       }
       if (contactOnly && response.ok && receipt?.alreadyReceived === true) {
         done = true;
         email.readOnly = true;
-        action("received", t("이미 접수됨", "Already received"));
+        action("received", t("이미 접수됨", "On file"));
         status.className = "ir-status";
         status.textContent = t("이미 접수된 메일입니다.", "This email has already been received.");
         lastBody = key = "";
