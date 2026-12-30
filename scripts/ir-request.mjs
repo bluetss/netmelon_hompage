@@ -70,7 +70,7 @@ export function irQuestionCards(locale) {
 }
 function irSummary(locale) {
   const en=locale==='en';
-  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><table><thead><tr><th scope="col">${en?'Topic':'항목'}</th><th scope="col">${en?'Overview':'핵심 내용'}</th></tr></thead><tbody>${irQuestions.map(row=>`<tr><th scope="row">${row[en?5:4]}</th><td>${row[en?3:1]}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><table><thead><tr><th scope="col">${en?'Question':'질문'}</th><th scope="col">${en?'Overview':'핵심 내용'}</th></tr></thead><tbody>${irQuestions.map(row=>`<tr><th scope="row">${row[en?2:0]}</th><td>${row[en?3:1]}</td></tr>`).join('')}</tbody></table></div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
