@@ -74,7 +74,7 @@ function irSummary(locale) {
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
-  ko: '이메일 주소를 남겨 주시면 대표가 직접 연락드립니다.',
+  ko: '이메일 주소를 남겨 주시면 연락드릴게요.',
   en: 'Leave your email address and our CEO will contact you directly.',
 };
 
