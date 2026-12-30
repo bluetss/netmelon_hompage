@@ -1,3 +1,77 @@
+export const irQuestions = [
+  [
+    "네트멜론은 어떤 회사인가요?",
+    "사람들이 자신의 생각을 직접 말하고 표현할 수 있도록 돕는 언어 기술 기업입니다.",
+    "What is Netmelon?",
+    "A language technology company that helps people express their own thoughts in another language.",
+    "회사",
+    "Company"
+  ],
+  [
+    "어떤 문제를 해결하나요?",
+    "외국어 표현을 알아도 필요한 순간에 떠올려 말하기 어려운 문제를 해결합니다.",
+    "What problem are you solving?",
+    "People often know words and expressions but struggle to recall and use them when they need them.",
+    "문제",
+    "Problem"
+  ],
+  [
+    "내팝퀴즈는 어떤 제품인가요?",
+    "쉐도잉 중심 언어 훈련 에이전트 앱입니다. 듣기·쉐도잉·퀴즈를 개인별 훈련 계획으로 연결합니다.",
+    "What is Naepopquiz?",
+    "A shadowing-first language training app with a personal training agent. It brings listening, shadowing, and quizzes together with personalized training plans.",
+    "제품",
+    "Product"
+  ],
+  [
+    "기존 서비스와 무엇이 다른가요?",
+    "콘텐츠 발견, 나의 상황에 맞는 콘텐츠 제작, 훈련 계획과 재훈련을 하나의 흐름으로 연결합니다.",
+    "What makes it different?",
+    "It connects content discovery, content creation for real-life situations, training plans, and review in one experience.",
+    "차별점",
+    "Difference"
+  ],
+  [
+    "에이전트는 무엇을 하나요?",
+    "사용자의 목표와 훈련 기록을 바탕으로 훈련할 내용과 계획을 제안합니다.",
+    "What does the training agent do?",
+    "It recommends what to train on and helps users plan their training based on their goals and training history.",
+    "에이전트",
+    "Agent"
+  ],
+  [
+    "콘텐츠는 어떻게 확장하나요?",
+    "사용자와 크리에이터가 스튜디오에서 콘텐츠를 만들고, 피드·채널·챌린지룸으로 공유합니다.",
+    "How does the content grow?",
+    "Users and creators make content in Studio and share it through feeds, channels, and Challenge Rooms.",
+    "콘텐츠",
+    "Content"
+  ],
+  [
+    "어떻게 수익을 만드나요?",
+    "프리미엄 구독과 추가 크레딧 판매를 기반으로 크리에이터 수익화를 연결합니다.",
+    "How does the business make money?",
+    "Through premium subscriptions and additional credit purchases, with monetization opportunities for creators.",
+    "수익 모델",
+    "Business model"
+  ],
+  [
+    "어떤 시장을 대상으로 하나요?",
+    "외국어를 직접 사용하려는 전 세계 개인과 학교·직장 등의 훈련 수요를 대상으로 합니다.",
+    "Who is it for?",
+    "People worldwide who want to use another language, with applications in schools and workplaces.",
+    "대상 시장",
+    "Market"
+  ]
+];
+export function irQuestionCards(locale) {
+  const en=locale==='en', q=en?2:0, a=en?3:1;
+  return irQuestions.map((row,i)=>`<article class="ir-slide ir-question-slide" id="ir-question-${i+1}"><div class="ir-slide-inner"><h${i===0?'1':'2'} class="ir-title wide">${row[q]}</h${i===0?'1':'2'}><p class="ir-subtitle">${row[a]}</p></div></article>`).join('\n');
+}
+function irSummary(locale) {
+  const en=locale==='en';
+  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><table><thead><tr><th scope="col">${en?'Topic':'항목'}</th><th scope="col">${en?'Overview':'핵심 내용'}</th></tr></thead><tbody>${irQuestions.map(row=>`<tr><th scope="row">${row[en?5:4]}</th><td>${row[en?3:1]}</td></tr>`).join('')}</tbody></table></div>`;
+}
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
   ko: '이메일 주소를 남겨 주시면 대표가 직접 연락드립니다.',
@@ -13,8 +87,7 @@ export function irRequest(locale) {
     : '문의 시 이메일 주소와 회신 내용을 답변에 사용하는 데 동의합니다.';
 
   return `<article class="ir-slide ir-request-slide" id="ir-request">
-        <div class="ir-slide-inner ir-request-panel">
-          <h1 class="ir-title" id="ir-title">${en ? 'Investor inquiries' : '투자 문의'}</h1>
+        <div class="ir-slide-inner ir-final-inner">${irSummary(locale)}<div class="ir-request-panel"><h2 class="ir-contact-title" id="ir-title">${en?'Contact us':'이메일로 이야기해요'}</h2>
           <p class="ir-subtitle">${irLead[locale]}</p>
           <form id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
             <div class="ir-form-grid">
@@ -33,6 +106,6 @@ export function irRequest(locale) {
             </div>
             <p class="ir-status" id="ir-request-status" role="status" tabindex="-1" aria-live="polite"></p>
           </form>
-        </div>
+        </div></div>
       </article>`;
 }

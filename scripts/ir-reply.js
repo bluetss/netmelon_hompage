@@ -15,6 +15,7 @@
   const api = String(window.__NPQ_PUBLIC_INTAKE_API_BASE__ || window.__NPQ_IR_API_BASE__ || '').replace(/\/+$/, '');
   const path = en ? '/en/ir?lang=en' : '/ir?lang=ko';
   const panel = card.querySelector('.ir-request-panel');
+  if (incoming || history.state?.irReply) card.querySelector('.ir-summary')?.remove();
   const storageKey = 'netmelon.ir.pending';
   const channelName = id => 'netmelon.ir.reply:' + id;
   const channelFor = id => {
@@ -30,7 +31,7 @@
   function showProgress(state) {
     const complete = state === 'completed';
     const received = state === 'received';
-    const title = panel.querySelector('h1');
+    const title = panel.querySelector('.ir-contact-title, h1');
     const lead = panel.querySelector('.ir-subtitle');
     const status = document.getElementById('ir-request-status');
     const form = panel.querySelector('#ir-request-form');
