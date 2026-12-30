@@ -118,7 +118,7 @@
 <article class="ir-slide ir-question-slide" id="ir-question-8"><div class="ir-slide-inner"><p class="ir-question" data-company-component="eyebrow">어떤 시장을 대상으로 하나요?</p><h2 class="ir-title wide">외국어를 직접 사용하려는 전 세계 개인과 학교·직장 등의 훈련 수요를 대상으로 합니다.</h2></div></article><article class="ir-slide ir-request-slide" id="ir-request">
         <div class="ir-slide-inner ir-final-inner"><div class="ir-summary"><h2 class="ir-title wide">네트멜론 한눈에 보기</h2><table><thead><tr><th scope="col">질문</th><th scope="col">답변</th></tr></thead><tbody><tr><th scope="row">네트멜론은 어떤 회사인가요?</th><td>생각을 말과 표현으로 연결하는 언어 기술 기업</td></tr><tr><th scope="row">어떤 문제를 해결하나요?</th><td>아는 표현을 실제로 말하기 어려운 문제</td></tr><tr><th scope="row">내팝퀴즈는 어떤 제품인가요?</th><td>쉐도잉 중심 언어 훈련 에이전트 앱</td></tr><tr><th scope="row">기존 서비스와 무엇이 다른가요?</th><td>콘텐츠 발견·제작·훈련·재훈련의 연결</td></tr><tr><th scope="row">에이전트는 무엇을 하나요?</th><td>목표와 기록에 맞는 훈련 추천·계획</td></tr><tr><th scope="row">콘텐츠는 어떻게 확장하나요?</th><td>사용자·크리에이터의 제작과 공유</td></tr><tr><th scope="row">어떻게 수익을 만드나요?</th><td>프리미엄 구독·추가 크레딧 판매</td></tr><tr><th scope="row">어떤 시장을 대상으로 하나요?</th><td>전 세계 개인·학교·직장의 언어 훈련</td></tr></tbody></table></div><div class="ir-request-panel">
           <p class="ir-subtitle" id="ir-title">이메일 주소를 남겨 주시면 연락드릴게요.</p>
-          <form id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
+          <form data-ir-contact-only="true" id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
             <div class="ir-form-grid">
               <div class="ir-entry">
                 <label class="ir-field">
@@ -129,12 +129,20 @@
                   <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" aria-label="이메일 주소" placeholder="이메일 주소" required>
                 </label>
                 <input type="text" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
-                <button type="submit" name="consent" value="agree" aria-describedby="ir-consent" disabled class="button primary"><span class="ir-submit-label">연락하기</span></button>
+                <button type="submit" name="consent" value="agree" disabled class="button primary"><span class="ir-submit-label">연락하기</span></button>
               </div>
-              <p class="ir-consent" id="ir-consent">문의 시 이메일 주소와 회신 내용을 답변에 사용하는 데 동의합니다. <a target="_blank" rel="noopener" href="/company-privacy?lang=ko">개인정보처리방침</a></p>
+
             </div>
             <p class="ir-status" id="ir-request-status" role="status" tabindex="-1" aria-live="polite"></p>
           </form>
+          <dialog class="ir-consent-dialog" id="ir-consent-dialog" aria-labelledby="ir-consent-title">
+            <div class="ir-consent-heading"><h2 id="ir-consent-title">개인정보 수집·이용 동의</h2><button type="button" data-ir-cancel aria-label="닫기">×</button></div>
+            <dl><dt>수집 항목</dt><dd>이메일 주소</dd>
+            <dt>이용 목적</dt><dd>연락 요청 접수와 후속 연락</dd>
+            <dt>보유 기간</dt><dd>요청 처리가 끝날 때까지. 후속 협의가 계속되면 협의에 필요한 기간 동안 보관합니다.</dd></dl>
+            <p class="ir-consent" id="ir-consent">동의를 거부할 수 있으며, 동의하지 않으면 연락 요청을 접수할 수 없습니다. <a target="_blank" rel="noopener" href="/company-privacy?lang=ko">개인정보처리방침</a></p>
+            <button class="button primary" type="button" data-ir-agree>동의하고 보내기</button>
+          </dialog>
         </div></div>
       </article>
     </section>

@@ -123,7 +123,7 @@ export function irRequest(locale) {
   return `<article class="ir-slide ir-request-slide" id="ir-request">
         <div class="ir-slide-inner ir-final-inner">${irSummary(locale)}<div class="ir-request-panel">
           <p class="ir-subtitle" id="ir-title">${irLead[locale]}</p>
-          <form id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
+          <form data-ir-contact-only="true" id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
             <div class="ir-form-grid">
               <div class="ir-entry">
                 <label class="ir-field">
@@ -134,12 +134,20 @@ export function irRequest(locale) {
                   <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" aria-label="${email}" placeholder="${email}" required>
                 </label>
                 <input type="text" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
-                <button type="submit" name="consent" value="agree" aria-describedby="ir-consent" disabled class="button primary"><span class="ir-submit-label">${en ? 'Contact' : '연락하기'}</span></button>
+                <button type="submit" name="consent" value="agree" disabled class="button primary"><span class="ir-submit-label">${en ? 'Contact' : '연락하기'}</span></button>
               </div>
-              <p class="ir-consent" id="ir-consent">${consent} <a target="_blank" rel="noopener" href="${privacy}">${en ? 'Privacy Policy' : '개인정보처리방침'}</a></p>
+
             </div>
             <p class="ir-status" id="ir-request-status" role="status" tabindex="-1" aria-live="polite"></p>
           </form>
+          <dialog class="ir-consent-dialog" id="ir-consent-dialog" aria-labelledby="ir-consent-title">
+            <div class="ir-consent-heading"><h2 id="ir-consent-title">${en?'Personal information':'개인정보 수집·이용 동의'}</h2><button type="button" data-ir-cancel aria-label="${en?'Close':'닫기'}">×</button></div>
+            <dl><dt>${en?'Information collected':'수집 항목'}</dt><dd>${en?'Email address':'이메일 주소'}</dd>
+            <dt>${en?'Purpose':'이용 목적'}</dt><dd>${en?'Responding to your contact request':'연락 요청 접수와 후속 연락'}</dd>
+            <dt>${en?'Retention':'보유 기간'}</dt><dd>${en?'Until your request and any follow-up discussions are concluded.':'요청 처리가 끝날 때까지. 후속 협의가 계속되면 협의에 필요한 기간 동안 보관합니다.'}</dd></dl>
+            <p class="ir-consent" id="ir-consent">${en?'You may decline. We need your consent to accept the request.':'동의를 거부할 수 있으며, 동의하지 않으면 연락 요청을 접수할 수 없습니다.'} <a target="_blank" rel="noopener" href="${privacy}">${en?'Privacy Policy':'개인정보처리방침'}</a></p>
+            <button class="button primary" type="button" data-ir-agree>${en?'Agree and send':'동의하고 보내기'}</button>
+          </dialog>
         </div></div>
       </article>`;
 }
