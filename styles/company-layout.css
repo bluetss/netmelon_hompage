@@ -1092,8 +1092,19 @@
  :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { word-break:keep-all; overflow-wrap:normal; }
 }
 
-/* The deck bounds the sticky form, so the footer scrolls freely. */
+/* The final hold belongs before the dock. Both sticky edges then release
+   at the same deck boundary, including when the form changes height. */
+.ir-main:has(> .ir-contact-dock)::after { content:none; }
+@media (prefers-reduced-motion:no-preference) {
+ [data-company-page]:not(.company-keyboard-navigation) .ir-main:has(> .ir-contact-dock) > .ir-flow::after {
+   content:"";
+   display:block;
+   height:var(--company-final-hold, 0px);
+   pointer-events:none;
+ }
+}
 .ir-main .ir-contact-dock {
+ margin-top:calc(0px - var(--ir-contact-height, 0px));
  position:sticky;
  bottom:0;
  z-index:20;
