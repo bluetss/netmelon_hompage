@@ -1124,3 +1124,13 @@
 [data-company-page] .ir-main .ir-flow > [data-company-card]:not(.ir-email-entry) {
  padding-bottom:calc(var(--ir-contact-height, 0px) + var(--company-space-sm));
 }
+
+#ir-request .ir-summary > .ir-question {
+ font-size:var(--npq-type-title-medium-font-size);
+ line-height:var(--npq-type-title-medium-line-height);
+}
+/* Let the longer of the invitation and confirmation set the row height. */
+.ir-contact-dock #ir-title { display:grid; align-items:end; }
+.ir-contact-dock #ir-title::before,
+.ir-contact-dock #ir-title > span { grid-area:1 / 1; }
+.ir-contact-dock #ir-title::before { content:attr(data-alternate); visibility:hidden; }

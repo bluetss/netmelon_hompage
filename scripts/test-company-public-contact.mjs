@@ -124,6 +124,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contact
   const submit = {dataset:{},value: 'agree', disabled: true, querySelector(){return label;}};
   const status = {id:'ir-request-status', replaceChildren(){this.textContent='';this.link=null;},
     focus(){this.focused=true;}, append(node){this.link=node;}};
+  const lead = {dataset:{},textContent:irLead[lang],replaceChildren(child){this.firstElementChild=child;},setAttribute(name,value){this[name]=value;}};
   const grid = {replaceWith(node){this.replacement=node;}};
   const dialog={showModal(){this.open=true;},close(){this.open=false;},querySelector:selector=>({addEventListener:(_event,fn)=>{events[selector]=fn;}}),addEventListener(){}};
   const form = {
@@ -136,7 +137,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contact
   };
   const replies = [];
   runInNewContext(await readFile('scripts/ir-intake.js','utf8'), {
-    document:{documentElement:{lang}, getElementById:id=>id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({})},
+    document:{documentElement:{lang}, getElementById:id=>id==='ir-title'?lead:id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({})},
     window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:lang==='ko'?'/ir':'/en/ir'},
     crypto:{randomUUID:()=> 'example-key-'+calls.length}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
     fetch:async(url,opts)=>{
@@ -145,7 +146,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contact
       return {ok:status<300,status,json:async()=>body};
     }
   });
-  return {submit, status, email, grid, calls, replies, label, dialog, agree:()=>events['[data-ir-agree]'](), cancel:()=>events['[data-ir-cancel]'](), input:events.input, trap:form.elements.website,
+  return {submit, lead, status, email, grid, calls, replies, label, dialog, agree:()=>events['[data-ir-agree]'](), cancel:()=>events['[data-ir-cancel]'](), input:events.input, trap:form.elements.website,
     click:(submitter=submit)=>events.submit({preventDefault(){},submitter})};
 }
 
@@ -367,7 +368,9 @@ test('IR contact waits for consent, cancellation preserves email, then completes
  await f.agree();
  assert.equal(f.calls.length,1);
  assert(f.calls[0].value.contactOnly&&f.calls[0].value.consent);
- assert.equal(f.status.textContent,'메일이 접수되었습니다. 메일을 확인해 주세요.');
+ assert.equal(f.lead.firstElementChild.textContent,'메일이 접수되었습니다. 메일을 확인해 주세요.');
+ assert.equal(f.lead['aria-live'],'polite');
+ assert.equal(f.status.textContent,'');
  assert(!f.grid.hidden&&!f.submit.hidden);
  assert.equal(f.submit.dataset.state,'success');
  assert.equal(f.label.textContent,'접수 성공');
