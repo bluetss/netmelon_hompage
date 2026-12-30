@@ -87,8 +87,8 @@ export function irRequest(locale) {
     : '문의 시 이메일 주소와 회신 내용을 답변에 사용하는 데 동의합니다.';
 
   return `<article class="ir-slide ir-request-slide" id="ir-request">
-        <div class="ir-slide-inner ir-final-inner">${irSummary(locale)}<div class="ir-request-panel"><h2 class="ir-contact-title" id="ir-title">${en?'Contact us':'이메일로 이야기해요'}</h2>
-          <p class="ir-subtitle">${irLead[locale]}</p>
+        <div class="ir-slide-inner ir-final-inner">${irSummary(locale)}<div class="ir-request-panel">
+          <p class="ir-subtitle" id="ir-title">${irLead[locale]}</p>
           <form id="ir-request-form" aria-labelledby="ir-title" method="post" novalidate>
             <div class="ir-form-grid">
               <div class="ir-entry">
