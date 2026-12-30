@@ -72,7 +72,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.equal(email.attrs.placeholder, path.startsWith('en/') ? 'Email' : '이메일 주소');
     assert.equal(email.attrs['aria-label'],email.attrs.placeholder);
     assert.equal(form.attrs['aria-labelledby'], 'ir-title');
-    assert.equal(nodes.filter(n => n.tag === 'h2' && n.attrs.id === 'ir-title').length, 1);
+    assert.equal(nodes.filter(n => n.tag === 'p' && n.attrs.id === 'ir-title').length, 1);
     assert.equal(trap.attrs.tabindex, '-1');
     assert.ok(Object.hasOwn(trap.attrs,'hidden'));
     assert.equal(trap.attrs['aria-hidden'], 'true');

@@ -85,7 +85,7 @@ test('each app meaning language has a complete, addressable website catalog', as
   const assets = await publishLanguages(process.cwd(),dir);
   const catalog = JSON.parse(assets.slice(assets.indexOf('{'),assets.lastIndexOf('}')+1));
   const ir = [...irRequest('en').split('<div class="ir-request-panel">')[1].matchAll(/>([^<>]+)</gu)].map(match=>match[1].trim()).filter(Boolean);
-  assert.equal(ir.length,5, 'IR contact title, lead, action, notice and privacy link');
+  assert.equal(ir.length,4, 'IR lead, action, notice and privacy link');
   assert.ok(!sources.some(key=>/Making speaking training more efficient|Our growth strategy combines/.test(key)));
   const guide = await creatorMessages();
   const threshold = guide.find(key=>key.includes('KRW 100,000'));

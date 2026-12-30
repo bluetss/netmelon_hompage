@@ -31,7 +31,12 @@
   function showProgress(state) {
     const complete = state === 'completed';
     const received = state === 'received';
-    const title = panel.querySelector('.ir-contact-title, h1');
+    let title = panel.querySelector('.ir-contact-title, h1');
+    if (!title) {
+      title = document.createElement('h2');
+      title.className = 'ir-contact-title';
+      panel.prepend(title);
+    }
     const lead = panel.querySelector('.ir-subtitle');
     const status = document.getElementById('ir-request-status');
     const form = panel.querySelector('#ir-request-form');
