@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {composeCompanyPage,elements} from './company-layout.mjs';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
-import {irLead,irRequest} from './ir-request.mjs';
+import {irLead,irRequest,irQuestionCards} from './ir-request.mjs';
 import {languageBootstrap} from './build-site-locales.mjs';
 const shell=body=>'<html><head></head><body><header class="site-header"></header><main><section>'+body+'</section></main><footer><a href="mailto:contact@example.invalid">Contact</a></footer></body></html>';
 const walk=node=>[node,...node.children.flatMap(walk)];
@@ -48,7 +48,9 @@ test('adjacent contact anchors close one opt-out before opening the next',()=>{
 test('IR has a single invitation and matching search and social previews', async () => {
   for (const [locale, path] of [['ko','ir.html'],['en','en/ir.html']]) {
     const html = await readFile(path,'utf8');
-    assert.ok(html.includes(irRequest(locale)));
+    assert.ok(html.includes(irRequest(locale) + '\n      ' + irQuestionCards(locale)));
+    assert.equal(html.match(/id="ir-request-form"/g)?.length, 1);
+    assert.equal(html.match(/class="ir-slide ir-question-slide"/g)?.length, 8);
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     assert.equal(html.split('<body')[1].split(irLead[locale]).length, 2);
     assert.equal(html.split('<body')[0].split(irLead[locale]).length, 5);
