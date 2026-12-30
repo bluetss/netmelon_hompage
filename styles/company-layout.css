@@ -537,7 +537,7 @@
   align-content: center;
 }
 
-#ir-request .ir-request-panel {
+:is(#ir-request, .ir-contact-dock) .ir-request-panel {
   width: 100%;
   max-width: 40rem;
   margin-inline: auto;
@@ -551,7 +551,7 @@
   overflow-wrap: anywhere;
 }
 
-#ir-request .ir-request-panel .ir-subtitle {
+:is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle {
   --company-copy-width: 100%;
   margin: 0 auto;
   text-wrap: balance;
@@ -673,7 +673,7 @@
     align-content: start;
   }
 
-  #ir-request .ir-request-panel {
+  :is(#ir-request, .ir-contact-dock) .ir-request-panel {
     max-width: none;
     text-align: start;
   }
@@ -865,7 +865,7 @@
   transform: translateY(-.1em) rotate(-45deg);
 }
 
-#ir-request .ir-request-panel > .ir-progress { margin-top: var(--company-space-lg); }
+:is(#ir-request, .ir-contact-dock) .ir-request-panel > .ir-progress { margin-top: var(--company-space-lg); }
 #ir-request .ir-progress + .ir-restart { display: flex; width: fit-content; margin-inline: auto; }
 #ir-request-form .ir-refresh { display: block; background: none; border: 0; margin: var(--company-space-xs) auto; }
 
@@ -1028,7 +1028,7 @@
  #ir-request .ir-summary th[scope=row] { padding-right:var(--company-space-sm); }
  #ir-request .ir-summary thead th { font-size:var(--npq-type-label-large-font-size); }
  #ir-request .ir-summary .ir-title { margin-bottom:var(--company-space-sm); }
- #ir-request .ir-request-panel .ir-subtitle { font-size:var(--npq-type-body-medium-font-size); line-height:var(--npq-type-body-medium-line-height); }
+ :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { font-size:var(--npq-type-body-medium-font-size); line-height:var(--npq-type-body-medium-line-height); }
  #ir-request-form { margin-top:var(--company-space-sm); }
  #ir-request-form .ir-entry { grid-template-columns:minmax(0,1fr) auto; gap:var(--company-space-xs); }
  #ir-request-form .ir-field { padding-inline:var(--company-space-xs); }
@@ -1076,17 +1076,33 @@
 [data-company-page] .ir-question-slide .ir-title {
  word-break:keep-all; overflow-wrap:normal; hyphens:none; text-wrap:pretty;
 }
-#ir-request .ir-summary { margin-bottom:var(--company-space-xl); }
+#ir-request .ir-summary { margin-bottom:0; }
 #ir-request .ir-summary + .ir-request-panel {
  padding-top:var(--company-space-md);
  border-top:1px solid var(--npq-color-outline-variant);
 }
 @media(max-width:600px) {
- #ir-request .ir-summary-list { grid-template-columns:minmax(0,1fr); margin-top:var(--company-space-lg); }
- #ir-request .ir-summary-item { padding-block:var(--company-space-md); }
+ #ir-request .ir-summary-list { grid-template-columns:minmax(0,1fr); margin-top:var(--company-space-sm); }
+ #ir-request .ir-summary-item { padding-block:clamp(.25rem, .85svh, var(--company-space-sm)); }
+ #ir-request .ir-summary-item dt { margin-bottom:0; }
  #ir-request .ir-summary-item dd {
    font-size:var(--npq-type-title-medium-font-size);
    line-height:var(--npq-type-body-large-line-height);
  }
- #ir-request .ir-request-panel .ir-subtitle { word-break:keep-all; overflow-wrap:normal; }
+ :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { word-break:keep-all; overflow-wrap:normal; }
+}
+
+/* The deck bounds the sticky form, so the footer scrolls freely. */
+.ir-main .ir-contact-dock {
+ position:sticky;
+ bottom:0;
+ z-index:20;
+ padding:var(--company-space-xs) var(--company-gutter) max(var(--company-space-sm),env(safe-area-inset-bottom));
+ background:var(--npq-color-surface);
+ border-top:1px solid var(--npq-color-outline-variant);
+}
+.ir-main .ir-contact-dock #ir-request-form { margin-top:var(--company-space-xs); }
+.ir-main .ir-contact-dock .ir-status:empty { display:none; }
+[data-company-page] .ir-main .ir-flow > [data-company-card]:not(.ir-email-entry) {
+ padding-bottom:calc(var(--ir-contact-height, 0px) + var(--company-space-sm));
 }

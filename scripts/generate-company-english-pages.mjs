@@ -618,8 +618,8 @@ function renderIrPage(source) {
   const main = [
     '  <main class="ir-main">',
     '    <section class="ir-flow">',
-    '      ' + irQuestionCards('en'),
     '      ' + irRequest('en'),
+    '      ' + irQuestionCards('en'),
     "    </section>",
     "  </main>",
     '  <script src="../scripts/ir-reply.js" defer></script>',

@@ -18,6 +18,17 @@
   }
   const contactOnly = form.dataset?.irContactOnly === 'true';
   const consentDialog = contactOnly ? document.getElementById('ir-consent-dialog') : null;
+  // Keep the same input, dialog and request state throughout the public deck.
+  const deck = contactOnly && form.closest?.('.ir-main');
+  if (deck && !deck.querySelector('.ir-email-entry')) {
+    const dock = document.createElement('div');
+    dock.className = 'ir-contact-dock';
+    dock.append(form.closest('.ir-request-panel'));
+    deck.append(dock);
+    const reserve = () => deck.style.setProperty('--ir-contact-height', dock.offsetHeight + 'px');
+    reserve();
+    new ResizeObserver(reserve).observe(dock);
+  }
   let approvedEmail = '';
   consentDialog?.querySelector('[data-ir-agree]').addEventListener('click', () => {
     approvedEmail = email.value.trim();

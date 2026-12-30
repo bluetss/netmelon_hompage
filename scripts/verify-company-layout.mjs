@@ -124,15 +124,16 @@ try {
           if(!ir.querySelector('.ir-entry'))return !ir.querySelector('a[href^="mailto:"]');
           const input=ir.elements.email, field=input.closest('.ir-field').getBoundingClientRect();
           const action=ir.querySelector('[type=submit]').getBoundingClientRect();
-          const notice=ir.querySelector('#ir-consent').getBoundingClientRect();
-          const stacked=innerWidth<=600;
-          const title=document.querySelector('#ir-title'), lead=document.querySelector('#ir-request .ir-subtitle');
-          const aligned=innerWidth<768 ? Math.abs(title.getBoundingClientRect().left-lead.getBoundingClientRect().left)<1
-                                       : getComputedStyle(title).textAlign==='center';
-          return !aligned || ir.elements.website.getClientRects().length>0 || getComputedStyle(input).borderTopWidth!=='0px'
-            || notice.top<action.bottom+12 || (innerWidth>=768 && ir.clientWidth>40*parseFloat(getComputedStyle(document.documentElement).fontSize)+1)
-            || (stacked ? action.top<field.bottom+8 || Math.abs(field.width-action.width)>1
-                        : Math.abs(action.top+action.height/2-field.top-field.height/2)>1);
+          const dock=ir.closest('.ir-contact-dock');
+          const dialog=document.querySelector('#ir-consent-dialog');
+          const lead=document.querySelector('#ir-title');
+          return !dock || !dialog?.querySelector('#ir-consent') || !lead ||
+            document.querySelector('.ir-flow > [data-company-card]')?.id!=='ir-request' ||
+            document.querySelectorAll('#ir-request-form').length!==1 ||
+            ir.elements.website.getClientRects().length>0 || getComputedStyle(input).borderTopWidth!=='0px' ||
+            action.bottom>innerHeight+1 || action.top<0 || field.right>action.left ||
+            Math.abs(action.top+action.height/2-field.top-field.height/2)>1 ||
+            (innerWidth>=768 && ir.clientWidth>40*parseFloat(getComputedStyle(document.documentElement).fontSize)+1);
         })();
         const badCards=cards.filter(c=>getComputedStyle(c).position!=='sticky'||c.offsetHeight<innerHeight-header.offsetHeight-2).length;
         const smallActions=actions.filter(a=>a.getBoundingClientRect().height<47).length;
