@@ -9,13 +9,13 @@
   });
   const incoming = location.hash.startsWith('#reply=');
   const token = incoming ? location.hash.slice(7) : '';
-  if (incoming) history.replaceState({...history.state, irReply: true}, '', location.pathname + location.search);
+  if (incoming || history.state?.irReply) history.replaceState({...history.state, irReply: false}, '', location.pathname + location.search);
   const en = location.pathname.startsWith('/en/') || !document.documentElement.lang.toLowerCase().startsWith('ko');
   const t = (ko, english) => en ? english : ko;
   const api = String(window.__NPQ_PUBLIC_INTAKE_API_BASE__ || window.__NPQ_IR_API_BASE__ || '').replace(/\/+$/, '');
   const path = en ? '/en/ir?lang=en' : '/ir?lang=ko';
   const panel = card.querySelector('.ir-request-panel');
-  if (incoming || history.state?.irReply) {
+  if (incoming) {
     card.querySelector('.ir-summary')?.remove();
     // Email links open the form itself, without the eight investor overview cards.
     document.querySelectorAll('.ir-question-slide').forEach(section => {section.hidden = true;});
@@ -373,10 +373,7 @@
   }
 
   if (incoming || history.state?.irReply) {
-    if (!incoming && history.state?.irReply) {
-      panel.innerHTML = `<h1 data-company-component="section-title" class="ir-title">${t('투자 문의 회신','Reply to Netmelon')}</h1>
-        <p data-company-component="lead" class="ir-subtitle">${t('받으신 메일에서 회신 링크를 다시 열어 주세요.', 'Please reopen the reply link in your email.')}</p>`;
-    } else if (!api || !/^[A-Za-z0-9_-]{70}$/.test(token)) expired();
+    if (!api || !/^[A-Za-z0-9_-]{70}$/.test(token)) expired();
     else mountReply();
     return;
   }
