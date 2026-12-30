@@ -10,7 +10,7 @@ export const irQuestions = [
   [
     "어떤 문제를 해결하나요?",
     "외국어 표현을 알아도 필요한 순간에 떠올려 말하기 어려운 문제를 해결합니다.",
-    "What problem are you solving?",
+    "What problem do you solve?",
     "People often know words and expressions but struggle to recall and use them when they need them.",
     "문제",
     "Problem"
@@ -34,7 +34,7 @@ export const irQuestions = [
   [
     "에이전트는 무엇을 하나요?",
     "사용자의 목표와 훈련 기록을 바탕으로 훈련할 내용과 계획을 제안합니다.",
-    "What does the training agent do?",
+    "What does the agent do?",
     "It recommends what to train on and helps users plan their training based on their goals and training history.",
     "에이전트",
     "Agent"
@@ -42,7 +42,7 @@ export const irQuestions = [
   [
     "콘텐츠는 어떻게 확장하나요?",
     "사용자와 크리에이터가 스튜디오에서 콘텐츠를 만들고, 피드·채널·챌린지룸으로 공유합니다.",
-    "How does the content grow?",
+    "How does content grow?",
     "Users and creators make content in Studio and share it through feeds, channels, and Challenge Rooms.",
     "콘텐츠",
     "Content"
@@ -50,7 +50,7 @@ export const irQuestions = [
   [
     "어떻게 수익을 만드나요?",
     "프리미엄 구독과 추가 크레딧 판매를 기반으로 크리에이터 수익화를 연결합니다.",
-    "How does the business make money?",
+    "How do you make money?",
     "Through premium subscriptions and additional credit purchases, with monetization opportunities for creators.",
     "수익 모델",
     "Business model"
@@ -71,35 +71,35 @@ export function irQuestionCards(locale) {
 const irShortAnswers = [
   [
     "생각을 말과 표현으로 연결하는 언어 기술 기업",
-    "Language technology for self-expression"
+    "Technology for self-expression"
   ],
   [
     "아는 표현을 실제로 말하기 어려운 문제",
-    "Turning familiar expressions into usable skills"
+    "Using what you know"
   ],
   [
     "쉐도잉 중심 언어 훈련 에이전트 앱",
-    "A shadowing-first language training app with a personal agent"
+    "Shadowing-first language training"
   ],
   [
     "콘텐츠 발견·제작·훈련·재훈련의 연결",
-    "Discovery, creation, training, and review in one flow"
+    "Discover, create, train, review"
   ],
   [
     "목표와 기록에 맞는 훈련 추천·계획",
-    "Training recommendations and plans tailored to each user"
+    "Personalized training plans"
   ],
   [
     "사용자·크리에이터의 제작과 공유",
-    "Content created and shared by users and creators"
+    "User and creator content"
   ],
   [
     "프리미엄 구독·추가 크레딧 판매",
-    "Premium subscriptions and additional credits"
+    "Subscriptions and credits"
   ],
   [
     "전 세계 개인·학교·직장의 언어 훈련",
-    "Language training for individuals, schools, and workplaces"
+    "Individuals, schools, workplaces"
   ]
 ];
 function irSummary(locale) {
