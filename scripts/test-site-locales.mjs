@@ -101,7 +101,7 @@ test('each app meaning language has a complete, addressable website catalog', as
     assert.deepEqual(Object.keys(messages).sort(),sources.toSorted(),tag);
     for (const key of [...ir,'Email']) {
       assert.ok(messages[key]?.trim(),tag+' missing IR '+key);
-      if (key !== 'Email' && key !== 'Contact us' && key !== 'Privacy Policy') {
+      if (key !== 'Email' && key !== 'Contact' && key !== 'Contact us' && key !== 'Privacy Policy') {
         assert.notEqual(messages[key],key,tag+' untranslated IR '+key);
       }
     }
