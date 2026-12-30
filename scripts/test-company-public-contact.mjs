@@ -72,7 +72,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.equal(email.attrs.placeholder, path.startsWith('en/') ? 'Email' : '이메일 주소');
     assert.equal(email.attrs['aria-label'],email.attrs.placeholder);
     assert.equal(form.attrs['aria-labelledby'], 'ir-title');
-    assert.equal(nodes.filter(n => n.tag === 'h1' && n.attrs.id === 'ir-title').length, 1);
+    assert.equal(nodes.filter(n => n.tag === 'h2' && n.attrs.id === 'ir-title').length, 1);
     assert.equal(trap.attrs.tabindex, '-1');
     assert.ok(Object.hasOwn(trap.attrs,'hidden'));
     assert.equal(trap.attrs['aria-hidden'], 'true');
@@ -263,12 +263,12 @@ test('IR status waits for a verified reply and ignores an unrelated tab or an ea
     append(node){this.recovery=node;},
   };
   const panel={querySelector(selector){return {
-    h1:title,'.ir-subtitle':lead,'#ir-request-form':{querySelector:()=>grid},
+    '.ir-contact-title, h1':title,'.ir-subtitle':lead,'#ir-request-form':{querySelector:()=>grid},
   }[selector];}};
   const win=Object.assign(new EventTarget(),{__NPQ_IR_API_BASE__:'https://intake.invalid'});
   const doc=Object.assign(new EventTarget(),{
     documentElement:{lang:'ko'},hidden:false,createElement:()=>new EventTarget(),
-    getElementById:id=>id==='ir-request'?{querySelector:()=>panel}:status,
+    getElementById:id=>id==='ir-request'?{querySelector:selector=>selector==='.ir-request-panel'?panel:null}:status,
   });
   const channels=[];
   class Channel extends EventTarget {

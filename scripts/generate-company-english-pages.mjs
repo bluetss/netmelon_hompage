@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {irLead, irRequest} from './ir-request.mjs';
+import {irLead, irRequest, irQuestionCards} from './ir-request.mjs';
 import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -618,8 +618,8 @@ function renderIrPage(source) {
   const main = [
     '  <main class="ir-main">',
     '    <section class="ir-flow">',
+    '      ' + irQuestionCards('en'),
     '      ' + irRequest('en'),
-    '      <article class="ir-slide ir-policy-slide" id="ir-policy"><div class="ir-slide-inner"><p class="ir-kicker">IR Policy</p><h2 class="ir-title wide">Materials are shared in stages after review.</h2><div class="ir-policy-grid"><section class="ir-card"><h3>Scope</h3><p>Detailed materials are shared after the requester and purpose have been reviewed.</p></section><section class="ir-card"><h3>Response</h3><p>If the materials require a non-disclosure agreement, we’ll explain the next steps by email.</p></section><section class="ir-card"><h3>Personal information</h3><p>Submitted information is used only for request review, follow-up contact, and internal request records.</p></section></div></div></article>',
     "    </section>",
     "  </main>",
     '  <script src="../scripts/ir-reply.js" defer></script>',
