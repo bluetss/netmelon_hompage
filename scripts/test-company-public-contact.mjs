@@ -83,7 +83,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.equal(action.attrs['aria-describedby'], undefined);
     assert.equal(form.attrs['data-ir-contact-only'],'true');
     assert.ok(nodes.some(n=>n.tag==='dialog'&&n.attrs.id==='ir-consent-dialog'));
-    const policy = nodes.find(n => n.attrs.id === 'ir-consent').children.find(n => n.tag === 'a');
+    const policy = nodes.find(n => n.attrs?.id === 'ir-consent').children.find(n => n.tag === 'a');
     const english = path.startsWith('en/');
     assert.equal(policy.attrs.href, english ? '/en/company-privacy' : '/company-privacy?lang=ko');
     assert.equal(policy.attrs.target, '_blank');
