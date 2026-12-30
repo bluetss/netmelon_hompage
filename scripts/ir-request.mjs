@@ -134,7 +134,7 @@ export function irRequest(locale) {
                   <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" aria-label="${email}" placeholder="${email}" required>
                 </label>
                 <input type="text" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
-                <button type="submit" name="consent" value="agree" aria-describedby="ir-consent" disabled class="button primary"><span class="ir-submit-label">${en ? 'Contact us' : '문의하기'}</span></button>
+                <button type="submit" name="consent" value="agree" aria-describedby="ir-consent" disabled class="button primary"><span class="ir-submit-label">${en ? 'Contact' : '연락하기'}</span></button>
               </div>
               <p class="ir-consent" id="ir-consent">${consent} <a target="_blank" rel="noopener" href="${privacy}">${en ? 'Privacy Policy' : '개인정보처리방침'}</a></p>
             </div>
