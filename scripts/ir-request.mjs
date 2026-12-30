@@ -66,7 +66,7 @@ export const irQuestions = [
 ];
 export function irQuestionCards(locale) {
   const en=locale==='en', q=en?2:0, a=en?3:1;
-  return irQuestions.map((row,i)=>`<article class="ir-slide ir-question-slide" id="ir-question-${i+1}"><div class="ir-slide-inner"><h${i===0?'1':'2'} class="ir-title wide">${row[q]}</h${i===0?'1':'2'}><p class="ir-subtitle">${row[a]}</p></div></article>`).join('\n');
+  return irQuestions.map((row,i)=>`<article class="ir-slide ir-question-slide" id="ir-question-${i+1}"><div class="ir-slide-inner"><p class="ir-question" data-company-component="eyebrow">${row[q]}</p><h${i===0?'1':'2'} class="ir-title wide">${row[a]}</h${i===0?'1':'2'}></div></article>`).join('\n');
 }
 function irSummary(locale) {
   const en=locale==='en';

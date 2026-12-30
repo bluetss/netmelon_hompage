@@ -971,3 +971,11 @@
 @media(max-width:600px) {
  #ir-request .ir-summary :is(th,td) { padding: var(--company-space-sm) var(--company-space-xs); font-size: var(--npq-type-body-medium-font-size); }
 }
+
+[data-company-page] .ir-question-slide .ir-question {
+  margin: 0 0 var(--company-space-sm);
+  color: var(--npq-color-on-surface-variant);
+  font-size: var(--npq-type-label-large-font-size);
+  line-height: var(--npq-type-label-large-line-height);
+  font-weight: var(--npq-weight-semibold);
+}
