@@ -103,7 +103,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
     assert.doesNotMatch(html + script, /IR_CEO_CONTACT_EMAIL|requestedMaterial|financialModelLink|deckLink/);
     const disclosure = await readFile('dist/' + path.replace('ir.html','company-privacy.html'),'utf8');
     assert.match(disclosure, path.startsWith('en/') ? /When you reply/ : /확인 메일에 답장/);
-    assert.match(disclosure, english ? /form linked in the email.*investor type, requested materials/ : /메일의 회신 양식.*투자자 유형, 요청 자료/);
+    assert.match(disclosure, english ? /form linked in the email.*phone number including country code/ : /메일의 회신 양식.*소속·직함, 국가번호를 포함한 전화번호/);
     assert.ok(!form.children.some(n => n.attrs?.name === 'investor_type'));
     const scripts = nodes.filter(n => n.tag === 'script' && n.attrs.src?.startsWith('/assets/site.'));
     const loaded = await Promise.all(scripts.map(n => readFile('dist' + n.attrs.src, 'utf8')));
@@ -407,8 +407,8 @@ test('Email link waits for server validation before constructing any reply field
  const source=await readFile('scripts/ir-reply.js','utf8');
  for (const state of ['expired','completed','received','unexpected','waiting']) {
    let release, markup='';
-   const field={value:'VC',closest:()=>({}),addEventListener(){}};
-   const form={elements:{investor_type:field,organization:field,title:field},querySelector:()=>({}),addEventListener(){}};
+
+   const form={elements:{},querySelector:()=>({}),addEventListener(){}};
    const panel={replaceChildren(){markup='';},append(){},querySelector:q=>q==='form'?form:{setAttribute(){},focus(){},addEventListener(){}},
      set innerHTML(value){markup=value;}};
    const card={classList:{add(){}},scrollIntoView(){},querySelector:s=>s==='.ir-request-panel'?panel:null};
@@ -425,4 +425,13 @@ test('Email link waits for server validation before constructing any reply field
    await new Promise(resolve=>setImmediate(resolve));
    assert.equal(markup.includes('id="ir-reply-form"'),state==='waiting',state);
  }
+});
+
+test('IR reply asks for three required contact inputs and uses explicit consent on submission',async()=>{
+ const reply=await readFile('scripts/ir-reply.js','utf8');
+ const form=reply.split('id="ir-reply-form"')[1].split('</form>')[0];
+ assert.deepEqual([...form.matchAll(/<input name="(\w+)"[^>]* required/g)].map(m=>m[1]),['name','affiliation','phone']);
+ assert.doesNotMatch(form,/<select|<textarea|type="checkbox"|requested_material|investor_type/);
+ assert.match(form,/동의하고 보내기/);
+ assert.match(form,/Agree and send/);
 });
