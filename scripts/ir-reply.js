@@ -264,45 +264,30 @@
   }
   function mountReply() {
     panel.className = 'ir-slide-inner ir-request-grid';
-    const material = (value, label, selected='') =>
-      `<label><input type="radio" name="requested_material" value="${value}" required ${selected}><span>${label}</span></label>`;
-    const field = (name, label, fill, type='text') =>
-      `<label class="ir-field"><span>${label}</span><input type="${type}" name="${name}" autocomplete="${fill}" required maxlength="${type==='tel'?64:240}"></label>`;
     const privacy = en ? '/en/company-privacy' : '/company-privacy?lang=ko';
     panel.innerHTML = `
       <section class="ir-card">
         <h1 data-company-component="section-title" class="ir-title wide" id="ir-reply-title">${t('투자 문의 회신', 'Complete your inquiry')}</h1>
-        <p data-company-component="lead" class="ir-subtitle">${t('필요한 자료와 연락처를 알려 주세요. 네트멜론 대표가 직접 연락드립니다.',
-          'Select the materials you need and share your contact details. Our CEO will contact you directly.')}</p>
+        <p data-company-component="lead" class="ir-subtitle">${t('연락처를 남겨 주시면 네트멜론 대표가 직접 연락드립니다.', 'Our CEO will contact you directly.')}</p>
       </section>
       <form class="ir-form-card" id="ir-reply-form" aria-labelledby="ir-reply-title" method="post" novalidate>
         <div class="ir-form-grid">
-          <fieldset class="ir-materials"><legend>${t('요청할 자료','Requested materials')}</legend>
-            ${material('IR Deck', t('회사 소개서','IR deck'),'checked')}
-            ${material('Financial Model', t('재무 모델','Financial model'))}
-            ${material('IR Deck + Financial Model', t('두 자료 모두','Both'))}
-          </fieldset>
-          ${field('name',t('이름','Name'),'name')}
-          <label class="ir-field"><span>${t('투자자 유형','Investor type')}</span>
-            <select name="investor_type" required>
-              <option value="" disabled selected>${t('선택해 주세요','Select a type')}</option>
-              <option>VC</option><option>PE</option><option>CVC</option><option>Family Office</option>
-              <option value="Angel">${t('개인투자자','Angel investor')}</option><option value="Other">${t('기타','Other')}</option>
-            </select>
+          <label class="ir-field">${t('이름','Name')}
+            <input name="name" autocomplete="name" required maxlength="240">
           </label>
-          ${field('organization',t('소속 / 법인명','Organization'),'organization')}
-          ${field('title',t('직함','Job title'),'organization-title')}
-          ${field('phone',t('연락처','Phone number'),'tel','tel')}
-          <label class="ir-field full"><span>${t('추가 요청 사항 (선택)','Additional requests (optional)')}</span>
-            <textarea name="request_note" maxlength="4000" rows="2" placeholder="${t('예: 투자 미팅을 희망합니다.', 'For example, I’d like to schedule a meeting.')}"></textarea>
+          <label class="ir-field">${t('소속 / 직함','Organization / Job title')}
+            <input name="affiliation" required maxlength="483" placeholder="${t('예: 네트멜론 / 대표','e.g. Netmelon / CEO')}">
           </label>
-          <label class="ir-check">
-            <input type="checkbox" name="consent" required>
-            <span>${t('투자 문의 검토와 연락을 위한 개인정보 수집·이용에 동의합니다.', 'I agree to the use of my information to review and respond to my inquiry.')}
-              <a target="_blank" rel="noopener noreferrer" href="${privacy}">${t('개인정보처리방침','Privacy Policy')}</a></span>
+          <label class="ir-field">${t('전화번호 (국가번호 포함)','Phone number with country code')}
+            <input name="phone" type="tel" autocomplete="tel" required maxlength="64" placeholder="${t('+82 10 1234 5678','+1 202 555 0191')}">
           </label>
+          <p class="ir-check" id="ir-contact-notice">
+            ${t('이름, 소속·직함, 전화번호를 투자 문의 검토와 연락에 이용하고 협의가 끝날 때까지 보관합니다. 동의를 거부할 수 있으며, 이 경우 전화 연락을 요청할 수 없습니다.',
+                'We use your name, organization, job title and phone number to review your inquiry and contact you until discussions end. You may decline, but we cannot arrange a call without your consent.')}
+            <a target="_blank" rel="noopener noreferrer" href="${privacy}">${t('개인정보처리방침','Privacy Policy')}</a>
+          </p>
         </div>
-        <button type="submit" class="button primary" disabled>${t('회신하기','Send reply')}</button>
+        <button type="submit" name="consent" value="agree" aria-describedby="ir-contact-notice" class="button primary" disabled>${t('동의하고 보내기','Agree and send')}</button>
         <p class="ir-status" role="status" aria-live="polite" tabindex="-1"></p>
       </form>`;
     const form = panel.querySelector('form');
@@ -311,37 +296,26 @@
     const send = form.querySelector('button');
     const message = form.querySelector('.ir-status');
     let busy = false, action = 'send', saved = null;
-    function institution() {
-      const personal = ['Angel','Other'].includes(fields.investor_type.value);
-      for (const input of [fields.organization,fields.title]) {
-        input.required = !personal;
-        input.disabled = personal;
-        input.closest('label').hidden = personal;
-      }
-    }
-    institution();
     panel.querySelector('#ir-reply-title').setAttribute('tabindex','-1');
     panel.querySelector('#ir-reply-title').focus({preventScroll:true});
     card.scrollIntoView({block:'start',behavior:'instant'});
-    fields.investor_type.addEventListener('change',institution);
-    const value = name => fields[name].disabled ? '' : fields[name].value.trim();
     function collect() {
-      institution();
-      for (const input of form.querySelectorAll('[required]')) {
-        if (input.disabled) continue;
-        input.setCustomValidity('');
-        if (input.name === 'phone' && value('phone').replace(/\D/g, '').length < 5)
-          input.setCustomValidity(t('전화번호를 확인해 주세요.', 'Please check the phone number.'));
-        else if (input.value && !input.value.trim())
-          input.setCustomValidity(t('내용을 입력해 주세요.', 'Please complete this field.'));
-      }
+      const name = fields.name.value.trim();
+      const affiliation = fields.affiliation.value;
+      const divider = affiliation.lastIndexOf('/');
+      const organization = divider < 0 ? '' : affiliation.slice(0,divider).trim();
+      const title = affiliation.slice(divider+1).trim();
+      const phone = fields.phone.value.trim().replace(/[ ().-]/g,'');
+      fields.name.setCustomValidity(name ? '' : t('이름을 입력해 주세요.', 'Enter your name.'));
+      fields.affiliation.setCustomValidity(organization && title && organization.length<=240 && title.length<=240
+        ? '' : t('소속과 직함을 / 로 구분해 주세요.', 'Separate your organization and job title with /.'));
+      fields.phone.setCustomValidity(/^\+[1-9][0-9]{4,14}$/.test(phone)
+        ? '' : t('+와 국가번호를 포함해 전화번호를 입력해 주세요.', 'Start with + and your country code.'));
       if (!form.reportValidity()) return null;
-      return {requestedMaterial:value('requested_material'),name:value('name'),investorType:value('investor_type'),
-        organization:value('organization'),title:value('title'),phone:value('phone'),requestNote:value('request_note'),
-        consent:fields.consent.checked};
+      return {name,organization,title,phone,consent:true};
     }
     const labels = {
-      send:t('회신하기','Send reply'),
+      send:t('동의하고 보내기','Agree and send'),
       check:t('회신 상태 확인','Check reply status'), retry:t('다시 시도','Try again'),
     };
     function failure(text) {
@@ -405,7 +379,7 @@
         send.textContent = labels[action];
       }
     }
-    form.addEventListener('submit', event=>{event.preventDefault();perform();});
+    form.addEventListener('submit', event=>{event.preventDefault();if(event.submitter===send)perform();});
     send.disabled = false;
   }
 

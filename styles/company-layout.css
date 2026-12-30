@@ -728,13 +728,9 @@
 }
 
 #ir-reply-form .ir-form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--company-space-sm);
-}
-
-#ir-reply-form :is(.ir-materials, .full, .ir-check, .ir-field:has([name=phone])) {
-  grid-column: 1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--company-space-sm);
 }
 
 #ir-reply-form .ir-field {
@@ -746,13 +742,8 @@
 #ir-reply-form .ir-form-grid[hidden],
 #ir-reply-form .ir-field[hidden] { display: none; }
 
-#ir-reply-form textarea::placeholder {
-  color: var(--npq-color-on-surface-variant);
-  opacity: 1;
-}
-
-#ir-reply-form .ir-field :is(input, select, textarea),
-#ir-reply-form .ir-materials span {
+#ir-reply-form input::placeholder { color:var(--npq-color-on-surface-variant); }
+#ir-reply-form .ir-field input {
   min-height: var(--company-space-xl);
   min-width: 0;
   width: 100%;
@@ -765,32 +756,6 @@
   color: inherit;
 }
 
-#ir-reply-form textarea { resize: vertical; }
-#ir-reply-form .ir-materials {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0;
-  margin: 0;
-  border: 0;
-  min-width: 0;
-  gap: var(--company-space-xs);
-}
-
-#ir-reply-form legend { padding: 0; margin-block-end: var(--company-space-xs); }
-#ir-reply-form .ir-materials label { position: relative; cursor: pointer; }
-#ir-reply-form .ir-materials input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-
-#ir-reply-form .ir-materials span {
-  display: grid;
-  align-content: center;
-  height: 100%;
-  text-align: center;
-  font-size: inherit;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-#ir-reply-form .ir-materials input:checked + span,
 #ir-request .ir-progress {
   background: var(--npq-color-primary-container);
   color: var(--npq-color-on-primary-container);
@@ -798,26 +763,16 @@
   border-color: currentColor;
 }
 
-#ir-reply-form .ir-materials input:focus-visible + span,
 #ir-reply-form :is(.ir-field, .ir-check) :focus-visible {
   outline: 2px solid var(--npq-color-on-primary-container);
   outline-offset: 2px;
 }
 
 #ir-reply-form .ir-check {
-  display: flex;
-  gap: var(--company-space-xs);
-  align-items: flex-start;
-  cursor: pointer;
-  word-break: keep-all;
-}
-
-#ir-reply-form .ir-check input {
-  flex: 0 0 auto;
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: var(--npq-color-on-primary-container);
-  margin: 0;
+  margin:0;
+  font-size:var(--npq-type-body-medium-font-size);
+  line-height:var(--npq-type-body-medium-line-height);
+  word-break:keep-all;
 }
 
 #ir-request .ir-check a,
@@ -880,9 +835,6 @@
   #ir-request-form .ir-refresh { text-align: start; padding-inline: 0; }
 }
 
-@media (max-width: 370px) {
-  #ir-reply-form .ir-materials { grid-template-columns: minmax(0, 1fr); }
-}
 
 [data-company-page] [data-company-layout] .ir-policy-grid {
   gap: var(--company-reading-gap);
