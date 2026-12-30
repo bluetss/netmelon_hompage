@@ -966,7 +966,8 @@
 #ir-request .ir-summary { width: 100%; margin-bottom: var(--company-space-xl); text-align: start; }
 #ir-request .ir-summary table { width: 100%; border-collapse: collapse; }
 #ir-request .ir-summary :is(th,td) { padding: var(--company-space-sm); border-bottom: 1px solid var(--npq-color-outline-variant); text-align: start; vertical-align: top; overflow-wrap: anywhere; font-size: var(--npq-type-body-large-font-size); line-height: var(--npq-type-body-large-line-height); }
-#ir-request .ir-summary th { width: 24%; }
+#ir-request .ir-summary th[scope=row] { width: 32%; padding-inline-start: 0; padding-inline-end: var(--company-space-sm); }
+#ir-request .ir-summary th[scope=col]:first-child { width: 32%; padding-inline-start: 0; }
 #ir-request .ir-contact-title { font-size: var(--npq-type-headline-medium-font-size); line-height: var(--npq-type-headline-medium-line-height); margin: 0 0 var(--company-space-sm); }
 @media(max-width:600px) {
  #ir-request .ir-summary :is(th,td) { padding: var(--company-space-sm) var(--company-space-xs); font-size: var(--npq-type-body-medium-font-size); }

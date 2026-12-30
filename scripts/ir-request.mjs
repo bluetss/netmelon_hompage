@@ -68,9 +68,43 @@ export function irQuestionCards(locale) {
   const en=locale==='en', q=en?2:0, a=en?3:1;
   return irQuestions.map((row,i)=>`<article class="ir-slide ir-question-slide" id="ir-question-${i+1}"><div class="ir-slide-inner"><p class="ir-question" data-company-component="eyebrow">${row[q]}</p><h${i===0?'1':'2'} class="ir-title wide">${row[a]}</h${i===0?'1':'2'}></div></article>`).join('\n');
 }
+const irShortAnswers = [
+  [
+    "생각을 말과 표현으로 연결하는 언어 기술 기업",
+    "Language technology for self-expression"
+  ],
+  [
+    "아는 표현을 실제로 말하기 어려운 문제",
+    "Turning familiar expressions into usable skills"
+  ],
+  [
+    "쉐도잉 중심 언어 훈련 에이전트 앱",
+    "A shadowing-first language training app with a personal agent"
+  ],
+  [
+    "콘텐츠 발견·제작·훈련·재훈련의 연결",
+    "Discovery, creation, training, and review in one flow"
+  ],
+  [
+    "목표와 기록에 맞는 훈련 추천·계획",
+    "Training recommendations and plans tailored to each user"
+  ],
+  [
+    "사용자·크리에이터의 제작과 공유",
+    "Content created and shared by users and creators"
+  ],
+  [
+    "프리미엄 구독·추가 크레딧 판매",
+    "Premium subscriptions and additional credits"
+  ],
+  [
+    "전 세계 개인·학교·직장의 언어 훈련",
+    "Language training for individuals, schools, and workplaces"
+  ]
+];
 function irSummary(locale) {
   const en=locale==='en';
-  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><table><thead><tr><th scope="col">${en?'Topic':'항목'}</th><th scope="col">${en?'Overview':'핵심 내용'}</th></tr></thead><tbody>${irQuestions.map(row=>`<tr><th scope="row">${row[en?5:4]}</th><td>${row[en?3:1]}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="ir-summary"><h2 class="ir-title wide">${en?'Netmelon at a glance':'네트멜론 한눈에 보기'}</h2><table><thead><tr><th scope="col">${en?'Question':'질문'}</th><th scope="col">${en?'Answer':'답변'}</th></tr></thead><tbody>${irQuestions.map((row,i)=>`<tr><th scope="row">${row[en?2:0]}</th><td>${irShortAnswers[i][en?1:0]}</td></tr>`).join('')}</tbody></table></div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
