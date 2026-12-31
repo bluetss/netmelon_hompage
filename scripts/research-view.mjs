@@ -42,6 +42,18 @@ function rehearsalPapers(en) {
   },
  ];
 }
+// Keep the published CMS snapshot and the wording of research findings intact.
+function trainingApplication(text) {
+ return text
+  .replaceAll('학습 에이전트','훈련 에이전트')
+  .replaceAll('학습 기록','훈련 기록')
+  .replaceAll('학습 내용은','훈련한 콘텐츠는')
+  .replaceAll('성인 학습자도','성인도')
+  .replaceAll('학습자의 훈련 결과','개인별 훈련 결과')
+  .replaceAll('원문과 번역을 듣고 학습 언어별 콘텐츠로 말하기를 훈련합니다.',
+              '훈련 언어를 선택하고 원문과 뜻을 들으며 말하기를 훈련합니다.')
+  .replaceAll('학습 언어','훈련 언어');
+}
 export function renderResearch(data, {includeRehearsal = true} = {}) {
  validateResearch(data);
  const en=data.locale==='en';
@@ -53,7 +65,7 @@ export function renderResearch(data, {includeRehearsal = true} = {}) {
   const [name,problem,ko,english]=fields.get(c.id)||[];
   const papers=c.papers.map(p=>`<li class="research-paper company-content-row" data-company-component="content-item" data-research-paper="${esc(p.id)}">
 ${contentRowBody({title:p.title,description:p.conclusion,descriptionClass:'research-summary',href:p.url,meta:p.date?[{text:p.date,className:'research-meta'}]:[]})}
-${p.application?`<p class="paper-use"><strong>${esc(data.implementationColumns[1])}</strong> ${esc(p.application)}</p>`:''}
+${p.application?`<p class="paper-use"><strong>${esc(data.implementationColumns[1])}</strong> ${esc(en?p.application:trainingApplication(p.application))}</p>`:''}
   </li>`).join('');
   return `<section class="research-section" id="${esc(c.id)}" tabindex="-1">
 ${!en&&name?`<small lang="en">${name}</small>`:''}

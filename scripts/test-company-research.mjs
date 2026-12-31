@@ -44,3 +44,18 @@ test('rehearsal reading preserves pinned editions and avoids duplicate CMS citat
  assert.ok(html.includes('cms-movement'));
  assert.ok(!html.includes('actor-dialogue-movement'));
 });
+
+test('Korean app descriptions use training terms without changing the CMS record or findings',async()=>{
+ const data=JSON.parse(await readFile('data/company-research.ko.json','utf8'));
+ const snapshot=JSON.stringify(data);
+ for(const includeRehearsal of [true,false]){
+  const html=renderResearch(data,{includeRehearsal});
+  const uses=[...html.matchAll(/<p class="paper-use">([^\n]+?)<\/p>/g)].map(match=>match[1]);
+  assert.ok(uses.length>0);
+  assert.ok(uses.every(text=>!text.includes('학습')));
+  assert.match(uses.join(' '),/훈련 에이전트/);
+  assert.match(uses.join(' '),/훈련 기록 기반 복습 일정/);
+  assert.match(html,/학습자가 제2언어로/);
+ }
+ assert.equal(JSON.stringify(data),snapshot);
+});
