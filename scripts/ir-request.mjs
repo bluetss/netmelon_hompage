@@ -70,18 +70,18 @@ export function irQuestionCards(locale) {
 }
 function investorBrief(en) {
   const facts = en ? [
-    ['Product', 'Naepopquiz', 'A personal agent for language shadowing'],
-    ['Differentiation', 'Find or create. Train instantly.', 'Share in a feed or create a scenario. No placement test or survey.'],
-    ['Business model', 'Subscriptions and credits', 'Creators share subscription revenue.'],
-    ['Market', 'AI-powered language training', 'Speaking first, then other skills.']
+    ['Product', 'Naepopquiz'],
+    ['Differentiation', 'Find or create. Train instantly.'],
+    ['Business model', 'Subscriptions and credits'],
+    ['Market', 'AI-powered language training']
   ] : [
-    ['Product', '내팝퀴즈', '쉐도잉 중심의 개인화 언어 훈련 에이전트 앱'],
-    ['Differentiation', '발견하고 만드는 순간 훈련이 시작됩니다', 'SNS처럼 콘텐츠를 발견하고 공유하며, 레벨 테스트나 사전 설문 없이 원하는 상황에 맞는 콘텐츠를 만들어 즉시 훈련합니다.'],
-    ['Business model', '프리미엄 구독과 크레딧 판매', '월 구독 수익을 크리에이터와 나누는 플랫폼'],
-    ['Market', 'AI 기반 개인화 언어 훈련 시장', '외국어 말하기에서 시작해 개인의 역량을 높이는 훈련 플랫폼으로 확장합니다.']
+    ['Product', '내팝퀴즈'],
+    ['Differentiation', '발견하고 만드는 순간 훈련이 시작됩니다'],
+    ['Business model', '프리미엄 구독과 크레딧 판매'],
+    ['Market', 'AI 기반 개인화 언어 훈련 시장']
   ];
-  return `<dl class="ir-investor-brief">${facts.map(([label, title, detail]) =>
-    `<div><dt lang="en">${label}</dt><dd>${title}</dd>${detail ? `<dd>${detail}</dd>` : ''}</div>`
+  return `<dl class="ir-investor-brief">${facts.map(([label, title]) =>
+    `<div><dt lang="en">${label}</dt><dd>${title}</dd></div>`
   ).join('')}</dl>`;
 }
 

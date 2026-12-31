@@ -1115,3 +1115,22 @@ html[data-ir-reply] #ir-request.ir-email-entry {
 #ir-request.ir-email-entry .ir-subtitle { margin:0; text-align:start; word-break:keep-all; }
 #ir-request.ir-email-entry .ir-request-panel { text-align:start; max-width:none; }
 #ir-request.ir-email-entry #ir-reply-form { padding:0; border:0; background:transparent; }
+
+#ir-reply-form .ir-phone-row { display:flex; gap:var(--company-space-xs); min-width:0; }
+.ir-phone-row select {
+  flex:0 0 7rem; min-width:0; max-width:42%; font:inherit; color:inherit;
+  background:var(--npq-color-surface-bright); border:1px solid var(--npq-color-outline);
+  border-radius:var(--company-space-xs); padding:var(--company-space-xs);
+}
+@supports (appearance:base-select) {
+  .ir-phone-row select, .ir-phone-row select::picker(select) { appearance:base-select; }
+  .ir-phone-row select::picker(select) {
+    max-height:45dvh; width:min(22rem,85vw); background:var(--npq-color-surface-bright);
+    color:inherit; border:1px solid var(--npq-color-outline); border-radius:var(--company-space-xs);
+  }
+  #ir-reply-form .ir-phone-row button { width:auto; min-height:0; margin:0; padding:0; }
+  .ir-phone-row selectedcontent, .ir-phone-row option { display:flex; align-items:center; gap:var(--company-space-xs); }
+  .ir-phone-row option { padding:var(--company-space-sm); }
+  .ir-phone-row selectedcontent span { display:none; }
+  .ir-phone-row i:empty { flex:none; width:16px; height:12px; background:url('/images/ir-flags.webp') 0 0 / 3904px 12px; }
+}

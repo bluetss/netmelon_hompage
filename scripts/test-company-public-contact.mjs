@@ -54,7 +54,7 @@ test('IR has a single invitation and matching search and social previews', async
     assert.deepEqual([...html.matchAll(/<dt lang="en">([^<]+)<\/dt>/g)].map(match => match[1]),
       ['Product', 'Differentiation', 'Business model', 'Market']);
     assert.ok(irRequest(locale).includes(locale === 'ko' ? '발견하고 만드는 순간 훈련이 시작됩니다' : 'Find or create. Train instantly.'));
-    assert.ok(irRequest(locale).includes(locale === 'ko' ? '월 구독 수익을 크리에이터와 나누는 플랫폼' : 'Creators share subscription revenue.'));
+    assert.equal(irRequest(locale).match(/<dl class="ir-investor-brief">.*?<\/dl>/)[0].match(/<dd>/g).length,4);
     assert.equal(irRequest(locale).split('<div class="ir-request-panel">')[0].match(/<dl\b/g)?.length, 1);
     assert.ok(html.indexOf('class="ir-brief-headline"') > 0 && html.indexOf('class="ir-brief-headline"') < html.indexOf('<dl class="ir-investor-brief">'));
     assert.equal(html.match(/class="ir-slide ir-question-slide"/g)?.length, 8);
@@ -415,15 +415,16 @@ test('Email link waits for server validation before constructing any reply field
  for (const state of ['expired','completed','received','unexpected','waiting']) {
    let release, markup='';
 
-   const form={elements:{},querySelector:()=>({}),addEventListener(){}};
+   const input={addEventListener(){}};
+   const form={elements:{region:{...input},phone:input,affiliation:input},querySelector:()=>({}),addEventListener(){}};
    const panel={replaceChildren(){markup='';},append(){},querySelector:q=>q==='form'?form:{setAttribute(){},focus(){},addEventListener(){}},
      set innerHTML(value){markup=value;}};
    const card={classList:{add(){}},scrollIntoView(){},querySelector:s=>s==='.ir-request-panel'?panel:null};
    const el=()=>({setAttribute(){},addEventListener(){},append(){}});
    const document={getElementById:()=>card,documentElement:{lang:'ko',dataset:{}},
      querySelector:()=>null,querySelectorAll:()=>[],createElement:el};
-   const window=Object.assign(new EventTarget(),{__NPQ_IR_API_BASE__:'https://example.invalid'});
-   runInNewContext(source,{document,window,history:{replaceState(){}},
+   const window=Object.assign(new EventTarget(),{libphonenumber:{getCountries:()=>[]},__NPQ_IR_API_BASE__:'https://example.invalid'});
+   runInNewContext(source,{document,window,navigator:{language:"ko-KR"},history:{replaceState(){}},
      location:{hash:'#reply='+'a'.repeat(70),pathname:'/ir',search:''},atob,AbortController,setTimeout,clearTimeout,
      fetch:(_url,options)=>{assert.deepEqual(Object.keys(JSON.parse(options.body)),['token']);
        return new Promise(resolve=>{release=resolve;});}});
@@ -438,7 +439,8 @@ test('IR reply asks for three required contact inputs and uses explicit consent 
  const reply=await readFile('scripts/ir-reply.js','utf8');
  const form=reply.split('id="ir-reply-form"')[1].split('</form>')[0];
  assert.deepEqual([...form.matchAll(/<input name="(\w+)"[^>]* required/g)].map(m=>m[1]),['name','affiliation','phone']);
- assert.doesNotMatch(form,/<select|<textarea|type="checkbox"|requested_material|investor_type/);
+ assert.match(form,/<select name="region"/);
+ assert.doesNotMatch(form,/<textarea|type="checkbox"|requested_material|investor_type/);
  assert.match(form,/동의하고 보내기/);
  assert.match(form,/Agree and send/);
 });
