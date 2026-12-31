@@ -68,43 +68,20 @@ export function irQuestionCards(locale) {
   const en=locale==='en', q=en?2:0, a=en?3:1;
   return irQuestions.map((row,i)=>`<article class="ir-slide ir-question-slide" id="ir-question-${i+1}"><div class="ir-slide-inner"><p class="ir-question" data-company-component="eyebrow">${row[q]}</p><h2 class="ir-title wide">${row[a]}</h2></div></article>`).join('\n');
 }
-const irShortAnswers = [
-  [
-    "생각을 말과 표현으로 연결하는 언어 기술 기업",
-    "Technology for self-expression"
-  ],
-  [
-    "아는 표현을 실제로 말하기 어려운 문제",
-    "Using what you know"
-  ],
-  [
-    "쉐도잉 중심 언어 훈련 에이전트 앱",
-    "Shadowing-first language training"
-  ],
-  [
-    "콘텐츠 발견·제작·훈련·재훈련의 연결",
-    "Discover, create, train, review"
-  ],
-  [
-    "목표와 기록에 맞는 훈련 추천·계획",
-    "Personalized training plans"
-  ],
-  [
-    "사용자·크리에이터의 제작과 공유",
-    "User and creator content"
-  ],
-  [
-    "프리미엄 구독·추가 크레딧 판매",
-    "Subscriptions and credits"
-  ],
-  [
-    "전 세계 개인·학교·직장의 언어 훈련",
-    "Individuals, schools, workplaces"
-  ]
+const briefRows = [
+  ['해결하는 문제','아는 표현이 말로 나오지 않는 어려움','Problem','Knowing what to say but struggling to say it'],
+  ['제품','쉐도잉 중심의 언어 훈련 앱 내팝퀴즈','Product','Naepopquiz, a language training app built around shadowing'],
+  ['차별점','콘텐츠 발견부터 제작·훈련·재훈련까지 한곳에서','What’s different','Discover, create, train and revisit in one app'],
+  ['훈련 에이전트','목표와 훈련 기록에 맞춘 개인별 계획','Training agent','Plans tailored to individual goals and training history'],
+  ['콘텐츠 생태계','사용자와 크리에이터가 직접 만들고 공유','Content','Created and shared by users and creators'],
+  ['비즈니스 모델','프리미엄 구독 및 추가 크레딧 판매','Revenue','Premium subscriptions and additional credits'],
+  ['목표 시장','전 세계 개인·학교·기업의 언어 훈련','Market','Individuals, schools and businesses worldwide']
 ];
+
 function irSummary(locale) {
-  const en=locale==='en';
-  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><dl class="ir-summary-list">${irQuestions.map((row,i)=>`<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${irShortAnswers[i][en?1:0]}</dd></div>`).join('')}</dl></div>`;
+  const en = locale === 'en';
+  const rows = briefRows.map(row => `<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${row[en?3:1]}</dd></div>`).join('');
+  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><p class="ir-brief-headline">${en?'Language technology that helps people put their thoughts into words':'생각을 말과 표현으로 연결하는 언어 기술 기업'}</p><dl class="ir-summary-list">${rows}</dl></div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {

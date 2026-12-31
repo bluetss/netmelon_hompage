@@ -50,6 +50,8 @@ test('IR has a single invitation and matching search and social previews', async
     const html = await readFile(path,'utf8');
     assert.ok(html.includes(irRequest(locale) + '\n      ' + irQuestionCards(locale)));
     assert.equal(html.match(/id="ir-request-form"/g)?.length, 1);
+    assert.equal(html.match(/class="ir-summary-item"/g)?.length, 7);
+    assert.ok(html.indexOf('class="ir-brief-headline"') > 0 && html.indexOf('class="ir-brief-headline"') < html.indexOf('<dl class="ir-summary-list">'));
     assert.equal(html.match(/class="ir-slide ir-question-slide"/g)?.length, 8);
     assert.equal(html.match(/<h1\b/g)?.length, 1);
     assert.equal(html.match(/class="ir-question" data-company-component="eyebrow"/g)?.length, 9);
