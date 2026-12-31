@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Без сагласности на дан примене нових услова зарада се обуставља до поновног одобрења. Тренинг током паузе не рачуна се накнадно.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Потврђена зарада остаје претходном примаоцу. Нови власник подноси засебан захтев.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Сама пријава неправилности не поништава зараду. Спорни износи могу бити задржани током провере.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Пре затварања налога проверите неисплаћене износе и преносе на чекању. Можда ћете опет морати да потврдите податке примаоца."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Пре затварања налога проверите неисплаћене износе и преносе на чекању. Можда ћете опет морати да потврдите податке примаоца.",
+  "Eligibility": "Услови",
+  "Application process": "Поступак пријаве",
+  "Payouts": "Исплате"
 }

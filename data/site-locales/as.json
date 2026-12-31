@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "নতুন চৰ্ত কাৰ্যকৰী হোৱাৰ সময়ত সন্মতি নাথাকিলে পুনৰ অনুমোদনলৈ উপাৰ্জন বন্ধ থাকে। এই সময়ৰ প্ৰশিক্ষণ পাছত গণনা নহয়।",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "নিশ্চিত উপাৰ্জন আগৰ প্ৰাপকৰ। নতুন মালিকে পৃথকে আবেদন কৰিব লাগিব।",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "কেৱল অভিযোগে উপাৰ্জন বাতিল নকৰে। পৰীক্ষাৰ সময়ত বিতৰ্কিত ধন ৰখা হ’ব পাৰে।",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "একাউণ্ট বন্ধ কৰাৰ আগতে বাকী উপাৰ্জন আৰু অসম্পূৰ্ণ স্থানান্তৰ চাওক। প্ৰাপকৰ তথ্য পুনৰ পৰীক্ষা কৰিবলগীয়া হ’ব পাৰে।"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "একাউণ্ট বন্ধ কৰাৰ আগতে বাকী উপাৰ্জন আৰু অসম্পূৰ্ণ স্থানান্তৰ চাওক। প্ৰাপকৰ তথ্য পুনৰ পৰীক্ষা কৰিবলগীয়া হ’ব পাৰে।",
+  "Eligibility": "যোগ্যতা",
+  "Application process": "আবেদনৰ প্ৰক্ৰিয়া",
+  "Payouts": "পৰিশোধ"
 }

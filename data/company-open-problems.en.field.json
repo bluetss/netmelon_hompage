@@ -1,0 +1,264 @@
+{
+  "schemaId": "npq.company_open_problems.v1",
+  "siteId": "company",
+  "locale": "en",
+  "enabled": false,
+  "lifecycleStatus": "draft",
+  "sourceVersionId": "field-research-en-review-20270101",
+  "headline": "From knowing the words to saying them.",
+  "intro": "We want to work with people who can test how speaking changes outside the app, build partnerships and take responsibility for content rights.",
+  "problems": [
+    {
+      "problemId": "paid-learner-growth",
+      "slug": "paid-learner-growth",
+      "status": "open",
+      "sortOrder": 1,
+      "category": "Field marketing",
+      "title": "Where do job seekers start speaking before an interview?",
+      "summary": "Meet candidates at career centers and interview groups to observe what gets them to say their first answer aloud.",
+      "whyItMatters": "Install counts tell us little about who will actually speak.",
+      "currentEvidence": [
+        "The same interview exercise can be introduced through different partners."
+      ],
+      "unknowns": [
+        "Do people who start with a facilitator try again at home?"
+      ],
+      "constraints": [
+        "Count invitations declined and sessions abandoned."
+      ],
+      "desiredContributions": [
+        "Community partnerships, recruiting and customer interviews"
+      ],
+      "neededExpertise": [
+        "Community partnerships, recruiting and customer interviews"
+      ],
+      "successCriteria": [
+        "Compare cost per recruit, first spoken answers and return rates within a week."
+      ]
+    },
+    {
+      "problemId": "learning-content-lead",
+      "slug": "learning-content-lead",
+      "status": "open",
+      "sortOrder": 2,
+      "category": "Memory and recall",
+      "title": "Can you answer without a script a week later?",
+      "summary": "Give unfamiliar questions to people who trained for the same total time in one sitting or across several days.",
+      "whyItMatters": "Repeating a line fluently and recalling it unaided are different tasks.",
+      "currentEvidence": [
+        "We can separate scripted speech from an unaided response."
+      ],
+      "unknowns": [
+        "How does spacing affect response time and meaning?"
+      ],
+      "constraints": [
+        "Match proficiency and training time. Keep raters blind to the schedule."
+      ],
+      "desiredContributions": [
+        "Cognitive psychology, memory experiments and oral assessment"
+      ],
+      "neededExpertise": [
+        "Cognitive psychology, memory experiments and oral assessment"
+      ],
+      "successCriteria": [
+        "Compare time to first response and what the listener understood after a week."
+      ]
+    },
+    {
+      "problemId": "creator-supply",
+      "slug": "creator-supply",
+      "status": "exploring",
+      "sortOrder": 3,
+      "category": "Creator partnerships",
+      "title": "What makes an instructor choose to publish a second series?",
+      "summary": "Work alongside instructors to adapt a lesson and track production time and student use.",
+      "whyItMatters": "A first partnership lasts only if the work is worth the time.",
+      "currentEvidence": [
+        "Instructors can publish material they have rights to share."
+      ],
+      "unknowns": [
+        "How do effort and student feedback affect the next decision?"
+      ],
+      "constraints": [
+        "Agree on usage rights and compensation before production."
+      ],
+      "desiredContributions": [
+        "Instructor outreach, licensing and co-production"
+      ],
+      "neededExpertise": [
+        "Instructor outreach, licensing and co-production"
+      ],
+      "successCriteria": [
+        "Document each decision about a second series and the reason behind it."
+      ]
+    },
+    {
+      "problemId": "content-rights",
+      "slug": "content-rights",
+      "status": "open",
+      "sortOrder": 4,
+      "category": "Rights and disputes",
+      "title": "What if an author and an instructor disagree about permission?",
+      "summary": "Run a simulated dispute from initial review to appeal and possible reinstatement, hearing both parties.",
+      "whyItMatters": "Someone has to own the decision when an agreement and the accounts differ.",
+      "currentEvidence": [
+        "Classroom use and public distribution need separate review."
+      ],
+      "unknowns": [
+        "When should the team involve a rights holder or counsel?"
+      ],
+      "constraints": [
+        "Use fictional cases without personal information."
+      ],
+      "desiredContributions": [
+        "Licensing, rights negotiations and dispute resolution"
+      ],
+      "neededExpertise": [
+        "Licensing, rights negotiations and dispute resolution"
+      ],
+      "successCriteria": [
+        "Document the evidence, decision owner and review path for each case."
+      ]
+    },
+    {
+      "problemId": "ai-business-model",
+      "slug": "ai-business-model",
+      "status": "exploring",
+      "sortOrder": 5,
+      "category": "Subscription retention",
+      "title": "Why renew after the interview is over?",
+      "summary": "Interview people who renewed and people who left about actual speaking needs in the past month.",
+      "whyItMatters": "An urgent need may not become a recurring one.",
+      "currentEvidence": [
+        "People with the same original goal may face different next steps."
+      ],
+      "unknowns": [
+        "How did price and the next use case influence the decision?"
+      ],
+      "constraints": [
+        "Separate purchase intent from actual renewals without pressuring anyone to pay."
+      ],
+      "desiredContributions": [
+        "Subscription analysis and exit interviews"
+      ],
+      "neededExpertise": [
+        "Subscription analysis and exit interviews"
+      ],
+      "successCriteria": [
+        "Compare renewal decisions with subsequent speaking needs."
+      ]
+    },
+    {
+      "problemId": "first-speech-product-research",
+      "slug": "first-speech-product-research",
+      "status": "exploring",
+      "sortOrder": 6,
+      "category": "Speaking environment",
+      "title": "Why stop speaking in a shared space?",
+      "summary": "Observe the same task in a quiet room and a shared space, noting distance, noise and privacy.",
+      "whyItMatters": "Missing audio alone cannot distinguish hesitation from equipment failure.",
+      "currentEvidence": [
+        "Speech and device input can be observed separately."
+      ],
+      "unknowns": [
+        "Does changing the location or headset affect the time to first speech?"
+      ],
+      "constraints": [
+        "Observe consenting participants only and do not record bystanders."
+      ],
+      "desiredContributions": [
+        "Field research and audio usability studies"
+      ],
+      "neededExpertise": [
+        "Field research and audio usability studies"
+      ],
+      "successCriteria": [
+        "Identify when and why people stop in each setting."
+      ]
+    },
+    {
+      "problemId": "multilingual-pronunciation",
+      "slug": "multilingual-pronunciation",
+      "status": "exploring",
+      "sortOrder": 7,
+      "category": "Speech and perception",
+      "title": "Will a listener recognize your name in another language?",
+      "summary": "Bring name owners and local speakers together to test stress and speaking rate in conversation.",
+      "whyItMatters": "Both the speaker’s preference and the listener’s understanding matter.",
+      "currentEvidence": [
+        "A name can sound different alone and within a sentence."
+      ],
+      "unknowns": [
+        "When does the listener need to ask again?"
+      ],
+      "constraints": [
+        "Use only agreed names and avoid treating one accent as the standard."
+      ],
+      "desiredContributions": [
+        "Phonetics, local recruiting and listening studies"
+      ],
+      "neededExpertise": [
+        "Phonetics, local recruiting and listening studies"
+      ],
+      "successCriteria": [
+        "Compare owner preference and first-pass recognition."
+      ]
+    },
+    {
+      "problemId": "adaptive-shadowing-stream",
+      "slug": "adaptive-shadowing-stream",
+      "status": "exploring",
+      "sortOrder": 8,
+      "category": "Training habits",
+      "title": "What brings someone back after missing a day?",
+      "summary": "Reconstruct a week with people who returned to speaking and those who stopped.",
+      "whyItMatters": "Opening the app is different from saying a sentence again.",
+      "currentEvidence": [
+        "Schedules and access to private space can change."
+      ],
+      "unknowns": [
+        "Does a short task or a commitment to a partner help more?"
+      ],
+      "constraints": [
+        "Include people who stopped and contact only those who opted in."
+      ],
+      "desiredContributions": [
+        "Longitudinal field studies and group facilitation"
+      ],
+      "neededExpertise": [
+        "Longitudinal field studies and group facilitation"
+      ],
+      "successCriteria": [
+        "Compare the return to speaking and days of training in week two."
+      ]
+    },
+    {
+      "problemId": "llm-content-engineering",
+      "slug": "llm-content-engineering",
+      "status": "exploring",
+      "sortOrder": 9,
+      "category": "Workplace transfer",
+      "title": "Can a rehearsed phrase resolve a guest’s problem?",
+      "summary": "Role-play a booking error with hotel staff and introduce an unexpected request.",
+      "whyItMatters": "Correct sentences alone cannot resolve a misunderstood request.",
+      "currentEvidence": [
+        "We can vary the conditions of a scripted encounter."
+      ],
+      "unknowns": [
+        "Can participants verify the details and explain an alternative?"
+      ],
+      "constraints": [
+        "Use fictional bookings and exclude actual guests."
+      ],
+      "desiredContributions": [
+        "Frontline training, role-play design and performance assessment"
+      ],
+      "neededExpertise": [
+        "Frontline training, role-play design and performance assessment"
+      ],
+      "successCriteria": [
+        "Have practitioners assess the outcome and the help required."
+      ]
+    }
+  ]
+}

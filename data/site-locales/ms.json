@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Jika persetujuan wajib belum diberi apabila syarat baharu berkuat kuasa, pengewangan terhenti hingga kelulusan semula. Latihan ketika itu tidak dikira kemudian.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Pendapatan disahkan kekal milik penerima lama. Pemilik saluran baharu perlu memohon secara berasingan.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Laporan sahaja tidak membatalkan pendapatan. Amaun yang dipertikaikan boleh ditahan semasa semakan.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Semak baki belum dibayar dan pindahan tertunda sebelum menutup akaun. Maklumat penerima mungkin perlu disahkan semula."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Semak baki belum dibayar dan pindahan tertunda sebelum menutup akaun. Maklumat penerima mungkin perlu disahkan semula.",
+  "Eligibility": "Kelayakan",
+  "Application process": "Proses permohonan",
+  "Payouts": "Pembayaran"
 }

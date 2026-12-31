@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Jei įsigaliojus naujoms sąlygoms trūksta sutikimo, pajamos stabdomos iki naujo patvirtinimo. Pertraukos treniruotės vėliau neįskaitomos.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Patvirtintos pajamos lieka ankstesniam gavėjui. Naujas kanalo savininkas teikia atskirą paraišką.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Vien pranešimas pajamų nepanaikina. Ginčijamos sumos gali būti sulaikytos per patikrą.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Prieš uždarydami paskyrą patikrinkite neišmokėtą likutį ir laukiančius pavedimus. Gali tekti vėl patvirtinti gavėjo duomenis."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Prieš uždarydami paskyrą patikrinkite neišmokėtą likutį ir laukiančius pavedimus. Gali tekti vėl patvirtinti gavėjo duomenis.",
+  "Eligibility": "Reikalavimai",
+  "Application process": "Paraiškos teikimas",
+  "Payouts": "Išmokos"
 }

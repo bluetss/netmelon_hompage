@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Yeni koşullar yürürlüğe girdiğinde gerekli onay yoksa yeniden onaylanana kadar kazanç durur. Aradaki antrenmanlar geriye dönük sayılmaz.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Kesinleşen kazanç eski alıcıda kalır. Yeni kanal sahibi ayrıca başvurmalıdır.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Tek başına şikâyet kazancı iptal etmez. İtirazlı tutarlar inceleme sırasında bekletilebilir.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Hesabınızı kapatmadan önce ödenmemiş kazançları ve bekleyen transferleri kontrol edin. Alıcı bilgilerini tekrar doğrulamanız gerekebilir."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Hesabınızı kapatmadan önce ödenmemiş kazançları ve bekleyen transferleri kontrol edin. Alıcı bilgilerini tekrar doğrulamanız gerekebilir.",
+  "Eligibility": "Uygunluk koşulları",
+  "Application process": "Başvuru süreci",
+  "Payouts": "Ödemeler"
 }

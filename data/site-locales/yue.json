@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "新條款生效時未完成所需嘅同意程序，營利會暫停至重新獲批為止。暫停期間嘅訓練唔會補計。",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "已確認嘅收益仍然屬於原收款人。新頻道擁有人要另外申請。",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "單憑舉報唔會取消收益。審核期間，有爭議嘅款項可能會暫緩支付。",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "關閉帳戶前，請查閱未付結餘同待轉賬款項。你可能要再核實收款人資料。"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "關閉帳戶前，請查閱未付結餘同待轉賬款項。你可能要再核實收款人資料。",
+  "Eligibility": "申請資格",
+  "Application process": "申請流程",
+  "Payouts": "收益發放"
 }

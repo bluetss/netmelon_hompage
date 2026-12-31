@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Baldintza berriak indarrean jartzean baimenik ez badago, diru-sarrerak gelditzen dira berriz onartu arte. Tarteko entrenamendua ez da gero zenbatuko.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Baieztatutako diru-sarrerak lehengo hartzailearenak dira. Jabe berriak aparte egin behar du eskaera.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Salaketa hutsak ez ditu diru-sarrerak kentzen. Eztabaidatutako zenbatekoak atxiki daitezke berrikuspenean.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Kontua itxi aurretik, egiaztatu ordaintzeke dauden saldoa eta transferentziak. Baliteke hartzailearen datuak berriz egiaztatu behar izatea."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Kontua itxi aurretik, egiaztatu ordaintzeke dauden saldoa eta transferentziak. Baliteke hartzailearen datuak berriz egiaztatu behar izatea.",
+  "Eligibility": "Baldintzak",
+  "Application process": "Eskaera prozesua",
+  "Payouts": "Ordainketak"
 }

@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Если при вступлении новых условий в силу согласия нет, начисления приостанавливаются до нового одобрения. Тренировки за этот период позднее не учитываются.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Подтверждённый доход остаётся за прежним получателем. Новый владелец подаёт отдельную заявку.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Сама жалоба не отменяет доход. Спорную сумму могут удержать на время проверки.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Перед закрытием аккаунта проверьте невыплаченные суммы и ожидаемые переводы. Возможно, понадобится повторно подтвердить данные получателя."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Перед закрытием аккаунта проверьте невыплаченные суммы и ожидаемые переводы. Возможно, понадобится повторно подтвердить данные получателя.",
+  "Eligibility": "Условия участия",
+  "Application process": "Подача заявки",
+  "Payouts": "Выплаты"
 }

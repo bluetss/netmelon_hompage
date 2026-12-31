@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "หากยังไม่ได้ให้ความยินยอมที่จำเป็นเมื่อข้อกำหนดใหม่มีผล การสร้างรายได้จะหยุดจนกว่าจะได้รับอนุมัติอีกครั้ง การฝึกช่วงนี้จะไม่นับย้อนหลัง",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "รายได้ที่ยืนยันแล้วยังเป็นของผู้รับเดิม เจ้าของช่องคนใหม่ต้องสมัครแยกต่างหาก",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "การถูกรายงานเพียงอย่างเดียวไม่ทำให้เสียรายได้ ยอดที่มีข้อพิพาทอาจถูกระงับระหว่างตรวจสอบ",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ตรวจสอบรายได้ค้างจ่ายและรายการรอโอนก่อนปิดบัญชี อาจต้องยืนยันข้อมูลผู้รับเงินอีกครั้ง"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ตรวจสอบรายได้ค้างจ่ายและรายการรอโอนก่อนปิดบัญชี อาจต้องยืนยันข้อมูลผู้รับเงินอีกครั้ง",
+  "Eligibility": "คุณสมบัติ",
+  "Application process": "ขั้นตอนการสมัคร",
+  "Payouts": "การจ่ายเงิน"
 }

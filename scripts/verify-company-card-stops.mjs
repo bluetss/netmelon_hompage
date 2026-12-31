@@ -120,19 +120,15 @@ try{
           }
         };
         if(${creatorsOnly}){
-          check(!!guide.querySelector('.creator-quick'),'creator quick topics');
-          await follow('.creator-quick a[href="#payouts"]','payouts');
-          await follow('#payouts .creator-related a[href="#support"]','support');
-          if(innerWidth<768){
-            await follow('#support .creator-back','creator-topics');
-            await follow('.creator-index a[href="#faq"]','faq');
-          }else{
-            await follow('.creator-contents a[href="#ownership"]','ownership');
-            await follow('.creator-contents a[href="#faq"]','faq');
+          const index=innerWidth<768?'.creator-index':'.creator-contents';
+          for(const id of ['payouts','support','ownership','faq']){
+            const mobile=guide.querySelector('.creator-index');
+            if(innerWidth<768&&!mobile.open) mobile.querySelector('summary').click();
+            await follow(index+' a[href="#'+id+'"]',id);
           }
-          const answer=guide.querySelector('#faq a[href="#payouts"]');
-          answer.closest('details').querySelector('summary').click();
-          await follow('#faq details[open] a[href="#payouts"]','payouts');
+          const answer=guide.querySelector('#faq details');
+          answer.querySelector('summary').click();
+          check(answer.open&&answer.querySelector('p').offsetWidth&&!guide.querySelector('#faq a'),'inline FAQ');
         }
       }
       check(document.documentElement.scrollWidth<=innerWidth+1,'overflow');

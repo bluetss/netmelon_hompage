@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "بێ ڕەزامەندی لە دەستپێکی مەرجە نوێکان داهات تا پەسەندکردنەوە ڕادەوەستێت. ڕاهێنانی ئەو ماوەیە دواتر ناژمێردرێت.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "داهاتی پشتڕاستکراو بۆ وەرگری پێشوو دەمێنێتەوە. خاوەنی نوێ جیاواز داوا دەکات.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "تەنها سکاڵا داهات هەڵناوەشێنێتەوە. بڕی جێی ناکۆکی لە پشکنین دەگیرێت.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "پێش داخستن داهاتی نەدراو و گواستنەوەی چاوەڕوان بپشکنە. لەوانەیە زانیاریی وەرگر دووبارە بپشکنرێت."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "پێش داخستن داهاتی نەدراو و گواستنەوەی چاوەڕوان بپشکنە. لەوانەیە زانیاریی وەرگر دووبارە بپشکنرێت.",
+  "Eligibility": "Mercên beşdariyê",
+  "Application process": "Pêvajoya serlêdanê",
+  "Payouts": "Peredan"
 }

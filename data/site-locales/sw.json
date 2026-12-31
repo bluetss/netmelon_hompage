@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Bila idhini inayotakiwa masharti mapya yanapoanza, mapato husimama hadi ombi liidhinishwe tena. Mafunzo ya wakati huo hayahesabiwi baadaye.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Mapato yaliyothibitishwa hubaki ya mpokeaji wa awali. Mmiliki mpya atume ombi tofauti.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Ripoti pekee haifuti mapato. Kiasi kinachobishaniwa kinaweza kuzuiliwa wakati wa ukaguzi.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Kabla ya kufunga akaunti, kagua mapato ambayo hayajalipwa na uhamisho unaosubiri. Huenda ukahitaji kuthibitisha tena taarifa za mpokeaji."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Kabla ya kufunga akaunti, kagua mapato ambayo hayajalipwa na uhamisho unaosubiri. Huenda ukahitaji kuthibitisha tena taarifa za mpokeaji.",
+  "Eligibility": "Vigezo",
+  "Application process": "Utaratibu wa kutuma ombi",
+  "Payouts": "Malipo"
 }

@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Bez súhlasu pri účinnosti nových podmienok sa príjmy zastavia do nového schválenia. Tréning počas prestávky sa spätne nezapočíta.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Potvrdené príjmy zostávajú pôvodnému príjemcovi. Nový vlastník žiada osobitne.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Samotné hlásenie neruší príjmy. Sporné sumy možno počas kontroly zadržať.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Pred zrušením účtu skontrolujte nevyplatené príjmy a čakajúce prevody. Údaje príjemcu možno bude treba overiť znova."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Pred zrušením účtu skontrolujte nevyplatené príjmy a čakajúce prevody. Údaje príjemcu možno bude treba overiť znova.",
+  "Eligibility": "Podmienky účasti",
+  "Application process": "Podanie žiadosti",
+  "Payouts": "Výplaty"
 }

@@ -27,7 +27,7 @@
     "fetch:company-open-problems": "node scripts/fetch-company-open-problems.mjs",
     "fetch:company-open-problems:english": "COMPANY_OPEN_PROBLEMS_LOCALE=en node scripts/fetch-company-open-problems.mjs",
     "export:company-open-problems:english-review": "node scripts/export-company-open-problems-review.mjs",
-    "build:english:review-open-problems": "COMPANY_ENGLISH_REVIEW_MODE=1 COMPANY_OPEN_PROBLEMS_EN_JSON_PATH=data/company-open-problems.en.review.json node scripts/generate-company-english-pages.mjs && node scripts/inject-publisher-profile.mjs",
+    "build:english:review-open-problems": "COMPANY_ENGLISH_REVIEW_MODE=1 COMPANY_OPEN_PROBLEMS_EN_JSON_PATH=data/company-open-problems.en.field.json node scripts/generate-company-english-pages.mjs && node scripts/inject-publisher-profile.mjs",
     "inject:publisher-profile": "node scripts/inject-publisher-profile.mjs",
     "sync:app-brand": "node scripts/sync-app-brand.mjs",
     "check:layout": "npm run build:firebase:staging && npm run check:firebase:staging",

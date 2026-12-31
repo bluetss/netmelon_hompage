@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Os nad oes caniatâd gofynnol pan ddaw telerau newydd i rym, daw’r enillion i ben dros dro tan ailgymeradwyo. Ni chyfrifir hyfforddiant y cyfnod hwn wedyn.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Mae enillion wedi’u cadarnhau yn aros gyda’r talai blaenorol. Rhaid i’r perchennog newydd wneud cais ar wahân.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Nid yw adroddiad ar ei ben ei hun yn canslo enillion. Gellir dal symiau dan anghydfod yn ôl wrth adolygu.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Cyn cau’r cyfrif, gwiriwch enillion heb eu talu a throsglwyddiadau sydd ar y gweill. Efallai y bydd angen dilysu manylion y talai eto."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Cyn cau’r cyfrif, gwiriwch enillion heb eu talu a throsglwyddiadau sydd ar y gweill. Efallai y bydd angen dilysu manylion y talai eto.",
+  "Eligibility": "Cymhwystra",
+  "Application process": "Y broses ymgeisio",
+  "Payouts": "Taliadau"
 }

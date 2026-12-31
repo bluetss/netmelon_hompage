@@ -66,8 +66,8 @@ test('career counts describe only the visible roles, separating hiring, pool and
   }
 });
 test('creator guides keep the same destinations and distinguish discovery, sales and revenue sharing',async()=>{
-  const ids=['eligibility','application','business-model','payouts','support','faq',
-    'discovery','content','how-it-works','announcements','management','challenges','ownership','contact'];
+  const ids=['discovery','content','how-it-works','announcements','management','challenges','ownership',
+    'eligibility','application','business-model','payouts','support','faq','contact'];
   for(const prefix of ['', 'en/']) {
     const html=await readFile(prefix+'creators.html','utf8');
     const nodes=all(elements(html));
@@ -78,7 +78,8 @@ test('creator guides keep the same destinations and distinguish discovery, sales
     assert.deepEqual(all(toc).filter(n=>n.tag==='a').map(n=>n.attrs.href),ids.map(id=>'#'+id));
     const links=node=>all(node).filter(n=>n.tag==='a').map(n=>n.attrs.href);
     assert.deepEqual(links(nodes.find(n=>n.attrs?.class==='creator-index')),ids.map(id=>'#'+id));
-    assert.deepEqual(links(nodes.find(n=>n.attrs?.class==='creator-quick')),['#eligibility','#application','#payouts','#support']);
+    assert.deepEqual(links(guide).filter(h=>h.startsWith('#')),ids.map(id=>'#'+id));
+    assert.doesNotMatch(html,/creator-quick|creator-related|creator-back/);
     for (const href of links(guide).filter(href=>href.startsWith('#'))) {
       const target=nodes.filter(n=>n.attrs?.id===href.slice(1));
       assert.equal(target.length,1,href);
@@ -87,9 +88,7 @@ test('creator guides keep the same destinations and distinguish discovery, sales
     for (const section of sections.slice(1)) {
       assert.equal(section.children[0].tag,'h2');
       assert.equal(section.attrs['aria-labelledby'],section.children[0].attrs.id);
-      const next=section.children.find(n=>n.attrs.class==='creator-related');
-      assert.ok(links(next).includes('#creator-topics'));
-      assert.ok(links(next).some(href=>href!=='#creator-topics'&&href!=='#'+section.attrs.id));
+      if(section.attrs.id!=='faq') assert.doesNotMatch(html.slice(section.children[0].openEnd,section.children[0].endStart),/\?/);
     }
     const body=node=>html.slice(node.openEnd,node.endStart).replace(/<[^>]+>/g,' ');
     const text=id=>body(sections.find(n=>n.attrs.id===id));
@@ -104,14 +103,15 @@ test('creator guides keep the same destinations and distinguish discovery, sales
     assert.doesNotMatch(body(guide),/연습|학습|준비금|costs and reserves|proportion of all eligible|한국과 미국|일본과 태국|South Korea and the US|Japan and Thailand|\bpractice\b/i);
     assert.match(text('application'),prefix?/Channel management.*My channels.*web Studio.*countries currently open.*tax residence.*payout currency.*terms and privacy notice.*consent.*after applying.*secure form.*deadline.*business registration.*does not guarantee/i:/채널 관리.*웹 스튜디오.*내 채널.*현재 접수 중인 국가.*세무상 거주.*지급 통화.*약관과 개인정보 안내.*동의.*신청 후.*기한.*보안 양식.*사업자 등록.*보장되지는/);
     const minimum=prefix?/KRW 100,000 per payee.*carryovers, before taxes and fees.*carry over.*below the threshold/i:/수취인별.*이월액.*공제 전 10만 원 이상.*이월.*공제 후 10만 원보다 적을 수/;
-    for (const id of ['payouts','faq']) assert.match(text(id),minimum);
+    assert.match(text('payouts'),minimum);
+    assert.doesNotMatch(text('faq'),minimum);
     assert.match(text('payouts'),prefix?/App Store.*Google Play.*refunds and costs.*KRW 100,000.*holds/i:/App Store.*Google Play.*환불과 비용.*10만 원.*보류/);
     assert.match(text('business-model'),prefix?/advertising revenue and Studio credit sales.*consent.*reapproval.*retroactively/i:/광고 수익과 스튜디오 크레딧 판매액.*동의.*재승인.*소급/);
     assert.match(text('support'),prefix?/before closing your account.*pending transfers.*report alone.*disputed amounts/i:/탈퇴 전.*송금 예정.*신고.*권리 분쟁/);
     assert.match(text('ownership'),prefix?/confirmed earnings.*previous payee.*new channel owner.*separately/i:/확정된 수익.*기존 수취인.*새 소유자.*별도로 신청/);
     assert.match(text('support'),prefix?/Creator earnings.*appeal instructions.*Never send ID documents or account numbers/i:/크리에이터 수익.*이의제기 절차.*신분증이나 계좌번호를 넣지/);
     assert.match(text('faq'),prefix?/AI.*rights.*refunds/i:/AI.*권리.*환불/);
-    assert.ok(all(sections.find(n=>n.attrs.id==='faq')).filter(n=>n.tag==='details'&&n.children[0].tag==='summary').length>=7);
+    assert.ok(all(sections.find(n=>n.attrs.id==='faq')).filter(n=>n.tag==='details'&&n.children[0].tag==='summary').length===5);
     assert.doesNotMatch(body(guide),/\b(?:NPQ|ledger|thresholds? for fraud)\b|원장|부정 탐지|\d+\s*%|매월\s*\d+일/i);
     assert.match(text('discovery'),prefix?/search.*QR code/i:/검색.*QR 코드/);
     assert.match(text('content'),prefix?/YouTube.*books.*PDF.*own app.*other platforms/i:/유튜브.*책.*PDF.*직접 만든 앱.*다른 플랫폼/);
@@ -121,11 +121,12 @@ test('creator guides keep the same destinations and distinguish discovery, sales
     const buttons=all(guide).filter(n=>n.tag==='a' && n.attrs.class?.split(' ').includes('creator-button'));
     assert.equal(buttons.filter(n=>n.attrs.class.split(' ').includes('primary')).length,1);
     assert.deepEqual(buttons.map(n=>n.attrs.href),[
-      'https://naepopquiz.com/'+prefix+'studio','https://naepopquiz.com/'+prefix+'studio',
+      'https://naepopquiz.com/'+prefix+'studio',
       'mailto:creator@netmelonai.com?subject=Creator%20partnership'
     ]);
     const resources=all(guide).filter(n=>n.attrs?.['data-app-info-path']);
     const destinations=new Set(['community-guidelines','copyright','support'].map(slug=>'/'+prefix+slug));
+    assert.equal(resources.length,3);
     assert.deepEqual(new Set(resources.map(n=>n.attrs['data-app-info-path'])),destinations);
     for(const link of resources) {
       assert.equal(link.attrs.href,'https://naepopquiz.com'+link.attrs['data-app-info-path']);
@@ -162,4 +163,19 @@ test('inert layout seed preserves publisher text without creating executable mar
   const encoded=serializeLayoutSeed(value);
   assert.ok(!encoded.includes('<'));
   assert.deepEqual(JSON.parse(encoded),value);
+});
+
+test('field problems keep the same proposal destinations and observable outcomes in both languages',async()=>{
+  const ko=JSON.parse(await readFile('data/company-open-problems.ko.json','utf8'));
+  const en=JSON.parse(await readFile('data/company-open-problems.en.field.json','utf8'));
+  assert.deepEqual(en.problems.map(p=>p.problemId),ko.problems.map(p=>p.problemId));
+  for (const [prefix,source] of [['',ko],['en/',en]]) {
+    const list=await readFile(prefix+'problems.html','utf8');
+    for (const p of source.problems) {
+      assert.ok(list.includes(p.title));
+      const detail=await readFile(prefix+'problems/'+p.slug+'.html','utf8');
+      assert.ok(detail.includes(p.successCriteria[0]));
+      assert.ok(detail.includes('name="problemId" value="'+p.problemId+'"'));
+    }
+  }
 });

@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Fără acordul cerut la intrarea în vigoare a noilor condiții, monetizarea se oprește până la reaprobare. Antrenamentele din pauză nu se adaugă ulterior.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Veniturile confirmate rămân ale beneficiarului anterior. Noul proprietar trebuie să depună o cerere separată.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "O sesizare nu anulează automat veniturile. Sumele contestate pot fi reținute în timpul verificării.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Înainte de a închide contul, verifică sumele neachitate și transferurile în așteptare. Poate fi necesară reverificarea beneficiarului."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Înainte de a închide contul, verifică sumele neachitate și transferurile în așteptare. Poate fi necesară reverificarea beneficiarului.",
+  "Eligibility": "Condiții de eligibilitate",
+  "Application process": "Procedura de înscriere",
+  "Payouts": "Plăți"
 }

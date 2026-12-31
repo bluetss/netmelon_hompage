@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "نئی شرائط نافذ ہونے تک رضامندی نہ دینے پر دوبارہ منظوری تک آمدنی رک جائے گی۔ اس دوران کی تربیت بعد میں شمار نہیں ہوگی۔",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "تصدیق شدہ آمدنی سابقہ وصول کنندہ کی ہے۔ نیا مالک الگ درخواست دے۔",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "صرف شکایت سے آمدنی منسوخ نہیں ہوتی۔ جائزے کے دوران متنازع رقم روکی جا سکتی ہے۔",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "اکاؤنٹ بند کرنے سے پہلے بقایا آمدنی اور زیر التوا منتقلی دیکھیں۔ وصول کنندہ کی دوبارہ تصدیق ضروری ہو سکتی ہے۔"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "اکاؤنٹ بند کرنے سے پہلے بقایا آمدنی اور زیر التوا منتقلی دیکھیں۔ وصول کنندہ کی دوبارہ تصدیق ضروری ہو سکتی ہے۔",
+  "Eligibility": "اہلیت",
+  "Application process": "درخواست کا طریقہ",
+  "Payouts": "ادائیگیاں"
 }

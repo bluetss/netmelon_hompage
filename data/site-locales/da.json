@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Mangler samtykke, når nye vilkår træder i kraft, stopper indtjeningen indtil ny godkendelse. Træning i pausen tæller ikke med bagefter.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Bekræftet indtjening tilhører den tidligere modtager. Den nye kanalejer skal ansøge særskilt.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "En anmeldelse alene annullerer ikke indtjeningen. Omtvistede beløb kan tilbageholdes under gennemgangen.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Tjek udestående beløb og ventende overførsler, før du lukker kontoen. Modtageroplysninger skal måske bekræftes igen."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Tjek udestående beløb og ventende overførsler, før du lukker kontoen. Modtageroplysninger skal måske bekræftes igen.",
+  "Eligibility": "Betingelser",
+  "Application process": "Ansøgningsproces",
+  "Payouts": "Udbetalinger"
 }

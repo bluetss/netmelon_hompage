@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "新条款生效辰光还呒没完成必要个同意手续，收益要暂停到重新批准。暂停期间个训练勿补计。",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "已经确认个收益仍归原收款人。频道个新所有者要另外申请。",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "单有举报勿会取消收益。审核期间有争议个款项可能暂缓支付。",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "注销账户前，请看未付余额搭待转账款项。可能需要重新验证收款人信息。"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "注销账户前，请看未付余额搭待转账款项。可能需要重新验证收款人信息。",
+  "Eligibility": "申请条件",
+  "Application process": "申请步骤",
+  "Payouts": "收益结算"
 }

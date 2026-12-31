@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Lamun can satuju nalika sarat anyar berlaku, panghasilan eureun nepi ka disatujuan deui. Latihan salila eureun teu diitung engké.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Panghasilan nu geus disahkeun tetep milik panarima saméméhna. Nu boga saluran anyar kudu ngalamar misah.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Laporan waé teu ngabatalkeun panghasilan. Jumlah nu dipaséakeun tiasa ditahan salila dipariksa.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Saméméh nutup akun, pariksa panghasilan nu can dibayar jeung transfer nu ditunda. Data panarima tiasa kedah dipariksa deui."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Saméméh nutup akun, pariksa panghasilan nu can dibayar jeung transfer nu ditunda. Data panarima tiasa kedah dipariksa deui.",
+  "Eligibility": "Sarat",
+  "Application process": "Prosés pendaptaran",
+  "Payouts": "Pangmayaran"
 }

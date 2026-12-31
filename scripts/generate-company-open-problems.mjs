@@ -363,7 +363,7 @@ async function updateSitemap(source, problems) {
   const sitemap = await readFile(SITEMAP_PATH, "utf8");
   const start = "  <!-- GENERATED_OPEN_PROBLEM_URLS_START -->";
   const end = "  <!-- GENERATED_OPEN_PROBLEM_URLS_END -->";
-  const lastmod = clean(source.publishedAt).slice(0, 10) || "2026-08-31";
+  const lastmod = clean(source.modifiedAt || source.publishedAt).slice(0, 10) || "2026-08-31";
   const urls = problems.map((problem) => [
     "  <url>",
     "    <loc>" + detailPageUrl(problem) + "</loc>",

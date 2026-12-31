@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "ಹೊಸ ನಿಯಮ ಜಾರಿಯಾದಾಗ ಒಪ್ಪಿಗೆ ಇಲ್ಲದಿದ್ದರೆ ಮತ್ತೆ ಅನುಮೋದನೆ ಸಿಗುವವರೆಗೆ ಆದಾಯ ನಿಲ್ಲುತ್ತದೆ. ಆ ಅವಧಿಯ ತರಬೇತಿ ನಂತರ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "ದೃಢಪಟ್ಟ ಆದಾಯ ಹಿಂದಿನ ಸ್ವೀಕರಿಸುವವರದ್ದೇ. ಹೊಸ ಮಾಲೀಕರು ಪ್ರತ್ಯೇಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "ದೂರು ಮಾತ್ರದಿಂದ ಆದಾಯ ರದ್ದಾಗುವುದಿಲ್ಲ. ಪರಿಶೀಲನೆ ವೇಳೆ ವಿವಾದಿತ ಹಣ ತಡೆಹಿಡಿಯಬಹುದು.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ಖಾತೆ ಮುಚ್ಚುವ ಮೊದಲು ಬಾಕಿ ಆದಾಯ ಮತ್ತು ಬಾಕಿ ವರ್ಗಾವಣೆಗಳನ್ನು ನೋಡಿ. ಸ್ವೀಕರಿಸುವವರ ವಿವರ ಮತ್ತೆ ದೃಢೀಕರಿಸಬೇಕಾಗಬಹುದು."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ಖಾತೆ ಮುಚ್ಚುವ ಮೊದಲು ಬಾಕಿ ಆದಾಯ ಮತ್ತು ಬಾಕಿ ವರ್ಗಾವಣೆಗಳನ್ನು ನೋಡಿ. ಸ್ವೀಕರಿಸುವವರ ವಿವರ ಮತ್ತೆ ದೃಢೀಕರಿಸಬೇಕಾಗಬಹುದು.",
+  "Eligibility": "ಅರ್ಹತೆ",
+  "Application process": "ಅರ್ಜಿ ಪ್ರಕ್ರಿಯೆ",
+  "Payouts": "ಪಾವತಿಗಳು"
 }

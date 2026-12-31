@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Pa pëlqimin e kërkuar kur hyjnë në fuqi kushtet e reja, fitimet pezullohen deri në miratim të ri. Trajnimi gjatë pezullimit nuk llogaritet më vonë.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Fitimet e konfirmuara i mbeten përfituesit të mëparshëm. Pronari i ri aplikon veçmas.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Një raportim i vetëm nuk anulon fitimet. Shumat e kundërshtuara mund të mbahen gjatë shqyrtimit.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Para mbylljes së llogarisë kontrolloni fitimet e papaguara dhe transfertat në pritje. Mund të duhet verifikim i ri i përfituesit."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Para mbylljes së llogarisë kontrolloni fitimet e papaguara dhe transfertat në pritje. Mund të duhet verifikim i ri i përfituesit.",
+  "Eligibility": "Kushtet",
+  "Application process": "Procesi i aplikimit",
+  "Payouts": "Pagesat"
 }

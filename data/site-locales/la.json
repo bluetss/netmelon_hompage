@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Si consensus deest cum novae condiciones valent, quaestus sistitur donec iterum probetur. Exercitatio interim facta postea non numeratur.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Quaestus probatus priori accipienti manet. Novus dominus separatim petat.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Sola delatio quaestum non delet. Pecunia controversa per examen retineri potest.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Antequam rationem claudas, quaestus nondum solutos et translationes pendentes inspice. Data accipientis iterum probanda esse possunt."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Antequam rationem claudas, quaestus nondum solutos et translationes pendentes inspice. Data accipientis iterum probanda esse possunt.",
+  "Eligibility": "Condiciones",
+  "Application process": "Ratio petendi",
+  "Payouts": "Solutiones"
 }
