@@ -1032,7 +1032,7 @@
 }
 #ir-request .ir-investor-brief {
   --brief-space:clamp(.625rem,calc(5svh - 2rem),2rem);
-  display:grid; gap:var(--brief-space); margin:var(--brief-space) 0 0;
+  display:grid; gap:var(--brief-space); margin:clamp(var(--company-space-md),4svh,var(--company-space-xl)) 0 0;
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .ir-investor-brief dt {
