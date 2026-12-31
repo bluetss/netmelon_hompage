@@ -53,6 +53,8 @@ test('IR has a single invitation and matching search and social previews', async
     assert.equal(html.match(/class="ir-investor-brief"/g)?.length, 1);
     assert.deepEqual([...html.matchAll(/<dt lang="en">([^<]+)<\/dt>/g)].map(match => match[1]),
       ['Product', 'Differentiation', 'Business model', 'Market']);
+    assert.ok(irRequest(locale).includes(locale === 'ko' ? '발견하고 만드는 순간 훈련이 시작됩니다' : 'Find or create. Train instantly.'));
+    assert.ok(irRequest(locale).includes(locale === 'ko' ? '월 구독 수익을 크리에이터와 나누는 플랫폼' : 'Creators share subscription revenue.'));
     assert.equal(irRequest(locale).split('<div class="ir-request-panel">')[0].match(/<dl\b/g)?.length, 1);
     assert.ok(html.indexOf('class="ir-brief-headline"') > 0 && html.indexOf('class="ir-brief-headline"') < html.indexOf('<dl class="ir-investor-brief">'));
     assert.equal(html.match(/class="ir-slide ir-question-slide"/g)?.length, 8);
