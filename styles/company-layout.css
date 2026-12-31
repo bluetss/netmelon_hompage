@@ -1052,7 +1052,7 @@
  }
  #ir-request .ir-summary-list { display:none; }
  #ir-request .ir-mobile-brief {
-   --brief-space:clamp(.75rem,calc(5svh - 1.6rem),2rem);
+   --brief-space:clamp(.625rem,calc(5svh - 2rem),2rem);
    display:grid; gap:var(--brief-space); margin:var(--brief-space) 0 0;
    word-break:keep-all; overflow-wrap:anywhere;
  }
@@ -1063,7 +1063,7 @@
  }
  .ir-mobile-brief dd {
    margin:var(--company-space-xs) 0 0;
-   font-size:var(--npq-type-title-medium-font-size); line-height:1.45;
+   font-size:var(--npq-type-title-medium-font-size); line-height:1.35;
    color:var(--npq-color-on-surface-variant); text-wrap:pretty;
  }
  .ir-mobile-brief dt + dd {
@@ -1075,7 +1075,7 @@
    border-block:1px solid var(--npq-color-outline-variant);
  }
  .ir-mobile-brief > div:first-child dt + dd { font-size:var(--npq-type-headline-small-font-size); }
- .ir-mobile-brief:lang(en) { word-break:normal; --brief-space:clamp(.75rem,1.7svh,1.5rem); }
+ .ir-mobile-brief:lang(en) { word-break:normal; --brief-space:clamp(.625rem,1.25svh,1.5rem); }
  .ir-mobile-brief:lang(en) dt + dd { font-size:1.25rem; }
  :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { word-break:keep-all; overflow-wrap:normal; }
 }

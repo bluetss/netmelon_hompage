@@ -70,25 +70,25 @@ export function irQuestionCards(locale) {
 }
 const briefRows = [
   ['해결하는 문제','아는 표현이 말로 나오지 않는 어려움','Problem','Knowing what to say but struggling to say it'],
-  ['제품','쉐도잉 중심의 언어 훈련 앱 내팝퀴즈','Product','Naepopquiz, a language training app built around shadowing'],
-  ['차별점','콘텐츠 발견부터 제작·훈련·재훈련까지 한곳에서','What’s different','Discover, create, train and revisit in one app'],
+  ['제품','내팝퀴즈, 쉐도잉 중심의 개인화 언어 훈련 에이전트 앱','Product','Naepopquiz, a personal language training agent built around shadowing'],
+  ['차별점','레벨 테스트나 사전 설문 없이 콘텐츠를 발견하거나 만들어 즉시 훈련','What’s different','Find or create content and start training without a placement test or survey'],
   ['훈련 에이전트','목표와 훈련 기록에 맞춘 개인별 계획','Training agent','Plans tailored to individual goals and training history'],
-  ['콘텐츠 생태계','사용자와 크리에이터가 직접 만들고 공유','Content','Created and shared by users and creators'],
+  ['콘텐츠 생태계','사용자와 크리에이터가 SNS처럼 훈련 콘텐츠를 발견하고 공유','Content','A social feed where users and creators discover and share training content'],
   ['비즈니스 모델','프리미엄 구독 및 추가 크레딧 판매','Revenue','Premium subscriptions and additional credits'],
-  ['목표 시장','전 세계 개인·학교·기업의 언어 훈련','Market','Individuals, schools and businesses worldwide']
+  ['목표 시장','AI 기반 개인화 언어 훈련 시장','Market','AI-powered personalized language training']
 ];
 
 function mobileBrief(en) {
   const facts = en ? [
-    ['Product', 'Naepopquiz', 'A shadowing app with a training agent'],
-    ['Technology', 'Personalized training plans', 'Goals and past sessions guide review.'],
-    ['Business model', 'Premium subscriptions', 'Extra credits sold separately.'],
-    ['Market', 'People, schools and businesses']
+    ['Product', 'Naepopquiz', 'A personal agent for language shadowing'],
+    ['Differentiation', 'Discover and train instantly', 'Share in a feed or create a scenario. No placement test or survey.'],
+    ['Business model', 'Subscriptions and credits', 'Personalized training and creator content'],
+    ['Market', 'AI-powered language training', 'Speaking first, then other skills.']
   ] : [
-    ['Product', '내팝퀴즈', '쉐도잉 중심의 언어 훈련 에이전트 앱'],
-    ['Technology', '개인별 훈련 계획', '에이전트가 목표와 훈련 기록에 맞춰 다시 말할 표현을 추천합니다.'],
-    ['Business model', '프리미엄 구독과 크레딧 판매', '프리미엄 구독자는 제공량을 다 쓰면 크레딧을 추가로 구매할 수 있습니다.'],
-    ['Market', '전 세계 개인·학교·기업']
+    ['Product', '내팝퀴즈', '쉐도잉 중심의 개인화 언어 훈련 에이전트 앱'],
+    ['Differentiation', '발견하는 순간, 훈련이 시작됩니다', 'SNS처럼 콘텐츠를 발견하고 공유하며, 레벨 테스트나 사전 설문 없이 원하는 상황에 맞는 콘텐츠를 만들어 즉시 훈련합니다.'],
+    ['Business model', '프리미엄 구독과 크레딧 판매', '개인화 훈련 서비스와 크리에이터 콘텐츠 생태계'],
+    ['Market', 'AI 기반 개인화 언어 훈련 시장', '외국어 말하기에서 시작해 개인의 역량을 높이는 훈련 플랫폼으로 확장합니다.']
   ];
   return `<dl class="ir-mobile-brief">${facts.map(([label, title, detail]) =>
     `<div><dt lang="en">${label}</dt><dd>${title}</dd>${detail ? `<dd>${detail}</dd>` : ''}</div>`
