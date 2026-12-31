@@ -49,9 +49,9 @@ export const irQuestions = [
   ],
   [
     "어떻게 수익을 만드나요?",
-    "프리미엄 구독과 추가 크레딧 판매를 기반으로 크리에이터 수익화를 연결합니다.",
+    "프리미엄 구독과 크레딧 판매로 수익을 냅니다. 구독 수익의 일부는 유료 회원의 유효 쉐도잉 시간에 따라 수익화에 참여한 크리에이터와 나눕니다.",
     "How do you make money?",
-    "Through premium subscriptions and additional credit purchases, with monetization opportunities for creators.",
+    "We earn revenue from premium subscriptions and credit sales. Participating creators share in subscription revenue based on paid members’ eligible shadowing time.",
     "수익 모델",
     "Business model"
   ],
@@ -71,13 +71,13 @@ export function irQuestionCards(locale) {
 function investorBrief(en) {
   const facts = en ? [
     ['Product', 'Naepopquiz', 'A personal agent for language shadowing'],
-    ['Differentiation', 'Discover and train instantly', 'Share in a feed or create a scenario. No placement test or survey.'],
-    ['Business model', 'Subscriptions and credits', 'Personalized training and creator content'],
+    ['Differentiation', 'Find or create. Train instantly.', 'Share in a feed or create a scenario. No placement test or survey.'],
+    ['Business model', 'Subscriptions and credits', 'Creators share subscription revenue.'],
     ['Market', 'AI-powered language training', 'Speaking first, then other skills.']
   ] : [
     ['Product', '내팝퀴즈', '쉐도잉 중심의 개인화 언어 훈련 에이전트 앱'],
-    ['Differentiation', '발견하는 순간, 훈련이 시작됩니다', 'SNS처럼 콘텐츠를 발견하고 공유하며, 레벨 테스트나 사전 설문 없이 원하는 상황에 맞는 콘텐츠를 만들어 즉시 훈련합니다.'],
-    ['Business model', '프리미엄 구독과 크레딧 판매', '개인화 훈련 서비스와 크리에이터 콘텐츠 생태계'],
+    ['Differentiation', '발견하고 만드는 순간 훈련이 시작됩니다', 'SNS처럼 콘텐츠를 발견하고 공유하며, 레벨 테스트나 사전 설문 없이 원하는 상황에 맞는 콘텐츠를 만들어 즉시 훈련합니다.'],
+    ['Business model', '프리미엄 구독과 크레딧 판매', '월 구독 수익을 크리에이터와 나누는 플랫폼'],
     ['Market', 'AI 기반 개인화 언어 훈련 시장', '외국어 말하기에서 시작해 개인의 역량을 높이는 훈련 플랫폼으로 확장합니다.']
   ];
   return `<dl class="ir-investor-brief">${facts.map(([label, title, detail]) =>
