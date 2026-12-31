@@ -71,7 +71,7 @@ export function irQuestionCards(locale) {
 function investorBrief(en) {
   const facts = en ? [
     ['Product', 'Naepopquiz'],
-    ['Differentiation', 'Instant training from feed or Studio'],
+    ['Differentiation', 'Instant Feed & Studio training'],
     ['Business model', 'Subscriptions and credits'],
     ['Market', 'AI-powered language training']
   ] : [
