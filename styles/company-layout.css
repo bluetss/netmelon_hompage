@@ -968,8 +968,8 @@
 #ir-request .ir-summary td { font-weight: var(--npq-weight-semibold); }
 #ir-request-form .ir-action-spinner, #ir-request-form .ir-action-check { display:none; flex-shrink:0; }
 #ir-request-form button[data-state=sending] .ir-action-spinner { display:block; animation:ir-action-spin .85s linear infinite; }
-#ir-request-form button:is([data-state=success],[data-state=received]) .ir-action-check { display:block; }
-#ir-request-form button:is([data-state=success],[data-state=received]):disabled { opacity:1; cursor:default; }
+#ir-request-form button[data-state=success] .ir-action-check { display:block; }
+#ir-request-form button[data-state=success]:disabled { opacity:1; cursor:default; }
 #ir-request-form input[readonly] { opacity:1; }
 @keyframes ir-action-spin { to { transform:rotate(360deg); } }
 @media(prefers-reduced-motion:reduce) {

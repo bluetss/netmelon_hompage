@@ -52,7 +52,8 @@
     reserve();
     new ResizeObserver(reserve).observe(dock);
   }
-  let approvedEmail = '';
+  let approvedEmail = '', duplicateEmail = '';
+  const duplicateNotice = t('이미 접수된 메일입니다.', 'This email has already been received.');
   consentDialog?.querySelector('[data-ir-agree]').addEventListener('click', () => {
     approvedEmail = email.value.trim();
     consentDialog.close();
@@ -113,6 +114,13 @@
       showAddressError();
       return;
     }
+    if (duplicateEmail && address.toLowerCase() === duplicateEmail) {
+      message(duplicateNotice);
+      action("idle", initial);
+      email.focus();
+      email.select();
+      return;
+    }
     if (contactOnly && approvedEmail !== address) {
       if (!consentDialog?.showModal) return;
       consentDialog.showModal();
@@ -166,10 +174,10 @@
         if (!attempt) action("sending", t("확인 중…", "Checking…"));
       }
       if (contactOnly && response.ok && receipt?.alreadyReceived === true) {
-        done = true;
-        email.readOnly = true;
-        action("received", t("이미 접수됨", "On file"));
-        message(t("이미 접수된 메일입니다.", "This email has already been received."));
+        duplicateEmail = address.toLowerCase();
+        approvedEmail = "";
+        action("idle", initial);
+        message(duplicateNotice);
         lastBody = key = "";
         return;
       }

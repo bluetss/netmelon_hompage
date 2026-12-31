@@ -123,11 +123,11 @@ test('Korean and English IR forms request only an email and bind consent to the 
 
 async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contactOnly=false) {
   const events = {}, calls = [];
-  const email = {value: 'investor@example.invalid', validity:{valid:true},
+  const email = {select(){this.selected=true;},value: 'investor@example.invalid', validity:{valid:true},
     addEventListener(name, listener){events[name]=listener;},
     setAttribute(name,value){this[name]=value;}, removeAttribute(name){delete this[name];},
     focus(){this.focused=true;}};
-  const label = {textContent: '문의하기'};
+  const label = {textContent: contactOnly ? (lang==='ko'?'연락하기':'Contact') : '문의하기'};
   const submit = {dataset:{},value: 'agree', disabled: true, querySelector(){return label;}};
   const status = {id:'ir-request-status', replaceChildren(){this.textContent='';this.link=null;},
     focus(){this.focused=true;}, append(node){this.link=node;}};
@@ -418,10 +418,26 @@ test('IR duplicate contact stops without claiming another email was sent',async(
  assert.equal(f.lead.firstElementChild.textContent,'이미 접수된 메일입니다.');
  assert.ok(!f.status.textContent);
  assert(!f.grid.hidden&&!f.submit.hidden);
- assert.equal(f.submit.dataset.state,'received');
- assert.equal(f.label.textContent,'이미 접수됨');
+ assert.equal(f.submit.dataset.state,'idle');
+ assert.equal(f.label.textContent,'연락하기');
+ assert(!f.email.readOnly && !f.submit.disabled && !f.grid.inert);
+ f.email.value=f.email.value.toUpperCase();
+ f.input();
  await f.click();
+ assert(f.email.selected && !f.dialog.open);
  assert.equal(f.calls.length,1);
+ f.email.value='another@example.invalid';
+ f.input();
+ assert.equal(f.lead.firstElementChild.textContent,irLead.ko);
+ await f.click();
+ assert(f.dialog.open);
+ assert.equal(f.calls.length,1);
+ f.replies.push({status:200,body:{leadId:'two',receiptDelivery:'sent',userEmailSent:true}});
+ await f.agree();
+ assert.equal(f.calls.length,2);
+ assert.equal(f.calls[1].value.email,'another@example.invalid');
+ assert.notEqual(f.calls[0].key,f.calls[1].key);
+ assert.equal(f.submit.dataset.state,'success');
 });
 
 test('IR ordinary navigation clears a stale email-entry flag without changing unrelated history',async()=>{
