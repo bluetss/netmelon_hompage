@@ -2,20 +2,13 @@
   const stack=document.querySelector('[data-company-layout]');
   if(!stack || document.documentElement.hasAttribute('data-ir-reply'))return;
   const guide=stack.querySelector('.creator-layout');
-  const compactGuide=matchMedia('(max-width:767px)');
-  function collectCards(){
-    if(guide){
-      guide.parentElement.toggleAttribute('data-company-card',!compactGuide.matches);
-      guide.querySelectorAll('.creator-section').forEach(section=>
-        section.toggleAttribute('data-company-card',compactGuide.matches));
-    }
-    return [...stack.querySelectorAll('[data-company-card]')];
-  }
+  // Help articles use one continuous page, including at mobile widths.
+  const collectCards=()=>[...stack.querySelectorAll('[data-company-card]')];
   let cards=collectCards();
   // A tall card initially pins below the header. Only after the entry hold
   // do we move its top up far enough to read the bottom before the next card.
   const readingStages=new Map();
-  const staged=!stack.matches('.research-main') && ['problem-list','editorial-list','careers','creator-guide','form'].includes(stack.dataset.companyType)
+  const staged=!stack.matches('.research-main') && ['problem-list','editorial-list','careers','form'].includes(stack.dataset.companyType)
     || stack.hasAttribute('data-product-chapters')
     || !!stack.querySelector('.announcement-layout');
   function positionStages(){
@@ -95,7 +88,7 @@
       card.style.setProperty('--stack-hold',(index<visible.length-1 || (card.id==="app-preview" && stack.querySelector(".demo-track")) ? room+hold : 0)+'px');
       card.style.zIndex=String(index+1);
     });
-    stack.style.setProperty('--company-final-hold',visible.length ? (room+(readingStages.get(visible.at(-1))?.hold||0))+'px' : '0px');
+    stack.style.setProperty('--company-final-hold',!guide && visible.length ? (room+(readingStages.get(visible.at(-1))?.hold||0))+'px' : '0px');
     stack.classList.add('company-stack-ready');
     positionStages();
   }
@@ -103,7 +96,6 @@
   function observeCards(){sizeObserver?.disconnect();cards.forEach(card=>sizeObserver?.observe(card));if(header)sizeObserver?.observe(header);}
   observeCards();
   function refreshCards(){cards=collectCards();observeCards();update();}
-  if(guide)compactGuide.addEventListener('change',refreshCards);
   stack.addEventListener('company:content-updated',refreshCards);
   stack.addEventListener('company:reveal-proposal',event=>{
     const panel=event.target;
@@ -122,7 +114,7 @@
   window.addEventListener('resize',update);
   window.addEventListener('pageshow',update);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
-  // Career view switches and selected creator sections change the readable card height.
+  // Career view switches and inline disclosures change the readable card height.
   if('MutationObserver' in window)new MutationObserver(update).observe(stack,{subtree:true,attributes:true,attributeFilter:['hidden']});
   document.fonts?.ready.then(update);
   // Keep one install link, including when a CMS refresh replaces its dock.

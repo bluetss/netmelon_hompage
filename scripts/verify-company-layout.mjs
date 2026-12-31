@@ -142,7 +142,15 @@ try {
         const smallActions=actions.filter(a=>a.getBoundingClientRect().height<47).length;
         const narrowCards=cards.filter(c=>Math.abs(c.getBoundingClientRect().width-document.querySelector('[data-company-layout]').getBoundingClientRect().width)>2).length;
         const invalidImages=[...document.querySelectorAll('.product-card-media img[src]')].filter(i=>i.complete&&!i.naturalWidth).length;
-        const badCreatorStudioActions=!!document.querySelector('.creator-document')&&document.querySelectorAll('.creator-document a.creator-button.primary').length!==1;
+        const guide=document.querySelector('.creator-document');
+        const search=document.querySelector('.creator-search input');
+        const magnifier=document.querySelector('.creator-search svg');
+        const badCreatorStudioActions=!!guide && (document.querySelectorAll('.creator-document a.creator-button.primary').length!==1 ||
+          cards.length!==1 || guide.querySelectorAll('.creator-section').length!==15 ||
+          visible(document.querySelector('.creator-contents'))!==(innerWidth>=976) ||
+          visible(document.querySelector('.creator-index'))!==(innerWidth<976) ||
+          !search || !visible(search) || !magnifier || visible(magnifier)!==(innerWidth>=976) ||
+          parseFloat(getComputedStyle(search).paddingInlineStart)<(innerWidth>=976?48:16));
         const values=document.querySelector('.company-core-value-grid');
         const badCoreValueGrid=!!values&&visible(values)&&(values.children.length!==5||getComputedStyle(values).gridTemplateColumns.split(' ').length!==(innerWidth<768?1:3));
         const badContentSurfaces=[...document.querySelectorAll('.info-card,.structure-card,.contact-card,.company-core-value-card,.ir-card,.ir-form-card,.problem-card,.problem-detail-section,.problem-application-form,.technology-section,.technology-card,.stack-card,.quote-card,.ir-step-list li')].filter(n=>!n.matches('[data-company-card]')&&visible(n)).filter(n=>{const s=getComputedStyle(n);return parseFloat(s.borderTopLeftRadius)!==0||s.boxShadow!=='none'||s.backgroundColor!=='rgba(0, 0, 0, 0)'}).length;
@@ -150,7 +158,7 @@ try {
         const token=name=>{const v=root.getPropertyValue('--npq-type-'+name+'-font-size').trim();if(!/^[0-9.]+(?:rem|px)$/.test(v))throw Error('Unresolved font token: '+name);return parseFloat(v)*(v.endsWith('rem')?parseFloat(root.fontSize):1)};
         const buttonRadius=parseFloat(root.getPropertyValue('--npq-radius-button'));
         if(!Number.isFinite(buttonRadius))throw Error('Unresolved button radius token');
-        const mobileIntro=innerWidth<768 && document.querySelector('main[data-company-layout]:is(.announcement-main,[data-company-type="problem-list"],[data-company-type="editorial-list"],[data-company-type="careers"],[data-company-type="creator-guide"],[data-company-type="form"])');
+        const mobileIntro=innerWidth<768 && document.querySelector('main[data-company-layout]:is(.announcement-main,[data-company-type="problem-list"],[data-company-type="editorial-list"],[data-company-type="careers"],[data-company-type="form"])');
         const introTitles=mobileIntro?cards.map(card=>card.querySelector('h1,h2')).filter(Boolean):[];
         const headings=[...document.querySelectorAll('[data-company-card] :is(h1,h2,h3)')];
         const badTypography=headings.filter(n=>{

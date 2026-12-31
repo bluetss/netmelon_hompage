@@ -44,9 +44,11 @@ test('language changes keep the guide section selected after the page opened',as
     const {location,choices}=await guidePage(from);
     let destination;
     location.assign=url=>{destination=new URL(url);};
-    location.hash='#ownership';
-    choices.get(to)();
-    assert.equal(destination.href,origin+route(to)+'?lang='+to+'#ownership');
+    for (const hash of ['#ownership','#support-answer-2']) {
+      location.hash=hash;
+      choices.get(to)();
+      assert.equal(destination.href,origin+route(to)+'?lang='+to+hash);
+    }
   }
 });
 
@@ -64,9 +66,9 @@ test('the translated title keeps browser labels and leaves unrelated titles alon
 async function creatorMessages(){
   const html=await readFile('en/creators.html','utf8');
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
-  const guide=html.match(/<div class="creator-layout">([\s\S]+?)<\/article>/)?.[1];
+  const guide=html.match(/<div class="creator-layout">([\s\S]+?)<\/aside>/)?.[1];
   assert.ok(title&&guide);
-  const strings=[title,...guide.split(/<[^>]+>/),...[...guide.matchAll(/aria-label="([^"]+)"/g)].map(m=>m[1])];
+  const strings=[title,...guide.split(/<[^>]+>/),...[...guide.matchAll(/(?:aria-label|placeholder)="([^"]+)"/g)].map(m=>m[1])];
   const messages=strings.map(text=>text.trim().replace(/\s+/g,' ')
     .replaceAll('&lt;','<').replaceAll('&quot;','"').replaceAll('&amp;','&')).filter(Boolean);
   return [...new Set(messages)];
@@ -110,6 +112,9 @@ test('each app meaning language has a complete, addressable website catalog', as
     assert.equal(minimum.replace(/\D/g,''),'100000',tag+' payout threshold');
     assert.notEqual(minimum,threshold,tag+' translated payout help');
     for (const key of guidance) assert.notEqual(messages[key],key,tag+' translated creator guidance');
+    for (const key of ['Copyright policy', 'Community guidelines']) {
+      assert.doesNotMatch(messages[key], /[（(].+[）)]$/u, tag+' outdated language qualifier on '+key);
+    }
     for (const key of guide) {
       const copy = messages[key];
       assert.doesNotMatch(copy, /\bNPQ\b|[<>]|&#\d+;|\SName$/u, tag+' '+key);

@@ -124,8 +124,21 @@ try {
   const cards=await evaluate(`(()=>{const visible=n=>!!n.getClientRects().length;return [...document.querySelectorAll('[data-company-card]')].filter(visible).map((card,index)=>{const c=card.getBoundingClientRect(),s=getComputedStyle(card),h=[...card.querySelectorAll('h1,h2')].find(visible);if(!h)return {index,missingHeading:true};const r=h.getBoundingClientRect();const p=h.nextElementSibling;const eyebrow=h.previousElementSibling;const first=eyebrow&&visible(eyebrow)&&eyebrow.matches('[data-company-component="eyebrow"]')?eyebrow:h;const lead=p?.matches('p')&&visible(p)&&!p.matches('[data-company-component="eyebrow"]')?p:null;return {index,font:getComputedStyle(h).fontSize,inset:parseFloat(s.paddingTop),height:c.height,centerY:(r.top+r.bottom)/2-c.top,className:card.className,title:h.textContent.trim().replace(/\s+/g,' ').slice(0,70),titleY:r.top-c.top,titleX:r.left-c.left,firstY:first.getBoundingClientRect().top-c.top,gutter:parseFloat(s.paddingLeft),eyebrowGap:first!==h?r.top-first.getBoundingClientRect().bottom:null,leadGap:lead?lead.getBoundingClientRect().top-r.bottom:null,align:getComputedStyle(h).textAlign,overflow:document.documentElement.scrollWidth>innerWidth+1}})})()`);
   if(route!=='products/naepopquiz'&&!cards.length)failures.push({route,width,locale,missingCards:true});
   if(route==='careers' && cards.length!==3)failures.push({route,width,locale,expectedCareerCards:3});
-  if(route==='creators' && !locale && await evaluate("/학습|연습/.test(document.querySelector('main').textContent)"))
-    failures.push({route,width,locale,legacyCreatorCopy:true});
+  if(route==='creators'){
+    if(!locale && await evaluate("/학습|연습/.test(document.querySelector('main').textContent)"))
+      failures.push({route,width,locale,legacyCreatorCopy:true});
+    if(cards.length!==1)failures.push({route,width,locale,expectedGuideCards:1});
+    const guide=await evaluate(`(()=>{
+      const box=selector=>document.querySelector(selector).getBoundingClientRect();
+      const card=box('[data-company-card]'),tools=box('.creator-tools'),article=box('.creator-document'),title=box('.creator-document h1');
+      return {top:tools.top-card.top,left:tools.left-card.left,gap:article.top-tools.bottom,
+        titleY:title.top-article.top,titleX:title.left-article.left};
+    })()`);
+    const padding=width<768?0:Math.min(64,Math.max(32,width*.05))+1;
+    if(Math.abs(guide.top-25)>1 || Math.abs(guide.left-cards[0]?.gutter)>1 ||
+      Math.abs(guide.gap-(width<768?0:16))>1 || Math.abs(guide.titleX-padding)>1 ||
+      Math.abs(guide.titleY-(width<768?21:padding))>1)failures.push({route,width,locale,guide});
+  }
   for(const card of cards){
    const errors=[];
    if((route==='research'||route==='careers')&&card.font!==cards[0].font)errors.push('inconsistent section title');
@@ -135,12 +148,13 @@ try {
     if(card.font!==cards[0].font)errors.push('story display size');
     if(card.titleY<0||card.centerY>card.height)errors.push('title outside card');
     if(route==='company'&&Math.abs(card.titleX-cards[0].titleX)>1)errors.push('company title alignment');
+   } else if(route==='creators'){
+    if(Math.abs(card.inset-24)>1)errors.push('guide toolbar inset');
    } else if(Math.abs(card.firstY-card.inset)>1||Math.abs(card.inset-45)>1)errors.push('first content inset');
    if(card.eyebrowGap!==null&&Math.abs(card.eyebrowGap-8)>1)errors.push('label-title gap');
    if(card.leadGap!==null&&!(route==='company'&&width>=900)&&Math.abs(card.leadGap-16)>1)errors.push('title-lead gap');
    const centered=route===''||route==='company'&&card.index===0;
-   const sidebar=route==='creators'&&width>=768;
-   if(!centered&&!sidebar&&Math.abs(card.titleX-card.gutter)>1)errors.push('nested horizontal inset');
+   if(!centered&&route!=='creators'&&Math.abs(card.titleX-card.gutter)>1)errors.push('nested horizontal inset');
    if(errors.length)failures.push({route:locale+route,width,...card,errors});
   }
   results.push({route:locale+route,width,cards});
