@@ -1031,7 +1031,7 @@
  :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { word-break:keep-all; overflow-wrap:normal; }
 }
 #ir-request .ir-investor-brief {
-  --brief-space:clamp(.625rem,calc(5svh - 2rem),2rem);
+  --brief-space:clamp(var(--company-space-sm),2.4svh,var(--company-space-md));
   display:grid; gap:var(--brief-space); margin:clamp(var(--company-space-md),4svh,var(--company-space-xl)) 0 0;
   word-break:keep-all; overflow-wrap:anywhere;
 }
@@ -1049,7 +1049,7 @@
   font-size:var(--npq-type-title-large-font-size); font-weight:var(--npq-weight-bold);
   color:var(--npq-color-on-surface); letter-spacing:-.025em; line-height:1.25;
 }
-.ir-investor-brief:lang(en) { word-break:normal; --brief-space:clamp(.625rem,1.25svh,1.5rem); }
+.ir-investor-brief:lang(en) { word-break:normal; }
 
 /* The final hold belongs before the dock. Both sticky edges then release
    at the same deck boundary, including when the form changes height. */
