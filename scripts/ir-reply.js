@@ -248,7 +248,10 @@
         message.textContent=t(wait+'분 뒤에 다시 시도해 주세요.', 'Please try again in '+wait+' min.');
       } else {
         if (!response.ok) throw Error();
-        if (data.state==='waiting' && !retry) return mountReply();
+        if (data.state==='waiting' && !retry) {
+          if (!window.libphonenumber) await import('/scripts/ir-phone.js');
+          return mountReply();
+        }
         if (data.state==='received' && data.retryAllowed===true) {
           retryDelivery=true;
           message.textContent=t('회신은 저장됐지만 메일을 보내지 못했습니다.', 'Your reply was saved, but the email could not be sent.');
@@ -278,9 +281,13 @@
           <label class="ir-field">${t('소속 / 직함','Organization / Job title')}
             <input name="affiliation" required maxlength="483" placeholder="${t('예: 네트멜론 / 대표','e.g. Netmelon / CEO')}">
           </label>
-          <label class="ir-field">${t('전화번호 (국가번호 포함)','Phone number with country code')}
-            <input name="phone" type="tel" autocomplete="tel" required maxlength="64" placeholder="${t('+82 10 1234 5678','+1 202 555 0191')}">
-          </label>
+          <div class="ir-field">
+            <label for="ir-phone">${t('전화번호','Phone number')}</label>
+            <div class="ir-phone-row">
+              <select name="region" aria-label="${t('국가번호','Calling code')}"><button type="button"><selectedcontent></selectedcontent></button></select>
+              <input name="phone" id="ir-phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="64">
+            </div>
+          </div>
           <p class="ir-check" id="ir-contact-notice">
             ${t('이름, 소속·직함, 전화번호를 투자 문의 검토와 연락에 이용하고 협의가 끝날 때까지 보관합니다. 동의를 거부할 수 있으며, 이 경우 전화 연락을 요청할 수 없습니다.',
                 'We use your name, organization, job title and phone number to review your inquiry and contact you until discussions end. You may decline, but we cannot arrange a call without your consent.')}
@@ -293,24 +300,68 @@
     const form = panel.querySelector('form');
     const fields = form.elements;
     const grid = form.querySelector('.ir-form-grid');
-    const send = form.querySelector('button');
+    const send = form.querySelector('button[type=submit]');
     const message = form.querySelector('.ir-status');
     let busy = false, action = 'send', saved = null;
     panel.querySelector('#ir-reply-title').setAttribute('tabindex','-1');
     panel.querySelector('#ir-reply-title').focus({preventScroll:true});
     card.scrollIntoView({block:'start',behavior:'instant'});
+    const {getCountries,getCountryCallingCode,parsePhoneNumberFromString} = window.libphonenumber;
+    const names = new Intl.DisplayNames([en?'en':'ko'],{type:'region'});
+    const flags = 'ac ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz ua ug us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw'.split(' ');
+    const region = fields.region;
+    const countries = getCountries().sort((a,b)=>names.of(a).localeCompare(names.of(b),en?'en':'ko'));
+    for (const code of countries) {
+      const option = new Option('',code);
+      const index = flags.indexOf(code.toLowerCase());
+      const country = document.createElement('span');
+      country.textContent = names.of(code);
+      const flag = document.createElement('i');
+      flag.setAttribute('aria-hidden','true');
+      if(index>=0) flag.style.backgroundPosition = (-16*index)+'px 0';
+      else flag.textContent = code;
+      option.append(flag,country,' +'+getCountryCallingCode(code));
+      region.add(option);
+    }
+    const system = new Intl.Locale(navigator.language).region;
+    region.value = en && countries.includes(system) ? system : t('KR','US');
+    const tel = fields.phone;
+    function normalize() {
+      const raw = tel.value.trim().replace(/^00/,'+');
+      const parsed = parsePhoneNumberFromString(raw,{defaultCountry:region.value,extract:false});
+      if (parsed?.country && raw.startsWith('+')) region.value = parsed.country;
+      return parsed?.isPossible() && !parsed.ext ? parsed.number : '';
+    }
+    tel.addEventListener('input',()=>{
+      tel.setCustomValidity('');
+      normalize();
+    });
+    tel.addEventListener('blur',()=>{
+      if(normalize()) tel.value = tel.value.replace(/[^+0-9]/g,'').replace(/^00/,'+');
+    });
+    region.addEventListener('change',()=>{
+      tel.setCustomValidity('');
+      if(tel.value.startsWith('+')) tel.value = parsePhoneNumberFromString(tel.value)?.nationalNumber || tel.value;
+      tel.focus();
+    });
+    fields.affiliation.addEventListener('input',event=>{
+      const field = event.target;
+      if(event.isComposing || event.inputType!=='insertText' || event.data!==' ') return;
+      if(field.selectionStart===field.value.length && field.value.trim() && !field.value.includes('/'))
+        field.setRangeText(' / ',field.value.length-1,field.value.length,'end');
+    });
     function collect() {
       const name = fields.name.value.trim();
       const affiliation = fields.affiliation.value;
       const divider = affiliation.lastIndexOf('/');
       const organization = divider < 0 ? '' : affiliation.slice(0,divider).trim();
       const title = affiliation.slice(divider+1).trim();
-      const phone = fields.phone.value.trim().replace(/[ ().-]/g,'');
+      const phone = normalize();
       fields.name.setCustomValidity(name ? '' : t('이름을 입력해 주세요.', 'Enter your name.'));
       fields.affiliation.setCustomValidity(organization && title && organization.length<=240 && title.length<=240
         ? '' : t('소속과 직함을 / 로 구분해 주세요.', 'Separate your organization and job title with /.'));
       fields.phone.setCustomValidity(/^\+[1-9][0-9]{4,14}$/.test(phone)
-        ? '' : t('+와 국가번호를 포함해 전화번호를 입력해 주세요.', 'Start with + and your country code.'));
+        ? '' : t('국가번호와 전화번호를 확인해 주세요.', 'Check the calling code and phone number.'));
       if (!form.reportValidity()) return null;
       return {name,organization,title,phone,consent:true};
     }

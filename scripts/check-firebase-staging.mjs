@@ -39,11 +39,17 @@ assert(!files.some((name) => name.startsWith("scripts/") && ![
   "scripts/careers-en.js",
   "scripts/problem-intake.js",
   "scripts/ir-reply.js",
+  "scripts/ir-phone.js",
+  "scripts/ir-phone-license.txt",
   "scripts/ir-intake.js",
   "scripts/runtime-config.js",
   "scripts/site-shell.js",
   "scripts/theme.js",
 ].includes(name)), "Build or CMS scripts must not be deployed.");
+for (const asset of ["scripts/ir-phone.js","scripts/ir-phone-license.txt","images/ir-flags.webp"]) {
+  const source = await readFile(path.join(ROOT, asset));
+  assert(source.length && source.equals(await readFile(path.join(DIST, asset))), "Invalid IR asset: " + asset);
+}
 assert(!files.some((name) => name.startsWith("data/") && name !== "data/careers.ko.json"), "CMS source data must not be deployed.");
 assert(files.includes("sitemap.xml"), "staging artifact must include the generated sitemap.");
 const sitemap = await readFile(path.join(DIST, "sitemap.xml"), "utf8");

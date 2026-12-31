@@ -308,6 +308,7 @@ await writeFile(
 if (!comparison) await prepareDesign(ROOT,DIST);
 const assetOptimization = await optimizeSiteAssets(DIST, htmlFiles);
 await copyFile('images/language-flags/LICENSE.txt');
+for (const asset of ['scripts/ir-phone.js','scripts/ir-phone-license.txt','images/ir-flags.webp']) await copyFile(asset);
 // Hosting serves the root 404 for every unknown path. Reuse the already optimized
 // English shell in place, preserving the missing URL and its real HTTP 404 status.
 const englishError = await readFile(path.join(DIST, 'en/404.html'), 'utf8');
