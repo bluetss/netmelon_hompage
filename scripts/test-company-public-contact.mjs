@@ -144,7 +144,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contact
   };
   const replies = [];
   runInNewContext(await readFile('scripts/ir-intake.js','utf8'), {
-    document:{documentElement:{lang}, getElementById:id=>id==='ir-title'?lead:id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({})},
+    document:{documentElement:{lang}, getElementById:id=>id==='ir-title'?lead:id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({append(link){this.link=link;}})},
     window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:lang==='ko'?'/ir':'/en/ir'},
     crypto:{randomUUID:()=> 'example-key-'+calls.length}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
     fetch:async(url,opts)=>{
@@ -377,18 +377,46 @@ test('IR contact waits for consent, cancellation preserves email, then completes
  assert(f.calls[0].value.contactOnly&&f.calls[0].value.consent);
  assert.equal(f.lead.firstElementChild.textContent,'메일이 접수되었습니다. 메일을 확인해 주세요.');
  assert.equal(f.lead['aria-live'],'polite');
- assert.equal(f.status.textContent,'');
+ assert.ok(!f.status.textContent);
  assert(!f.grid.hidden&&!f.submit.hidden);
  assert.equal(f.submit.dataset.state,'success');
  assert.equal(f.label.textContent,'접수 성공');
  assert(f.email.readOnly&&f.submit.disabled);
+});
+test('Public contact validation, pending, duplicate and failure replace the invitation in both languages',async()=>{
+ for(const lang of ['ko','en']){
+   const ko=lang==='ko';
+   for(const [status,body,re] of [
+     [200,{alreadyReceived:true},ko?/이미 접수/:/already been received/],
+     [202,{receiptDelivery:'pending'},ko?/잠시 후/:/in a moment/],
+     [429,{retryAfterSeconds:60},ko?/1분/:/1 min/],
+     [403,{},ko?/온라인 접수/:/temporarily unavailable/],
+     [400,{},ko?/다시 시도/:/try again later/],
+   ]){
+     const f=await intakeFixture('https://intake.invalid',lang,true);
+     f.email.value='invalid';
+     await f.click();
+     assert.equal(f.email['aria-describedby'],'ir-title');
+     assert.match(f.lead.firstElementChild.textContent,ko?/이메일 주소를 확인/:/check your email address/);
+     f.email.value='test@example.invalid';f.input();
+     assert.equal(f.lead.firstElementChild.textContent,irLead[lang]);
+     await f.click();f.replies.push({status,body});
+     const sent=f.agree();
+     assert.match(f.lead.firstElementChild.textContent,ko?/보내고/:/Sending/);
+     await sent;
+     assert.match(f.lead.firstElementChild.textContent,re);
+     assert.ok(!f.status.textContent&&!f.status.link);
+     if(status>=400)assert.match(f.lead.firstElementChild.link.href,/^mailto:/);
+   }
+ }
 });
 test('IR duplicate contact stops without claiming another email was sent',async()=>{
  const f=await intakeFixture('https://intake.invalid','ko',true);
  await f.click();
  f.replies.push({status:200,body:{alreadyReceived:true,userEmailSent:false}});
  await f.agree();
- assert.equal(f.status.textContent,'이미 접수된 메일입니다.');
+ assert.equal(f.lead.firstElementChild.textContent,'이미 접수된 메일입니다.');
+ assert.ok(!f.status.textContent);
  assert(!f.grid.hidden&&!f.submit.hidden);
  assert.equal(f.submit.dataset.state,'received');
  assert.equal(f.label.textContent,'이미 접수됨');

@@ -20,12 +20,26 @@
   const consentDialog = contactOnly ? document.getElementById('ir-consent-dialog') : null;
   const confirmation = t("메일이 접수되었습니다. 메일을 확인해 주세요.", "Your request has been received. Please check your email.");
   const lead = contactOnly && document.getElementById('ir-title');
+  const invitation = lead?.textContent;
   if (lead) {
     const copy = document.createElement('span');
     copy.textContent = lead.textContent;
     lead.replaceChildren(copy);
     lead.dataset.alternate = confirmation;
     lead.setAttribute('aria-live', 'polite');
+    lead.setAttribute('aria-atomic', 'true');
+  }
+  // The public contact dock has one live message above the field.
+  // Legacy reply tracking still owns the original form status.
+  function message(text, state = "", withLink = false) {
+    const target = lead ? lead.firstElementChild : status;
+    target.className = (lead ? "ir-contact-message" : "ir-status") + (state ? " " + state : "");
+    target.textContent = text;
+    if (withLink) target.append(contactLink());
+  }
+  function resetMessage() {
+    if (lead) message(invitation);
+    else status.replaceChildren();
   }
   // Keep the same input, dialog and request state throughout the public deck.
   const deck = contactOnly && form.closest?.('.ir-main');
@@ -60,11 +74,10 @@
     });
   }
   function showAddressError() {
-    status.className = "ir-status error";
-    status.textContent = t("이메일 주소를 확인해 주세요.", "Please check your email address.");
+    message(t("이메일 주소를 확인해 주세요.", "Please check your email address."), "error");
     label.textContent = initial;
     email.setAttribute("aria-invalid", "true");
-    email.setAttribute("aria-describedby", status.id);
+    email.setAttribute("aria-describedby", lead ? "ir-title" : status.id);
     email.focus();
   }
   function contactLink() {
@@ -79,7 +92,7 @@
     const contact = contactLink();
     contact.className = "button primary";
     grid.replaceWith(contact);
-    status.textContent = "netmelon@netmelonai.com";
+    message("netmelon@netmelonai.com");
     return;
   }
   email.addEventListener("input", () => {
@@ -87,8 +100,8 @@
     submit.disabled = false;
     email.removeAttribute("aria-invalid");
     email.removeAttribute("aria-describedby");
-    status.replaceChildren();
-    label.textContent = initial;
+    resetMessage();
+    action("idle", initial);
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -118,15 +131,15 @@
     }
     if (exhausted) {
       submit.disabled = true;
-      status.textContent = t("확인 메일을 보내지 못했습니다. ", "We couldn't send the confirmation email. ");
-      status.append(contactLink());
+      message(t("확인 메일을 보내지 못했습니다. ", "We couldn't send the confirmation email. "), "error", true);
       return;
     }
     pending = true;
     grid.inert = true;
     submit.disabled = true;
     action("sending", t("보내는 중…", "Sending…"));
-    status.replaceChildren();
+    if (lead) message(t("메일을 보내고 있습니다.", "Sending your email…"));
+    else resetMessage();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45000);
     let checkStatus = false, waiting = false, addressRejected = false;
@@ -156,8 +169,7 @@
         done = true;
         email.readOnly = true;
         action("received", t("이미 접수됨", "On file"));
-        status.className = "ir-status";
-        status.textContent = t("이미 접수된 메일입니다.", "This email has already been received.");
+        message(t("이미 접수된 메일입니다.", "This email has already been received."));
         lastBody = key = "";
         return;
       }
@@ -185,8 +197,7 @@
       if (!response.ok || !receipt?.leadId || receipt.receiptDelivery !== "sent" || receipt.userEmailSent !== true) throw new Error();
       done = true;
       if (contactOnly) {
-        lead.dataset.alternate = lead.textContent;
-        lead.firstElementChild.textContent = confirmation;
+        message(confirmation, "success");
         email.readOnly = true;
         action("success", t("접수 성공", "Received"));
       } else {
@@ -199,9 +210,8 @@
       if (!contactOnly) window.netmelonIrConfirmed?.(receipt.leadId, key, receipt.replyForm === true);
       lastBody = key = "";
     } catch {
-      status.className = waiting ? "ir-status" : "ir-status error";
-      status.textContent = (navigator.onLine ? failure : t("인터넷 연결을 확인하고 다시 보내 주세요.", "Check your connection and retry.")) + " ";
-      if (!waiting) status.append(contactLink());
+      message((navigator.onLine ? failure : t("인터넷 연결을 확인하고 다시 보내 주세요.", "Check your connection and retry.")) + " ",
+        waiting ? "" : "error", !waiting);
       action("error", exhausted ? initial : checkStatus ? t("발송 상태 확인", "Check delivery status") : t("다시 시도", "Try again"));
     } finally {
       clearTimeout(timeout);
@@ -209,7 +219,7 @@
       grid.inert = false;
       submit.disabled = done || exhausted;
       if (addressRejected) showAddressError();
-      else if (!done || !contactOnly || status.textContent) status.focus();
+      else if (!lead) status.focus();
     }
   });
   submit.disabled = false;
