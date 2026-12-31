@@ -121,7 +121,7 @@ test('Korean and English IR forms request only an email and bind consent to the 
   }
 });
 
-async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contactOnly=false) {
+async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contactOnly=false,siteLanguage=lang) {
   const events = {}, calls = [];
   const email = {select(){this.selected=true;},value: 'investor@example.invalid', validity:{valid:true},
     addEventListener(name, listener){events[name]=listener;},
@@ -144,7 +144,7 @@ async function intakeFixture(apiBase='https://intake.invalid', lang='ko',contact
   };
   const replies = [];
   runInNewContext(await readFile('scripts/ir-intake.js','utf8'), {
-    document:{documentElement:{lang}, getElementById:id=>id==='ir-title'?lead:id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({append(link){this.link=link;}})},
+    document:{documentElement:{lang,dataset:{siteLanguage}}, getElementById:id=>id==='ir-title'?lead:id==='ir-consent-dialog'?dialog:id=== 'ir-request-form'?form:status, createElement:()=>({append(link){this.link=link;}})},
     window:{__NPQ_IR_API_BASE__:apiBase}, location:{pathname:lang==='ko'?'/ir':'/en/ir'},
     crypto:{randomUUID:()=> 'example-key-'+calls.length}, navigator:{onLine:true}, AbortController, setTimeout, clearTimeout,
     fetch:async(url,opts)=>{
@@ -494,4 +494,23 @@ test('IR reply asks for three required contact inputs and uses explicit consent 
  assert.doesNotMatch(form,/<textarea|type="checkbox"|requested_material|investor_type/);
  assert.match(form,/동의하고 보내기/);
  assert.match(form,/Agree and send/);
+});
+
+
+test('All published IR languages reach the request independently of the route',async()=>{
+ const {translationPreferences:tags}=JSON.parse(await readFile('data/voice-schedule.json','utf8'));
+ const catalog=Object.fromEntries(tags.filter(t=>!['ko','en'].includes(t)).map(t=>[t,'/locales/'+t]));
+ const source=languageBootstrap("<script data-locales='"+JSON.stringify(catalog)+"'></script>").match(/<script>([\s\S]*?)<\/script>/)[1];
+ for(const tag of tags){
+   const route=tag==='ko'?'ko':'en',dataset={};
+   const location=new URL('https://company-dev.netmelonai.com'+(route==='en'?'/en':'')+'/ir?lang='+tag);
+   runInNewContext(source,{URL,location,document:{documentElement:{dataset}},window:{},fetch:async()=>({ok:true,json:async()=>({})}),navigator:{languages:['de']},localStorage:{getItem:()=>null}});
+   assert.equal(dataset.siteLanguage,tag);
+   const f=await intakeFixture('https://intake.invalid',route,true,dataset.siteLanguage);
+   await f.click();
+   f.replies.push({status:200,body:{alreadyReceived:true}});
+   await f.agree();
+   assert.equal(f.calls[0].value.locale,route);
+   assert.equal(f.calls[0].value.mailLocale??route,tag);
+ }
 });
