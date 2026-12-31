@@ -1053,9 +1053,7 @@
   padding-block:calc(var(--brief-space) * .75);
   border-block:1px solid var(--npq-color-outline-variant);
 }
-.ir-investor-brief > div:first-child dt + dd { font-size:var(--npq-type-headline-small-font-size); }
 .ir-investor-brief:lang(en) { word-break:normal; --brief-space:clamp(.625rem,1.25svh,1.5rem); }
-.ir-investor-brief:lang(en) dt + dd { font-size:1.25rem; }
 
 /* The final hold belongs before the dock. Both sticky edges then release
    at the same deck boundary, including when the form changes height. */
