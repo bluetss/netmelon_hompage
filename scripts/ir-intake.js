@@ -53,7 +53,8 @@
     new ResizeObserver(reserve).observe(dock);
   }
   let approvedEmail = '', duplicateEmail = '';
-  const duplicateNotice = t('이미 접수된 메일입니다.', 'This email has already been received.');
+  const duplicateNotice = t('이미 접수된 메일입니다. 다른 이메일로 접수해주세요.', 'This email has already been received. Please use a different email address.');
+  const isDuplicate = () => duplicateEmail !== '' && email.value.trim().toLowerCase() === duplicateEmail;
   consentDialog?.querySelector('[data-ir-agree]').addEventListener('click', () => {
     approvedEmail = email.value.trim();
     consentDialog.close();
@@ -98,27 +99,21 @@
   }
   email.addEventListener("input", () => {
     if (pending || done) return;
-    submit.disabled = false;
+    submit.disabled = isDuplicate();
     email.removeAttribute("aria-invalid");
     email.removeAttribute("aria-describedby");
-    resetMessage();
+    if (isDuplicate()) message(duplicateNotice);
+    else resetMessage();
     action("idle", initial);
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (pending || done || form.elements.website.value) return;
+    if (pending || done || isDuplicate() || form.elements.website.value) return;
     // Keep consent bound to the submit control and its visible notice, including keyboard submission.
     if (event.submitter !== submit || submit.value !== "agree") return;
     const address = email.value.trim();
     if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
       showAddressError();
-      return;
-    }
-    if (duplicateEmail && address.toLowerCase() === duplicateEmail) {
-      message(duplicateNotice);
-      action("idle", initial);
-      email.focus();
-      email.select();
       return;
     }
     if (contactOnly && approvedEmail !== address) {
@@ -225,7 +220,7 @@
       clearTimeout(timeout);
       pending = false;
       grid.inert = false;
-      submit.disabled = done || exhausted;
+      submit.disabled = done || exhausted || isDuplicate();
       if (addressRejected) showAddressError();
       else if (!lead) status.focus();
     }
