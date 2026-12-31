@@ -15,7 +15,8 @@ test('contract vocabulary rejects unknown keys, missing fields, unsupported rule
 });
 test('every declared source exists and English pages have Korean counterparts',async()=>{
   const {pages}=await loadCompanyContracts();
-  assert.equal(pages.size,51);
+  assert.equal(pages.size,53);
+  for(const prefix of ['', 'en/']) assert.equal(pages.get(prefix+'announcements/naepopquiz-launch.html').pageType,'document');
   for(const route of ['premium.html','en/premium.html'])assert.equal(pages.has(route),false);
   assert.equal(pages.get('careers.html').loading,'bounded-data-request');
   assert.equal(pages.get('en/careers.html').loading,'build-time');
@@ -176,6 +177,61 @@ test('field problems keep the same proposal destinations and observable outcomes
       const detail=await readFile(prefix+'problems/'+p.slug+'.html','utf8');
       assert.ok(detail.includes(p.successCriteria[0]));
       assert.ok(detail.includes('name="problemId" value="'+p.problemId+'"'));
+    }
+  }
+});
+
+test('launch coverage is a bilingual company release, separate from recruitment',async()=>{
+  const slug='naepopquiz-launch';
+  const snapshots=[];
+  for(const lang of ['ko','en']){
+    const prefix=lang==='ko'?'':'en/';
+    const {announcements}=JSON.parse(await readFile('data/company-announcements.'+lang+'.json','utf8'));
+    const entry=announcements.find(a=>a.slug===slug);
+    const detail=await readFile(prefix+'announcements/'+slug+'.html','utf8');
+    const article=detail.match(/<article class="announcement-detail" data-press-release>([\s\S]+?)<\/article>/)?.[1];
+    assert.equal(entry.editorialFormat,'press-release');
+    assert.equal(entry.announcementType,'administrative_notice');
+    assert.ok(article?.includes(entry.title) && article.includes(entry.summary));
+    assert.match(article,lang==='ko'?/2025년.*영단어 퀴즈[\s\S]*쉐도잉[\s\S]*스튜디오[\s\S]*훈련 에이전트/:/2025.*vocabulary quizzes[\s\S]*shadowing[\s\S]*Studio[\s\S]*training agent/);
+    assert.doesNotMatch(article,/채용|모집|지원하기|\/careers|JobPosting|##|<form\b|시행일|Effective /i);
+    assert.equal((article.match(/<h2\b/g)||[]).length,3);
+    assert.ok(article.includes('href="'+entry.relatedRoutes[0]+'"'));
+    const index=await readFile(prefix+'announcement.html','utf8');
+    const list=index.match(/<ol class="announcement-list"[\s\S]*?<\/ol>/)[0];
+    assert.ok(list.includes('announcements/'+slug+'.html'));
+    assert.doesNotMatch(list,/채용|지원하기|\/careers|JobPosting/);
+    assert.ok(!(await readFile(prefix+'careers.html','utf8')).includes(slug));
+    snapshots.push([entry.entryId,entry.publishedAt]);
+  }
+  assert.deepEqual(snapshots[0],snapshots[1]);
+});
+
+test('announcement navigation keeps the section active and explicit Korean local to the article journey',async()=>{
+  const shell=await readFile('scripts/site-shell.js','utf8');
+  const origin='https://company-dev.netmelonai.com';
+  for(const prefix of ['', '/en']) {
+    const index=prefix+'/announcement';
+    const detail=prefix+'/announcements/naepopquiz-launch';
+    for(const [path,active] of [[index,'page'],[detail,'true'],[detail+'.html','true'],[index+'-archive',null]]) {
+      const location=new URL(origin+path+(prefix?'':'?lang=ko'));
+      const links=[detail+'?src=home#article',index,prefix+'/products/naepopquiz','mailto:netmelon@netmelonai.com',
+        'https://example.org/announcement',index+'?lang=en'].map(href=>new URL(href,origin));
+      const original=links.map(link=>link.href);
+      const item={href:origin+index,addEventListener(){},classList:{toggle(key,value){this[key]=value;}},
+        setAttribute(key,value){this[key]=value;},removeAttribute(key){delete this[key];}};
+      const controls={'.site-header':{querySelector(){}},'.menu-toggle':{addEventListener(){}},
+        '.site-nav':{addEventListener(){},querySelectorAll:()=>[item]}};
+      const document={documentElement:{lang:prefix?'en':'ko'},fonts:{ready:{then(){}}},addEventListener(){},
+        querySelector:selector=>controls[selector],querySelectorAll:selector=>selector.includes('#announcements')?links:[]};
+      runInNewContext(shell,{document,window:{addEventListener(){}},URL,URLSearchParams,location,ResizeObserver:class{observe(){}}});
+      assert.equal(item['aria-current']??null,active,path);
+      assert.equal(item.classList['is-current'],!!active,path);
+      assert.deepEqual(links.map(link=>link.href),original.map((href,i)=>{
+        const expected=new URL(href);
+        if(!prefix && active && i<3)expected.searchParams.set('lang','ko');
+        return expected.href;
+      }));
     }
   }
 });

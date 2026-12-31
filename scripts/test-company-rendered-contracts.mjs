@@ -17,6 +17,32 @@ test('rendered pages carry the same declared type/loading and permitted componen
     for(const n of nodes.filter(n=>n.attrs&&'data-company-component' in n.attrs))assert.ok(components.includes(n.attrs['data-company-component']),route);
   }
 });
+
+test('published launch article keeps its language pair, date, contact and product links',async()=>{
+  for(const prefix of ['','en/']) {
+    const route='announcements/naepopquiz-launch';
+    const html=await readFile('dist/'+prefix+route+'.html','utf8');
+    const nodes=all(elements(html));
+    const article=nodes.find(n=>n.tag==='article' && 'data-press-release' in n.attrs);
+    const hrefs=all(article).filter(n=>n.tag==='a').map(n=>n.attrs.href);
+    assert.deepEqual(hrefs,['/'+prefix+'announcement','/'+prefix+'products/naepopquiz','mailto:netmelon@netmelonai.com']);
+    assert.equal(nodes.find(n=>n.attrs?.class==='lang-link').attrs.href,(prefix?'/':'/en/')+route);
+    const meta=nodes.find(n=>n.tag==='script'&&n.attrs.type==='application/ld+json');
+    // elements() consumes raw scripts as one token, including the closing tag.
+    const raw=html.slice(meta.openEnd,meta.end).match(/^([\s\S]*?)<\/script\s*>$/i);
+    assert.ok(raw,'Missing JSON-LD closing tag for '+prefix+route);
+    const schema=JSON.parse(raw[1])['@graph'].find(n=>n['@type']==='Article');
+    assert.ok(schema,'Missing Article for '+prefix+route);
+    assert.equal(schema.inLanguage,prefix?'en-US':'ko-KR');
+    const summary=all(article).find(n=>n.tag==='p');
+    assert.equal(schema.description,html.slice(summary.openEnd,summary.endStart));
+    const heading=all(article).find(n=>n.tag==='h1');
+    assert.equal(schema.headline,html.slice(heading.openEnd,heading.endStart));
+    assert.equal(schema.datePublished,all(article).find(n=>n.tag==='time').attrs.datetime);
+    const list=await readFile('dist/'+prefix+'announcement.html','utf8');
+    assert.equal(all(elements(list)).find(n=>n.attrs?.id==='announcements').children.find(n=>n.children.some(k=>k.attrs.href==='/'+prefix+route))?.tag,'li');
+  }
+});
 test('announcement resources retain a real documentation destination after regeneration',async()=>{
   for(const prefix of ['','en/']) {
     const html=await readFile('dist/'+prefix+'announcements/naepopquiz-product-documentation.html','utf8');

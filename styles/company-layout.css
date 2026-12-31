@@ -315,6 +315,31 @@
 [data-company-page] [data-company-card] .creator-context {
   max-width: var(--company-copy-width);
 }
+/* Press releases use the document card and one continuous reading column. */
+[data-press-release] { padding-block: var(--company-space-sm) var(--company-space-md); }
+[data-press-release] .announcement-detail-layout {
+  width: 100%; max-width: 46rem; margin-inline: auto; padding: 0; gap: var(--company-space-lg);
+}
+[data-press-release] .announcement-detail-eyebrow {
+  flex-direction: row; align-items: center; color: var(--company-accent);
+  font-size: var(--npq-type-label-large-font-size); font-weight: var(--npq-weight-bold);
+}
+[data-press-release] .announcement-detail-header {
+  border: 0; padding: 0; gap: var(--company-space-xs);
+}
+[data-company-card] [data-press-release] .announcement-detail-header h1 { margin: 0; }
+[data-press-release] .announcement-detail-body {
+  border: 0; box-shadow: none; background: transparent; padding: 0; gap: var(--company-space-sm);
+}
+[data-press-release] .announcement-detail-body h2 { margin: var(--company-space-md) 0 0; text-wrap: balance; }
+[data-press-release] :is(h1,h2,p):lang(ko) { word-break: keep-all; }
+[data-press-release] p { text-wrap: pretty; overflow-wrap: anywhere; }
+[data-press-release] .press-contact {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--company-space-sm);
+  margin-top: var(--company-space-md); font-size: var(--npq-type-body-medium-font-size);
+  color: var(--company-muted); overflow-wrap: anywhere;
+}
+
 /* Shared editorial row: careers, research, open problems and announcements. */
 [data-company-page] [data-company-layout] [data-company-card] [data-company-component="content-item"].company-content-row {
   display: grid; grid-template-columns: minmax(0,1fr); gap: var(--company-space-sm);

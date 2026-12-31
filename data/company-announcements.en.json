@@ -2,8 +2,24 @@
   "site": "company",
   "locale": "en",
   "entryType": "company_announcement",
-  "generatedAt": "2026-12-12T17:24:44.497Z",
+  "generatedAt": "2027-01-01T00:49:00+09:00",
   "announcements": [
+    {
+      "entryId": "company-naepopquiz-launch-20270101",
+      "announcementType": "administrative_notice",
+      "editorialFormat": "press-release",
+      "title": "Netmelon relaunches Naepopquiz with a focus on speaking",
+      "slug": "naepopquiz-launch",
+      "summary": "Originally a vocabulary quiz generator for teachers, Naepopquiz now lets people choose a conversation, speak along and test their recall.",
+      "body": "Netmelon, a language technology company led by CEO Seungwoo Shin, has launched a redesigned version of Naepopquiz. The app lets people create and rehearse conversations they expect to have at work and in everyday life.\n\nNetmelon first introduced Naepopquiz in 2025 to help English teachers generate vocabulary quizzes. A familiar problem prompted the change in direction. People can recognize a word on the page and still struggle to find it when it is their turn to speak. Quizzes now help users recall expressions after they have spoken them aloud.\n\n## What happens after you order?\n\nImagine ordering an iced latte and receiving a hot one. The barista asks, “Would you like me to remake it?” You might say, “Yes, could you make it iced?” Or you might decide to keep it and say, “Actually, this is fine. Thanks.”\n\nUsers can pick a conversation like this from the home feed and start speaking without a questionnaire or placement test. They listen to a line and repeat it aloud, a technique known as shadowing. They can compare their recording with the original audio, then take a quiz on the same dialogue to recall the expressions on their own.\n\n## Creating and sharing conversations in Studio\n\nSomeone preparing for a job interview in English can enter the role and details of their experience in Naepopquiz Studio to generate interview questions and answers. They can then rehearse the exchange one line at a time. The training agent draws on their goals and training history to plan sessions and recommend expressions to revisit.\n\nTeachers and creators can turn their own scripts and course materials into speaking activities and publish them on their channels. Other users can discover these activities in the feed and start shadowing right away or train together in a Challenge Room.\n\n## About Netmelon\n\nFounded in 2021, Netmelon develops speech technology, personalized training recommendations and content creation tools that help people express their ideas in another language.",
+      "publishedAt": "2027-01-01",
+      "effectiveDate": null,
+      "attachments": [],
+      "relatedRoutes": [
+        "/en/products/naepopquiz"
+      ],
+      "sourceVersionId": null
+    },
     {
       "entryId": "company-product-documentation-20261213",
       "announcementType": "administrative_notice",

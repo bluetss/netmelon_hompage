@@ -235,3 +235,23 @@ clean, publicIntakeConfigured=false, company/app-dev/통합 Studio origin을 가
 확인했다. 자세한 실행·로그·실측 근거는 `COMPANY_LAYOUT_CONSISTENCY.md`의 후속 절을 따른다.
 기존 공개 접수 비활성 설정을 보존했으므로 실제 접수 저장·관리자 read-back은 미검증이다.
 운영 main·운영 사이트·IAM·새 리소스·반복 워커 활성화는 변경하지 않았다.
+
+## 2027-01-01 · 내팝퀴즈 정식 출시 보도자료
+
+회사 공고의 국·영문 편집본은 `data/company-announcements.{ko,en}.json`에 둔다.
+`naepopquiz-launch`는 출시 소식으로, 채용 공고·연구 참여자 모집·지원 접수와 분리한다.
+한국어와 영어는 같은 공고 ID와 게시일, 서로 대응하는 상세 경로를 사용한다.
+공고 게시일은 스테이징 편집일이며 앱 마켓별 출시일을 뜻하지 않는다.
+상세 경로 `/announcements/<slug>`와 `/en/announcements/<slug>`에서는 해당 언어의 공고 메뉴를 활성화한다.
+한국어 링크를 `?lang=ko`로 열었을 때 목록, 상세, 목록 복귀와 제품소개가 브라우저 언어로 바뀌지 않아야 한다.
+메일 주소, 외부 링크와 이미 지정된 언어는 그대로 둔다.
+
+- 2025년의 영단어 퀴즈 출제 도구 설명은 회사 사이트 `9673c99f5ffc6c5164519c2e56576b94ee02e0da`의
+  `index.html`과 연혁을 기준으로 삼았다. 개편 내용은 App `docs/APP_TRAINING_JOURNEYS.md`,
+  Server `docs/NPQ_FOUNDATIONAL_MARKETING_PRINCIPLES.md`와 제품소개에서 확인했다.
+- 기존 CMS의 `administrative_notice` 유형을 유지한다. 회사 홈페이지의 `editorialFormat: press-release`는
+  표시 방식만 지정한다. 본문에서 빈 줄로 문단을 나누고 `## `로 시작하는 한 줄을 소제목으로 쓴다.
+  기존 제품·문서 안내와 주소는 보존한다. CMS를 다시 가져오기 전에 로컬 편집본과 대조한다.
+- UGC와 Billing은 직전 대조와 동일한 Server `54de7799`, App `00cbb3ea`, Web `a102e3a2`다.
+  UGC 회사 브랜치 `85498a3c`에는 직전 안내 개편이 포함돼 있다. 수익화 신청·정산 조건이나
+  법률문서·번역 안내는 이번 공고에서 다루지 않는다. 약관, CMS와 운영 사이트를 변경하지 않는다.
