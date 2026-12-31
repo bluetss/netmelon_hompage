@@ -1082,6 +1082,8 @@
  line-height:var(--npq-type-title-medium-line-height);
 }
 /* Let the longer of the invitation and confirmation set the row height. */
+.ir-contact-dock .ir-contact-message.error { color:var(--npq-color-error); }
+.ir-contact-dock .ir-contact-message a { color:inherit; text-decoration:underline; }
 .ir-contact-dock #ir-title { display:grid; align-items:end; }
 .ir-contact-dock #ir-title::before,
 .ir-contact-dock #ir-title > span { grid-area:1 / 1; }
