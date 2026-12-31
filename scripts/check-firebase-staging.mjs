@@ -148,11 +148,11 @@ for (const prefix of ['', 'en/']) {
   const article = guide.match(/<article class="creator-document"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const actions = [...article.matchAll(/<a\b[^>]*class="creator-button[^"]*"[^>]*href="([^"]+)"/g)];
   const studio = expectedAppLandingOrigin + '/' + prefix + 'studio';
-  assert(actions.length === 3 && actions[0][1] === studio && actions[1][1] === studio &&
-    actions[2][1].startsWith('mailto:creator@netmelonai.com?'), prefix + 'Creator actions must preserve locale, staging host and partnership address.');
+  assert(actions.length === 2 && actions[0][1] === studio &&
+    actions[1][1] === 'mailto:creator@netmelonai.com?subject=Creator%20partnership', prefix + 'Creator actions must preserve locale, staging host and partnership address.');
   const helpPaths = new Set(['support', 'copyright', 'community-guidelines'].map(slug => '/' + prefix + slug));
   const helpLinks = [...article.matchAll(/<a\b[^>]*data-app-info-path="([^"]+)"[^>]*href="([^"]+)"/g)];
-  assert(helpLinks.every(([, route, url]) => helpPaths.has(route) && url === expectedAppLandingOrigin + route) &&
+  assert(helpLinks.length === helpPaths.size && helpLinks.every(([, route, url]) => helpPaths.has(route) && url === expectedAppLandingOrigin + route) &&
     new Set(helpLinks.map(([, route]) => route)).size === helpPaths.size, prefix + 'Creator help must link to localized staging documents and support.');
 }
 
