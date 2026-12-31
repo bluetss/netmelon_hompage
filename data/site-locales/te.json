@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "కొత్త నిబంధనలు అమలైనప్పుడు సమ్మతి లేకుంటే తిరిగి ఆమోదించే వరకు ఆదాయం ఆగుతుంది. మధ్యలో శిక్షణ తర్వాత లెక్కించరు.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "నిర్ధారిత ఆదాయం పాత స్వీకర్తదే. కొత్త యజమాని విడిగా దరఖాస్తు చేయాలి.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "ఫిర్యాదు ఒక్కటే ఆదాయాన్ని రద్దు చేయదు. సమీక్షలో వివాదాస్పద మొత్తాన్ని నిలిపివేయవచ్చు.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ఖాతా మూసే ముందు బకాయి ఆదాయం, పెండింగ్ బదిలీలు చూడండి. స్వీకర్త వివరాలను మళ్లీ ధ్రువీకరించాల్సి రావచ్చు."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ఖాతా మూసే ముందు బకాయి ఆదాయం, పెండింగ్ బదిలీలు చూడండి. స్వీకర్త వివరాలను మళ్లీ ధ్రువీకరించాల్సి రావచ్చు.",
+  "Eligibility": "అర్హత",
+  "Application process": "దరఖాస్తు విధానం",
+  "Payouts": "చెల్లింపులు"
 }

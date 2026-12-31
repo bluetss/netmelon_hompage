@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Жаңа шарт күшіне енгенде келісім болмаса, қайта мақұлданғанша табыс тоқтайды. Үзілістегі жаттығу кейін есептелмейді.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Расталған табыс бұрынғы алушыда қалады. Жаңа иесі бөлек өтінім береді.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Шағымның өзі табысты жоймайды. Даулы сома тексеру кезінде ұсталуы мүмкін.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Есептік жазбаны жаппас бұрын төленбеген сомалар мен күтілген аударымдарды тексеріңіз. Алушы деректерін қайта растау қажет болуы мүмкін."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Есептік жазбаны жаппас бұрын төленбеген сомалар мен күтілген аударымдарды тексеріңіз. Алушы деректерін қайта растау қажет болуы мүмкін.",
+  "Eligibility": "Талаптар",
+  "Application process": "Өтініш беру тәртібі",
+  "Payouts": "Төлемдер"
 }

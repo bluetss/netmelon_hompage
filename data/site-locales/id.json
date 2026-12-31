@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Jika persetujuan wajib belum diberikan saat syarat baru berlaku, monetisasi berhenti sampai disetujui kembali. Latihan selama jeda tidak dihitung kemudian.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Pendapatan terkonfirmasi tetap milik penerima lama. Pemilik kanal baru harus mendaftar sendiri.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Laporan saja tidak membatalkan pendapatan. Dana yang disengketakan dapat ditahan selama pemeriksaan.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Sebelum menutup akun, periksa saldo yang belum dibayar dan transfer tertunda. Data penerima mungkin perlu diverifikasi kembali."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Sebelum menutup akun, periksa saldo yang belum dibayar dan transfer tertunda. Data penerima mungkin perlu diverifikasi kembali.",
+  "Eligibility": "Persyaratan",
+  "Application process": "Proses pengajuan",
+  "Payouts": "Pembayaran"
 }

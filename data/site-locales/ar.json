@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "إذا لم توافق عند سريان الشروط الجديدة، يتوقف تحقيق الدخل حتى إعادة الموافقة على طلبك. لا يُحتسب التدريب خلال التوقف بأثر رجعي.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "تبقى الأرباح المؤكدة للمستفيد السابق. على المالك الجديد تقديم طلب مستقل.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "لا يلغي البلاغ وحده الأرباح. قد تُحجز المبالغ المتنازع عليها أثناء المراجعة.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "قبل إغلاق حسابك راجع المبالغ المستحقة والتحويلات المعلقة. قد يلزم التحقق من بيانات المستفيد مجددًا."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "قبل إغلاق حسابك راجع المبالغ المستحقة والتحويلات المعلقة. قد يلزم التحقق من بيانات المستفيد مجددًا.",
+  "Eligibility": "الأهلية",
+  "Application process": "خطوات التقديم",
+  "Payouts": "المدفوعات"
 }

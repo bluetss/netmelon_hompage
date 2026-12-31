@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "नव्यो अटी लागू जातना संमती नासल्यार परत मंजुरी मेरेन कमाई थांबता. मजगतीचें प्रशिक्षण मागीर मेजना.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "पक्की कमाई आदल्या लाभार्थ्याची. नव्या धन्यान वेगळो अर्ज करचो.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "फकत कागाळीन कमाई रद्द जायना. तपासणेंत वादाची रक्कम दवरूं येता.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "खातें बंद करचे पयलीं बाकी कमाई आनी प्रलंबित हस्तांतरण पळयात. लाभार्थ्याची म्हायती परत तपासची पडूं येता."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "खातें बंद करचे पयलीं बाकी कमाई आनी प्रलंबित हस्तांतरण पळयात. लाभार्थ्याची म्हायती परत तपासची पडूं येता.",
+  "Eligibility": "पात्रताय",
+  "Application process": "अर्ज करपाची प्रक्रिया",
+  "Payouts": "फारीकणी"
 }

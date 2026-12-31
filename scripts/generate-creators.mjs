@@ -23,7 +23,6 @@ const copy = {
     start: '스튜디오에서 첫 훈련 콘텐츠 만들기',
     toc: '크리에이터 안내',
     topics: '전체 주제',
-    related: '관련 도움말',
     links: {
       copyright: '저작권 정책',
       'community-guidelines': '커뮤니티 운영정책',
@@ -31,7 +30,7 @@ const copy = {
     },
     sections: {
       eligibility: {
-        label: '누가 수익화를 신청할 수 있나요?',
+        label: '수익화 신청 자격',
         intro: '운영 중인 채널의 현재 소유자만 해당 채널의 수익화를 신청할 수 있습니다. 콘텐츠를 공개하고 수익을 받을 권리가 있어야 합니다.',
         features: [
           ['신청 국가 기준', '개인은 실제 거주 국가를, 개인사업자와 법인은 등록 국가를 기준으로 합니다. 해당 국가가 ‘수익화 신청’의 접수 국가 목록에 있어야 합니다. 국적이나 사용 언어는 신청 기준에 포함되지 않습니다.'],
@@ -39,7 +38,7 @@ const copy = {
         ],
       },
       application: {
-        label: '수익화는 어떻게 신청하나요?',
+        label: '신청 절차',
         intro: '앱의 ‘채널 관리’ 또는 웹 스튜디오의 ‘내 채널’에서 채널을 선택하세요. ‘수익화 신청’에서 현재 접수 중인 국가를 확인할 수 있습니다.',
         steps: [
           '신청 국가와 수취인 유형을 선택하고 세무상 거주 국가를 신고하세요. 신청 가능한 조건과 지급 통화, 제출 서류를 확인하세요.',
@@ -49,7 +48,7 @@ const copy = {
         note: '승인만으로 수익이나 지급이 보장되지는 않습니다.',
       },
       payouts: {
-        label: '정산과 지급은 언제 되나요?',
+        label: '정산과 지급',
         steps: [
           'App Store와 Google Play에서 실제로 받은 프리미엄 구독료를 확인하고 환불과 비용을 반영해 배분액을 확정합니다.',
           minimum.ko,
@@ -96,7 +95,6 @@ const copy = {
       },
       'business-model': {
         label: '프리미엄 수익 배분',
-        heading: '프리미엄 구독 수익을 어떻게 나누나요?',
         intro: '수익화 승인 후 계약이 시작되면 내 채널의 공개 콘텐츠로 유료 회원이 직접 따라 말한 시간을 확인합니다. 조회, 듣기, 퀴즈는 포함되지 않습니다.',
         features: [
           ['내 채널의 배분 기준', '유료 구독 기간 중 배분 요건을 충족한 훈련만 반영합니다. 무료 프로모션 기간의 훈련은 제외됩니다.',
@@ -137,18 +135,15 @@ const copy = {
           ['스튜디오에서 만들기', '콘텐츠 종류 메뉴에서 직접 작성을 선택하고 화자별로 대사를 입력하세요. 완성한 훈련 콘텐츠를 확인하고 내 채널에 공개하세요.'],
           ['훈련 링크 공유하기', '영상 설명란이나 수업 자료에 링크와 함께 짧은 초대장을 남기세요. “이번에는 여러분이 지원자입니다. 첫 질문에 영어로 답해 보세요.”']
         ],
-        action: '스튜디오 열기'
       },
       faq: {
         label: '자주 묻는 질문',
         questions: [
-          ['대상 국가인데 왜 신청할 수 없나요?', availability.ko, 'application'],
-          ['AI로 만든 콘텐츠도 수익을 얻을 수 있나요?', '스튜디오에서 AI로 만든 콘텐츠에도 같은 기준이 적용됩니다. 결과물을 확인하고 원자료를 사용할 권리가 있다는 증빙을 보관하세요.', 'business-model'],
-          ['지급 기준에 못 미치면 어떻게 되나요?', minimum.ko, 'payouts'],
+          ['AI로 만든 콘텐츠도 수익을 얻을 수 있나요?', '스튜디오에서 AI로 만든 콘텐츠에도 같은 기준이 적용됩니다. 결과물을 확인하고 원자료를 사용할 권리가 있다는 증빙을 보관하세요.'],
           ['기존 채널이나 강의를 옮겨야 하나요?', '기존 채널과 판매처는 그대로 운영하세요. 내팝퀴즈에는 직접 공개할 수 있는 분량만 골라 올리고, 두 곳을 훈련 링크로 연결할 수 있습니다.'],
           ['유튜브 주소만으로 훈련 콘텐츠를 만들 수 있나요?', '사용할 대본이나 표현을 준비해 주세요. 스튜디오에서 직접 입력하거나 지원하는 문서를 첨부할 수 있습니다.'],
           ['콘텐츠를 만들 때 비용이 드나요?', 'AI로 만들거나 보완하면 이용량이 차감될 수 있습니다. 실행 전에 스튜디오에서 필요한 이용량을 확인하세요.'],
-          ['교재 판매와 구독 수익 배분은 어떻게 다른가요?', '주문·결제·환불은 직접 연결한 외부 스토어에서 처리합니다. 판매액은 프리미엄 구독 수익 배분에 포함되지 않습니다.', 'announcements']
+          ['교재 판매와 구독 수익 배분은 어떻게 다른가요?', '주문·결제·환불은 직접 연결한 외부 스토어에서 처리합니다. 판매액은 프리미엄 구독 수익 배분에 포함되지 않습니다.']
         ]
       },
       contact: {
@@ -169,7 +164,6 @@ const copy = {
     start: 'Create your first training session',
     toc: 'For creators',
     topics: 'All topics',
-    related: 'Related help',
     links: {
       copyright: 'Copyright policy (in Korean)',
       'community-guidelines': 'Community guidelines (in Korean)',
@@ -177,7 +171,7 @@ const copy = {
     },
     sections: {
       eligibility: {
-        label: 'Who can participate?',
+        label: 'Eligibility',
         intro: 'Only the owner of an active channel can apply for that channel. You need the right to publish and earn from the content.',
         features: [
           ['Eligible countries', 'Check the list of open countries. Individuals use their country of residence. Sole proprietors and companies use their country of registration. Nationality and language do not determine eligibility.'],
@@ -185,7 +179,7 @@ const copy = {
         ],
       },
       application: {
-        label: 'How do I apply for monetization?',
+        label: 'Application process',
         intro: 'Choose your channel in Channel management in the app or My channels in web Studio. Monetization application lists the countries currently open.',
         steps: [
           'Select your country and payee type and declare your tax residence. Check eligibility, payout currency and required documents.',
@@ -195,7 +189,7 @@ const copy = {
         note: 'Approval alone does not guarantee earnings or payment.',
       },
       payouts: {
-        label: 'When do I get paid?',
+        label: 'Payouts',
         steps: [
           'We confirm Premium payments received from the App Store and Google Play and account for refunds and costs before finalizing your share.',
           minimum.en,
@@ -242,7 +236,6 @@ const copy = {
       },
       'business-model': {
         label: 'Premium revenue sharing',
-        heading: 'How does Premium revenue sharing work?',
         intro: 'Once your channel is approved and your agreement takes effect, only paying members’ shadowing of eligible public lessons counts. Views, listening and quizzes are excluded.',
         features: [
           ['How we calculate your share', 'Only eligible training during paid Premium periods counts. Training during free promotional periods is excluded.',
@@ -283,18 +276,15 @@ const copy = {
           ['Make it in Studio', 'Choose Write directly in the content type menu, then enter each speaker’s lines. Review the finished training session and publish it on your channel.'],
           ['Share the training link', 'Add a short invitation to your video description or class materials. “This time, you’re the candidate. Try answering the first question in English.”']
         ],
-        action: 'Open Studio'
       },
       faq: {
         label: 'Common questions',
         questions: [
-          ['Why can’t I apply from an eligible country?', availability.en, 'application'],
-          ['Can I earn from AI-generated content?', 'The same rules apply to lessons created with AI in Studio. Check the results and keep proof of your rights to the source material.', 'business-model'],
-          ['What if I’m below the payout threshold?', minimum.en, 'payouts'],
+          ['Can I earn from AI-generated content?', 'The same rules apply to lessons created with AI in Studio. Check the results and keep proof of your rights to the source material.'],
           ['Do I need to move my existing channel or course?', 'Keep your channel and store where they are. Publish only the excerpts you have permission to share and link to the training session from your existing material.'],
           ['Can I use a YouTube URL alone?', 'Bring the script or expressions you want to teach. You can type them into Studio or attach a supported document.'],
           ['Does creating content cost anything?', 'Generating or completing content with AI may use your allowance. Check the usage shown in Studio before you start.'],
-          ['How do book sales differ from revenue sharing?', 'Your external store handles orders, payments and refunds. Sales are separate from Premium revenue sharing.', 'announcements']
+          ['How do book sales differ from revenue sharing?', 'Your external store handles orders, payments and refunds. Sales are separate from Premium revenue sharing.']
         ]
       },
       contact: {
@@ -306,28 +296,10 @@ const copy = {
     }
   }
 };
-const quickTopics = ['eligibility', 'application', 'payouts', 'support'];
 const sectionIds = [
-  'eligibility', 'application', 'business-model', 'payouts', 'support', 'faq',
-  'discovery', 'content', 'how-it-works', 'announcements', 'management',
-  'challenges', 'ownership', 'contact',
+  'discovery', 'content', 'how-it-works', 'announcements', 'management', 'challenges', 'ownership',
+  'eligibility', 'application', 'business-model', 'payouts', 'support', 'faq', 'contact',
 ];
-const related = {
-  eligibility: ['application', 'how-it-works', 'copyright'],
-  application: ['business-model', 'payouts', 'support'],
-  'business-model': ['payouts', 'faq'],
-  payouts: ['business-model', 'support'],
-  support: ['copyright', 'community-guidelines'],
-  faq: ['support', 'how-it-works'],
-  discovery: ['content', 'management'],
-  content: ['how-it-works', 'copyright'],
-  'how-it-works': ['announcements', 'challenges'],
-  announcements: ['business-model', 'contact'],
-  management: ['ownership', 'community-guidelines'],
-  challenges: ['management', 'contact'],
-  ownership: ['support'],
-  contact: ['support'],
-};
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const studioLink = (studio, label, primary = false) =>
   `<a class="creator-button${primary ? ' primary' : ''}" href="${studio}">${esc(label)}</a>`;
@@ -354,20 +326,17 @@ function renderSection(id, locale, studio) {
       ? `<li><strong>${esc(step[0])}</strong><p>${esc(step[1])}</p></li>`
       : `<li>${esc(step)}</li>`);
     parts.push(`<ol class="creator-steps">${rows.join('')}</ol>`);
-    if (section.action) parts.push(`<p>${studioLink(studio, section.action)}</p>`);
   }
   for (const note of [section.note, section.followUp]) if (note) parts.push(`<p>${esc(note)}</p>`);
   if (section.questions) {
-    for (const [question, answer, next] of section.questions) {
-      parts.push(`<details><summary>${esc(question)}</summary><p>${esc(answer)}</p>${next ? topicLink(t, next) : ''}</details>`);
+    for (const [question, answer] of section.questions) {
+      parts.push(`<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`);
     }
   }
-  if (id === 'support') parts.push(`<p>${appLink(locale, 'support')}</p>`);
+  if (id === 'support') parts.push(`<div class="creator-resources">${['support', 'copyright', 'community-guidelines'].map(page => appLink(locale, page)).join('')}</div>`);
   if (id === 'contact') {
     parts.push(`<p><a class="creator-button" href="mailto:creator@netmelonai.com?subject=Creator%20partnership">${esc(section.action)}</a></p>`);
   }
-  const links = related[id].map(next => t.sections[next] ? topicLink(t, next) : appLink(locale, next));
-  parts.push(`<div class="creator-related"><h3>${esc(t.related)}</h3>${links.join('')}<a class="creator-back" href="#creator-topics">${esc(t.topics)}</a></div>`);
   return `<section class="creator-section" id="${id}" tabindex="-1" aria-labelledby="${id}-title">${parts.join('')}</section>`;
 }
 for(const locale of ['ko','en']){
@@ -396,7 +365,6 @@ ${header}
 <article class="creator-document">
 <section class="creator-section"><h1>${esc(t.hero)}</h1><p>${esc(t.intro)}</p><p><strong>${esc(t.publishing)}</strong> ${esc(t.opportunity)}</p><p>${studioLink(studio, t.start, true)}</p>
 <nav class="creator-topics" id="creator-topics" tabindex="-1" aria-label="${esc(t.topics)}">
-<div class="creator-quick">${quickTopics.map(id => topicLink(t, id)).join('')}</div>
 <details class="creator-index"><summary>${esc(t.topics)}</summary>${index}</details>
 </nav></section>
 ${sectionIds.map(id => renderSection(id, locale, studio)).join('\n')}

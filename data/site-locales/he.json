@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "בלי הסכמה במועד כניסת התנאים החדשים לתוקף, צבירת ההכנסות תיעצר עד לאישור מחדש. אימונים בזמן ההפסקה לא ייספרו למפרע.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "הכנסות מאושרות נשארות אצל המוטב הקודם. על הבעלים החדשים להגיש בקשה נפרדת.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "דיווח לבדו אינו מבטל הכנסות. ייתכן עיכוב סכומים במחלוקת בזמן הבדיקה.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "לפני סגירת החשבון בדקו הכנסות שטרם שולמו והעברות ממתינות. ייתכן שיידרש אימות חוזר של פרטי המוטב."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "לפני סגירת החשבון בדקו הכנסות שטרם שולמו והעברות ממתינות. ייתכן שיידרש אימות חוזר של פרטי המוטב.",
+  "Eligibility": "תנאי זכאות",
+  "Application process": "תהליך הגשת הבקשה",
+  "Payouts": "תשלומים"
 }

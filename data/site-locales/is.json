@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Vanti samþykki við gildistöku nýrra skilmála stöðvast tekjuöflun þar til samþykki fæst á ný. Þjálfun á meðan telst ekki með síðar.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Staðfestar tekjur tilheyra fyrri viðtakanda. Nýr eigandi rásar þarf að sækja sérstaklega um.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Tilkynning ein og sér fellir ekki niður tekjur. Halda má umdeildum fjárhæðum eftir við skoðun.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Athugaðu ógreiddar tekjur og óloknar millifærslur áður en reikningi er lokað. Staðfesta gæti þurft upplýsingar viðtakanda aftur."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Athugaðu ógreiddar tekjur og óloknar millifærslur áður en reikningi er lokað. Staðfesta gæti þurft upplýsingar viðtakanda aftur.",
+  "Eligibility": "Skilyrði",
+  "Application process": "Umsóknarferli",
+  "Payouts": "Greiðslur"
 }

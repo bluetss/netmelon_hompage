@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "புதிய விதிகள் அமலாகும்போது ஒப்புதல் இல்லாவிட்டால் மறு அங்கீகாரம் வரை வருவாய் நிற்கும். இடைப்பட்ட பயிற்சி பின்னர் கணக்கிடப்படாது.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "உறுதியான வருவாய் பழைய பெறுநருக்கே. புதிய உரிமையாளர் தனியாக விண்ணப்பிக்க வேண்டும்.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "புகார் மட்டும் வருவாயை ரத்து செய்யாது. ஆய்வின்போது சர்ச்சைக்குரிய தொகை நிறுத்தப்படலாம்.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "கணக்கை மூடும் முன் நிலுவை வருவாய் மற்றும் பணமாற்றங்களைப் பார்க்கவும். பெறுநர் விவரங்களை மீண்டும் உறுதி செய்ய வேண்டியிருக்கலாம்."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "கணக்கை மூடும் முன் நிலுவை வருவாய் மற்றும் பணமாற்றங்களைப் பார்க்கவும். பெறுநர் விவரங்களை மீண்டும் உறுதி செய்ய வேண்டியிருக்கலாம்.",
+  "Eligibility": "தகுதி",
+  "Application process": "விண்ணப்ப நடைமுறை",
+  "Payouts": "பணம் பெறுதல்"
 }

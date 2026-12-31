@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "නව කොන්දේසි ක්‍රියාත්මක වනවිට කැමැත්ත නොමැති නම් නැවත අනුමත වන තෙක් ආදායම නවතී. එම කාලයේ පුහුණුව පසුව ගණන් නොගනී.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "තහවුරු කළ ආදායම පෙර ලබන්නාට හිමි වේ. නව හිමිකරු වෙනම අයදුම් කළ යුතුය.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "පැමිණිල්ලක් පමණින් ආදායම අවලංගු නොවේ. සමාලෝචනයේදී මතභේද ඇති මුදල් රඳවා ගත හැක.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ගිණුම වසා දැමීමට පෙර නොගෙවූ ආදායම හා පොරොත්තු මාරු බලන්න. ලබන්නාගේ තොරතුරු නැවත තහවුරු කිරීමට සිදුවිය හැක."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "ගිණුම වසා දැමීමට පෙර නොගෙවූ ආදායම හා පොරොත්තු මාරු බලන්න. ලබන්නාගේ තොරතුරු නැවත තහවුරු කිරීමට සිදුවිය හැක.",
+  "Eligibility": "සුදුසුකම්",
+  "Application process": "අයදුම් කිරීමේ ක්‍රියාවලිය",
+  "Payouts": "ගෙවීම්"
 }

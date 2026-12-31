@@ -521,7 +521,7 @@
   gap: var(--company-space-xs);
   padding-block: var(--company-space-sm);
   margin: 0;
-  border-top: 1px solid var(--company-reading-rule);
+  border: 0;
 }
 [data-company-page] [data-company-layout] .creator-features dd { margin: 0; color: var(--company-muted); }
 [data-company-page] [data-company-layout] .creator-contents a[aria-current] {

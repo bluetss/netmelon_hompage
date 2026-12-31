@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Si falta el consentimiento requerido al entrar en vigor las nuevas condiciones, se suspende la monetización hasta una nueva aprobación. El entrenamiento durante la pausa no se contabiliza después.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Los ingresos confirmados siguen correspondiendo al beneficiario anterior. El nuevo titular debe presentar otra solicitud.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Una denuncia por sí sola no anula los ingresos. Las cantidades en disputa pueden retenerse durante la revisión.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Antes de cerrar tu cuenta, comprueba el saldo y las transferencias pendientes. Puede ser necesario verificar de nuevo los datos del beneficiario."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Antes de cerrar tu cuenta, comprueba el saldo y las transferencias pendientes. Puede ser necesario verificar de nuevo los datos del beneficiario.",
+  "Eligibility": "Requisitos",
+  "Application process": "Proceso de solicitud",
+  "Payouts": "Pagos"
 }

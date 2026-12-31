@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Ja, stājoties spēkā jaunajiem noteikumiem, nav piekrišanas, peļņa apstājas līdz jaunam apstiprinājumam. Pauzes laikā veikto treniņu vēlāk neieskaita.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Apstiprinātā peļņa paliek iepriekšējam saņēmējam. Jaunajam īpašniekam jāpiesakās atsevišķi.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Ziņojums vien neatceļ peļņu. Strīdīgās summas pārbaudes laikā var aizturēt.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Pirms konta slēgšanas pārbaudiet neizmaksāto atlikumu un gaidošos pārskaitījumus. Iespējama saņēmēja atkārtota pārbaude."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Pirms konta slēgšanas pārbaudiet neizmaksāto atlikumu un gaidošos pārskaitījumus. Iespējama saņēmēja atkārtota pārbaude.",
+  "Eligibility": "Prasības",
+  "Application process": "Pieteikšanās kārtība",
+  "Payouts": "Izmaksas"
 }

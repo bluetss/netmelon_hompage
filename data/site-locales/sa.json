@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "नवनियमप्रवृत्तौ सहमत्यभावे पुनरनुमोदनपर्यन्तम् आयः स्थग्यते। तदानीन्तनं प्रशिक्षणं पश्चात् न गण्यते।",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "निश्चितः आयः पूर्वप्राप्तुः एव। नूतनः स्वामी पृथक् आवेदनं करोतु।",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "केवलम् अभियोगेन आयः न नश्यति। परीक्षणकाले विवादितं धनं स्थगयितुं शक्यते।",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "लेखापिधानात्पूर्वम् अप्राप्तम् आयं स्थगितप्रेषणानि च पश्यतु। प्राप्तृविवरणस्य पुनः परीक्षणम् आवश्यकं भवेत्।"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "लेखापिधानात्पूर्वम् अप्राप्तम् आयं स्थगितप्रेषणानि च पश्यतु। प्राप्तृविवरणस्य पुनः परीक्षणम् आवश्यकं भवेत्।",
+  "Eligibility": "पात्रता",
+  "Application process": "आवेदनप्रक्रिया",
+  "Payouts": "देयधनम्"
 }

@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "បើខ្វះការយល់ព្រមពេលលក្ខខណ្ឌថ្មីចូលជាធរមាន ចំណូលនឹងផ្អាករហូតដល់អនុម័តម្ដងទៀត។ ការហ្វឹកហាត់ពេលផ្អាកមិនគិតបន្ថែមក្រោយទេ។",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "ចំណូលដែលបញ្ជាក់នៅជារបស់អ្នកទទួលចាស់។ ម្ចាស់ថ្មីត្រូវដាក់ពាក្យដាច់ដោយឡែក។",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "ការរាយការណ៍តែមួយមិនលុបចំណូលទេ។ ទឹកប្រាក់មានវិវាទអាចត្រូវផ្អាកពេលពិនិត្យ។",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "មុនបិទគណនី សូមពិនិត្យប្រាក់មិនទាន់ទូទាត់និងការផ្ទេរកំពុងរង់ចាំ។ អាចត្រូវបញ្ជាក់អ្នកទទួលម្ដងទៀត។"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "មុនបិទគណនី សូមពិនិត្យប្រាក់មិនទាន់ទូទាត់និងការផ្ទេរកំពុងរង់ចាំ។ អាចត្រូវបញ្ជាក់អ្នកទទួលម្ដងទៀត។",
+  "Eligibility": "លក្ខខណ្ឌ",
+  "Application process": "នីតិវិធីដាក់ពាក្យ",
+  "Payouts": "ការទូទាត់"
 }

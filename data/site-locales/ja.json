@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "新規約の発効時に必要な同意がない場合、再承認まで収益化が停止します。停止中のトレーニングは後から加算されません。",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "確定済みの収益は従来の受取人に帰属します。チャンネルの新しい所有者は別途申請が必要です。",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "通報だけで収益が取り消されることはありません。係争中の金額は審査中に支払いが保留される場合があります。",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "退会前に未払い残高と送金予定を確認してください。受取人情報の再確認が必要になることがあります。"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "退会前に未払い残高と送金予定を確認してください。受取人情報の再確認が必要になることがあります。",
+  "Eligibility": "収益化の条件",
+  "Application process": "申請手順",
+  "Payouts": "収益の支払い"
 }

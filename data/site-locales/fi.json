@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Jos vaadittu suostumus puuttuu uusien ehtojen tullessa voimaan, ansainta keskeytyy uuteen hyväksyntään asti. Tauon aikaista harjoittelua ei lasketa jälkikäteen.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Vahvistetut tulot kuuluvat aiemmalle saajalle. Uusi omistaja hakee erikseen.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Pelkkä ilmoitus ei mitätöi tuloja. Riidanalaiset summat voidaan pidättää tarkistuksen ajaksi.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Tarkista maksamattomat tulot ja odottavat tilisiirrot ennen tilin sulkemista. Saajan tiedot on ehkä vahvistettava uudelleen."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Tarkista maksamattomat tulot ja odottavat tilisiirrot ennen tilin sulkemista. Saajan tiedot on ehkä vahvistettava uudelleen.",
+  "Eligibility": "Edellytykset",
+  "Application process": "Hakeminen",
+  "Payouts": "Maksut"
 }

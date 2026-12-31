@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "गोदान खन्था जागायनायाव गनायथि गैया ब्ला फिन गनायनायसिम मुलाम्फा थाद’यो। बे समनि फोरोंथाइ उनाव साननाय नङा।",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "थि मुलाम्फा गिबि मोनग्रानिनो। गोदान बिगोमाया गुबुनै आरज गाबनांगौ।",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "अजद ल’ होनायजों मुलाम्फा जोबनाय नङा। बिजिरनायाव दावराव रां दोनथ’नो हायो।",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "एकाउन्ट बन्द खालामनायनि सिगां मोननो थानाय रां आरो हरनो थानाय रां नाय। मोनग्रानि फोरमायथि फिन आनजाद खालामनांगौ जानो हायो।"
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "एकाउन्ट बन्द खालामनायनि सिगां मोननो थानाय रां आरो हरनो थानाय रां नाय। मोनग्रानि फोरमायथि फिन आनजाद खालामनांगौ जानो हायो।",
+  "Eligibility": "गोरोबनाय",
+  "Application process": "आरज खालामनाय खान्थि",
+  "Payouts": "रां होनाय"
 }

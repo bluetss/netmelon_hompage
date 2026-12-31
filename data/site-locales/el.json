@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Χωρίς την απαιτούμενη συναίνεση όταν ισχύσουν οι νέοι όροι, τα έσοδα σταματούν μέχρι νέα έγκριση. Η εξάσκηση στο διάστημα αυτό δεν προσμετράται αναδρομικά.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Τα επιβεβαιωμένα έσοδα παραμένουν στον προηγούμενο δικαιούχο. Ο νέος κάτοχος υποβάλλει ξεχωριστή αίτηση.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Μια αναφορά από μόνη της δεν ακυρώνει έσοδα. Αμφισβητούμενα ποσά ενδέχεται να δεσμευτούν κατά τον έλεγχο.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Πριν κλείσετε τον λογαριασμό, ελέγξτε ανεξόφλητα ποσά και εκκρεμείς μεταφορές. Ίσως χρειαστεί νέα επαλήθευση δικαιούχου."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Πριν κλείσετε τον λογαριασμό, ελέγξτε ανεξόφλητα ποσά και εκκρεμείς μεταφορές. Ίσως χρειαστεί νέα επαλήθευση δικαιούχου.",
+  "Eligibility": "Προϋποθέσεις",
+  "Application process": "Διαδικασία αίτησης",
+  "Payouts": "Πληρωμές"
 }

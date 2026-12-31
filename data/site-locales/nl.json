@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Ontbreekt bij ingang van nieuwe voorwaarden de vereiste toestemming, dan stoppen inkomsten tot hernieuwde goedkeuring. Training tijdens de pauze telt niet achteraf mee.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Bevestigde inkomsten blijven bij de vorige begunstigde. De nieuwe kanaaleigenaar moet zelf een aanvraag doen.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Een melding alleen maakt inkomsten niet ongedaan. Betwiste bedragen kunnen tijdens onderzoek worden vastgehouden.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Controleer vóór het sluiten van je account openstaande inkomsten en overschrijvingen. Je moet mogelijk de gegevens van de begunstigde opnieuw bevestigen."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Controleer vóór het sluiten van je account openstaande inkomsten en overschrijvingen. Je moet mogelijk de gegevens van de begunstigde opnieuw bevestigen.",
+  "Eligibility": "Voorwaarden",
+  "Application process": "Aanvraagprocedure",
+  "Payouts": "Uitbetalingen"
 }

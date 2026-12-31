@@ -29,7 +29,7 @@ export function overview(file, html, identity) {
   if (page === 'problems.html') {
     html = html.replace(/<h1>.*?<\/h1>\s*<p class="problems-hero-copy">.*?<\/p>/,
       '<h1>' + t('하고 싶은 말이 실제로 입 밖으로 나오기까지.', 'From knowing the words to saying them.') + '</h1><p class="problems-hero-copy">' +
-      t('외국어에 많은 시간과 비용을 들여도 대화할 때 원하는 표현이 떠오르지 않을 수 있습니다. 네트멜론은 말하기를 어렵게 만드는 문제를 기술로 해결합니다.', 'Even after years of study, the right words can be hard to find in conversation. At Netmelon, we use technology to help people say what they mean in another language.') + '</p>');
+      t('면접이 일주일 남은 사람을 만나 첫 답변을 듣고, 일주일 뒤 처음 듣는 질문을 건넵니다. 이렇게 현장에서 훈련의 효과를 확인하고, 훈련을 이어 갈 조건을 함께 찾습니다.', 'How does someone answer a new question a week after rehearsing for an interview? We want to test what carries over to real conversations and what keeps people coming back.') + '</p>');
   }
   if (page === 'ir.html') {
     html = html.replace(/<article\b[^>]*\bid="ir-request"[^>]*>[\s\S]*?<\/article>/, irRequest(en ? 'en' : 'ko'));

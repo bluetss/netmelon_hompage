@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Ha az új feltételek hatálybalépésekor nincs hozzájárulás, a bevételszerzés az új jóváhagyásig szünetel. A szünet alatti edzések utólag nem számítanak.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Az igazolt bevétel a korábbi kedvezményezetté marad. Az új tulajdonos külön jelentkezik.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Egy bejelentés önmagában nem törli a bevételt. A vitatott összegek a vizsgálat idejére visszatarthatók.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Fiókzárás előtt ellenőrizd a ki nem fizetett összegeket és a függő utalásokat. Újra igazolnod kellhet a kedvezményezett adatait."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Fiókzárás előtt ellenőrizd a ki nem fizetett összegeket és a függő utalásokat. Újra igazolnod kellhet a kedvezményezett adatait.",
+  "Eligibility": "Jogosultság",
+  "Application process": "Jelentkezés menete",
+  "Payouts": "Kifizetések"
 }

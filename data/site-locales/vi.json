@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Nếu chưa đồng ý theo yêu cầu khi điều khoản mới có hiệu lực, việc kiếm tiền sẽ tạm dừng đến khi được duyệt lại. Các buổi luyện nói trong thời gian này không được tính bù.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Thu nhập đã xác nhận vẫn thuộc người nhận cũ. Chủ kênh mới phải đăng ký riêng.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Báo cáo không tự động hủy thu nhập. Khoản tranh chấp có thể bị giữ lại trong khi xét duyệt.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Trước khi đóng tài khoản, hãy kiểm tra số dư chưa trả và khoản chờ chuyển. Có thể bạn phải xác minh lại thông tin người nhận."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Trước khi đóng tài khoản, hãy kiểm tra số dư chưa trả và khoản chờ chuyển. Có thể bạn phải xác minh lại thông tin người nhận.",
+  "Eligibility": "Điều kiện",
+  "Application process": "Quy trình đăng ký",
+  "Payouts": "Thanh toán"
 }

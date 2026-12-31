@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "പുതിയ നിബന്ധനകൾ വരുമ്പോൾ സമ്മതമില്ലെങ്കിൽ വീണ്ടും അംഗീകാരം ലഭിക്കുംവരെ വരുമാനം നിർത്തും. ഇടവേളയിലെ പരിശീലനം പിന്നീട് എണ്ണില്ല.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "സ്ഥിരീകരിച്ച വരുമാനം പഴയ സ്വീകർത്താവിനാണ്. പുതിയ ഉടമ പ്രത്യേകം അപേക്ഷിക്കണം.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "പരാതി മാത്രം വരുമാനം റദ്ദാക്കില്ല. പരിശോധനയിൽ തർക്കമുള്ള തുക തടഞ്ഞുവയ്ക്കാം.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "അക്കൗണ്ട് അടയ്ക്കുന്നതിനു മുമ്പ് ബാക്കിയുള്ള വരുമാനവും കൈമാറ്റങ്ങളും പരിശോധിക്കുക. സ്വീകർത്താവിന്റെ വിവരങ്ങൾ വീണ്ടും സ്ഥിരീകരിക്കേണ്ടിവരാം."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "അക്കൗണ്ട് അടയ്ക്കുന്നതിനു മുമ്പ് ബാക്കിയുള്ള വരുമാനവും കൈമാറ്റങ്ങളും പരിശോധിക്കുക. സ്വീകർത്താവിന്റെ വിവരങ്ങൾ വീണ്ടും സ്ഥിരീകരിക്കേണ്ടിവരാം.",
+  "Eligibility": "യോഗ്യത",
+  "Application process": "അപേക്ഷാ നടപടികൾ",
+  "Payouts": "പണമടയ്ക്കൽ"
 }

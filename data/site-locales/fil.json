@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Kung wala ang kailangang pahintulot sa pagkakabisa ng mga bagong tuntunin, hihinto ang kita hanggang sa muling pag-apruba. Hindi ihahabol ang pagsasanay sa panahong iyon.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Mananatili sa dating tatanggap ang kumpirmadong kita. Kailangang mag-apply nang hiwalay ang bagong may-ari ng channel.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Hindi awtomatikong nawawala ang kita dahil lang sa ulat. Maaaring ipagpaliban ang pinagtatalunang bayad habang sinusuri.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Bago isara ang account, tingnan ang di pa nababayaran at nakabinbing paglilipat. Maaaring kailanganing kumpirmahin ulit ang detalye ng tatanggap."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Bago isara ang account, tingnan ang di pa nababayaran at nakabinbing paglilipat. Maaaring kailanganing kumpirmahin ulit ang detalye ng tatanggap.",
+  "Eligibility": "Mga kwalipikasyon",
+  "Application process": "Proseso ng aplikasyon",
+  "Payouts": "Mga bayad"
 }

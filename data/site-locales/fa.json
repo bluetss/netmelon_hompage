@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "اگر هنگام اجرای شرایط جدید رضایت لازم را نداده باشید، کسب درآمد تا تأیید دوباره متوقف می‌شود. تمرین‌های این دوره بعداً محاسبه نمی‌شوند.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "درآمد تأییدشده برای دریافت‌کننده قبلی می‌ماند. مالک جدید باید جداگانه درخواست دهد.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "صرف گزارش درآمد را لغو نمی‌کند. ممکن است مبالغ مورد اختلاف تا پایان بررسی نگه داشته شود.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "پیش از بستن حساب، مبالغ پرداخت‌نشده و انتقال‌های در انتظار را بررسی کنید. شاید تأیید دوباره اطلاعات دریافت‌کننده لازم باشد."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "پیش از بستن حساب، مبالغ پرداخت‌نشده و انتقال‌های در انتظار را بررسی کنید. شاید تأیید دوباره اطلاعات دریافت‌کننده لازم باشد.",
+  "Eligibility": "شرایط لازم",
+  "Application process": "مراحل درخواست",
+  "Payouts": "پرداخت‌ها"
 }

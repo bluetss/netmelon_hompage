@@ -906,5 +906,8 @@
   "If required consent is missing when new terms take effect, earnings pause until reapproval. Training during the pause does not count retroactively.": "Без нужното съгласие при влизане на новите условия в сила приходите спират до ново одобрение. Тренировките през паузата не се зачитат по-късно.",
   "Confirmed earnings stay with the previous payee. The new channel owner must apply separately.": "Потвърдените приходи остават за предишния получател. Новият собственик кандидатства отделно.",
   "A report alone does not cancel earnings. Disputed amounts may be held during review.": "Сигналът сам по себе си не отменя приходи. Оспорени суми може да се задържат при проверка.",
-  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Преди закриване на профила проверете неизплатените суми и чакащите преводи. Може да се изисква нова проверка на получателя."
+  "Before closing your account, check unpaid earnings and pending transfers. You may need to verify your payee details again.": "Преди закриване на профила проверете неизплатените суми и чакащите преводи. Може да се изисква нова проверка на получателя.",
+  "Eligibility": "Условия за участие",
+  "Application process": "Кандидатстване",
+  "Payouts": "Изплащания"
 }
