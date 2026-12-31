@@ -71,12 +71,12 @@ export function irQuestionCards(locale) {
 function investorBrief(en) {
   const facts = en ? [
     ['Product', 'Naepopquiz'],
-    ['Differentiation', 'Find or create. Train instantly.'],
+    ['Differentiation', 'Instant training from feed or Studio'],
     ['Business model', 'Subscriptions and credits'],
     ['Market', 'AI-powered language training']
   ] : [
     ['Product', '내팝퀴즈'],
-    ['Differentiation', '발견하고 만드는 순간 훈련이 시작됩니다'],
+    ['Differentiation', '콘텐츠 발견·제작 후 즉시 훈련'],
     ['Business model', '프리미엄 구독과 크레딧 판매'],
     ['Market', 'AI 기반 개인화 언어 훈련 시장']
   ];
