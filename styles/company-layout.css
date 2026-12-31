@@ -1002,7 +1002,7 @@
 .ir-question-slide[hidden] { display:none !important; }
 #ir-request.ir-email-entry .ir-final-inner { padding-top:0; }
 
-/* Share available height between the eight rows without shrinking wrapped copy. */
+/* Keep the brief inside the card's shared padding and contact dock. */
 #ir-request:has(.ir-summary) { align-content:stretch; }
 #ir-request:has(.ir-summary) .ir-final-inner {
  display:grid; grid-template-columns:minmax(0,1fr); margin-block:0;
@@ -1024,6 +1024,7 @@
  border-top:1px solid var(--npq-color-outline-variant);
 }
 @media(max-width:767px) {
+ #ir-request .ir-summary { align-content:start; }
  #ir-request .ir-brief-headline {
    font-size:clamp(var(--npq-type-headline-small-font-size),7.6vw,var(--npq-type-headline-large-font-size));
  }
