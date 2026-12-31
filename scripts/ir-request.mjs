@@ -78,10 +78,27 @@ const briefRows = [
   ['목표 시장','전 세계 개인·학교·기업의 언어 훈련','Market','Individuals, schools and businesses worldwide']
 ];
 
+function mobileBrief(en) {
+  const facts = en ? [
+    ['Product', 'Naepopquiz', 'A shadowing app with a training agent'],
+    ['Technology', 'Personalized training plans', 'Goals and past sessions guide review.'],
+    ['Business model', 'Premium subscriptions', 'Extra credits sold separately.'],
+    ['Market', 'People, schools and businesses']
+  ] : [
+    ['Product', '내팝퀴즈', '쉐도잉 중심의 언어 훈련 에이전트 앱'],
+    ['Technology', '개인별 훈련 계획', '에이전트가 목표와 훈련 기록에 맞춰 다시 말할 표현을 추천합니다.'],
+    ['Business model', '프리미엄 구독과 크레딧 판매', '프리미엄 구독자는 제공량을 다 쓰면 크레딧을 추가로 구매할 수 있습니다.'],
+    ['Market', '전 세계 개인·학교·기업']
+  ];
+  return `<dl class="ir-mobile-brief">${facts.map(([label, title, detail]) =>
+    `<div><dt lang="en">${label}</dt><dd>${title}</dd>${detail ? `<dd>${detail}</dd>` : ''}</div>`
+  ).join('')}</dl>`;
+}
+
 function irSummary(locale) {
   const en = locale === 'en';
   const rows = briefRows.map(row => `<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${row[en?3:1]}</dd></div>`).join('');
-  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><p class="ir-brief-headline">${en?'Language technology that helps people put their thoughts into words':'생각을 말과 표현으로 연결하는 언어 기술 기업'}</p><dl class="ir-summary-list">${rows}</dl></div>`;
+  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><p class="ir-brief-headline">${en?'Language technology that helps people put their thoughts into words':'생각을 말과 표현으로 연결하는 언어 기술 기업'}</p><dl class="ir-summary-list">${rows}</dl>${mobileBrief(en)}</div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
