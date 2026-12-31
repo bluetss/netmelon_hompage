@@ -1045,24 +1045,38 @@
  padding-top:var(--company-space-md);
  border-top:1px solid var(--npq-color-outline-variant);
 }
+.ir-mobile-brief { display:none; }
 @media(max-width:767px) {
  #ir-request .ir-brief-headline {
-   font-size:clamp(var(--npq-type-headline-small-font-size),7.2vw,var(--npq-type-headline-large-font-size));
+   font-size:clamp(var(--npq-type-headline-small-font-size),7.6vw,var(--npq-type-headline-large-font-size));
  }
- #ir-request .ir-summary-list {
-   column-gap:clamp(.625rem,3vw,1rem);
-   row-gap:clamp(.5rem,calc(5svh - 1.75rem),1.25rem);
-   margin-top:clamp(.5rem,2svh,1.5rem); padding-block:clamp(.5rem,2svh,1.5rem);
+ #ir-request .ir-summary-list { display:none; }
+ #ir-request .ir-mobile-brief {
+   --brief-space:clamp(.75rem,calc(5svh - 1.6rem),2rem);
+   display:grid; gap:var(--brief-space); margin:var(--brief-space) 0 0;
+   word-break:keep-all; overflow-wrap:anywhere;
  }
- #ir-request .ir-summary-item dt { font-size:var(--npq-type-label-large-font-size); }
- #ir-request .ir-summary-item dd {
-   font-size:var(--npq-type-body-large-font-size); line-height:1.4;
+ .ir-mobile-brief dt {
+   font-size:var(--npq-type-label-medium-font-size); letter-spacing:.1em;
+   color:var(--company-accent); text-transform:uppercase; font-weight:var(--npq-weight-bold);
+   line-height:1.4;
  }
- #ir-request .ir-summary:lang(en) .ir-summary-list {
-   grid-template-columns:minmax(0,26%) minmax(0,1fr);
-   row-gap:clamp(.5rem,1svh,1rem);
+ .ir-mobile-brief dd {
+   margin:var(--company-space-xs) 0 0;
+   font-size:var(--npq-type-title-medium-font-size); line-height:1.45;
+   color:var(--npq-color-on-surface-variant); text-wrap:pretty;
  }
- #ir-request .ir-summary:lang(en) :is(dt,dd) { word-break:normal; text-wrap:wrap; }
+ .ir-mobile-brief dt + dd {
+   font-size:var(--npq-type-title-large-font-size); font-weight:var(--npq-weight-bold);
+   color:var(--npq-color-on-surface); letter-spacing:-.025em; line-height:1.25;
+ }
+ .ir-mobile-brief > div:first-child {
+   padding-block:calc(var(--brief-space) * .75);
+   border-block:1px solid var(--npq-color-outline-variant);
+ }
+ .ir-mobile-brief > div:first-child dt + dd { font-size:var(--npq-type-headline-small-font-size); }
+ .ir-mobile-brief:lang(en) { word-break:normal; --brief-space:clamp(.75rem,1.7svh,1.5rem); }
+ .ir-mobile-brief:lang(en) dt + dd { font-size:1.25rem; }
  :is(#ir-request, .ir-contact-dock) .ir-request-panel .ir-subtitle { word-break:keep-all; overflow-wrap:normal; }
 }
 
