@@ -1049,10 +1049,6 @@
   font-size:var(--npq-type-title-large-font-size); font-weight:var(--npq-weight-bold);
   color:var(--npq-color-on-surface); letter-spacing:-.025em; line-height:1.25;
 }
-.ir-investor-brief > div:first-child {
-  padding-block:calc(var(--brief-space) * .75);
-  border-block:1px solid var(--npq-color-outline-variant);
-}
 .ir-investor-brief:lang(en) { word-break:normal; --brief-space:clamp(.625rem,1.25svh,1.5rem); }
 
 /* The final hold belongs before the dock. Both sticky edges then release
