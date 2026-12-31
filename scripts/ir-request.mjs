@@ -68,17 +68,7 @@ export function irQuestionCards(locale) {
   const en=locale==='en', q=en?2:0, a=en?3:1;
   return irQuestions.map((row,i)=>`<article class="ir-slide ir-question-slide" id="ir-question-${i+1}"><div class="ir-slide-inner"><p class="ir-question" data-company-component="eyebrow">${row[q]}</p><h2 class="ir-title wide">${row[a]}</h2></div></article>`).join('\n');
 }
-const briefRows = [
-  ['해결하는 문제','아는 표현이 말로 나오지 않는 어려움','Problem','Knowing what to say but struggling to say it'],
-  ['제품','내팝퀴즈, 쉐도잉 중심의 개인화 언어 훈련 에이전트 앱','Product','Naepopquiz, a personal language training agent built around shadowing'],
-  ['차별점','레벨 테스트나 사전 설문 없이 콘텐츠를 발견하거나 만들어 즉시 훈련','What’s different','Find or create content and start training without a placement test or survey'],
-  ['훈련 에이전트','목표와 훈련 기록에 맞춘 개인별 계획','Training agent','Plans tailored to individual goals and training history'],
-  ['콘텐츠 생태계','사용자와 크리에이터가 SNS처럼 훈련 콘텐츠를 발견하고 공유','Content','A social feed where users and creators discover and share training content'],
-  ['비즈니스 모델','프리미엄 구독 및 추가 크레딧 판매','Revenue','Premium subscriptions and additional credits'],
-  ['목표 시장','AI 기반 개인화 언어 훈련 시장','Market','AI-powered personalized language training']
-];
-
-function mobileBrief(en) {
+function investorBrief(en) {
   const facts = en ? [
     ['Product', 'Naepopquiz', 'A personal agent for language shadowing'],
     ['Differentiation', 'Discover and train instantly', 'Share in a feed or create a scenario. No placement test or survey.'],
@@ -90,15 +80,14 @@ function mobileBrief(en) {
     ['Business model', '프리미엄 구독과 크레딧 판매', '개인화 훈련 서비스와 크리에이터 콘텐츠 생태계'],
     ['Market', 'AI 기반 개인화 언어 훈련 시장', '외국어 말하기에서 시작해 개인의 역량을 높이는 훈련 플랫폼으로 확장합니다.']
   ];
-  return `<dl class="ir-mobile-brief">${facts.map(([label, title, detail]) =>
+  return `<dl class="ir-investor-brief">${facts.map(([label, title, detail]) =>
     `<div><dt lang="en">${label}</dt><dd>${title}</dd>${detail ? `<dd>${detail}</dd>` : ''}</div>`
   ).join('')}</dl>`;
 }
 
 function irSummary(locale) {
   const en = locale === 'en';
-  const rows = briefRows.map(row => `<div class="ir-summary-item"><dt>${row[en?2:0]}</dt><dd>${row[en?3:1]}</dd></div>`).join('');
-  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><p class="ir-brief-headline">${en?'Language technology that helps people put their thoughts into words':'생각을 말과 표현으로 연결하는 언어 기술 기업'}</p><dl class="ir-summary-list">${rows}</dl>${mobileBrief(en)}</div>`;
+  return `<div class="ir-summary"><h1 class="ir-question" data-company-component="eyebrow">${en?'Netmelon Investor Brief':'네트멜론 투자 개요'}</h1><p class="ir-brief-headline">${en?'Language technology that helps people put their thoughts into words':'생각을 말과 표현으로 연결하는 언어 기술 기업'}</p>${investorBrief(en)}</div>`;
 }
 // A single contact panel for the Korean and English company pages.
 export const irLead = {
