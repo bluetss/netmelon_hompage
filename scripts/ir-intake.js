@@ -125,7 +125,11 @@
       email: address, consent: event.submitter.value === "agree", locale: en ? "en" : "ko",
       sourcePage: location.pathname, landingPath: location.pathname, website: "",
     };
-    if (contactOnly) payload.contactOnly = true;
+    if (contactOnly) {
+      payload.contactOnly = true;
+      const language = document.documentElement.dataset?.siteLanguage;
+      if (language && language !== payload.locale) payload.mailLocale = language;
+    }
     const body = JSON.stringify(payload);
     if (lastBody !== body) {
       retryFailed = exhausted = false;

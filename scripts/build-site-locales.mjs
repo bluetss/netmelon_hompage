@@ -55,6 +55,7 @@ export function languageBootstrap(script) {
     else if(!english)url.pathname='/en'+(url.pathname==='/'?'/':url.pathname);
     url.searchParams.set('lang',code);document.documentElement.dataset.languageLoading='';location.replace(url);return;
   }
+  document.documentElement.dataset.siteLanguage=code;
   if(!catalog[code])return;
   document.documentElement.dataset.languageLoading='';
   window.siteLanguageReady=fetch(catalog[code]).then(r=>{if(!r.ok)throw Error('Language unavailable');return r.json()});
