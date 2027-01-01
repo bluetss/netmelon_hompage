@@ -267,7 +267,7 @@
           "conclusion": "Practice testing and distributed practice showed broad usefulness across learning conditions.",
           "date": "2013",
           "id": "paper-5f6045c885ac4c8c",
-          "title": "Improving Students&#x27; Learning With Effective Learning Techniques",
+          "title": "Improving Students' Learning With Effective Learning Techniques",
           "url": "https://doi.org/10.1177/1529100612453266"
         }
       ],
@@ -540,11 +540,11 @@
   "intro": "We review research on language acquisition and speaking, and show how the methods studied are used in Naepopquiz.",
   "lifecycleStatus": "published",
   "locale": "en",
-  "publishedAt": "2026-12-22T18:45:39.141890+00:00",
+  "publishedAt": "2027-01-01T01:45:55.356043+00:00",
   "schemaId": "npq.company_research.v1",
   "siteId": "company",
-  "sourceHash": "1dd48570f8fbf0d8018a37ede917bf255a922660c9e8b44ab52c208b3ec209e5",
-  "sourceVersionId": "research_en_000000000002_1dd48570f8fbf0d8018a37ede917bf255a922660c9e8b44ab52c208b3ec209e5",
+  "sourceHash": "734fb9946e41972e88ec1a3bd1af799ac9f10208febf11655abdf08bb14bb1c9",
+  "sourceVersionId": "research_en_000000000003_734fb9946e41972e88ec1a3bd1af799ac9f10208febf11655abdf08bb14bb1c9",
   "title": "How can we make speaking training more effective?",
   "webLabel": "Explore the web app"
 }

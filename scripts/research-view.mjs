@@ -42,6 +42,11 @@ function rehearsalPapers(en) {
   },
  ];
 }
+// Older CMS editions stored apostrophes as HTML references. Normalize only
+// this punctuation before the shared row escapes the title as plain text.
+function paperTitle(title) {
+ return String(title).replace(/&(?:#x27|#39|apos);/gi, "'");
+}
 // Keep the published CMS snapshot and the wording of research findings intact.
 function trainingApplication(text) {
  return text
@@ -64,7 +69,7 @@ export function renderResearch(data, {includeRehearsal = true} = {}) {
   const c=category.id==='speech'?{...category,papers:[...category.papers,...additions]}:category;
   const [name,problem,ko,english]=fields.get(c.id)||[];
   const papers=c.papers.map(p=>`<li class="research-paper company-content-row" data-company-component="content-item" data-research-paper="${esc(p.id)}">
-${contentRowBody({title:p.title,description:p.conclusion,descriptionClass:'research-summary',href:p.url,meta:p.date?[{text:p.date,className:'research-meta'}]:[]})}
+${contentRowBody({title:paperTitle(p.title),description:p.conclusion,descriptionClass:'research-summary',href:p.url,meta:p.date?[{text:p.date,className:'research-meta'}]:[]})}
 ${p.application?`<p class="paper-use"><strong>${esc(data.implementationColumns[1])}</strong> ${esc(en?p.application:trainingApplication(p.application))}</p>`:''}
   </li>`).join('');
   return `<section class="research-section" id="${esc(c.id)}" tabindex="-1">
