@@ -60,9 +60,20 @@
   document.addEventListener('site:localized',fitNavigation);
 
   const route = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  // Detail URLs use the plural /announcements/ while the menu points to /announcement.
+  const section = route.replace(/\/announcements\/[^/]+$/, '/announcement');
+  if (section === '/announcement' && new URLSearchParams(location.search).get('lang') === 'ko') {
+    // A shared Korean link must survive the next page's browser-language detection.
+    for (const link of document.querySelectorAll('#announcements a[href], .announcement-back-link, .press-contact a[href]')) {
+      const target = new URL(link.href);
+      if (target.origin !== location.origin || target.searchParams.has('lang') || target.pathname.startsWith('/en/')) continue;
+      target.searchParams.set('lang', 'ko');
+      link.href = target.href;
+    }
+  }
   nav.querySelectorAll('a:not(.lang-link)').forEach(link => {
     const destination = new URL(link.href).pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-    const current = destination !== '/' && (route === destination || route.startsWith(destination + '/'));
+    const current = destination !== '/' && (section === destination || section.startsWith(destination + '/'));
     link.classList.toggle('is-current', current);
     if (current) link.setAttribute('aria-current', route === destination ? 'page' : 'true');
     else link.removeAttribute('aria-current');

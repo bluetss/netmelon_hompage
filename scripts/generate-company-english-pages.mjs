@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {irLead, irRequest, irQuestionCards} from './ir-request.mjs';
+import {announcementMeta, pressBody, pressLabel} from './company-press-release.mjs';
 import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -172,6 +173,7 @@ function normalizeAnnouncements(payload) {
   return raw
     .map((item, index) => ({
       entryId: String(item?.entryId || item?.id || index + 1).trim(),
+      editorialFormat: item?.editorialFormat,
       announcementType: String(item?.announcementType || item?.type || "").trim(),
       title: String(item?.title || "").trim(),
       slug: String(item?.slug || "").trim(),
@@ -236,7 +238,7 @@ function renderHead({ title, description, canonicalPath, schema = null, assetPre
   ].filter(Boolean).join("\n  ");
 }
 
-function renderHeader(active, { hrefPrefix = "", assetPrefix = "../" } = {}) {
+function renderHeader(active, { hrefPrefix = "", assetPrefix = "../", counterpart } = {}) {
   const nav = [
     ["company", "/en/company", "About"],
     ["product", "/en#naepopquiz-app", "Products"],
@@ -254,7 +256,7 @@ function renderHeader(active, { hrefPrefix = "", assetPrefix = "../" } = {}) {
     announcement: "/announcement",
     problems: "/problems",
   };
-  const koreanHref = koreanHrefByActive[active] || `${assetPrefix}index.html`;
+  const koreanHref = counterpart || koreanHrefByActive[active] || `${assetPrefix}index.html`;
   return [
     '<header class="site-header" id="top">',
     '    <div class="shell">',
@@ -340,7 +342,7 @@ function pageSchema(source, { type, id, name, description, pathName }) {
   };
 }
 
-function pageShell({ lang = "en", bodyClass = "", head, headerActive, main, hrefPrefix = "", assetPrefix = "../" }) {
+function pageShell({ lang = "en", bodyClass = "", head, headerActive, main, hrefPrefix = "", assetPrefix = "../", counterpart }) {
   return [
     "<!DOCTYPE html>",
     `<html lang="${lang}">`,
@@ -349,7 +351,7 @@ function pageShell({ lang = "en", bodyClass = "", head, headerActive, main, href
     `  ${head}`,
     "</head>",
     `<body${bodyClass ? ` class="${bodyClass}"` : ""}>`,
-    `  ${renderHeader(headerActive, { hrefPrefix, assetPrefix })}`,
+    `  ${renderHeader(headerActive, { hrefPrefix, assetPrefix, counterpart })}`,
     "",
     main,
     "",
@@ -643,7 +645,7 @@ function renderAnnouncementList(announcements, source) {
       "    </section>",
     ].join("\n");
   }
-  const rows = announcements.map(item => `<li class="announcement-item company-content-row"><a href="announcements/${htmlEscape(item.slug,true)}.html">${contentRowBody({title:item.title,description:item.summary,descriptionClass:'announcement-item-summary',titleTag:'h2',meta:[{text:item.publishedAt.replaceAll('-','.'),dateTime:item.publishedAt}]})}<span class="announcement-item-arrow" aria-hidden="true">→</span></a></li>`).join("\n");
+  const rows = announcements.map(item => `<li class="announcement-item company-content-row"><a href="announcements/${htmlEscape(item.slug,true)}.html">${contentRowBody({title:item.title,description:item.summary,descriptionClass:'announcement-item-summary',titleTag:'h2',meta:announcementMeta(item,'en')})}<span class="announcement-item-arrow" aria-hidden="true">→</span></a></li>`).join("\n");
   return [
     '<section class="announcement-section" aria-labelledby="announcement-list-title">',
     '      <div class="shell announcement-layout">',
@@ -708,6 +710,7 @@ function renderAnnouncementPage(source, announcements) {
 }
 
 function renderAnnouncementDetailPage(source, item) {
+  const label = pressLabel(item, "en");
   const description = plainText(item.summary);
   const schema = {
     "@context": "https://schema.org",
@@ -725,14 +728,14 @@ function renderAnnouncementDetailPage(source, item) {
     ],
   };
   const head = renderHead({
-    title: `Netmelon | ${item.title}`,
+    title: label ? item.title : `Netmelon | ${item.title}`,
     description,
     canonicalPath: `announcements/${item.slug}.html`,
     schema,
     assetPrefix: "../../",
     sourceVersionId: source.sourceVersionId,
   });
-  const paragraphs = String(item.body || item.summary)
+  const paragraphs = label ? pressBody(item, "en", htmlEscape) : String(item.body || item.summary)
     .replace(/\r\n/g, "\n")
     .trim()
     .split(/\n{2,}/)
@@ -740,11 +743,11 @@ function renderAnnouncementDetailPage(source, item) {
     .join("\n");
   const main = [
     '  <main class="announcement-main">',
-    '    <article class="announcement-detail">',
+    label ? '    <article class="announcement-detail" data-press-release>' : '    <article class="announcement-detail">',
     '      <div class="shell announcement-detail-layout">',
     '        <header class="announcement-detail-header">',
     '          <div class="announcement-detail-eyebrow">',
-    '            <span>Notice</span>',
+    `            <span>${label || "Notice"}</span>`,
     '            <a class="announcement-back-link" href="../announcement.html">Back to list</a>',
     "          </div>",
     '          <div class="announcement-detail-meta">',
@@ -764,6 +767,7 @@ function renderAnnouncementDetailPage(source, item) {
   return pageShell({
     head,
     headerActive: "announcement",
+    counterpart: label ? `/announcements/${item.slug}` : undefined,
     main,
     hrefPrefix: "../",
     assetPrefix: "../../",

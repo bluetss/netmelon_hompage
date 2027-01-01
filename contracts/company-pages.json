@@ -36,6 +36,16 @@
       "visualBaseline": "review-required"
     },
     {
+      "route": "announcements/naepopquiz-launch.html",
+      "locale": "ko",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "announcements/naepopquiz-launch.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
       "route": "announcements/naepopquiz-product-documentation.html",
       "locale": "ko",
       "pageType": "document",
@@ -121,6 +131,16 @@
       "pageType": "document",
       "outerLayout": "document-card",
       "contentSource": "en/announcement.html",
+      "loading": "build-time",
+      "motion": "restrained-with-static-fallback",
+      "visualBaseline": "review-required"
+    },
+    {
+      "route": "en/announcements/naepopquiz-launch.html",
+      "locale": "en",
+      "pageType": "document",
+      "outerLayout": "document-card",
+      "contentSource": "en/announcements/naepopquiz-launch.html",
       "loading": "build-time",
       "motion": "restrained-with-static-fallback",
       "visualBaseline": "review-required"

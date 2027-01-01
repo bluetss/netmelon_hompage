@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {announcementMeta, pressBody, pressLabel} from './company-press-release.mjs';
 import {contentRowBody} from "./company-content-row.mjs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -79,6 +80,7 @@ function normalizeAnnouncements(payload) {
       return {
         entryId: String(item?.entryId || item?.id || index + 1).trim(),
         announcementType,
+        editorialFormat: item?.editorialFormat,
         title,
         slug,
         summary,
@@ -209,7 +211,7 @@ function renderAnnouncementContent(announcements, emptyState) {
     ].join("\n");
   }
 
-  const rows = announcements.map(item => `<li class="announcement-item company-content-row"><a href="announcements/${htmlEscape(item.slug,true)}.html">${contentRowBody({title:item.title,description:item.summary,descriptionClass:'announcement-item-summary',titleTag:'h2',meta:[{text:item.publishedAt.replaceAll('-','.'),dateTime:item.publishedAt}]})}<span class="announcement-item-arrow" aria-hidden="true">→</span></a></li>`).join("\n");
+  const rows = announcements.map(item => `<li class="announcement-item company-content-row"><a href="announcements/${htmlEscape(item.slug,true)}.html">${contentRowBody({title:item.title,description:item.summary,descriptionClass:'announcement-item-summary',titleTag:'h2',meta:announcementMeta(item,'ko')})}<span class="announcement-item-arrow" aria-hidden="true">→</span></a></li>`).join("\n");
 
   return [
     '<section class="announcement-section" aria-labelledby="announcement-list-title">',
@@ -295,7 +297,7 @@ function renderDetailSchema(item) {
   };
 }
 
-function renderDetailHeader(headerTemplate) {
+function renderDetailHeader(headerTemplate, languageHref) {
   return headerTemplate
     .replaceAll("__SITE_HEADER_BRAND_HREF__", "../index.html")
     .replaceAll("__SITE_NAV_PRODUCT_HREF__", "../index.html#naepopquiz-app")
@@ -303,7 +305,7 @@ function renderDetailHeader(headerTemplate) {
     .replaceAll("__SITE_NAV_CAREERS_CLASS__", "")
     .replaceAll("__SITE_NAV_IR_CLASS__", "")
     .replaceAll("__SITE_NAV_ANNOUNCEMENT_CLASS__", ' class="is-current"')
-    .replaceAll("__SITE_NAV_ENGLISH_HREF__", "../en/announcement.html")
+    .replaceAll("__SITE_NAV_ENGLISH_HREF__", languageHref)
     .replaceAll('src="images/', 'src="../images/')
     .replaceAll('href="company.html"', 'href="../company.html"')
     .replaceAll('href="careers.html"', 'href="../careers.html"')
@@ -319,19 +321,23 @@ function renderDetailPage(detailTemplate, shellPartials, item) {
     : "";
   const metaDescription = htmlEscape(truncate(item.summary, 160), true);
 
+  const label = pressLabel(item, "ko");
+  const languageHref = label ? '/en/announcements/' + item.slug : '../en/announcement.html';
   let output = detailTemplate;
+  output = replaceOnce(output, "__COMPANY_ANNOUNCEMENT_ATTRIBUTES__", label ? " data-press-release" : "");
+  output = replaceOnce(output, "<!-- __COMPANY_ANNOUNCEMENT_LABEL__ -->", label ? `\n            <span>${label}</span>` : "");
   output = output.replaceAll("__COMPANY_ANNOUNCEMENT_META_DESCRIPTION__", metaDescription);
   output = output.replaceAll("__COMPANY_ANNOUNCEMENT_CANONICAL_URL__", htmlEscape(pageUrl, true));
   output = output.replaceAll("__COMPANY_ANNOUNCEMENT_PAGE_TITLE__", htmlEscape(pageTitle, true));
-  output = output.replaceAll("__COMPANY_ANNOUNCEMENT_BROWSER_TITLE__", "네트멜론");
+  output = output.replaceAll("__COMPANY_ANNOUNCEMENT_BROWSER_TITLE__", label ? htmlEscape(item.title) : "네트멜론");
   output = replaceOnce(output, "<!-- __COMPANY_ANNOUNCEMENT_DETAIL_BUILD_META__ -->", buildMetaComment([item]));
   output = replaceOnce(output, "<!-- __COMPANY_ANNOUNCEMENT_DETAIL_SCHEMA__ -->", escapeScriptJson(renderDetailSchema(item)));
   output = output.replaceAll("__COMPANY_ANNOUNCEMENT_TITLE__", htmlEscape(item.title));
   output = output.replaceAll("__COMPANY_ANNOUNCEMENT_PUBLISHED_AT__", htmlEscape(item.publishedAt, true));
   output = replaceOnce(output, "<!-- __COMPANY_ANNOUNCEMENT_EFFECTIVE_DATE__ -->", effectiveDate);
   output = output.replaceAll("__COMPANY_ANNOUNCEMENT_SUMMARY__", htmlEscape(item.summary));
-  output = replaceOnce(output, "<!-- __COMPANY_ANNOUNCEMENT_BODY__ -->", renderBodyBlocks(item));
-  output = replaceOnce(output, "<!-- __SITE_HEADER__ -->", renderDetailHeader(shellPartials.header).split("\n").map((line) => `  ${line}`).join("\n"));
+  output = replaceOnce(output, "<!-- __COMPANY_ANNOUNCEMENT_BODY__ -->", label ? pressBody(item, "ko", htmlEscape) : renderBodyBlocks(item));
+  output = replaceOnce(output, "<!-- __SITE_HEADER__ -->", renderDetailHeader(shellPartials.header, languageHref).split("\n").map((line) => `  ${line}`).join("\n"));
   output = replaceOnce(output, "<!-- __SITE_FOOTER__ -->", shellPartials.footer.split("\n").map((line) => `  ${line}`).join("\n"));
   output = replaceOnce(output, "<!-- __SITE_SHELL_SCRIPT__ -->", '  <script src="../scripts/site-shell.js" defer></script>');
   return output;
