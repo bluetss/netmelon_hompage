@@ -79,9 +79,28 @@ test('creator guides keep the same destinations and distinguish discovery, sales
     assert.deepEqual(all(toc).filter(n=>n.tag==='a').map(n=>n.attrs.href),ids.map(id=>'#'+id));
     const links=node=>all(node).filter(n=>n.tag==='a').map(n=>n.attrs.href);
     assert.deepEqual(links(nodes.find(n=>n.attrs?.class==='creator-index')),ids.map(id=>'#'+id));
-    assert.deepEqual(links(guide).filter(h=>h.startsWith('#')),ids.map(id=>'#'+id));
+    // One shared toolbar and one desktop list. No duplicated resource or section links in the article.
+    const toolbar=nodes.find(n=>n.attrs?.class==='creator-tools');
+    assert.deepEqual(links(toolbar),ids.map(id=>'#'+id));
+    assert.deepEqual(links(guide).filter(h=>h.startsWith('#')),[]);
+    for (const nav of [toolbar,toc]) {
+      const groups=all(nav).filter(n=>n.attrs?.class==='creator-group');
+      assert.deepEqual(groups.map(group=>links(group).length),[7,5,2]);
+    }
+    const search=all(toolbar).filter(n=>n.attrs?.type==='search');
+    assert.equal(search.length,1);
+    assert.equal(search[0].attrs['aria-label'],prefix?'Search':'검색');
+    assert.equal(nodes.filter(n=>n.attrs?.id===search[0].attrs['aria-controls']).length,1);
+    const disclosures=all(guide).filter(n=>n.tag==='details');
+    assert.equal(disclosures.length,15);
+    assert.equal(new Set(disclosures.map(n=>n.attrs.id)).size,disclosures.length);
+    for(const d of disclosures) {
+      assert.match(d.attrs.id,/^(content|management|support|faq)-answer-\d+$/);
+      assert.equal(d.children[0].tag,'summary');
+      assert.equal(d.children[1].tag,'p');
+    }
     assert.doesNotMatch(html,/creator-quick|creator-related|creator-back/);
-    for (const href of links(guide).filter(href=>href.startsWith('#'))) {
+    for (const href of links(toolbar)) {
       const target=nodes.filter(n=>n.attrs?.id===href.slice(1));
       assert.equal(target.length,1,href);
       assert.equal(target[0].attrs.tabindex,'-1',href);
@@ -126,12 +145,16 @@ test('creator guides keep the same destinations and distinguish discovery, sales
       'mailto:creator@netmelonai.com?subject=Creator%20partnership'
     ]);
     const resources=all(guide).filter(n=>n.attrs?.['data-app-info-path']);
-    const destinations=new Set(['community-guidelines','copyright','support'].map(slug=>'/'+prefix+slug));
+    const destinations=new Map([
+      ['/'+prefix+'community-guidelines',prefix?'Community guidelines':'커뮤니티 운영정책'],
+      ['/'+prefix+'copyright',prefix?'Copyright policy':'저작권 정책'],
+      ['/'+prefix+'support',prefix?'Contact support and check replies':'문의 접수 및 답변 확인']
+    ]);
     assert.equal(resources.length,3);
-    assert.deepEqual(new Set(resources.map(n=>n.attrs['data-app-info-path'])),destinations);
+    assert.deepEqual(new Set(resources.map(n=>n.attrs['data-app-info-path'])),new Set(destinations.keys()));
     for(const link of resources) {
       assert.equal(link.attrs.href,'https://naepopquiz.com'+link.attrs['data-app-info-path']);
-      if(prefix && !link.attrs.href.endsWith('/support')) assert.match(body(link),/in Korean/);
+      assert.equal(body(link).trim(),destinations.get(link.attrs['data-app-info-path']));
     }
     assert.deepEqual(links(guide).filter(href=>!href.startsWith('#')).sort(),
       [...buttons,...resources].map(n=>n.attrs.href).sort());

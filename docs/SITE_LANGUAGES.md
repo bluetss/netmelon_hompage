@@ -44,6 +44,24 @@ IR 접수는 기존 경로 언어 `locale`(ko/en)을 유지하고, 선택한 사
 - 본문 순서는 콘텐츠 제작·운영, 수익화, 지원, FAQ와 제휴다. 목차는 화면별 한 번만 보여 준다. 신청 시점과 지급 기준은 각 본문에서 관리하고 FAQ에는 반복하지 않는다.
 - 함께 풀 문제의 국문 정적 원본은 `data/company-open-problems.ko.json`이다. 영문 검토본은 `data/company-open-problems.en.field.json`이다. 기존 제안서와 연구 링크를 위해 problemId와 slug를 유지한다. CMS 재수집 전 두 원본의 차이를 확인한다.
 
+#### 2027-01-01 (KST) · 도움말 검색과 정책 링크
+
+- HOMEPAGE와 회사 Preview 브랜치의 기준은 `85498a3cf82663957aa4ac170d469d244ff81809`이다. 앞서 통합된 `d3ffb4097f33`의 본문 순서와 `1759e593d8c9`의 스튜디오 진입 한 곳, 관련 도움말 세 곳을 유지한다. 새 경로를 만들지 않는다.
+- 위 UGC·Billing 기준과 신청 화면을 대조했다. 현재 채널 소유자, 신청 시점의 국가별 접수 상태, 유료 회원의 유효 쉐도잉 시간, 수취인별 이월액 포함 공제 전 확정 잔액 10만 원 기준을 유지한다. 검색과 질문 펼치기는 신청·동의·지급을 실행하지 않는다.
+- `app-dev.naepopquiz.com`의 고객지원·저작권·커뮤니티 여섯 주소는 모두 HTTP 200으로 한영 경로와 본문 언어가 일치했다. `/creator-monetization-terms`와 영문 경로는 404여서 연결하지 않는다. 회사 안내의 영문과 74개 추가 번역에서 두 정책명에 붙은 ‘한국어’ 한정을 제거했다. 두 법률문서의 74개 언어판 제공을 의미하지 않는다.
+
+| 원문 → 번역 | 한국어 게시 버전 | 영어 게시 버전 | 확인 근거 |
+|---|---|---|---|
+| `/copyright` → `/en/copyright` | `legal_copyright_policy_ko_22517f5d36794f6b9dfd0c4f09220fd9` | `legal_copyright_policy_en_fb6e6497232e4c08af9afed0e253d3c0` | 영어판 2026-12-29 22:35:49 UTC 시행, 공지 |
+| `/community-guidelines` → `/en/community-guidelines` | `legal_community_guidelines_ko_b859d53cfa5746e29886cf37825db4ef` | `legal_community_guidelines_en_db05e93fc09949ffbd135180ecfa63de` | 영어판 2026-12-29 22:35:44 UTC 시행, 명시적 동의 |
+
+Server `docs/legal-drafts/staging-application-20261218.json`과 `staging-application-en-20261230.json`의 게시 기록에서 한국어 버전과 원문 해시, 번역 상태와 공개 조회 결과를 대조했다. 영어 주소에서 한국어로 대체되지 않았다. 제작자가 읽는 안내에서는 정책 원문을 복제하지 않는다.
+
+- 기존 빌드 `658a6b4d-2ad3-5aa4-979a-bf2bceaedaa1`은 위 기준과 로컬 변경 `927b39b1dfde3a22`를 포함했다. `check:layout`의 staging 산출물 검사 45건과 로컬 카탈로그 생성이 완료됐다. 게시본은 기존 기준이다.
+- 당시 관리 Windows Chrome에서 한영 원본의 320·390·768·975·976·1440px, 검색 결과 이동, 뒤로 가기, 직접 링크, 좁은 화면 목차를 확인했다. 이후 최종 소스의 화면 폭 변경 시 제목 유지, 마지막 주제 강조, 정책명 수정과 공통 입력 스타일 분리는 위 빌드에 포함되지 않는다.
+- 최종 소스에서 `npm run check` 39건, 레이아웃·색상 대비 테스트 12건, 비밀정보 경로와 공백 검사를 통과했다. 임시 jsdom 검사에서 원본과 기존 빌드 문서 구조 각각에 대해 76개 표시 언어의 검색과 링크를 확인했다. 위치를 모의한 한영 검사에서 폭 변경 및 마지막 주제 선택 문제를 재현하고 수정 후 통과했다.
+- `check:design-tokens`는 기존 `scripts/theme.js`의 언어별 테마 이름과 초점 복구 차이로 중단됐다. 별도로 비교한 App 색상·글꼴 CSS와 공용 테마 CSS는 일치한다. 최종 Windows Chrome 검증은 WSL 연결 실패(`UtilAcceptVsock` 오류 110)로 남았다. 빌드 재등록·배포·문의 발송·수익화 신청은 수행하지 않았다.
+
 ### 크리에이터 신청 안내 검토 기준
 
 아래 조건과 버전은 2026-12-30 대조 당시의 기록이다. 다음 작업에서는

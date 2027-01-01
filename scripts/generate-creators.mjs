@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-// The short answers also appear in the FAQ. Keep the conditions identical.
+// Keep the application and payout conditions in the corresponding topics.
 const availability = {
   ko: '국가별 약관과 제출 서류 안내가 공개된 뒤 신청이 열립니다. 지급은 국가별로 별도 개시됩니다.',
   en: 'Applications open by country after local terms and document requirements are published. Payouts open separately.',
@@ -23,6 +23,10 @@ const copy = {
     start: '스튜디오에서 첫 훈련 콘텐츠 만들기',
     toc: '크리에이터 안내',
     topics: '전체 주제',
+    groups: ['시작하기', '크리에이터 수익 배분', '도움말 및 지원'],
+    search: '검색',
+    empty: '검색 결과가 없습니다.',
+    related: '관련 도움말',
     links: {
       copyright: '저작권 정책',
       'community-guidelines': '커뮤니티 운영정책',
@@ -164,9 +168,13 @@ const copy = {
     start: 'Create your first training session',
     toc: 'For creators',
     topics: 'All topics',
+    groups: ['Get started', 'Creator revenue sharing', 'Help and support'],
+    search: 'Search',
+    empty: 'No results',
+    related: 'Related help',
     links: {
-      copyright: 'Copyright policy (in Korean)',
-      'community-guidelines': 'Community guidelines (in Korean)',
+      copyright: 'Copyright policy',
+      'community-guidelines': 'Community guidelines',
       support: 'Contact support and check replies',
     },
     sections: {
@@ -296,26 +304,36 @@ const copy = {
     }
   }
 };
-const sectionIds = [
-  'discovery', 'content', 'how-it-works', 'announcements', 'management', 'challenges', 'ownership',
-  'eligibility', 'application', 'business-model', 'payouts', 'support', 'faq', 'contact',
+const topicGroups = [
+  ['discovery', 'content', 'how-it-works', 'announcements', 'management', 'challenges', 'ownership'],
+  ['eligibility', 'application', 'business-model', 'payouts', 'support'],
+  ['faq', 'contact'],
 ];
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const studioLink = (studio, label, primary = false) =>
   `<a class="creator-button${primary ? ' primary' : ''}" href="${studio}">${esc(label)}</a>`;
 
-function topicLink(t, id) {
-  return `<a href="#${id}">${esc(t.sections[id].label)}</a>`;
+function topicIndex(t) {
+  return topicGroups.map((ids, i) => {
+    const items = ids.map(id => `<li><a href="#${id}">${esc(t.sections[id].label)}</a></li>`);
+    return `<div class="creator-group"><p>${esc(t.groups[i])}</p><ul>${items.join('')}</ul></div>`;
+  }).join('');
+}
+function disclosure(id, [label, ...paragraphs], index) {
+  return `<details id="${id}-answer-${index + 1}"><summary>${esc(label)}</summary>${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</details>`;
 }
 function appLink(locale, page) {
   const route = (locale === 'en' ? '/en/' : '/') + page;
   return `<a data-app-info-path="${route}" href="https://naepopquiz.com${route}">${esc(copy[locale].links[page])}</a>`;
 }
-function renderSection(id, locale, studio) {
+function renderSection(id, locale) {
   const t = copy[locale], section = t.sections[id];
-  const parts = [`<h2 id="${id}-title">${esc(section.heading ?? section.label)}</h2>`];
+  const answer = (row, i) => disclosure(id, row, i);
+  const parts = [`<h2 data-company-component="item-title" id="${id}-title">${esc(section.heading ?? section.label)}</h2>`];
   if (section.intro) parts.push(`<p>${esc(section.intro)}</p>`);
-  if (section.features) {
+  if (['content', 'management', 'support'].includes(id)) {
+    parts.push(...section.features.map(answer));
+  } else if (section.features) {
     const rows = section.features.map(([title, ...details]) =>
       `<div><dt>${esc(title)}</dt>${details.map(body => `<dd>${esc(body)}</dd>`).join('')}</div>`);
     parts.push(`<dl class="creator-features">${rows.join('')}</dl>`);
@@ -328,12 +346,8 @@ function renderSection(id, locale, studio) {
     parts.push(`<ol class="creator-steps">${rows.join('')}</ol>`);
   }
   for (const note of [section.note, section.followUp]) if (note) parts.push(`<p>${esc(note)}</p>`);
-  if (section.questions) {
-    for (const [question, answer] of section.questions) {
-      parts.push(`<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`);
-    }
-  }
-  if (id === 'support') parts.push(`<div class="creator-resources">${['support', 'copyright', 'community-guidelines'].map(page => appLink(locale, page)).join('')}</div>`);
+  if (section.questions) parts.push(...section.questions.map(answer));
+  if (id === 'support') parts.push(`<div class="creator-resources"><p>${esc(t.related)}</p>${['support', 'copyright', 'community-guidelines'].map(page => appLink(locale, page)).join('')}</div>`);
   if (id === 'contact') {
     parts.push(`<p><a class="creator-button" href="mailto:creator@netmelonai.com?subject=Creator%20partnership">${esc(section.action)}</a></p>`);
   }
@@ -342,7 +356,7 @@ function renderSection(id, locale, studio) {
 for(const locale of ['ko','en']){
  const t=copy[locale],prefix=locale==='en'?'../':'';
  const studio = locale === 'en' ? 'https://naepopquiz.com/en/studio' : 'https://naepopquiz.com/studio';
- const index = `<ul>${sectionIds.map(id => `<li>${topicLink(t, id)}</li>`).join('')}</ul>`;
+ const index = topicIndex(t);
  const base=await readFile(path.join(root,locale==='en'?'en/index.html':'index.html'),'utf8');
  let header=base.match(/  <header class="site-header"[\s\S]*?<\/header>/)[0];
  header=header.replaceAll(' class="is-current"','').replace(/(<a)( href="[^"]*#naepopquiz-app")/,'$1 class="is-current"$2');
@@ -359,16 +373,25 @@ for(const locale of ['ko','en']){
 </head><body>
 ${header}
 <main class="creator-page shell" id="main-content">
-<nav class="creator-breadcrumb" aria-label="${locale==='ko'?'현재 위치':'Breadcrumb'}"><ol><li><a href="${locale==='ko'?'/#naepopquiz-app':'/en#naepopquiz-app'}">${locale==='ko'?'제품소개':'Products'}</a></li><li>${locale==='ko'?'내팝퀴즈':'Naepopquiz'}</li><li aria-current="page">${locale==='ko'?'크리에이터 안내':'For creators'}</li></ol></nav>
 <div class="creator-layout">
-<aside class="creator-contents"><nav aria-label="${t.toc}"><p>${t.toc}</p>${index}</nav></aside>
-<article class="creator-document">
-<section class="creator-section"><h1>${esc(t.hero)}</h1><p>${esc(t.intro)}</p><p><strong>${esc(t.publishing)}</strong> ${esc(t.opportunity)}</p><p>${studioLink(studio, t.start, true)}</p>
+<div class="creator-tools">
+<div class="creator-brand">${esc(t.toc)}</div>
 <nav class="creator-topics" id="creator-topics" tabindex="-1" aria-label="${esc(t.topics)}">
-<details class="creator-index"><summary>${esc(t.topics)}</summary>${index}</details>
-</nav></section>
-${sectionIds.map(id => renderSection(id, locale, studio)).join('\n')}
+<details class="creator-index"><summary>${esc(t.topics)}</summary><div class="creator-list">${index}</div></details>
+</nav>
+<div class="creator-search" role="search" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>
+<input type="search" aria-label="${esc(t.search)}" placeholder="${esc(t.search)}" autocomplete="off" maxlength="120" aria-controls="creator-results">
+<div id="creator-results" hidden><p role="status" hidden>${esc(t.empty)}</p><ul></ul></div>
+</div>
+</div>
+<article class="creator-document">
+<section class="creator-section"><h1>${esc(t.hero)}</h1><p>${esc(t.intro)}</p>
+<p class="creator-note"><strong>${esc(t.publishing)}</strong> ${esc(t.opportunity)}</p>
+<p>${studioLink(studio, t.start, true)}</p></section>
+${topicGroups.flat().map(id => renderSection(id, locale)).join('\n')}
 </article>
+<aside class="creator-contents"><nav aria-label="${esc(t.toc)}">${index}</nav></aside>
 </div>
 </main>
 ${footer}
