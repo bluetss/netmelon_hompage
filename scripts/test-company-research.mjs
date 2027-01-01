@@ -59,3 +59,38 @@ test('Korean app descriptions use training terms without changing the CMS record
  }
  assert.equal(JSON.stringify(data),snapshot);
 });
+
+test('published research and earlier editions render the apostrophe once without interpreting HTML',async()=>{
+ const title="Improving Students' Learning With Effective Learning Techniques";
+ const doi='https://doi.org/10.1177/1529100612453266';
+ for(const locale of ['ko','en']){
+  const data=JSON.parse(await readFile('data/company-research.'+locale+'.json','utf8'));
+  const paper=data.categories.flatMap(c=>c.papers).find(p=>p.url===doi);
+  assert.ok(paper);
+  assert.equal(paper.title,title);
+  const staticPage=await readFile(locale==='ko'?'research.html':'en/research.html','utf8');
+  assert.ok(staticPage.includes('<a href="'+doi+'">'+title.replace("'",'&#39;')+'</a>'));
+  for(const apostrophe of ["'",'&#x27;','&#39;','&apos;']){
+   paper.title=title.replace("'",apostrophe);
+   const before=structuredClone(data);
+   const html=renderResearch(data,{includeRehearsal:apostrophe==="'"});
+   assert.ok(html.includes('<a href="'+doi+'">'+title.replace("'",'&#39;')+'</a>'),locale+' '+apostrophe);
+   assert.deepEqual(data,before);
+  }
+  paper.title='Students&#x27; <em>work</em> &lt;script&gt; & "quotes"';
+  assert.ok(renderResearch(data).includes('Students&#39; &lt;em&gt;work&lt;/em&gt; &amp;lt;script&amp;gt; &amp; &quot;quotes&quot;'));
+ }
+});
+
+test('each website locale uses the visible plain-text paper title as its translation key',async()=>{
+ const title="Improving Students' Learning With Effective Learning Techniques";
+ const languages=JSON.parse(await readFile('data/voice-schedule.json','utf8')).translationPreferences;
+ const english=JSON.parse(await readFile('data/site-locales/en.json','utf8'));
+ assert.ok(english.includes(title));
+ assert.ok(!english.includes(title.replace("'",'&#x27;')));
+ for(const language of languages.filter(lang=>lang!=='ko'&&lang!=='en')){
+  const messages=JSON.parse(await readFile('data/site-locales/'+language+'.json','utf8'));
+  assert.ok(messages[title]?.trim(),language);
+  assert.doesNotMatch(messages[title],/&#|x27|27x;|&apos;/i,language);
+ }
+});

@@ -267,7 +267,7 @@
           "conclusion": "검토한 학습법 중 연습 시험과 분산 학습은 여러 학습 조건에서 활용도가 높았습니다.",
           "date": "2013",
           "id": "paper-5f6045c885ac4c8c",
-          "title": "Improving Students&#x27; Learning With Effective Learning Techniques",
+          "title": "Improving Students' Learning With Effective Learning Techniques",
           "url": "https://doi.org/10.1177/1529100612453266"
         }
       ],
@@ -540,11 +540,11 @@
   "intro": "네트멜론은 언어 습득과 말하기 훈련에 관한 연구를 검토하고, 연구에서 다룬 방법을 내팝퀴즈에 어떻게 적용했는지 소개합니다.",
   "lifecycleStatus": "published",
   "locale": "ko",
-  "publishedAt": "2026-12-22T18:44:35.533921+00:00",
+  "publishedAt": "2027-01-01T01:45:51.838440+00:00",
   "schemaId": "npq.company_research.v1",
   "siteId": "company",
-  "sourceHash": "80c80aae19aa18bffc16cde59c370e897dfa2970a339a2ebb3af4936a79e7298",
-  "sourceVersionId": "research_ko_000000000002_80c80aae19aa18bffc16cde59c370e897dfa2970a339a2ebb3af4936a79e7298",
+  "sourceHash": "6892b471a8aaebc085c772d8d2a3888c8a53452a8136fc0147fb6f8cee834fe5",
+  "sourceVersionId": "research_ko_000000000003_6892b471a8aaebc085c772d8d2a3888c8a53452a8136fc0147fb6f8cee834fe5",
   "title": "말하기 훈련을 더 효과적으로 만드는 방법을 연구합니다.",
   "webLabel": "웹 둘러보기"
 }
